@@ -161,6 +161,14 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Karaoke minuses (29 Nov 2026)
+- `karaoke-without-you/`: cinematic karaoke minus + 9:16 lyric video for a short a cappella clip (E♭↔G♭, 73.85 BPM).
+- `yene-minus/`: «Yenə» (Elnarə Xəlilova) orchestral minus, male key Em (original Am, 85 BPM). Chords taken from a
+  Demucs instrumental stem and verified by chroma comparison against the original.
+- **User verdict on pure numpy synthesis: "It sounds robotic."** For music that must sound like real instruments, use
+  sampled instruments: fluidsynth (apt) + MuseScore_General.sf3 (MIT, ftp.osuosl.org) with humanised MIDI
+  (timing/velocity jitter, CC11 swells, pedal, voice leading) and a convolution hall. GitHub zip downloads (VSCO-2) are 403 here.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
