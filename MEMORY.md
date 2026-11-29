@@ -161,6 +161,16 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Other: "Kapotun Sahibi" — cinematic cat short (29 Nov 2026)
+- The user sent an iPhone clip of a street cat on a car hood (`IMG_6958.MOV`, via Google Drive) and
+  asked in English: "cinematic edit, movie-like vibe, very high quality". Archived in
+  `pisik-kapotun-sahibi/` (MP4, cover, scripts). No feedback yet.
+- Style: real 60p→24p slow motion, vidstab, letterbox bars, teal/warm grade with halation and grain,
+  Cormorant Garamond titles ("KAPOTUN SAHİBİ / qısa film", tagline "Hər məhəllənin bir sahibi olur."),
+  original synthesized D-minor score (drone, piano, boom on the title, heartbeat pulse, whoosh on the
+  lens pass, silence-drop on the eye-contact stare), original street ambience kept quietly underneath.
+- Technical: ffmpeg `eq` on gbrp, and `blend` at 16-bit, corrupt colours. See that folder's README.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
