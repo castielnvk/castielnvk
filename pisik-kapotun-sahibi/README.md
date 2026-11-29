@@ -22,3 +22,10 @@ Run `eq` in YUV, and halation in 8-bit gbrp.
 original phone ambience (0–21.05 s, then 1–11 s crossfaded over 1.5 s), high-pass 60 Hz, fades,
 −20 LUFS / −2 dBTP (not pushed to −14, to avoid boosting hiss):
 `[0:a:0]atrim=0:21.05[x];[1:a:0]atrim=1:11,asetpts=PTS-STARTPTS[y];[x][y]acrossfade=d=1.5:c1=qsin:c2=qsin,...`
+
+## v3 — stronger film grade (user: "Color grading heç movie like deyil")
+`Kapotun_Sahibi_cinematic_9x16_v3_filmgrade.mp4` + `Kapotun_Sahibi_cover_v3.jpg`. Ambience-only audio as v2.
+Grade is now a generated 3D LUT `project/kino.cube` (`K=0.8 CON=1.25 TON=2.2 python3 make_lut.py kino.cube`):
+~−0.5 stop, Hable filmic shoulder, mid contrast ×1.25, saturation 0.80 (warm tones 0.95), greens
+pushed to teal-olive, subtractive dye density, teal shadows / amber highlights, print-like black floor
+and highlight ceiling. Then warm halation (8-bit), vignette PI/3.8 and fine grain. `render.sh` is the v3 version.

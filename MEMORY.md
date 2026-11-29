@@ -172,6 +172,9 @@ _(notes pending)_
 - Technical: ffmpeg `eq` on gbrp, and `blend` at 16-bit, corrupt colours. See that folder's README.
 - **User feedback:** "Remove the song. Only environment sound" → v2 has only the original ambience.
   The user may not want music on personal cinematic clips; ask or default to ambience next time.
+- **User feedback:** "Color grading heç movie like deyil" on the mild grade (S-curve + light colorbalance).
+  v3 uses a much stronger generated film LUT (darker, contrasty, teal/amber split, dense colours,
+  heavier vignette). For "movie-like" requests, start bold, not subtle.
 
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
