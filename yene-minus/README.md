@@ -1,0 +1,16 @@
+# «Yenə» — kinematik orkestr minusu (oğlan tonu)
+
+Original orchestral backing track, written and synthesised from scratch (no samples, no audio from the original recording).
+
+- Original song: A minor, 85 BPM. **Minus key: E minor (5 semitones down)** for a male voice.
+- Form and section start times in the minus (original song times in brackets):
+  intro 0:01 · verse 1 0:23.6 (0:24.2) · verse 2 0:46.2 · chorus 1:08.8 · verse 3 1:31.4 · chorus 1:53.9 ·
+  instrumental bridge 2:16.5 · bridge 2:36.3 · last chorus 2:58.9 · ending 3:21.5 → 3:33.
+- Orchestration: piano, strings (pad, violins, spiccato ostinato), French-horn section, choir "aah", harp,
+  cellos/contrabass, timpani, taiko, sub hits, soft risers. Own intro motif and own violin line in the bridge.
+- Mix: −16 LUFS integrated, peaks ≈ −6.6 dBFS (room for the vocal).
+
+Files: `out/Yene_minus_Em.mp3` (320 kbps). WAV is not committed (rebuild below).
+Rebuild in another key: `python3 project/minus.py out/Yene_minus.wav <semitones from A minor>`
+(−5 = Em, −7 = Dm, −3 = F#m, −4 = Fm). Needs numpy, scipy, soundfile, pedalboard, pyloudnorm.
+The original recording and the separated stems used for analysis are not stored in the repo (copyright).
