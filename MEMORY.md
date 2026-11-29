@@ -170,6 +170,8 @@ _(notes pending)_
   original synthesized D-minor score (drone, piano, boom on the title, heartbeat pulse, whoosh on the
   lens pass, silence-drop on the eye-contact stare), original street ambience kept quietly underneath.
 - Technical: ffmpeg `eq` on gbrp, and `blend` at 16-bit, corrupt colours. See that folder's README.
+- **User feedback:** "Remove the song. Only environment sound" → v2 has only the original ambience.
+  The user may not want music on personal cinematic clips; ask or default to ambience next time.
 
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,

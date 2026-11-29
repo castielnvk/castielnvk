@@ -16,3 +16,9 @@ Shot list (source time → speed): 0.00–1.90 ×2.5 stretch · 1.90–3.30 ×2.
 
 Gotchas: `eq`, and `blend` at 16-bit, corrupt gbrp16 frames (magenta cast, solarized edges).
 Run `eq` in YUV, and halation in 8-bit gbrp.
+
+## v2 — ambience only (user: "Remove the song. Only environment sound")
+`Kapotun_Sahibi_cinematic_9x16_v2_ambience.mp4`: same picture, no score and no SFX. Audio is the
+original phone ambience (0–21.05 s, then 1–11 s crossfaded over 1.5 s), high-pass 60 Hz, fades,
+−20 LUFS / −2 dBTP (not pushed to −14, to avoid boosting hiss):
+`[0:a:0]atrim=0:21.05[x];[1:a:0]atrim=1:11,asetpts=PTS-STARTPTS[y];[x][y]acrossfade=d=1.5:c1=qsin:c2=qsin,...`
