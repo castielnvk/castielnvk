@@ -155,6 +155,10 @@ _(notes pending)_
   night-garden desk). One mountain clip's face drifts after ~2.5 s (AI identity drift) → used only its
   first 2.5 s. User then sent a new desk clip (replace), a new mountain clip (prettier; replaced the
   drifting one) and a landscape red-string close-up (cropped to 9:16, inserted at 10.54 s). Masks: compute only the depth-shot frames (computing every frame cost 2–3× the time).
+- Episode 11: Elgün & Sabina — «Canım» (duet), 1 Dekabr (date asked; user answered after preview),
+  15.8 s; four clips on red studio bg (one 10 s, three 2–3.5 s); clip 4 has an internal cut + a
+  white-out flare at the end → used only its two clean parts. When no date is given: build everything,
+  preview with «TARİX» placeholder, ask, render on answer.
 - Speed: person masks cost ~3.5 s/frame on this 4-core CPU (≈19 min/episode). User will send Mac and
   Windows specs to pick a GPU machine (Remote Control); also asked about connecting the Grok
   (xAI grok-imagine-video) API — needs an api.x.ai key via request_credential, user hasn't decided.
