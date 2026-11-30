@@ -1,0 +1,364 @@
+{
+  "title": "Elgün & Sabina — Canım, ilk dəfə Araz FM-də",
+  "fps": 24,
+  "duration": 15.8,
+  "audio": "source/ELGUN_SABINA_CANIM.mp3",
+  "audio_fade_out": 0.5,
+  "output": "Elgun_Sabina_Canim_Ilk_Defe_Araz_9x16.mp4",
+  "clips": {
+    "ai1": "source/ai1.mp4",
+    "ai2": "source/ai2.mp4",
+    "ai3": "source/ai3.mp4",
+    "ai4": "source/ai4.mp4"
+  },
+  "anchors": {
+    "words": 4.34,
+    "words2": 5.9,
+    "words3": 7.06,
+    "settle": 7.52
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "clip": "ai1",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.35,
+      "depth": true
+    },
+    {
+      "start": 4.34,
+      "clip": "ai4",
+      "src": 0.0,
+      "speed": 0.6,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false
+    },
+    {
+      "start": 5.9,
+      "clip": "ai1",
+      "src": 5.0,
+      "z": [
+        1.15,
+        1.2
+      ],
+      "cx": 0.5,
+      "cy": 0.3,
+      "depth": false
+    },
+    {
+      "start": 8.06,
+      "clip": "ai2",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true
+    },
+    {
+      "start": 10.31,
+      "clip": "ai4",
+      "src": 1.05,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true,
+      "trans": {
+        "type": "push",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 11.52,
+      "clip": "ai3",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true,
+      "trans": {
+        "type": "whip",
+        "dur": 0.2,
+        "dir": -1
+      }
+    },
+    {
+      "start": 13.28,
+      "clip": "ai1",
+      "src": 6.5,
+      "z": [
+        1.02,
+        1.06
+      ],
+      "cx": 0.5,
+      "cy": 0.35,
+      "depth": true
+    }
+  ],
+  "rows": [
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.35,
+      "out": 4.3
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 90,
+      "dir": 1,
+      "in": 0.5,
+      "out": 4.3
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.65,
+      "out": 4.3
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 470,
+      "size": 300,
+      "color": "orange",
+      "speed": 160,
+      "dir": -1,
+      "in": 8.15,
+      "out": 10.31
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 770,
+      "size": 300,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 160,
+      "dir": 1,
+      "alpha": 0.8,
+      "in": 8.25,
+      "out": 10.31
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 300,
+      "size": 260,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 60,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 10.31,
+      "out": 13.28,
+      "push": 0.02
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 420,
+      "size": 300,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 120,
+      "dir": 1,
+      "alpha": 0.85,
+      "in": 11.52,
+      "out": 13.28
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 520,
+      "size": 420,
+      "color": "orange",
+      "speed": 50,
+      "dir": 1,
+      "in": 13.4,
+      "push": 0.015,
+      "out": 15.9
+    }
+  ],
+  "opening": {
+    "dur": 0.55,
+    "start": -0.22
+  },
+  "wipes": [
+    {
+      "at": 8.06,
+      "dur": 0.42
+    },
+    {
+      "at": 13.28,
+      "dur": 0.42
+    }
+  ],
+  "glints": [],
+  "shine": [
+    10.31,
+    11.52,
+    13.7
+  ],
+  "panel": {
+    "in": 7.52,
+    "edge": 143
+  },
+  "lockup": {
+    "date": "TARİX",
+    "time": "11:00 – 12:00",
+    "l1": "İLK DƏFƏ",
+    "l2": "“ARAZ”DA",
+    "l3": "DİNLƏ",
+    "x": 96,
+    "centerY": 1250,
+    "style": {
+      "date": {
+        "y": 1080,
+        "size": 58
+      },
+      "time": {
+        "y": 1150,
+        "size": 50
+      },
+      "l1": {
+        "y": 1300,
+        "size": 112
+      },
+      "l2": {
+        "y": 1432,
+        "size": 128
+      },
+      "l3": {
+        "y": 1556,
+        "size": 112
+      }
+    }
+  },
+  "logoPos": {
+    "y": 1722,
+    "w": 176
+  },
+  "lockupStyle": "frame",
+  "beats": [
+    9.73,
+    10.31,
+    12.1,
+    12.68,
+    14.47,
+    15.07
+  ],
+  "grade": {
+    "amount": 0.15
+  },
+  "sfx_db": -17,
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.12,
+      "dur": 0.6,
+      "gain": 0.8
+    },
+    {
+      "type": "hit",
+      "at": 4.36,
+      "gain": 0.6
+    },
+    {
+      "type": "hit",
+      "at": 5.92,
+      "gain": 0.7
+    },
+    {
+      "type": "hit",
+      "at": 7.08,
+      "gain": 0.5
+    },
+    {
+      "type": "whoosh",
+      "at": 7.56,
+      "dur": 0.45,
+      "gain": 0.5
+    },
+    {
+      "type": "riser",
+      "at": 8.03,
+      "dur": 0.9,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 8.06,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 8.08,
+      "gain": 0.8
+    },
+    {
+      "type": "whoosh",
+      "at": 10.34,
+      "dur": 0.45,
+      "gain": 0.35
+    },
+    {
+      "type": "whoosh",
+      "at": 11.54,
+      "dur": 0.35,
+      "gain": 0.7,
+      "dir": -1
+    },
+    {
+      "type": "riser",
+      "at": 13.25,
+      "dur": 1.2,
+      "gain": 0.5
+    },
+    {
+      "type": "whoosh",
+      "at": 13.28,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 13.3,
+      "gain": 0.8
+    }
+  ],
+  "scrim": 0.7
+}
