@@ -27,7 +27,7 @@ def src_time(t):
     return KEEP[-1][1]
 
 # ---------- words / captions ----------
-FIX = {"təqdimə": "təqvimə", "doyuzdurmaq": "doyurmaq", "yuvaq": "yuva", "sağlamlının": "sağlamlığın",
+FIX = {"təqdimə": "təqvimə", "ümumiyyətlə": "ümumdünya", "doyuzdurmaq": "doyurmaq", "yuvaq": "yuva", "sağlamlının": "sağlamlığın",
        "keşində": "keşiyində", "canlara": "canlılara", "ayağlı": "ayaqlı", "candı": "candır",
        "dünyamızı": "dünyamıza", "his": "hiss"}
 raw = json.load(open(S + "work/cutwords.json"))
