@@ -161,6 +161,21 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Ev Heyvanları Günü — Instagram Story (30 Nov 2026)
+- **What:** 9:16 story from a screen recording (1206×552) of a presenter's monologue on World Pet
+  Day. Archived in `ev-heyvanlari-gunu/` (MP4, cover, project scripts, cut list).
+- **Brief:** cut fillers ("eee, ııı"), make it visually interesting, **show designs first and render
+  only after approval** (sent stills of key frames; user approved).
+- **User correction:** "Araz logo lazım deyil" — no Araz Radio logo on this video (header or end
+  card). Programme was never named; no programme logo used.
+- **Style delivered:** deep teal gradient + warm amber accents, Fraunces headlines / Inter 54 px
+  captions with word highlight, framed face-tracked panel, story-safe zones (nothing above y≈236 or
+  below y≈1640), synced keyword chips, "Bizim dünyamız vs Onların dünyası" circle graphic, paw-print
+  walk, end card. Original felt-piano/pad music ~18 dB under voice, −14.5 LUFS.
+- **Filler technique:** whisper large-v3 with `initial_prompt="Eee, ııı, hmm..."` transcribes fillers;
+  re-transcribe short windows around long gaps; snap cuts to energy minima; then re-transcribe the
+  cut audio to catch clipped words (caught "noyabr" → "noya" and "-dır").
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
