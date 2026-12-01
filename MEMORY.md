@@ -93,6 +93,17 @@ _(notes pending)_
   - Editing: the journalist's voice was removed by editing alone, and the questions appear only as
     text.
 
+### 3b. Kəşf Et — Instagram story guest announcements (brief 1 Dec 2026)
+- Each guest gets a 15 s 1080×1920 60 fps story: AI-generated video of the guest walking in (stage,
+  backstage, studio), then "QONAQ <name>", "MÖVZU <topic>" and a "Həftəiçi 5 gün Araz FM-də
+  11:00–12:00" badge with the Kəşf Et hashtag logo. Kəşf Et overlay at top left, Araz at top right.
+- References seen: Sevinc Əliyeva (actors moving from theatre to series), Eldar Qasımov (generations
+  in showbiz), Miri Yusif (rap or pop). The user finds their text, music and design not premium.
+- What the user wants: 4–5 design previews first. The user sends the AI video and the topic. Music
+  must be **existing tracks, not self-composed** (this overrides the general preference for this
+  series). It should fit each scene, with cinematic SFX: footsteps and piano where they fit.
+- Don't start the work until the user sends the guest name, the topic and the AI video.
+
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
   radio programme. Delivered as `bir_xeber_minlerle_xatire_1080x1920.mp4` (v2, 43 MB); v1 was
