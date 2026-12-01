@@ -103,6 +103,17 @@ _(notes pending)_
   must be **existing tracks, not self-composed** (this overrides the general preference for this
   series). It should fit each scene, with cinematic SFX: footsteps and piano where they fit.
 - Don't start the work until the user sends the guest name, the topic and the AI video.
+- **Music licence:** CC0 or public domain only. The user will NEVER put a credit in the post
+  ("Posta heç bir musiqi qeyd etməyəcəm!!!"), so no CC BY.
+- **Music style (correction, 1 Dec):** classical (Chopin, Strauss, Beethoven) was rejected as
+  "boring": "this is Kəşf Et, a fun paparazzi singer-magazine show". Use upbeat, modern instrumental
+  tracks: disco, pop, house, hip-hop. CC0 sources that work: Loyalty Freak Music on archive.org
+  (e.g. ROLLER DISCO DANCE DANCE, INSTRUMENTAL R&B BEATS). SFX: BigSoundBank (CC0): Paparazzi #2
+  s2390, Trigger of Camera s2394, whooshes s1795–s1801, Applause 600 s0021, Pencil s0221,
+  Great page s0362.
+- Episode 1: Pərviz Mahmudov (composer and singer), topic «Sənin əsərin» author concert. AI video
+  timeline: 0–3 s writing a score, 3–7 s sheet lifted, then a dissolve, 8.5 s concert hall, 9.5–15 s at
+  the grand piano. The user asked for all 5 designs as videos and will choose after watching.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
