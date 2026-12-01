@@ -17,3 +17,10 @@ Applause 600 people (s0021), Pencil #1 (s0221), Pencil signature #1 (s3236), Gre
 
 Timing: 0–3 s pencil and name reveal; 3.5 s paper lift and topic; 8.5 s concert-hall reveal with
 paparazzi flashes, shutter burst and applause. Rebuild: `previews/anim.html`, `render.js`, `mix.py`.
+
+## FINAL (user chose version 1 Partitura, 1 Dec 2026)
+`videos/Parviz_Mahmudov_Kesf_Et_story_FINAL.mp4`. The music is the guest's own song «Sənin əsərin», taken
+from the official video audio the user supplied, section 0:39.54–0:54.58. The chorus «Bax bu
+Azərbaycan» starts at 1.46 s, and the words «sənin əsərin» fall at 3.5–4.8 s, together with the
+on-screen topic. The excerpt ends after «…millətim mənim». SFX are 7 dB lower under the vocal.
+The Loyalty Freak tracks were rejected ("mahnı bərbat").
