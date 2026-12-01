@@ -20,7 +20,7 @@ def add(f,start,gain_db,trim=None):
     s=load(f)
     if trim: s=s[:int(trim*SR)]
     i=int(start*SR); e=min(n,i+len(s)); stem[i:e]+=s[:e-i]*10**(gain_db/20)
-EV=[('sfx/1797.flac',0.33,-1),('sfx/0648.wav',0.37,+1,0.7),('sfx/2460.flac',1.26,+4),('sfx/2462.flac',1.58,+7),('sfx/1795.flac',1.89,-3)]
+EV=[('sfx/1797.flac',0.33,-7),('sfx/2394.flac',0.52,+2),('sfx/2392.flac',1.24,+3,0.62),('sfx/2395.flac',1.56,+3),('sfx/1795.flac',1.89,-8)]
 for e in EV: add(*e)
 out+=stem
 pk=np.abs(out).max(); print('peak',pk)

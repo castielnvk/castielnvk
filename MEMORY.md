@@ -248,3 +248,4 @@ _(notes pending)_
   3D extrusion + faint soft shadow only). Keep only the template's top dark band and the cream strip
   behind the clock. Current finals: ep1 `…_v4_15s`, ep2 `…_v2_15s`.
 - Ep2 v3: user asked for SFX when the texts appear → CC0 whoosh/cork-pop/punch from bigsoundbank (see CREDITS.md), mix script `project/sfxmix.py`. bigsoundbank direct files: `UPLOAD/flac/<id>.flac` works for newer ids (≥1000), older ids only `UPLOAD/bwf-en/<4-digit id>.wav`.
+- SFX feedback: "Bəyənmədim sfxləri… o tap-tap səsi çox erotik, pis səsləndi" → never use punch/slap sounds for text hits. v4 uses camera shutter/paparazzi clicks + quiet whooshes (no feedback yet).

@@ -18,3 +18,10 @@ This credit must appear in the post description.
 | Punch 7 (s2462) | "çalışır?" lands (1.58 s) | https://bigsoundbank.com/punch-7-s2462.html |
 | Whoosh 3 (s1795) | guest ribbon slides in (1.89 s) | https://bigsoundbank.com/whoosh-3-s1795.html |
 All low-passed at 8 kHz; music ducked −4 dB from 0.3 to 2.3 s.
+
+## Sound effects (Brend geyinən v4 — replaces v3's cork/punch, which the user rejected) — BigSoundBank, CC0
+| Whoosh 5 (s1797), quieter | tag slides in (0.33 s) | https://bigsoundbank.com/whoosh-5-s1797.html |
+| Trigger of camera 1 (s2394) | "zövqlüdür, yoxsa" (0.52 s) | https://bigsoundbank.com/trigger-of-camera-1-s2394.html |
+| SLR camera in burst mode 3 (s2392), first 0.62 s | "özünü göstərməyə" (1.24 s) | https://bigsoundbank.com/slr-camera-in-burst-mode-3-s2392.html |
+| Trigger of camera 2 (s2395) | "çalışır?" (1.56 s) | https://bigsoundbank.com/trigger-of-camera-2-s2395.html |
+| Whoosh 3 (s1795), quieter | guest ribbon (1.89 s) | https://bigsoundbank.com/whoosh-3-s1795.html |
