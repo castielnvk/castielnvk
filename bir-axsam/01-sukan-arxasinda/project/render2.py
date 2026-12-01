@@ -4,8 +4,19 @@ OUT2=sys.argv[1]
 sys.argv=['x','/dev/null']
 exec(open('posters.py').read().split('out=[]')[0])   # helpers + render.py base (gradients, badge, logos)
 FPS=25; DUR=15.0; NF=int(FPS*DUR); SH=60
-gd=halftone(smooth((yy-1000)/200))[...,None]
-gb2=smooth((yy-1600)/90); gb2=np.where(yy>1690,1,gb2); Ab2=halftone(gb2)[...,None]
+gd=np.zeros((H,W,1),np.float32)  # no dark band behind text (user request)
+_SHC={}
+def place2(canvas,sp,cx,cy,scale,rot):
+    k=id(sp)
+    if k not in _SHC:
+        a=sp[...,3]; pad=30
+        a2=np.pad(a,pad); b=cv2.GaussianBlur(a2,(0,0),10)*0.40
+        shs=np.zeros(a2.shape+(4,),np.float32); shs[...,:3]=np.array([8,2,30],np.float32)*b[...,None]; shs[...,3]=b
+        _SHC[k]=shs
+    canvas=place(canvas,_SHC[k],cx+4,cy+8,scale,rot)
+    return place(canvas,sp,cx,cy,scale,rot)
+
+gb2=smooth((yy-1560)/130); gb2=np.where(yy>1690,1,gb2); Ab2=halftone(gb2)[...,None]
 def sprite(spec,canvas_h,rot=0):
     blk=text_block([spec],1080,canvas_h,rot=rot)
     a=blk[...,3]; ys,xs=np.where(a>2); y0,y1,x0,x1=max(ys.min()-4,0),ys.max()+5,max(xs.min()-4,0),xs.max()+5
@@ -35,11 +46,11 @@ for n in range(NF):
     # tag: slide in from left
     if t>=0.25:
         p=ease_out((t-0.25)/0.4)
-        fr=place(fr,TAG,c_tag[0]-260*(1-p),TB_Y+c_tag[1],1.0,0) if p>0.02 else fr
+        fr=place2(fr,TAG,c_tag[0]-260*(1-p),TB_Y+c_tag[1],1.0,0) if p>0.02 else fr
     # l2, l3 pop
     for sp,c,t0 in ((L2,c_l2,0.55),(L3,c_l3,0.85)):
         sc=pop(t,t0)
-        if sc>0.02: fr=place(fr,sp,c[0],TB_Y+c[1],sc,0)
+        if sc>0.02: fr=place2(fr,sp,c[0],TB_Y+c[1],sc,0)
     # NİYƏ slam
     if t>=1.35:
         p=(t-1.35)/0.32
@@ -50,6 +61,6 @@ for n in range(NF):
             dt=t-tp
             if 0<=dt<0.5: sc*=1+0.08*math.exp(-dt*9)*math.sin(dt*math.pi/0.5*3)
         jx,jr=jolt(t)
-        fr=place(fr,NY,c_ny[0]+jx,NY_Y+c_ny[1],sc,jr*1.5)
+        fr=place2(fr,NY,c_ny[0]+jx,NY_Y+c_ny[1],sc,jr*1.5)
     enc.stdin.write(np.clip(fr,0,255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait(); dec.kill(); print('done')

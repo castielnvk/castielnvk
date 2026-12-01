@@ -243,3 +243,7 @@ _(notes pending)_
 - **Ep 2 «Brend geyinən zövqlüdür, yoxsa özünü göstərməyə çalışır?»** — guest "Dizayner Zümrüd
   Mirzəliyeva" (orange ribbon). Source Gemini clip only 5 s → user: "Loop et 5-5-5": 3 loops with
   0.4 s crossfades (slowed to 0.952×). `bir-axsam/02-brend-geyinen/`, script `project/render_ep2.py`.
+- **Correction (1 Dec 2026):** "Bu qədər qaraltma. Yazı bəsdir, arxasına fon vermə. Poster çox
+  örtülür." → no dark band behind the headline; text sits directly on the illustration (own stroke +
+  3D extrusion + faint soft shadow only). Keep only the template's top dark band and the cream strip
+  behind the clock. Current finals: ep1 `…_v4_15s`, ep2 `…_v2_15s`.

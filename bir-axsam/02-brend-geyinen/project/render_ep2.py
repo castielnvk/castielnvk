@@ -23,8 +23,19 @@ def bg(t):
         f=f*w+src_at(t-STARTS[k-1])*(1-w)
     full=np.empty((1920,1080,3),np.float32); full[:1916]=f; full[1916:]=f[-1:]
     return full
-gd=halftone(smooth((yy-960)/190))[...,None]
-gb2=smooth((yy-1610)/80); gb2=np.where(yy>1690,1,gb2); Ab2=halftone(gb2)[...,None]
+gd=np.zeros((H,W,1),np.float32)  # no dark band behind text (user request)
+_SHC={}
+def place2(canvas,sp,cx,cy,scale,rot):
+    k=id(sp)
+    if k not in _SHC:
+        a=sp[...,3]; pad=30
+        a2=np.pad(a,pad); b=cv2.GaussianBlur(a2,(0,0),10)*0.40
+        shs=np.zeros(a2.shape+(4,),np.float32); shs[...,:3]=np.array([8,2,30],np.float32)*b[...,None]; shs[...,3]=b
+        _SHC[k]=shs
+    canvas=place(canvas,_SHC[k],cx+4,cy+8,scale,rot)
+    return place(canvas,sp,cx,cy,scale,rot)
+
+gb2=smooth((yy-1570)/120); gb2=np.where(yy>1690,1,gb2); Ab2=halftone(gb2)[...,None]
 def sprite(spec,canvas_h,rot=0):
     blk=text_block([spec],1080,canvas_h,rot=rot)
     a=blk[...,3]; ys,xs=np.where(a>2); y0,y1,x0,x1=max(ys.min()-4,0),ys.max()+5,max(xs.min()-4,0),xs.max()+5
@@ -66,19 +77,19 @@ for n in range(NF):
     fr=fr*(1-sh); fr=fr*(1-LOGO_A)+LOGO_RGB*LOGO_A
     if t>=0.25:
         p=ease_out((t-0.25)/0.4)
-        if p>0.02: fr=place(fr,TAG,540-260*(1-p),Y_TAG,1.0,0)
+        if p>0.02: fr=place2(fr,TAG,540-260*(1-p),Y_TAG,1.0,0)
     sc=pop(t,0.55)
-    if sc>0.02: fr=place(fr,L2,540,Y_L2,sc,0)
+    if sc>0.02: fr=place2(fr,L2,540,Y_L2,sc,0)
     breath=1+0.012*math.sin(2*math.pi*0.7*(t-2))*min(1,max(0,t-2))
     punch=1
     for tp in BEATS:
         dt=t-tp
         if 0<=dt<0.5: punch*=1+0.07*math.exp(-dt*9)*math.sin(dt*math.pi/0.5*3)
     s1=slam(t,1.0); s2=slam(t,1.3)
-    if s1>0.02: fr=place(fr,Y1,540,Y_Y1,s1*breath*punch,0)
-    if s2>0.02: fr=place(fr,Y2,540,Y_Y2,s2*breath*punch,0)
+    if s1>0.02: fr=place2(fr,Y1,540,Y_Y1,s1*breath*punch,0)
+    if s2>0.02: fr=place2(fr,Y2,540,Y_Y2,s2*breath*punch,0)
     if t>=1.9:
         p=ease_out((t-1.9)/0.45)
-        fr=place(fr,GB,540+600*(1-p),Y_GB,1.0,0)
+        fr=place2(fr,GB,540+600*(1-p),Y_GB,1.0,0)
     enc.stdin.write(np.clip(fr,0,255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait(); print('done',STARTS,SEGLEN)
