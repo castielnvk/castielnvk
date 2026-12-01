@@ -11,7 +11,7 @@
  *     <p data-cd-message hidden></p>
  *   </div>
  *   <a data-calendar href="/assets/toy.ics">Təqvimə əlavə et</a>
- *   <a href="…bolt…" data-copy="İmperator Şadlıq Sarayı, Qara Qarayev m.">Bolt</a>   (copies the address on tap)
+ *   <a href="…bolt…" data-copy="Yeni İmperator Şadlıq Sarayı, Qara Qarayev m.">Bolt</a>   (copies the address on tap)
  *
  * [data-countdown] elementinə data-state="upcoming|live|past" yazılır.
  */
@@ -27,7 +27,7 @@
     '&text=' + encodeURIComponent('Kamil və Afətin toy məclisi') +
     '&dates=20261226T140000Z/20261226T190000Z' +
     '&ctz=Asia/Baku' +
-    '&location=' + encodeURIComponent('İmperator Şadlıq Sarayı, Qara Qarayev m., Bakı') +
+    '&location=' + encodeURIComponent('Yeni İmperator Şadlıq Sarayı, Qara Qarayev m., Bakı') +
     '&details=' + encodeURIComponent('Yol üçün Waze: ' + WAZE);
 
   var MESSAGES = {
