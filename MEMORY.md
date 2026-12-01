@@ -114,6 +114,14 @@ _(notes pending)_
 - Episode 1: Pərviz Mahmudov (composer and singer), topic «Sənin əsərin» author concert. AI video
   timeline: 0–3 s writing a score, 3–7 s sheet lifted, then a dissolve, 8.5 s concert hall, 9.5–15 s at
   the grand piano. The user asked for all 5 designs as videos and will choose after watching.
+- **Outcome (1 Dec):** the user chose design 1 «Partitura» (ivory italic name on gold staff lines).
+  - Music: the guest's own song (the user supplied the m4a; YouTube was blocked). The user wants
+    the guest's own song for these stories ("Pərviz Mahmudovun «Sənin əsərin» mahnısından 15 san").
+    The CC0 Loyalty Freak tracks were rejected ("mahnı bərbat").
+  - The user added a date line («2 DEKABR», with «11:00–12:00 · ARAZ FM» under it) and a «MÖVZU»
+    label above the topic.
+- **Story rules:** no cover image for stories ("story üçündür, cover şəklinə ehtiyac yoxdur").
+  Keep all text above the Instagram reply bar: the lowest text line ends at y ≈ 1640.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
