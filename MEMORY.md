@@ -228,3 +228,11 @@ _(notes pending)_
   `logos/individual/bir-axsam_rgba.png`.
 - **Font lesson:** Rubik has no ə; Baloo 2's single-storey "a" looks like "ə" — rejected by me.
   Use Nunito Black Italic (has ə, clear a/ə).
+- **Feedback on v1 (1 Dec 2026):** "15 saniyə olmalıdır" — Bir Axşam anons = **15 s**. Headline
+  "heç bəyənmədim… orijinaldakı kimi deyil… looks so empty". I sent 4 whole-poster concepts
+  (`project/variants/`); user chose **2 = film afişası**: illustration on top, solid maroon band
+  with staged text (orange "SÜKAN ARXASINDA" tag → cream lines → huge yellow "NİYƏ?" slam), cream
+  strip only behind the clock badge. Delivered as `…_anons_v2_15s_9x16.mp4` (`project/render2.py`).
+  Gemini clip slowed 1.5× with minterpolate to fill 15 s; music looped by its 5.818 s period.
+- Original headline font ≈ **Fira Sans Condensed Black Italic** (tight tracking, 3D dark extrusion).
+- Previews ("3-4 preview göndər") = still JPGs; wait for the choice before animating.
