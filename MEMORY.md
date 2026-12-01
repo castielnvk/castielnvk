@@ -236,3 +236,10 @@ _(notes pending)_
   Gemini clip slowed 1.5× with minterpolate to fill 15 s; music looped by its 5.818 s period.
 - Original headline font ≈ **Fira Sans Condensed Black Italic** (tight tracking, 3D dark extrusion).
 - Previews ("3-4 preview göndər") = still JPGs; wait for the choice before animating.
+- **Music change (1 Dec 2026):** user: "mahnını dəyiş. Funky night show tərzi. Özün yaratma" — for
+  Bir Axşam use existing licensed funk: **"Funkorama" – Kevin MacLeod (CC BY 4.0, credit in post)**,
+  from 6.895 s (first band hit lands at 0.25 s). See `bir-axsam/CREDITS.md`. (Overrides the general
+  "self-composed music" preference for this show.)
+- **Ep 2 «Brend geyinən zövqlüdür, yoxsa özünü göstərməyə çalışır?»** — guest "Dizayner Zümrüd
+  Mirzəliyeva" (orange ribbon). Source Gemini clip only 5 s → user: "Loop et 5-5-5": 3 loops with
+  0.4 s crossfades (slowed to 0.952×). `bir-axsam/02-brend-geyinen/`, script `project/render_ep2.py`.
