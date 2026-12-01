@@ -221,7 +221,7 @@ _(notes pending)_
   outline, middle line on a cream banner), optional "Qonaq: …" bar, cream bottom with an animated
   alarm clock + "Həftəiçi 5 gün Araz FM-də 18:00–20:00". User wants **10 s** versions.
 - Delivered `bir-axsam/01-sukan-arxasinda/` — "Sükan arxasında kişilər qadınlara qarşı
-  aqressivdir? Niyə?" (no guest given; asked, no answer yet). Pipeline in `project/`: the clock
+  aqressivdir? Niyə?" (no guest for this episode — user: "Qonaq yoxdur, olanda göndərirəm"; omit the guest bar unless a name is given). Pipeline in `project/`: the clock
   badge is lifted pixel-exact from the 4 examples (median + agreement mask, `tmpl.py`); music =
   the examples' own music track (first 10 s) + the Gemini clip's street/horn audio; burst shakes on
   the horn (3.4 s). Bir Axşam logo alpha recovered by two-background matting (`matte.py`), saved in
