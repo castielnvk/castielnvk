@@ -213,3 +213,18 @@ _(notes pending)_
 - HDR iPhone footage: convert HLG→SDR with zscale + `tonemap=hable` (npl=100).
 - Review contact sheets of design frames and transitions before delivering. They catch empty
   frames, gaps and muddy dissolves.
+
+### 7. Bir Axşam — anons Reels (1 Dec 2026)
+- **Format** (from 4 user-supplied examples, all 14.1 s, same music): animated comic-style AI
+  illustration (supplied by the user, Gemini video), dark maroon top band with logos (Bir Axşam
+  upper left, Araz upper right), orange comic starburst with the topic question (cream text, dark
+  outline, middle line on a cream banner), optional "Qonaq: …" bar, cream bottom with an animated
+  alarm clock + "Həftəiçi 5 gün Araz FM-də 18:00–20:00". User wants **10 s** versions.
+- Delivered `bir-axsam/01-sukan-arxasinda/` — "Sükan arxasında kişilər qadınlara qarşı
+  aqressivdir? Niyə?" (no guest given; asked, no answer yet). Pipeline in `project/`: the clock
+  badge is lifted pixel-exact from the 4 examples (median + agreement mask, `tmpl.py`); music =
+  the examples' own music track (first 10 s) + the Gemini clip's street/horn audio; burst shakes on
+  the horn (3.4 s). Bir Axşam logo alpha recovered by two-background matting (`matte.py`), saved in
+  `logos/individual/bir-axsam_rgba.png`.
+- **Font lesson:** Rubik has no ə; Baloo 2's single-storey "a" looks like "ə" — rejected by me.
+  Use Nunito Black Italic (has ə, clear a/ə).
