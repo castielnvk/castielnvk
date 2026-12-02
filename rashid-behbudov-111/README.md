@@ -10,6 +10,9 @@ Eight 1080×1350 MP4s, posted in order as one carousel:
 8. Score card (8 s) and a call to action. The red tuning needle, which moves across a continuous radio dial
    through all slides, stops at Araz 103.3.
 
+Timer: a large countdown badge (6→1, it turns red for the last seconds) above the record, plus the arc around the record and a bar above the options.
+Record label: a different archive photo on each slide (1956 and 1954 portraits, Balaş in «Sevil», a photo with Bülbül, the 2015 stamp, the statue, the 1996 stamp); the final slide cycles through all of them. Photos are from Wikimedia Commons: public domain, except the statue (Rəcəb Həsənbəyov, CC BY-SA 4.0).
+
 Design: a spinning record with his portrait on the label, ringed by audio-reactive bars computed from the real
 song (FFT). Araz teal with gold and neon accents.
 
