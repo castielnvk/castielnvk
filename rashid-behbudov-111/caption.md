@@ -1,17 +1,12 @@
 # Instagram mətni
 
-🎙️ 111 il əvvəl, 14 dekabr 1915-ci ildə Tiflisdə bir səs doğuldu: Rəşid Behbudov.
+🎧 Rəşid Behbudovu nə qədər tanıyırsan?
 
-«Arşın mal alan»ın Əsgəri. Mahnı Teatrının yaradıcısı. Dünyanın hər yerində sevilən səs.
+6 mahnı. 6 saniyə. Səsi aç 🔊 və sürüşdür 👉
+Cavab hər slaydın sonunda açılır. Özünü aldatma 😉
 
-Sona qədər sürüşdürün 👉 hekayə bir slayddan o birinə keçir.
+Bu gün, 14 dekabrda, əfsanənin 111 yaşı tamam olur. Araz FM efirində bütün gün onun mahnıları səslənir 📻
 
-📻 Bu gün Araz FM efirində onun mahnıları səslənir.
+👇 Neçəsini tapdın? Nəticəni şərhdə yaz və bir dostunu yoxla.
 
-Sizin sevimli Rəşid Behbudov mahnınız hansıdır? Şərhdə yazın 👇
-
-#RəşidBehbudov #ArazFM #Azərbaycan #Musiqi #ArşınMalAlan #111il
-
-—
-Musiqi: «Küçələrə su səpmişəm», ifa edən Rəşid Behbudov (Wikimedia Commons).
-Fotolar: Wikimedia Commons. Mahnı Teatrı: Sefer azeri, CC BY-SA 4.0. Heykəl: Rəcəb Həsənbəyov, CC BY-SA 4.0. Portretlər: ictimai mülkiyyət.
+#RəşidBehbudov #ArazFM #MahnınıTanı #Azərbaycan #Musiqi #111il

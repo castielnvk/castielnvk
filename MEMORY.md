@@ -222,3 +222,8 @@ _(notes pending)_
   colours (teal #095d6a), and much more creativity. Instagram music can't be added in Azerbaijan. v2 is a seamless
   panorama with connecting elements, posted as 8 s MP4 slides, each carrying the next part of a Behbudov song.
   Default to this richer approach for future carousels.
+- v2 feedback: still "sıxıcı, kreativlik yoxdur, niyə viral olsun?", and wanted a different song on each slide. The user
+  chose the «Mahnını tanı» quiz concept, and authorised finding the songs online. Internet Archive worked
+  (`RashidBeibutovHits` and a 1955 LP). faster-whisper "small" (pip; the model comes from Hugging Face) confirmed
+  the lyrics and found the moment the title is sung, so each answer is revealed as he sings it. Pre-decode audio
+  with ffmpeg, because the av version clashes. Lesson: pitch a viral *mechanic* (game, trend format), not just nicer layouts.
