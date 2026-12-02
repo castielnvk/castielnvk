@@ -13,7 +13,7 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 #s::before{content:"";position:absolute;inset:0;z-index:89;pointer-events:none;opacity:.07;
  background:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 5px)}
 .logo{position:absolute;top:62px;right:68px;width:178px;z-index:60}
-.hud{position:absolute;top:70px;left:70px;z-index:60;font:700 22px/1 'JetBrains Mono';letter-spacing:.12em;color:var(--neon)}
+.hud{position:absolute;top:70px;left:70px;z-index:60;font:700 22px/1 'JetBrains Mono',Inter;letter-spacing:.12em;color:var(--neon)}
 .hud .dots{display:inline-flex;gap:8px;margin-left:16px;vertical-align:middle}
 .hud .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold);display:inline-block}
 .hud .dots i.on{background:var(--gold)}
@@ -25,18 +25,18 @@ body{background:#000;width:1080px;height:1350px;overflow:hidden}
 .opts{position:absolute;left:70px;right:70px;top:915px;z-index:50;display:flex;flex-direction:column;gap:14px}
 .opt{height:84px;border-radius:42px;display:flex;align-items:center;gap:24px;padding:0 16px;font:600 38px/1 'Playfair Display';
  background:rgba(9,93,106,.35);border:2px solid rgba(143,227,218,.45);backdrop-filter:blur(6px);transition:none;position:relative}
-.opt b{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 28px 'JetBrains Mono';
+.opt b{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 28px 'JetBrains Mono',Inter;
  background:var(--cream);color:var(--deep)}
 .opt .ok{position:absolute;right:30px;font:900 42px Inter;color:var(--deep);opacity:0}
 .fact{position:absolute;left:70px;right:70px;top:790px;z-index:55;text-align:center;opacity:0}
-.fact .k{font:700 18px/1 'JetBrains Mono';letter-spacing:.24em;color:var(--neon)}
+.fact .k{font:700 18px/1 'JetBrains Mono',Inter;letter-spacing:.24em;color:var(--neon)}
 .fact .t{font:500 29px/1.35 Inter;color:var(--cream);margin-top:12px}
 .fact .t b{color:var(--gold);font-weight:700}
 #dial{position:absolute;left:0;bottom:0;z-index:40}
 .timer{position:absolute;left:478px;top:28px;width:124px;height:124px;border-radius:50%;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;
  background:radial-gradient(circle at 40% 35%,#0c5e69,#03262c);box-shadow:0 0 0 4px var(--gold),0 0 40px rgba(255,200,97,.45)}
-.timer .d{font:800 74px/1 'JetBrains Mono';color:var(--gold)}
-.timer .u{font:700 14px/1 'JetBrains Mono';letter-spacing:.3em;color:var(--mint);margin-top:2px}
+.timer .d{font:800 74px/1 'JetBrains Mono',Inter;color:var(--gold)}
+.timer .u{font:700 14px/1 'JetBrains Mono',Inter;letter-spacing:.3em;color:var(--mint);margin-top:2px}
 .tbar{position:absolute;left:70px;right:70px;top:896px;height:10px;border-radius:5px;background:rgba(143,227,218,.15);z-index:50;overflow:hidden}
 .tbar i{display:block;height:100%;width:100%;border-radius:5px;background:var(--gold)}
 .big{font:900 150px/.9 'Playfair Display'}
@@ -66,13 +66,13 @@ const dial=document.getElementById('dial');
  el('line',{x1:0,x2:1080,y1:70,y2:70,stroke:'#8fe3da','stroke-opacity':.5,'stroke-width':1.5},dial);
  for(let f=86;f<=106;f+=.1){const x=xOfF(f)-GX; if(x<-5||x>1085)continue; const r=Math.round(f*10);
    const major=r%10===0, mid=r%5===0; el('line',{x1:x,x2:x,y1:70,y2:70-(major?26:mid?16:8),stroke:'#8fe3da','stroke-opacity':major?.9:.45,'stroke-width':major?2:1.2},dial);
-   if(major) {const t=el('text',{x:x,y:100,'text-anchor':'middle','font-family':'JetBrains Mono','font-size':18,'font-weight':700,fill:'#8fe3da','fill-opacity':.8},dial);t.textContent=(r/10).toFixed(0);}
+   if(major) {const t=el('text',{x:x,y:100,'text-anchor':'middle','font-family':'JetBrains Mono, Inter','font-size':18,'font-weight':700,fill:'#8fe3da','fill-opacity':.8},dial);t.textContent=(r/10).toFixed(0);}
  }
- const sx=xOfF(103.3)-GX; if(sx>-50&&sx<1130){const t=el('text',{x:sx,y:30,'text-anchor':'middle','font-family':'JetBrains Mono','font-size':16,'font-weight':700,fill:'#ffc861'},dial);t.textContent='ARAZ';}
+ const sx=xOfF(103.3)-GX; if(sx>-50&&sx<1130){const t=el('text',{x:sx,y:30,'text-anchor':'middle','font-family':'JetBrains Mono, Inter','font-size':16,'font-weight':700,fill:'#ffc861'},dial);t.textContent='ARAZ';}
 })();
 const needle=el('g',{},dial);el('line',{x1:0,x2:0,y1:18,y2:84,stroke:'#ff5a5f','stroke-width':4,'stroke-linecap':'round'},needle);
 el('circle',{cx:0,cy:18,r:6,fill:'#ff5a5f'},needle);
-const nlabel=el('text',{x:0,y:12,'text-anchor':'middle','font-family':'JetBrains Mono','font-size':0,fill:'#ff5a5f'},needle);
+const nlabel=el('text',{x:0,y:12,'text-anchor':'middle','font-family':'JetBrains Mono, Inter','font-size':0,fill:'#ff5a5f'},needle);
 // ---------- vinyl + audio ring ----------
 const viz=document.getElementById('viz');const VCX=540,VCY=I===1?450:(I===NSL?430:478),VR=I===1?245:(I===NSL?200:200);
 const vd=el('defs',{},viz);
@@ -103,13 +103,13 @@ let html=`<img class="logo" src="logo.png">`;
 if(I===1){
  html+=`<div class="hud">SƏSİ AÇ 🔊</div>
  <div class="q" style="top:880px"><div class="h" style="font-size:80px">Rəşid Behbudovu<br><em>tanıyırsan?</em></div>
- <div style="margin-top:28px;font:700 26px/1 'JetBrains Mono';letter-spacing:.14em;color:var(--neon)">6 MAHNI · 6 SANİYƏ · 1 ƏFSANƏ</div>
+ <div style="margin-top:28px;font:700 26px/1 'JetBrains Mono',Inter;letter-spacing:.14em;color:var(--neon)">6 MAHNI · 6 SANİYƏ · 1 ƏFSANƏ</div>
  <div style="margin-top:26px;font:600 24px/1 Inter;letter-spacing:.26em;color:var(--gold)">14.12.1915 — 111 İL · SÜRÜŞDÜR →</div></div>`;
 }else if(I===NSL){
  html+=`<div class="hud">NƏTİCƏ</div>
  <div class="q" style="top:790px"><div class="h" style="font-size:64px">Neçəsini <em>tapdın?</em></div></div>
  <div style="position:absolute;left:110px;right:110px;top:880px;z-index:50">
-  ${[['6/6','Əfsanəsən 👑'],['4–5','Əsl qulaq 🎧'],['0–3','Araz FM-i dinlə 😉']].map(([a,b])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(143,227,218,.3)"><span style="font:800 40px 'JetBrains Mono';color:var(--gold)">${a}</span><span style="font:600 34px 'Playfair Display'">${b}</span></div>`).join('')}
+  ${[['6/6','Əfsanəsən 👑'],['4–5','Əsl qulaq 🎧'],['0–3','Araz FM-i dinlə 😉']].map(([a,b])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(143,227,218,.3)"><span style="font:800 40px 'JetBrains Mono',Inter;color:var(--gold)">${a}</span><span style="font:600 34px 'Playfair Display'">${b}</span></div>`).join('')}
  </div>
  <div class="q" style="top:1150px"><div style="font:700 26px/1.3 Inter;color:var(--neon)">Nəticəni şərhdə yaz 👇 · Dostunu yoxla ↗</div></div>`;
 }else{
