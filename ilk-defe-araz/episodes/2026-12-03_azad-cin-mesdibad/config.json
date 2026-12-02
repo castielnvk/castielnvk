@@ -6,8 +6,8 @@
   "audio_fade_out": 0.5,
   "output": "Azad_Cin_Mesdibad_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
-    "ai1": "source/ai1.mp4",
-    "ai2": "source/ai2.mp4"
+    "ai3": "source/ai3.mp4",
+    "ai4": "source/ai4.mp4"
   },
   "anchors": {
     "words": 5.74,
@@ -18,8 +18,9 @@
   "shots": [
     {
       "start": 0.0,
-      "clip": "ai2",
+      "clip": "ai3",
       "src": 0.0,
+      "speed": 0.85,
       "z": [
         1.0,
         1.05
@@ -30,8 +31,9 @@
     },
     {
       "start": 2.67,
-      "clip": "ai1",
-      "src": 0.0,
+      "clip": "ai4",
+      "src": 2.6,
+      "speed": 0.85,
       "z": [
         1.0,
         1.04
@@ -42,8 +44,9 @@
     },
     {
       "start": 5.74,
-      "clip": "ai2",
-      "src": 3.0,
+      "clip": "ai3",
+      "src": 2.27,
+      "speed": 0.77,
       "z": [
         1.3,
         1.36
@@ -54,8 +57,9 @@
     },
     {
       "start": 9.66,
-      "clip": "ai1",
-      "src": 5.2,
+      "clip": "ai4",
+      "src": 5.21,
+      "speed": 0.9,
       "z": [
         1.06,
         1.1
@@ -66,14 +70,15 @@
     },
     {
       "start": 12.82,
-      "clip": "ai2",
-      "src": 6.6,
+      "clip": "ai4",
+      "src": 8.05,
+      "speed": 0.62,
       "z": [
-        1.0,
-        1.04
+        1.12,
+        1.16
       ],
       "cx": 0.5,
-      "cy": 0.4,
+      "cy": 0.34,
       "depth": true,
       "trans": {
         "type": "push",
@@ -82,15 +87,15 @@
     },
     {
       "start": 15.98,
-      "clip": "ai1",
-      "src": 7.6,
-      "speed": 0.7,
+      "clip": "ai4",
+      "src": 0.0,
+      "speed": 0.36,
       "z": [
-        1.08,
-        1.12
+        1.06,
+        1.1
       ],
       "cx": 0.5,
-      "cy": 0.36,
+      "cy": 0.38,
       "depth": true
     }
   ],
@@ -112,7 +117,7 @@
       "text": "“ARAZ”DA",
       "y": 800,
       "size": 220,
-      "color": "orange",
+      "color": "#FFFFFF",
       "speed": 110,
       "dir": 1,
       "in": 0.5,
@@ -135,7 +140,7 @@
       "text": "“ARAZ”DA",
       "y": 420,
       "size": 300,
-      "color": "orange",
+      "color": "#FFFFFF",
       "speed": 180,
       "dir": -1,
       "in": 9.75,
