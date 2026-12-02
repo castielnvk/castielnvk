@@ -218,3 +218,7 @@ _(notes pending)_
 - First carousel for Araz FM: 9 slides at 1080×1350, retro gold/bordo style, Araz Radio white logo. Folder: `rashid-behbudov-111/`.
 - Built as HTML and rendered with Playwright. Wikimedia blocks the container with HTTP 429; downloading through the web-fetch agent worked.
 - The user wanted his songs playing behind the carousel. Advised adding them with Instagram's in-app music, rather than embedding copyrighted recordings.
+- User feedback on v1: "çox sadədir, kreativ deyil". Wanted the slides to continue into each other on swipe, Araz
+  colours (teal #095d6a), and much more creativity. Instagram music can't be added in Azerbaijan. v2 is a seamless
+  panorama with connecting elements, posted as 8 s MP4 slides, each carrying the next part of a Behbudov song.
+  Default to this richer approach for future carousels.
