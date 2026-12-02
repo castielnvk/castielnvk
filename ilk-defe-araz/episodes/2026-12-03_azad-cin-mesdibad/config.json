@@ -1,0 +1,325 @@
+{
+  "title": "Azad & Cin — Məşdibad, ilk dəfə Araz FM-də",
+  "fps": 24,
+  "duration": 19.35,
+  "audio": "source/AZAD_CIN_MESDIBAD.mp3",
+  "audio_fade_out": 0.5,
+  "output": "Azad_Cin_Mesdibad_Ilk_Defe_Araz_9x16.mp4",
+  "clips": {
+    "ai1": "source/ai1.mp4",
+    "ai2": "source/ai2.mp4"
+  },
+  "anchors": {
+    "words": 5.74,
+    "words2": 7.5,
+    "words3": 8.48,
+    "settle": 9.03
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "clip": "ai2",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.42,
+      "depth": true
+    },
+    {
+      "start": 2.67,
+      "clip": "ai1",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.42,
+      "depth": true
+    },
+    {
+      "start": 5.74,
+      "clip": "ai2",
+      "src": 3.0,
+      "z": [
+        1.3,
+        1.36
+      ],
+      "cx": 0.5,
+      "cy": 0.3,
+      "depth": false
+    },
+    {
+      "start": 9.66,
+      "clip": "ai1",
+      "src": 5.2,
+      "z": [
+        1.06,
+        1.1
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true
+    },
+    {
+      "start": 12.82,
+      "clip": "ai2",
+      "src": 6.6,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "push",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 15.98,
+      "clip": "ai1",
+      "src": 7.6,
+      "speed": 0.7,
+      "z": [
+        1.08,
+        1.12
+      ],
+      "cx": 0.5,
+      "cy": 0.36,
+      "depth": true
+    }
+  ],
+  "rows": [
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 90,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.35,
+      "out": 5.6
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 110,
+      "dir": 1,
+      "in": 0.5,
+      "out": 5.6
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 90,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.65,
+      "out": 5.6
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 420,
+      "size": 300,
+      "color": "orange",
+      "speed": 180,
+      "dir": -1,
+      "in": 9.75,
+      "out": 12.82
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 720,
+      "size": 300,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 180,
+      "dir": 1,
+      "alpha": 0.8,
+      "in": 9.85,
+      "out": 12.82
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 300,
+      "size": 260,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 80,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 12.82,
+      "out": 15.98,
+      "push": 0.02
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 420,
+      "size": 420,
+      "color": "orange",
+      "speed": 60,
+      "dir": 1,
+      "in": 16.1,
+      "push": 0.015
+    }
+  ],
+  "opening": {
+    "dur": 0.55,
+    "start": -0.22
+  },
+  "wipes": [
+    {
+      "at": 9.66,
+      "dur": 0.42
+    },
+    {
+      "at": 15.98,
+      "dur": 0.42
+    }
+  ],
+  "glints": [],
+  "shine": [
+    12.82,
+    15.98,
+    17.5
+  ],
+  "panel": {
+    "in": 9.03,
+    "edge": 143
+  },
+  "lockup": {
+    "date": "3 DEKABR",
+    "time": "11:00 – 12:00",
+    "l1": "İLK DƏFƏ",
+    "l2": "“ARAZ”DA",
+    "l3": "DİNLƏ",
+    "x": 96,
+    "centerY": 1150,
+    "style": {
+      "date": {
+        "y": 1080,
+        "size": 58
+      },
+      "time": {
+        "y": 1150,
+        "size": 50
+      },
+      "l1": {
+        "y": 1300,
+        "size": 112
+      },
+      "l2": {
+        "y": 1432,
+        "size": 128
+      },
+      "l3": {
+        "y": 1556,
+        "size": 112
+      }
+    }
+  },
+  "logoPos": {
+    "y": 1722,
+    "w": 176
+  },
+  "lockupStyle": "frame",
+  "beats": [
+    10.91,
+    12.17,
+    13.44,
+    14.07,
+    15.98,
+    17.86,
+    18.51
+  ],
+  "grade": {
+    "amount": 0.15
+  },
+  "sfx_db": -17,
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.12,
+      "dur": 0.6,
+      "gain": 0.8
+    },
+    {
+      "type": "whoosh",
+      "at": 2.7,
+      "dur": 0.45,
+      "gain": 0.4
+    },
+    {
+      "type": "hit",
+      "at": 5.76,
+      "gain": 0.6
+    },
+    {
+      "type": "hit",
+      "at": 7.52,
+      "gain": 0.7
+    },
+    {
+      "type": "hit",
+      "at": 8.5,
+      "gain": 0.5
+    },
+    {
+      "type": "riser",
+      "at": 9.63,
+      "dur": 1.0,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 9.66,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 9.68,
+      "gain": 0.8
+    },
+    {
+      "type": "whoosh",
+      "at": 12.85,
+      "dur": 0.45,
+      "gain": 0.35
+    },
+    {
+      "type": "riser",
+      "at": 15.95,
+      "dur": 1.3,
+      "gain": 0.5
+    },
+    {
+      "type": "whoosh",
+      "at": 15.98,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 16.0,
+      "gain": 0.8
+    }
+  ],
+  "scrim": 0.65
+}
