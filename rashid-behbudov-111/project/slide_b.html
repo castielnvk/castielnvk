@@ -1,0 +1,137 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Mahnını tanı — radio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<script src="quiz.js"></script>
+<style>
+:root{--teal:#095d6a;--ink:#0b2f35;--red:#c4452f;--cream:#efe6d2;--brass:#c9a96a;--brown:#6d5023}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;font-family:Inter;background:var(--cream);color:var(--ink);position:relative}
+body::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;pointer-events:none;z-index:99;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* soft wallpaper stripes so the wall isn't flat */
+.wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(9,93,106,.035) 0 40px,transparent 40px 80px)}
+.top{position:absolute;left:70px;right:70px;top:58px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.hud{text-transform:uppercase;font:700 22px/1 Inter;letter-spacing:.26em;color:var(--teal)}
+.hud span{color:var(--red)}
+.hud i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--red);margin-left:7px;vertical-align:1px}
+.hud i.on{background:var(--red)}
+.head{position:absolute;left:60px;right:60px;top:132px;text-align:center;z-index:10}
+h1{font:800 72px/1.02 'Playfair Display';color:var(--ink)}
+h1 em{color:var(--red);font-style:italic}
+.fact{position:absolute;left:70px;right:70px;top:120px;text-align:center;opacity:0;z-index:11}
+.fact .k{text-transform:uppercase;font:800 21px/1 Inter;letter-spacing:.24em;color:var(--red)}
+.fact .t{font:500 29px/1.32 Inter;margin-top:12px;color:var(--ink)}
+.fact .t b{color:var(--teal);font-weight:800}
+.cab{position:absolute;left:60px;right:60px;top:280px;height:985px;border-radius:70px 70px 40px 40px;z-index:5;
+ background:linear-gradient(160deg,#0e7584,#095d6a 40%,#06424b);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -12px 30px rgba(0,0,0,.35),0 40px 70px rgba(60,40,10,.35)}
+.cab::before{content:"";position:absolute;inset:16px;border-radius:58px 58px 30px 30px;border:2px solid rgba(201,169,106,.35)}
+#waves{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
+.grille{position:absolute;left:50%;top:40px;margin-left:-240px;width:480px;height:480px;border-radius:50%;
+ background:repeating-linear-gradient(45deg,#e9dcc0 0 3px,#d9c9a6 3px 6px),#e9dcc0;box-shadow:inset 0 0 0 14px var(--brass),inset 0 0 0 18px #7a5a26,inset 0 10px 40px rgba(0,0,0,.35),0 0 0 4px rgba(0,0,0,.15)}
+.photo{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--cream),0 0 0 11px var(--red),0 10px 30px rgba(0,0,0,.35)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.45) contrast(1.08) brightness(1.03)}
+.glass{position:absolute;left:46px;right:46px;top:560px;height:220px;border-radius:24px;overflow:hidden;
+ background:radial-gradient(120% 140% at 50% 30%,#fff6dc,#f2d79a 60%,#d9a95a);box-shadow:inset 0 0 0 10px var(--brass),inset 0 0 0 13px var(--brown),inset 0 0 40px rgba(255,180,60,.6),0 0 60px rgba(255,200,100,.35)}
+.glass .scale{position:absolute;left:44px;right:44px;top:28px;height:54px;border-bottom:2px solid var(--brown);
+ background:repeating-linear-gradient(90deg,var(--brown) 0 2px,transparent 2px 22px) bottom/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--brown) 0 3px,transparent 3px 110px) bottom/100% 30px no-repeat}
+.glass .mhz{position:absolute;top:30px;font:700 15px/1 Inter;color:var(--brown);transform:translateX(-50%)}
+.st{position:absolute;top:100px;width:270px;margin-left:-135px;text-align:center;font:800 30px/1.08 'Playfair Display';color:#3b2a10}
+.st b{display:block;font:800 18px/1 Inter;letter-spacing:.2em;color:var(--red);margin-bottom:8px}
+.needle{position:absolute;top:16px;bottom:16px;width:6px;margin-left:-3px;border-radius:3px;background:var(--red);box-shadow:0 0 14px rgba(196,69,47,.8);z-index:3}
+.prog{position:absolute;left:44px;right:44px;bottom:20px;height:6px;border-radius:3px;background:rgba(109,80,35,.2)}
+.prog i{display:block;height:100%;border-radius:3px;background:var(--red)}
+.knob{position:absolute;top:782px;width:156px;height:156px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#f6ecd5,var(--brass) 55%,#7a5a26);box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 -6px 10px rgba(0,0,0,.25);
+ display:flex;align-items:center;justify-content:center;font:900 78px/1 'Playfair Display';color:var(--ink)}
+.knob .dot{position:absolute;left:50%;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--red)}
+.knob .rim{position:absolute;inset:-14px;border-radius:50%}
+.lbl{text-transform:uppercase;position:absolute;top:950px;width:156px;text-align:center;font:800 16px/1 Inter;letter-spacing:.25em;color:#e9dcc0}
+.eye{position:absolute;left:50%;top:786px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:#0b1a12;box-shadow:0 0 0 6px var(--brass),0 0 0 9px #7a5a26,inset 0 0 20px #000}
+.plate{position:absolute;left:50%;top:900px;transform:translateX(-50%);font:italic 600 30px 'Playfair Display';color:#e9dcc0;white-space:nowrap}
+.foot{text-transform:uppercase;position:absolute;left:0;right:0;bottom:38px;text-align:center;font:700 21px/1 Inter;letter-spacing:.22em;color:var(--teal);z-index:10}
+</style></head><body><div class="wall"></div>
+<div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search);const I=+P.get('i');const NSL=8;const Q=(window.QUIZ||[])[I-2];
+const isQ=I>1&&I<NSL, T=6;
+const PH=['son_sq','p1954','balas','bulbul','stamp2015','statue','stamp1996'];
+const photos=I===NSL?PH:[PH[(I-1)%PH.length]];
+// stations on the glass (x positions inside the glass, which is 868px wide)
+let stations;
+if(isQ) stations=Q.opts.map((o,k)=>({x:[170,434,698][k],b:'ABC'[k],t:o}));
+else if(I===1) stations=[{x:170,b:'6',t:'mahnı'},{x:434,b:'6',t:'saniyə'},{x:698,b:'1',t:'əfsanə'}];
+else stations=[{x:150,b:'6/6',t:'Əfsanəsən 👑'},{x:434,b:'4–5',t:'Əsl qulaq 🎧'},{x:718,b:'0–3',t:'Araz FM-i dinlə 😉'}];
+const mhz=[88,92,96,100,104,108].map((f,k)=>`<div class="mhz" style="left:${44+k*156}px">${f}</div>`).join('');
+let head='';
+if(I===1) head=`<h1 style="font-size:64px">Rəşid Behbudovu<br><em>tanıyırsan?</em></h1>`;
+else if(I===NSL) head=`<h1>Neçəsini <em>tapdın?</em></h1>`;
+else head=`<h1>${Q.q.replace(/<em>/,'<em>')}</h1>`;
+const hud=isQ?`SUAL ${I-1}/6 · <span>${['','ASAN','ORTA','ÇƏTİN'][Q.lvl]}</span>${[1,2,3].map(k=>`<i class="${k<=Q.lvl?'on':''}"></i>`).join('')}`
+          :(I===1?'14 DEKABR · <span>111 İL</span>':'NƏTİCƏ · <span>103.3 FM</span>');
+const leftKnob=isQ?['6','SANİYƏ']:(I===1?['111','İL']:['103.3','FM']);
+const rightKnob=isQ?[`${I-1}/6`,'SUAL']:(I===1?['6','SUAL']:['✓','SON']);
+const foot=I===NSL?'NƏTİCƏNİ ŞƏRHDƏ YAZ 👇 · DOSTUNU YOXLA ↗':'SƏSİ AÇ 🔊 · SÜRÜŞDÜR →';
+document.getElementById('root').innerHTML=`
+<div class="top"><div class="hud">${hud}</div><img src="araz-radio_teal.png"></div>
+<div class="head" id="head">${head}</div>
+${isQ?`<div class="fact" id="fact"><div class="k">✓ DÜZ CAVAB: ${Q.opts[Q.a].toUpperCase()}</div><div class="t">${Q.fact}</div></div>`:''}
+<div class="cab">
+ <div class="grille" id="grille"><div class="photo">${photos.map((p,k)=>`<img id="ph${k}" src="img/${p}.png" style="opacity:${k?0:1}">`).join('')}</div></div>
+ <div class="glass"><div class="scale"></div>${mhz}
+   ${stations.map((s,k)=>`<div class="st" id="st${k}" style="left:${s.x}px;${I===NSL?'font-size:27px':''}"><b>${s.b}</b>${s.t}</div>`).join('')}
+   <div class="needle" id="needle"></div>${isQ?'<div class="prog"><i id="pg"></i></div>':''}</div>
+ <div class="knob" id="kL" style="left:84px;${leftKnob[0].length>2?'font-size:44px':''}"><span id="kd">${leftKnob[0]}</span><div class="rim"><div class="dot" id="kdot"></div></div></div><div class="lbl" style="left:84px">${leftKnob[1]}</div>
+ <div class="eye"><svg width="96" height="96" viewBox="-48 -48 96 96"><defs><radialGradient id="eg"><stop offset="0" stop-color="#d8ff9a"/><stop offset="1" stop-color="#3fcf6b"/></radialGradient></defs><path id="eyeP" fill="url(#eg)" opacity=".95"/><circle r="12" fill="#0b1a12"/></svg></div>
+ <div class="plate">Rəşid Behbudov · 111</div>
+ <div class="knob" id="kR" style="right:84px;${rightKnob[0].length>2?'font-size:46px':''}">${rightKnob[0]}<div class="rim" id="kRr"><div class="dot"></div></div></div><div class="lbl" style="right:84px">${rightKnob[1]}</div>
+</div>
+<svg id="waves" width="1080" height="1350"></svg>
+<div class="foot">${foot}</div>`;
+const NS='http://www.w3.org/2000/svg';const W=document.getElementById('waves');
+const GC={x:540,y:280+40+240};const rings=[];for(let k=0;k<4;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',GC.x);c.setAttribute('cy',GC.y);c.setAttribute('fill','none');c.setAttribute('stroke','#efe6d2');W.appendChild(c);rings.push(c)}
+const $=id=>document.getElementById(id);
+const ease=k=>1-Math.pow(1-Math.min(1,Math.max(0,k)),3);
+function setKnobDot(el,deg){el.style.transform=`rotate(${deg}deg)`;el.firstElementChild?null:null}
+window.frame=function(t,bands){
+ const b=bands||Array(72).fill(.3);const lvl=b.reduce((a,c)=>a+c,0)/b.length;const bass=(b[0]+b[1]+b[2]+b[3]+b[4]+b[5])/6;
+ // speaker breathes with the bass, sound rings ripple out
+ $('grille').style.transform=`scale(${1+0.025*bass})`;
+ rings.forEach((c,k)=>{const ph=((t*0.9+k/4)%1);const r=250+ph*150;c.setAttribute('r',r);c.setAttribute('stroke-width',3-2*ph);c.setAttribute('opacity',((1-ph)*(0.15+0.7*lvl)).toFixed(3))});
+ // magic eye: the green fan opens with the volume
+ const a=0.25+lvl*2.6;const r=40;const p=`M0,0 L${r*Math.sin(-a)},${-r*Math.cos(-a)} A${r},${r} 0 ${a>Math.PI/2?1:0} 1 ${r*Math.sin(a)},${-r*Math.cos(a)} Z`;
+ $('eyeP').setAttribute('d',`M0,0 L${-r},0 A${r},${r} 0 1 1 ${r},0 Z`);$('eyeP').setAttribute('d',describeEye(a));
+ // photos on the final slide cycle
+ if(photos.length>1){const n=photos.length,k=Math.floor(t/0.9)%n,fr=(t/0.9)%1;for(let j=0;j<n;j++){let o=j===k?1:0;if(fr>.75){const nx=(k+1)%n;o=j===k?1-(fr-.75)/.25:(j===nx?(fr-.75)/.25:0)}$('ph'+j).style.opacity=o}}
+ // needle
+ let nx;const xs=stations.map(s=>s.x);
+ const wander=x0=>x0+220*Math.sin(t*1.3)+120*Math.sin(t*2.9+1)+40*Math.sin(t*7.1);
+ if(isQ){const el=t-0.6;
+   if(el<T){nx=Math.max(60,Math.min(808,wander(434)));if(t<0.6)nx=60+(nx-60)*ease(t/0.6)}
+   else{const from=Math.max(60,Math.min(808,wander(434)));const kk=ease((el-T)/0.45);nx=from+(xs[Q.a]-from)*kk+(kk>=1?Math.sin(t*9)*2:0)}
+   // stations: before reveal all equal, after: the right one glows
+   stations.forEach((s,k)=>{const st=$('st'+k);const rev=el>=T;
+     if(rev&&k===Q.a){st.style.color='#c4452f';st.style.textShadow='0 0 18px rgba(255,140,60,.9)';st.style.transform=`scale(${1+0.08*Math.max(0,1-(el-T)/0.5)})`}
+     else{st.style.opacity=rev?.3:1;st.style.color='';st.style.textShadow='';st.style.transform=''}});
+   // timer knob: digit counts down, red dot runs round the rim
+   const pr=Math.min(1,Math.max(0,el/T));const late=el>T-2.5&&el<T;
+   $('pg').style.width=(100*(1-pr))+'%';$('pg').style.background=late?'#e0342a':'#c4452f';
+   $('kdot').parentElement.style.transform=`rotate(${-150+300*pr}deg)`;$('kdot').style.top='0';$('kdot').style.left='50%';
+   if(el<T){const rem=Math.max(1,Math.ceil(T-Math.max(0,el)));const fr=el>0?el%1:1;$('kd').textContent=rem;$('kd').style.color=late?'#c4452f':'#0b2f35';
+     $('kL').style.transform=`scale(${1+(el>0?0.12*Math.exp(-fr*7):0)})`;$('kL').style.boxShadow=late?'0 0 0 5px #c4452f,0 0 40px rgba(196,69,47,.7),0 10px 20px rgba(0,0,0,.35)':''}
+   else{$('kd').textContent='✓';$('kd').style.color='#095d6a';$('kL').style.transform='';$('kL').style.boxShadow='0 0 0 5px #3fcf6b,0 0 40px rgba(63,207,107,.6),0 10px 20px rgba(0,0,0,.35)'}
+   // headline swaps for the fact
+   const rp=Math.min(1,Math.max(0,(el-T)/0.35));$('fact').style.opacity=rp;$('fact').style.transform=`translateY(${(1-rp)*16}px)`;$('head').style.opacity=1-rp;
+ }else{
+   $('kdot').parentElement.style.transform=`rotate(${-150+(t*40)%300}deg)`;$('kdot').style.top='0';$('kdot').style.left='50%';
+   if(I===1){nx=Math.max(60,Math.min(808,wander(434)))}
+   else{ // final: sweep across the three tiers, then settle on the middle of the dial
+     const sw=(t%4.5)/4.5; nx=80+728*(0.5-0.5*Math.cos(sw*2*Math.PI));
+     stations.forEach((s,k)=>{const d=Math.abs(nx-s.x);const on=d<70;const st=$('st'+k);st.style.color=on?'#c4452f':'';st.style.textShadow=on?'0 0 16px rgba(255,140,60,.8)':''});}
+ }
+ $('needle').style.left=nx+'px';
+ $('kRr').style.transform=`rotate(${(nx-434)/3}deg)`;
+};
+function describeEye(a){const r=40;const x1=r*Math.sin(-a),y1=-r*Math.cos(-a),x2=r*Math.sin(a),y2=-r*Math.cos(a);
+ // two opposite green fans, like a 6E5 tuning eye
+ return `M0,0 L${x1},${y1} A${r},${r} 0 0 1 ${x2},${y2} Z M0,0 L${-x1},${-y1} A${r},${r} 0 0 1 ${-x2},${-y2} Z`}
+window.frame(0,null);
+</script></body></html>
