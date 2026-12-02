@@ -160,7 +160,9 @@ _(notes pending)_
   white-out flare at the end → used only its two clean parts. When no date is given: build everything,
   preview with «TARİX» placeholder, ask, render on answer.
 - Episode 12: Azad & Cin — «Məşdibad» (duet, upbeat), 3 Dekabr, 19.4 s; two 10 s cartoon-style
-  dance clips on a disco stage. DİNLƏ on «xoş dinləmələr»; drop on «Oooo Məşdibad» (9.66 s).
+  dance clips on a disco stage. User rejected them («ağızları video boyu açılır, çox pis görünür») and
+  sent two purple-bg clips → rebuilt; skipped open-mouth shouting and the spin-blur part. Watch for
+  constantly open/talking mouths in AI clips (looks like fake lip-sync). DİNLƏ on «xoş dinləmələr»; drop on «Oooo Məşdibad» (9.66 s).
 - Speed: person masks cost ~3.5 s/frame on this 4-core CPU (≈19 min/episode). User will send Mac and
   Windows specs to pick a GPU machine (Remote Control); also asked about connecting the Grok
   (xAI grok-imagine-video) API — needs an api.x.ai key via request_credential, user hasn't decided.
