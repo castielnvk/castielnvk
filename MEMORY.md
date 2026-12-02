@@ -213,3 +213,8 @@ _(notes pending)_
 - HDR iPhone footage: convert HLG→SDR with zscale + `tonemap=hable` (npl=100).
 - Review contact sheets of design frames and transitions before delivering. They catch empty
   frames, gaps and muddy dissolves.
+
+## Rəşid Behbudov 111 — Instagram carousel (2026-12-02)
+- First carousel for Araz FM: 9 slides at 1080×1350, retro gold/bordo style, Araz Radio white logo. Folder: `rashid-behbudov-111/`.
+- Built as HTML and rendered with Playwright. Wikimedia blocks the container with HTTP 429; downloading through the web-fetch agent worked.
+- The user wanted his songs playing behind the carousel. Advised adding them with Instagram's in-app music, rather than embedding copyrighted recordings.
