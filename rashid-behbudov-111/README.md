@@ -1,4 +1,10 @@
-# Rəşid Behbudov — «Mahnını tanı» (Instagram carousel game, 14.12.2026), version 3
+# Rəşid Behbudov — «Mahnını tanı» (Instagram carousel game, 14.12.2026), version 4: vintage radio
+
+The user picked design B, the vintage radio, from `design-previews/`. Videos are `video/rashid-behbudov-radio_NN.mp4`, rendered with
+`PAGE=slide_b.html node anim.js`. On a cream wall sits an Araz-teal 1950s radio: his photo is in the speaker,
+which pulses with the bass. The answer options are stations on the glowing tuning dial; the needle searches and
+then locks onto the right one at the reveal. The countdown is on the left knob, and a magic-eye tuning indicator reacts to the audio.
+`slide.html` is the earlier neon design (A).
 
 Eight 1080×1350 MP4s, posted in order as one carousel:
 
