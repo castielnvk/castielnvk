@@ -1,0 +1,144 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Marka seriyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ecdd;--ink:#13262b;--teal:#095d6a;--blue:#00a3d9;--red:#e8353f;--green:#3f9a3a;--gold:#c99a3e;--cream:#fffaf0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#pano{position:relative;width:2160px;height:1350px;overflow:hidden;background:var(--paper);font-family:Inter;color:var(--ink)}
+#pano::after{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:multiply;pointer-events:none;z-index:99;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .22  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* airmail border running along the bottom of every slide */
+.airmail{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(-45deg,var(--blue) 0 26px,var(--paper) 26px 40px,var(--red) 40px 66px,var(--paper) 66px 80px,var(--green) 80px 106px,var(--paper) 106px 120px)}
+.abs{position:absolute}
+.kicker{font:800 21px/1 Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.logo{position:absolute;top:60px}
+.h{font:800 66px/1.04 'Playfair Display';color:var(--ink)}
+.h em{font-style:italic;color:var(--teal)}
+.body{font:400 29px/1.45 Inter;color:rgba(19,38,43,.88)}
+.body b{color:var(--teal);font-weight:700}
+.pg{position:absolute;bottom:58px;font:700 18px/1 Inter;letter-spacing:.24em;color:rgba(19,38,43,.5)}
+/* perforated stamp */
+.sw{position:absolute;filter:drop-shadow(0 18px 26px rgba(60,40,10,.28))}
+.stamp{--r:9px;padding:var(--r);background:var(--cream);
+ -webkit-mask:radial-gradient(circle var(--r) at var(--r) var(--r),#0000 97%,#000) calc(-1*var(--r)) calc(-1*var(--r))/calc(2*var(--r)) calc(2*var(--r)),linear-gradient(#000 0 0) content-box;}
+.si{position:relative;width:100%;height:100%;border:3px solid var(--ink);padding:16px;display:flex;flex-direction:column;background:var(--cream)}
+.si .art{flex:1;position:relative;overflow:hidden;border:2px solid var(--ink)}
+.si .row{display:flex;justify-content:space-between;align-items:flex-end;padding-top:14px}
+.si .cn{font:900 26px/1 Inter;letter-spacing:.2em}
+.si .yr{font:700 20px/1 Inter;letter-spacing:.14em;color:var(--teal)}
+.si .dn{font:900 64px/.8 'Playfair Display';color:var(--red)}
+.si .cap{font:italic 600 24px/1.1 'Playfair Display';color:var(--ink);margin-top:6px}
+.pm{position:absolute;z-index:40;opacity:.82;mix-blend-mode:multiply}
+</style></head><body><div id="pano">
+<div class="airmail"></div>
+
+<!-- ===== SLIDE 1: cover ===== -->
+<div class="abs kicker" style="left:76px;top:80px">24 dekabr · 1961 — 2026</div>
+<img class="logo" src="araz-radio_teal.png" style="left:844px">
+
+<div class="sw" style="left:150px;top:190px;transform:rotate(-3deg);z-index:10">
+ <div class="stamp" style="width:558px;height:702px"><div class="si">
+  <div class="art">
+   <svg width="100%" height="100%" viewBox="0 0 490 520" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b6f7e"/><stop offset=".6" stop-color="#2aa0a0"/><stop offset="1" stop-color="#f0c37a"/></linearGradient></defs>
+    <rect width="490" height="520" fill="url(#sky)"/>
+    <circle cx="245" cy="360" r="120" fill="#f6d690" opacity=".9"/>
+    <g fill="none" stroke="#fffaf0" stroke-opacity=".35" stroke-width="2"></g>
+    <!-- flame towers, stylised -->
+    <g fill="#13262b">
+     <path d="M150 430 C150 330 175 260 205 215 C215 280 222 350 222 430 Z"/>
+     <path d="M228 430 C228 300 250 210 282 160 C292 240 300 330 300 430 Z"/>
+     <path d="M306 430 C306 340 326 280 352 245 C360 300 366 360 366 430 Z"/>
+    </g>
+    <!-- sea -->
+    <rect y="430" width="490" height="90" fill="#095d6a"/>
+    <g stroke="#bfe6e2" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M40 455h60M150 470h90M300 460h70M380 485h60M80 495h50"/></g>
+    <!-- waving flag -->
+    <g transform="translate(60,70)">
+     <rect x="-6" y="0" width="6" height="210" fill="#13262b"/>
+     <path d="M0 6 C60 -14 110 26 170 6 L170 46 C110 66 60 26 0 46 Z" fill="#00a3d9"/>
+     <path d="M0 46 C60 26 110 66 170 46 L170 86 C110 106 60 66 0 86 Z" fill="#e8353f"/>
+     <path d="M0 86 C60 66 110 106 170 86 L170 126 C110 146 60 106 0 126 Z" fill="#3f9a3a"/>
+     <circle cx="78" cy="66" r="11" fill="#fff"/><circle cx="82" cy="66" r="9" fill="#e8353f"/>
+     <polygon points="97.00,57.50 95.39,62.12 90.99,59.99 93.12,64.39 88.50,66.00 93.12,67.61 90.99,72.01 95.39,69.88 97.00,74.50 98.61,69.88 103.01,72.01 100.88,67.61 105.50,66.00 100.88,64.39 103.01,59.99 98.61,62.12" fill="#fff"/>
+    </g>
+   </svg>
+  </div>
+  <div class="row"><div><div class="cn">AZƏRBAYCAN</div><div class="cap">Dünya səhnəsində</div></div><div style="text-align:right"><div class="dn">65</div><div class="yr">2026</div></div></div>
+ </div></div>
+</div>
+
+<div class="abs" style="left:76px;top:960px;width:900px;z-index:20">
+ <div class="h">Azərbaycan<br><em>dünya səhnəsində</em></div>
+ <div class="body" style="margin-top:20px">Prezident İlham Əliyevin 65 illiyinə: <b>5 marka, 5 an.</b></div>
+</div>
+<div class="pg" style="left:76px">SÜRÜŞDÜR →</div>
+
+<!-- teaser stamp crossing into slide 2 -->
+<div class="sw" style="left:900px;top:300px;transform:rotate(9deg);z-index:12">
+ <div class="stamp" style="width:270px;height:342px"><div class="si" style="padding:10px">
+  <div class="art" style="background:#3f9a3a">
+   <svg width="100%" height="100%" viewBox="0 0 230 250" preserveAspectRatio="xMidYMid slice"><rect width="230" height="250" fill="#3f9a3a"/>
+    <circle cx="115" cy="110" r="70" fill="none" stroke="#fffaf0" stroke-width="10"/><path d="M60 200 Q115 140 170 200" stroke="#f6d690" stroke-width="10" fill="none"/>
+    <circle cx="115" cy="110" r="20" fill="#f6d690"/></svg></div>
+  <div class="row" style="padding-top:8px"><div class="cn" style="font-size:14px">AZƏRBAYCAN</div><div class="dn" style="font-size:34px">15</div></div>
+ </div></div>
+</div>
+
+<!-- postmark: circle + wavy cancel lines running from slide 1 into slide 2 -->
+<svg class="pm" style="left:520px;top:120px" width="900" height="300" viewBox="0 0 900 300">
+ <g fill="none" stroke="#1b3e66" stroke-width="5">
+  <circle cx="140" cy="150" r="104"/><circle cx="140" cy="150" r="82"/>
+  
+  <path d="M250 110 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+  <path d="M250 150 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+  <path d="M250 190 q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+ </g>
+ <path id="pmTop" d="M50 150 a90 90 0 0 1 180 0" fill="none"/><path id="pmBot" d="M44 150 a96 96 0 0 0 192 0" fill="none"/>
+ <text font-family="Inter" font-weight="800" font-size="20" letter-spacing="4" fill="#1b3e66"><textPath href="#pmTop" startOffset="50%" text-anchor="middle">ARAZ FM · BAKI</textPath></text>
+ <text font-family="Inter" font-weight="800" font-size="18" letter-spacing="3" fill="#1b3e66"><textPath href="#pmBot" startOffset="50%" text-anchor="middle">103.3 FM</textPath></text>
+ <text x="140" y="146" text-anchor="middle" font-family="Inter" font-weight="900" font-size="30" fill="#1b3e66">24.12</text>
+ <text x="140" y="178" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#1b3e66">2026</text>
+</svg>
+
+<!-- ===== SLIDE 2: stamp no. 1, 2012 ===== -->
+<div class="abs kicker" style="left:1156px;top:80px">Marka №1 · 2012</div>
+<img class="logo" src="araz-radio_teal.png" style="left:1924px">
+
+<div class="sw" style="left:1330px;top:180px;transform:rotate(2deg);z-index:10">
+ <div class="stamp" style="width:558px;height:702px"><div class="si">
+  <div class="art">
+   <svg width="100%" height="100%" viewBox="0 0 490 520" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1f3a"/><stop offset="1" stop-color="#16406a"/></linearGradient>
+     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".85"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></linearGradient></defs>
+    <rect width="490" height="520" fill="url(#night)"/>
+    <g opacity=".55"><path d="M60 0 L20 0 L180 380 L215 380Z" fill="url(#beam)"/><path d="M430 0 L470 0 L310 380 L275 380Z" fill="url(#beam)"/><path d="M235 0 L255 0 L262 380 L228 380Z" fill="url(#beam)"/></g>
+    <g fill="#fffaf0"><circle cx="70" cy="60" r="2"/><circle cx="400" cy="90" r="2"/><circle cx="330" cy="40" r="1.6"/><circle cx="140" cy="120" r="1.6"/><circle cx="440" cy="200" r="2"/></g>
+    <!-- crystal-like hall on the bay -->
+    <g><path d="M120 400 L160 330 L200 360 L245 300 L290 360 L330 330 L370 400 Z" fill="#7fd3e6"/>
+       <path d="M160 330 L200 360 L245 300 L245 400 L120 400Z" fill="#b9ecf5" opacity=".8"/>
+       <g stroke="#0a1f3a" stroke-width="2" opacity=".5"><path d="M160 330 L170 400M200 360 L205 400M245 300 L245 400M290 360 L285 400M330 330 L320 400"/></g></g>
+    <rect y="400" width="490" height="120" fill="#095d6a"/>
+    <g fill="#7fd3e6" opacity=".35"><path d="M120 400 L370 400 L340 470 L150 470Z"/></g>
+    <!-- microphone -->
+    <g transform="translate(245,170)">
+     <rect x="-26" y="-70" width="52" height="86" rx="26" fill="#c99a3e"/>
+     <g stroke="#13262b" stroke-width="3" opacity=".5"><path d="M-26 -40h52M-26 -25h52M-26 -10h52"/></g>
+     <path d="M-42 6 a42 42 0 0 0 84 0" fill="none" stroke="#c99a3e" stroke-width="7"/>
+     <rect x="-4" y="48" width="8" height="40" fill="#c99a3e"/><rect x="-30" y="86" width="60" height="8" rx="4" fill="#c99a3e"/>
+    </g>
+    <g fill="#e8353f"><path d="M80 300l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z"/></g>
+    <g fill="#00a3d9"><path d="M410 270l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/></g>
+   </svg>
+  </div>
+  <div class="row"><div><div class="cn">AZƏRBAYCAN</div><div class="cap">Eurovision · Bakı</div></div><div style="text-align:right"><div class="dn">12</div><div class="yr">26.05.2012</div></div></div>
+ </div></div>
+</div>
+
+<div class="abs" style="left:1156px;top:960px;width:930px;z-index:20">
+ <div class="h">Avropanın səhnəsi <em>Bakıda</em></div>
+ <div class="body" style="margin-top:20px">26 may 2012. «Eurovision» mahnı müsabiqəsinin finalı <b>Bakı Kristal Zalında</b> keçirildi. Yayımı təxminən <b>125 milyon</b> tamaşaçı izlədi.</div>
+</div>
+<div class="pg" style="left:1960px">02 / 07</div>
+<div class="pg" style="left:940px">01 / 07</div>
+</div></body></html>
