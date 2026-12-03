@@ -1,0 +1,355 @@
+{
+  "title": "Fərqanə Qasımova — Bu ev dolmur, ilk dəfə Araz FM-də",
+  "fps": 24,
+  "duration": 18.4,
+  "audio": "source/FERQANE_QASIMOVA_EKSKLUZIV.mp3",
+  "audio_fade_out": 0.5,
+  "output": "Ferqane_Qasimova_Ilk_Defe_Araz_9x16.mp4",
+  "clips": {
+    "ai1": "source/ai1.mp4"
+  },
+  "anchors": {
+    "words": 3.98,
+    "words2": 5.06,
+    "words3": 6.6,
+    "settle": 7.17
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "clip": "ai1",
+      "src": 0.0,
+      "speed": 0.72,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.45,
+      "depth": true
+    },
+    {
+      "start": 3.98,
+      "clip": "ai1",
+      "src": 11.4,
+      "speed": 0.74,
+      "z": [
+        1.15,
+        1.2
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false
+    },
+    {
+      "start": 5.06,
+      "clip": "ai1",
+      "src": 17.3,
+      "speed": 0.95,
+      "z": [
+        1.2,
+        1.26
+      ],
+      "cx": 0.5,
+      "cy": 0.36,
+      "depth": false
+    },
+    {
+      "start": 7.83,
+      "clip": "ai1",
+      "src": 7.0,
+      "speed": 0.67,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.42,
+      "depth": true
+    },
+    {
+      "start": 10.52,
+      "clip": "ai1",
+      "src": 14.5,
+      "speed": 0.67,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.35,
+      "cy": 0.42,
+      "depth": true,
+      "trans": {
+        "type": "push",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 13.19,
+      "clip": "ai1",
+      "src": 13.0,
+      "speed": 0.34,
+      "z": [
+        1.06,
+        1.1
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true
+    },
+    {
+      "start": 15.84,
+      "clip": "ai1",
+      "src": 3.0,
+      "speed": 0.33,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true
+    }
+  ],
+  "rows": [
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.35,
+      "out": 3.9
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 90,
+      "dir": 1,
+      "in": 0.5,
+      "out": 3.9
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.75,
+      "in": 0.65,
+      "out": 3.9
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 420,
+      "size": 300,
+      "color": "orange",
+      "speed": 140,
+      "dir": -1,
+      "in": 7.95,
+      "out": 10.52
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 720,
+      "size": 300,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 140,
+      "dir": 1,
+      "alpha": 0.8,
+      "in": 8.05,
+      "out": 10.52
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 300,
+      "size": 260,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 60,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 10.52,
+      "out": 13.19,
+      "push": 0.02
+    },
+    {
+      "text": "İLK DƏFƏ  “ARAZ”DA  DİNLƏ",
+      "y": 250,
+      "size": 130,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 80,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 13.3,
+      "out": 15.84
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 330,
+      "size": 420,
+      "color": "orange",
+      "speed": 50,
+      "dir": 1,
+      "in": 16.0,
+      "push": 0.015
+    }
+  ],
+  "opening": {
+    "dur": 0.55,
+    "start": -0.22
+  },
+  "wipes": [
+    {
+      "at": 7.83,
+      "dur": 0.42
+    },
+    {
+      "at": 15.84,
+      "dur": 0.42
+    }
+  ],
+  "glints": [],
+  "shine": [
+    10.52,
+    13.19,
+    16.3
+  ],
+  "panel": {
+    "in": 7.17,
+    "edge": 143
+  },
+  "lockup": {
+    "date": "4 DEKABR",
+    "time": "11:00 – 12:00",
+    "l1": "İLK DƏFƏ",
+    "l2": "“ARAZ”DA",
+    "l3": "DİNLƏ",
+    "x": 96,
+    "centerY": 1250,
+    "style": {
+      "date": {
+        "y": 1080,
+        "size": 58
+      },
+      "time": {
+        "y": 1150,
+        "size": 50
+      },
+      "l1": {
+        "y": 1300,
+        "size": 112
+      },
+      "l2": {
+        "y": 1432,
+        "size": 128
+      },
+      "l3": {
+        "y": 1556,
+        "size": 112
+      }
+    }
+  },
+  "logoPos": {
+    "y": 1722,
+    "w": 176
+  },
+  "lockupStyle": "frame",
+  "beats": [
+    9.85,
+    10.52,
+    11.84,
+    12.52,
+    13.19,
+    14.51,
+    17.83
+  ],
+  "grade": {
+    "amount": 0.2
+  },
+  "sfx_db": -17,
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.12,
+      "dur": 0.6,
+      "gain": 0.8
+    },
+    {
+      "type": "hit",
+      "at": 4.0,
+      "gain": 0.6
+    },
+    {
+      "type": "hit",
+      "at": 5.08,
+      "gain": 0.7
+    },
+    {
+      "type": "hit",
+      "at": 6.62,
+      "gain": 0.5
+    },
+    {
+      "type": "whoosh",
+      "at": 7.2,
+      "dur": 0.45,
+      "gain": 0.5
+    },
+    {
+      "type": "riser",
+      "at": 7.8,
+      "dur": 0.9,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 7.83,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 7.85,
+      "gain": 0.8
+    },
+    {
+      "type": "whoosh",
+      "at": 10.55,
+      "dur": 0.45,
+      "gain": 0.35
+    },
+    {
+      "type": "riser",
+      "at": 15.81,
+      "dur": 1.3,
+      "gain": 0.5
+    },
+    {
+      "type": "whoosh",
+      "at": 15.84,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 15.86,
+      "gain": 0.8
+    }
+  ],
+  "scrim": 0.6
+}

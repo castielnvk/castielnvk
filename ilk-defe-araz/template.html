@@ -50,7 +50,7 @@ function loadImg(src) {
   IMG.set(src, p); return p;
 }
 const fno = (src, dt) => Math.max(1, Math.round((src + dt) * CFG.fps) + 1);
-const fpath = (clip, n, m) => `${CFG.frames}/${clip}${m ? '_m' : ''}/${String(Math.min(n, 361)).padStart(4, '0')}.${m ? 'png' : 'jpg'}`;
+const fpath = (clip, n, m) => `${CFG.frames}/${clip}${m ? '_m' : ''}/${String(n).padStart(4, '0')}.${m ? 'png' : 'jpg'}`;
 
 /* ---------------- footage ---------------- */
 function shotAt(t) {
