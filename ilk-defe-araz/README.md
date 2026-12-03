@@ -49,6 +49,11 @@ Hər posterdən 3 video (10 s, 9:16), hər biri fərqli promptla; poster yazıs�
 2. **Yan qövs + işıq:** `Slow cinematic camera arc from left to right around the subject, smooth parallax between subject and background, no cuts. The person keeps the exact same face, outfit and pose, only small natural movements: a slight turn of the head toward the camera, a confident look into the lens, fabric and hair moving gently. A warm light sweep slowly passes across the background. High-end fashion editorial feel. Vertical 9:16, 10 seconds.`
 3. **Qrup (2–3 nəfər):** `All people are already in the frame from the first second and stay in their positions the whole time. No one enters, leaves, appears or disappears; faces never blend or change. Slow steady push-in, subtle natural movements only: breathing, blinking, small head turns, a soft smile. Consistent studio lighting, sharp faces, premium album-cover look. Vertical 9:16, 10 seconds.`
 
+## Montaj qaydası
+
+Kadrlar AI videosundakı orijinal ardıcıllıqla gedir (geri-irəli tullanma yoxdur). Fərqli səhnələr
+arasında yumşaq keçid: `trans: {"type": "fade", "dur": 0.5}`.
+
 ## Lüks rejim (xüsusi qonaqlar üçün, məs. Xalq artistləri)
 
 Config-də açılır, standart epizodlara təsir etmir:

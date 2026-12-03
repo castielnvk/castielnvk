@@ -167,6 +167,9 @@ _(notes pending)_
   several scenes joined by ghost dissolves (plus an empty-room and a tree-occlusion stretch) → used
   only clean segments with slow-mo. Found/fixed a template bug: fpath clamped frame numbers to 361
   (15 s), so frames of longer clips showed the wrong moment.
+- RULE (user, after Fərqanə): keep shots in the SOURCE clip's chronological order; jumping back and forth
+  between scenes «birdən-birə keçidlər errora oxşayır». Between different scenes use a soft crossfade
+  (`trans: {"type":"fade","dur":0.5}`), not hard cuts.
 - Speed: person masks cost ~3.5 s/frame on this 4-core CPU (≈19 min/episode). User will send Mac and
   Windows specs to pick a GPU machine (Remote Control); also asked about connecting the Grok
   (xAI grok-imagine-video) API — needs an api.x.ai key via request_credential, user hasn't decided.

@@ -522,6 +522,11 @@ async function footageLayer(t) {
       ctx.shadowColor = 'rgba(63,193,207,0.75)'; ctx.shadowBlur = 40 * (1 - q); ctx.drawImage(PBUF, 0, 0); ctx.restore();
     }
     if (fullA > 0) { ctx.save(); ctx.globalAlpha = expoOut(fullA); ctx.drawImage(TB, 0, 0); ctx.restore(); }
+  } else if (tr.type === 'fade') {
+    // soft cross-dissolve between shots (no jarring jump)
+    await composeShot(i - 1, t, TA); await composeShot(i, t, TB);
+    ctx.drawImage(TA, 0, 0);
+    ctx.save(); ctx.globalAlpha = cubicIO(q); ctx.drawImage(TB, 0, 0); ctx.restore();
   } else if (tr.type === 'push') {
     // clean zoom-push: the new shot lands from slightly closer, with radial-feel motion blur
     await composeShot(i, t, TB);
