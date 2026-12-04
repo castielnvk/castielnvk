@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.stage{background:radial-gradient(ellipse 70% 80% at 50% 45%,#1b3f7e 0%,#0e2654 45%,#071534 100%)}
+.rays{position:absolute;left:960px;top:560px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;
+  background:repeating-conic-gradient(from 0deg,rgba(255,236,190,.07) 0deg 4deg,transparent 4deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,transparent 45%);animation:spin 10s linear infinite}
+/* rays rotate exactly one period (12deg) per loop for a seamless repeat */
+@keyframes spin12{to{transform:rotate(12deg)}}
+.rays{animation:spin12 10s linear infinite}
+.halo{position:absolute;left:960px;top:560px;width:1100px;height:700px;margin:-350px 0 0 -550px;border-radius:50%;background:radial-gradient(ellipse,rgba(120,170,240,.35),transparent 70%);animation:glow 5s ease-in-out infinite}
+.arch{position:absolute;left:50%;top:70px;width:1060px;height:940px;margin-left:-530px;border:2px solid #cfae63;border-radius:530px 530px 10px 10px}
+.arch2{position:absolute;left:50%;top:88px;width:1024px;height:904px;margin-left:-512px;border:1px solid rgba(207,174,99,.5);border-radius:512px 512px 6px 6px}
+.name{font-family:GreatVibes;font-size:200px;line-height:1;color:#fff;padding:0 40px;text-shadow:0 0 30px rgba(160,200,255,.45),0 4px 0 #c9a24e}
+.sixty{font-variant-numeric:lining-nums;font-family:Playfair;font-weight:700;font-size:400px;line-height:.9;padding:0 20px;filter:drop-shadow(0 4px 0 #6d4f1c) drop-shadow(0 0 40px rgba(240,200,110,.35))}
+.il{font-family:GreatVibes;font-size:210px;line-height:1;padding:0 30px 0 0;filter:drop-shadow(0 3px 0 #6d4f1c)}
+.num{display:flex;align-items:baseline;gap:16px;margin-top:-10px}
+.sub{font-family:Cormorant;font-weight:600;font-size:36px;letter-spacing:12px;color:#e9d39a;margin-top:20px}
+.crown{width:120px;margin-bottom:-6px}
+</style></head><body><div class="stage">
+<div class="halo"></div><div class="rays"></div><div id="bk"></div>
+<div class="arch"></div><div class="arch2"></div>
+<div id="bal"></div>
+<div id="fl" style="position:absolute;inset:0"></div>
+<div class="center" style="z-index:3;padding-top:40px">
+  <svg class="crown" viewBox="0 0 120 60"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#a9822f"/><stop offset=".5" stop-color="#fff0bf"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs>
+  <path d="M8,52 L14,16 L38,36 L60,6 L82,36 L106,16 L112,52Z" fill="url(#cg)"/><rect x="8" y="52" width="104" height="6" rx="2" fill="url(#cg)"/>
+  <circle cx="14" cy="14" r="5" fill="#fff4cf"/><circle cx="60" cy="5" r="5" fill="#fff4cf"/><circle cx="106" cy="14" r="5" fill="#fff4cf"/></svg>
+  <div class="name">Sevda xanım</div>
+  <div class="num"><span class="sixty gold">60</span><span class="il gold">il</span></div>
+  <div class="sub">YUBİLEYİNİZ MÜBARƏK</div>
+</div>
+<div id="fx" style="position:absolute;inset:0;z-index:4"></div>
+</div>
+<script>
+bokeh(document.getElementById('bk'),16,{seed:21,colors:['rgba(140,185,250,.25)','rgba(255,230,170,.15)'],size:[60,220]});
+const B=document.getElementById('bal');
+balloonCluster(B,40,180,[['gold',60,40,150],['white',0,170,170],['blue',150,120,160],['navy',110,300,140]],{seed:22});
+balloonCluster(B,1560,180,[['white',150,40,165],['gold',60,160,150],['blue',0,60,160],['navy',190,260,140]],{seed:23});
+const F=document.getElementById('fl');
+place(F,branch(320,'#cfae63',3,1.4),120,860,{rot:-25});place(F,branch(260,'#cfae63',5,1.4),300,1000,{rot:-60});
+place(F,branch(320,'#cfae63',4,1.4),1450,860,{rot:205});place(F,branch(260,'#cfae63',6,1.4),1380,1000,{rot:240});
+place(F,hydrangea(220,25),190,840,{anim:'sway 5s ease-in-out infinite'});
+place(F,rose(250,'white'),270,800,{anim:'sway 10s ease-in-out infinite'});
+place(F,rose(170,'blue'),440,880,{rot:30,anim:'sway 5s ease-in-out -2s infinite'});
+place(F,hydrangea(220,26),1510,840,{anim:'sway 5s ease-in-out -1s infinite'});
+place(F,rose(250,'white'),1400,800,{rot:20,anim:'sway 10s ease-in-out -4s infinite'});
+place(F,rose(170,'blue'),1310,880,{rot:-30,anim:'sway 5s ease-in-out infinite'});
+sparkles(document.getElementById('fx'),34,{seed:24,colors:['#f6dc8f','#ffffff'],avoid:[560,200,800,640]});
+confetti(document.getElementById('fx'),70,{seed:25,colors:['#d9b866','#f3e2b0','#ffffff','#7fb3e8']});
+</script></body></html>

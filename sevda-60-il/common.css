@@ -1,0 +1,38 @@
+@font-face{font-family:"GreatVibes";src:url(fonts/GreatVibes-Regular.ttf)}
+@font-face{font-family:"Pinyon";src:url(fonts/PinyonScript-Regular.ttf)}
+@font-face{font-family:"Allura";src:url(fonts/Allura-Regular.ttf)}
+@font-face{font-family:"Cinzel";src:url(fonts/Cinzel-VF.ttf);font-weight:400 900}
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond-VF.ttf);font-weight:300 700}
+@font-face{font-family:"Playfair";src:url(fonts/PlayfairDisplay-VF.ttf);font-weight:400 900}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+.abs{position:absolute}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+
+/* metallic gold text with seamless shimmer */
+.gold{
+  background-image:linear-gradient(100deg,#9a7432 0%,#d9b866 18%,#fff2c4 30%,#e3c272 42%,#a9822f 58%,#d9b866 76%,#f6e2a2 88%,#9a7432 100%);
+  background-size:900px 100%;background-repeat:repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 5s linear infinite;
+}
+.silverblue{
+  background-image:linear-gradient(100deg,#1d4a8c 0%,#5f93d6 20%,#e6f2ff 32%,#7fb0ea 45%,#1f4f95 62%,#4f86cf 80%,#cfe4ff 90%,#1d4a8c 100%);
+  background-size:900px 100%;background-repeat:repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 5s linear infinite;
+}
+@keyframes shimmer{from{background-position:0 0}to{background-position:900px 0}}
+
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes fall{from{transform:translate3d(0,-120px,0) rotate(0)}to{transform:translate3d(var(--dx,0px),1220px,0) rotate(var(--rot,720deg))}}
+@keyframes rise{from{transform:translate3d(0,0,0);opacity:0}15%{opacity:var(--op,.8)}85%{opacity:var(--op,.8)}to{transform:translate3d(var(--dx,0px),-1250px,0);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r0,-2deg))}50%{transform:translateY(-26px) rotate(var(--r1,2deg))}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(var(--mx,40px),var(--my,-30px)) scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes flip{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(720deg) rotateY(360deg)}}

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.stage{background:linear-gradient(135deg,#eaf4ff 0%,#cfe4fb 35%,#a9cdf2 70%,#7fb0e6 100%)}
+.card{position:absolute;left:330px;top:130px;width:1260px;height:820px;border-radius:40px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+  border:2px solid rgba(255,255,255,.9);box-shadow:0 40px 90px rgba(30,80,150,.28),inset 0 0 0 10px rgba(255,255,255,.25);backdrop-filter:blur(14px)}
+.card:after{content:"";position:absolute;inset:22px;border-radius:26px;border:1.5px solid #cfae63}
+.gloss{position:absolute;left:330px;top:130px;width:1260px;height:820px;border-radius:40px;overflow:hidden;z-index:2;pointer-events:none}
+.gloss i{position:absolute;top:-200px;left:0;width:180px;height:1300px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg);animation:sweep 5s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-400px) rotate(20deg)}60%,100%{transform:translateX(1700px) rotate(20deg)}}
+.name{font-family:GreatVibes;font-size:200px;line-height:1.05;padding:40px 50px 0;margin-top:-40px}
+.bluegrad{background-image:linear-gradient(100deg,#0f3570 0%,#2a63b3 22%,#7fb4ee 32%,#2a63b3 44%,#0f3570 60%,#2459a6 80%,#6aa4e6 90%,#0f3570 100%);background-size:900px 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+.sixty{font-variant-numeric:lining-nums;font-family:Playfair;font-weight:600;font-style:italic;font-size:340px;line-height:.9;padding:0 30px;filter:drop-shadow(0 3px 0 #8a6a2f) drop-shadow(0 18px 24px rgba(30,70,140,.25))}
+.il{font-family:GreatVibes;font-size:210px;padding:0 40px 0 40px;margin-left:-30px;filter:drop-shadow(0 3px 0 #8a6a2f)}
+.num{display:flex;align-items:baseline;gap:10px}
+.top{font-family:Cormorant;font-weight:600;font-size:34px;letter-spacing:16px;color:#1f4f95;margin-bottom:6px}
+.orn{display:flex;align-items:center;gap:18px;margin-top:14px}
+.orn i{width:220px;height:1.5px;background:linear-gradient(90deg,transparent,#c9a24e,transparent)}
+</style></head><body><div class="stage">
+<div id="bk"></div><div id="bal"></div>
+<div class="card"></div><div class="gloss"><i></i></div>
+<div id="fl" style="position:absolute;inset:0;z-index:3"></div>
+<div class="center" style="z-index:4">
+  <div class="top">YUBİLEY</div>
+  <div class="name bluegrad" style="filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 10px 18px rgba(30,70,140,.25))">Sevda xanım</div>
+  <div class="num"><span class="sixty gold">60</span><span class="il gold">il</span></div>
+  <div class="orn"><i></i><svg width="34" height="34" viewBox="-10 -10 20 20"><path d="M0,-10 C1,-2 2,-1 10,0 C2,1 1,2 0,10 C-1,2 -2,1 -10,0 C-2,-1 -1,-2 0,-10Z" fill="#c9a24e"/></svg><i></i></div>
+</div>
+<div id="fx" style="position:absolute;inset:0;z-index:5"></div>
+</div>
+<script>
+bokeh(document.getElementById('bk'),22,{seed:31,colors:['rgba(255,255,255,.55)','rgba(255,255,255,.3)','rgba(120,170,235,.3)'],size:[50,240]});
+const B=document.getElementById('bal');
+balloonCluster(B,20,300,[['ice',0,60,170],['white',120,0,160],['gold',70,200,140]],{seed:32});
+balloonCluster(B,1600,300,[['white',40,60,165],['ice',170,10,160],['gold',120,210,140]],{seed:33});
+const F=document.getElementById('fl');
+place(F,branch(300,'#c9a24e',7,1.5),160,120,{rot:-160});
+place(F,hydrangea(230,34),210,40,{anim:'sway 5s ease-in-out infinite'});
+place(F,rose(270,'white'),260,40,{anim:'sway 10s ease-in-out infinite'});
+place(F,rose(170,'ice'),430,30,{rot:40,anim:'sway 5s ease-in-out -2s infinite'});
+place(F,branch(300,'#c9a24e',8,1.5),1440,960,{rot:-20});
+place(F,hydrangea(230,35),1480,780,{anim:'sway 5s ease-in-out -1s infinite'});
+place(F,rose(270,'white'),1390,780,{anim:'sway 10s ease-in-out -3s infinite'});
+place(F,rose(170,'ice'),1320,880,{rot:-40,anim:'sway 5s ease-in-out infinite'});
+sparkles(document.getElementById('fx'),26,{seed:36,colors:['#ffffff','#f3d58a'],avoid:[400,200,1100,680]});
+confetti(document.getElementById('fx'),60,{seed:37,colors:['#ffffff','#d9b866','#8fbdf0','#1f4f95'],size:1.1});
+</script></body></html>

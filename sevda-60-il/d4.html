@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.stage{background:radial-gradient(ellipse 60% 70% at 50% 50%,#ffffff 0%,#f4f8fd 60%,#e3ecf8 100%)}
+.side{position:absolute;top:0;width:330px;height:1080px;background:linear-gradient(180deg,#0e2a5c,#163d7d 50%,#0e2a5c)}
+.side.l{left:0}.side.r{right:0}
+.side svg{position:absolute;inset:0}
+.stripe{position:absolute;top:0;width:6px;height:1080px;background:linear-gradient(180deg,#a9822f,#fff0bf,#a9822f)}
+.fan{position:absolute;left:960px;top:0;margin-left:-560px;width:1120px;height:560px;opacity:.9}
+.deco-frame{position:absolute;left:400px;top:60px;width:1120px;height:960px;border:2px solid #c9a24e}
+.deco-frame:before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,162,78,.6)}
+.name{font-family:Cinzel;font-weight:700;font-size:118px;letter-spacing:10px;color:#0e2a5c;line-height:1.1;padding:0 20px}
+.sixty{font-family:Cinzel;font-weight:800;font-size:380px;line-height:.85;padding:0 20px;filter:drop-shadow(0 4px 0 #7a5a22) drop-shadow(0 20px 26px rgba(14,42,92,.28))}
+.il{font-family:Cinzel;font-weight:700;font-size:150px;letter-spacing:6px;padding:0 10px;filter:drop-shadow(0 3px 0 #7a5a22)}
+.num{display:flex;align-items:flex-end;gap:14px}
+.rule{display:flex;align-items:center;gap:16px;margin:16px 0}
+.rule i{width:240px;height:2px;background:#c9a24e}
+.rule b{width:14px;height:14px;transform:rotate(45deg);border:2px solid #c9a24e}
+.sub{font-family:Cormorant;font-style:italic;font-weight:500;font-size:52px;color:#1f4f95;margin-top:12px}
+</style></head><body><div class="stage">
+<div class="side l"><svg id="dl" width="330" height="1080"></svg></div>
+<div class="side r"><svg id="dr" width="330" height="1080"></svg></div>
+<div class="stripe" style="left:330px"></div><div class="stripe" style="right:330px"></div>
+<svg class="fan" viewBox="-560 -40 1120 560" id="fan"></svg>
+<div class="deco-frame"></div>
+<div id="fl" style="position:absolute;inset:0"></div>
+<div class="center" style="z-index:3;padding-top:60px">
+  <div class="name">SEVDA XANIM</div>
+  <div class="rule"><i></i><b></b><i></i></div>
+  <div class="num"><span class="sixty gold">60</span><span class="il gold" style="margin-bottom:24px">İL</span></div>
+  <div class="sub">Yubileyiniz mübarək!</div>
+</div>
+<div id="fx" style="position:absolute;inset:0;z-index:4"></div>
+</div>
+<script>
+// deco fan rays above title
+const fan=document.getElementById('fan');let f='<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a24e" stop-opacity="0"/><stop offset="1" stop-color="#c9a24e" stop-opacity=".9"/></linearGradient></defs>';
+for(let i=0;i<=18;i++){const a=(-80+i*160/18)*Math.PI/180;f+=`<line x1="0" y1="250" x2="${Math.sin(a)*520}" y2="${250-Math.cos(a)*300}" stroke="url(#fg)" stroke-width="1.4" style="animation:glow ${[2.5,5][i%2]}s ease-in-out ${-i*.3}s infinite"/>`}
+for(const r of [90,120,150])f+=`<path d="M${-r},250 A${r},${r} 0 0 1 ${r},250" fill="none" stroke="#c9a24e" stroke-width="1.5" opacity=".8"/>`;
+fan.innerHTML=f;fan.style.top='-120px';
+// deco side patterns: stacked chevrons + arcs in gold
+for(const id of ['dl','dr']){const s=document.getElementById(id);let h='';
+  for(let y=-60;y<1140;y+=120){h+=`<path d="M40,${y+60} L165,${y} L290,${y+60}" fill="none" stroke="#c9a24e" stroke-width="1.5" opacity=".75"/><path d="M70,${y+60} L165,${y+14} L260,${y+60}" fill="none" stroke="#c9a24e" stroke-width="1" opacity=".45"/><circle cx="165" cy="${y+60}" r="4" fill="#e9cf8a"/>`}
+  h+=`<rect x="20" y="20" width="290" height="1040" fill="none" stroke="#c9a24e" stroke-width="1.5"/>`;s.innerHTML=h;}
+// shimmering diamonds sweeping down side bands
+const fx=document.getElementById('fx');
+sparkles(fx,14,{seed:41,colors:['#fff0bf','#ffffff'],area:[20,0,290,1080],size:[14,30]});
+sparkles(fx,14,{seed:42,colors:['#fff0bf','#ffffff'],area:[1610,0,290,1080],size:[14,30]});
+sparkles(fx,14,{seed:43,colors:['#d9b866'],area:[420,80,1080,920],size:[10,24],avoid:[520,220,880,700]});
+const F=document.getElementById('fl');
+place(F,rose(210,'white'),400,830,{anim:'sway 10s ease-in-out infinite'});
+place(F,rose(140,'blue'),540,910,{rot:30,anim:'sway 5s ease-in-out infinite'});
+place(F,hydrangea(170,44),360,770,{anim:'sway 5s ease-in-out -2s infinite'});
+place(F,rose(210,'white'),1310,830,{rot:20,anim:'sway 10s ease-in-out -3s infinite'});
+place(F,rose(140,'blue'),1240,910,{rot:-30,anim:'sway 5s ease-in-out -1s infinite'});
+place(F,hydrangea(170,45),1390,770,{anim:'sway 5s ease-in-out infinite'});
+dust(fx,40,{seed:46,colors:['#d9b866','#9cc3ea'],op:.7});
+</script></body></html>
