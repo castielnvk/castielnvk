@@ -36,8 +36,8 @@ h+=`<path d="M${pts.map(p=>p.join(',')).join(' L')}" stroke="#c9a24e" stroke-wid
 pts.slice(0,-1).forEach((p,i)=>{const q=pts[i+1];const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;h+=`<g style="transform-origin:${mx}px ${my}px;animation:sway ${[2.5,5][i%2]}s ease-in-out ${-i*.4}s infinite"><path d="M${p[0]+6},${p[1]} L${q[0]-6},${q[1]} L${mx},${my+80}Z" fill="url(#fl${i%3+1})" stroke="#c9a24e" stroke-width="1"/></g>`});
 d.innerHTML=h;
 const B=document.getElementById('bal');
-balloonCluster(B,30,220,[['white',90,0,190],['blue',0,120,180],['gold',190,140,160],['navy',80,260,170],['ice',230,330,150]],{seed:51});
-balloonCluster(B,1500,220,[['blue',150,0,190],['white',230,130,180],['gold',30,130,160],['ice',120,270,170],['navy',0,340,150]],{seed:52});
+bouquet(B,210,560,{seed:51,scale:1.1});
+bouquet(B,1710,560,{seed:52,mirror:true,scale:1.1});
 const F=document.getElementById('fl');
 place(F,branch(300,'#c9a24e',53,1.5),330,1000,{rot:-30});
 place(F,hydrangea(220,54),250,870,{anim:'sway 5s ease-in-out infinite'});

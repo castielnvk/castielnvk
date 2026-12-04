@@ -95,3 +95,19 @@ function branch(len=260,color='#c9a24e',seed=9,width=1.6){
 function place(parent,html,x,y,{rot=0,anim='',origin='50% 50%',z=1}={}){
   return el('div',{style:`position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);transform-origin:${origin};z-index:${z}`,html:`<div style="transform-origin:${origin};animation:${anim}">${html}</div>`},parent);
 }
+// vertical cascade of white & blue flowers (replaces balloon clusters)
+function bouquet(parent,cx,cy,{seed=60,mirror=false,scale=1,dark=false}={}){
+  const r=rng(seed);const m=mirror?-1:1;const g=dark?'#d9b866':'#c9a24e';
+  const items=[
+    ['branch',-40,-330,300,-75],['branch',10,250,300,80],['branch',-20,-40,260,mirror?160:20],['branch',30,60,240,mirror?200:-20],
+    ['hyd',-70,-200,210],['hyd',80,140,200],['hyd',-60,300,170],
+    ['rose:blue',70,-310,140],['rose:white',-10,-110,250],['rose:blue',95,-40,170],
+    ['rose:white',-60,130,210],['rose:ice',60,290,150],['rose:white',-20,-380,130],['rose:blue',-100,30,130]
+  ];
+  for(const [k,dx,dy,s,rot] of items){
+    const x=cx+dx*m*scale,y=cy+dy*scale,S=s*scale;const d=pick(r,[5,10]);const del=-r()*d;
+    if(k==='branch'){place(parent,branch(S,g,Math.floor(r()*99),1.5),x,y,{rot:mirror?180-rot:rot,origin:'0 0',anim:`sway ${d}s ease-in-out ${del}s infinite`});continue}
+    const html=k==='hyd'?hydrangea(S,Math.floor(r()*99)):rose(S,k.split(':')[1]);
+    place(parent,html,x-S/2,y-S/2,{rot:(r()-.5)*40,anim:`sway ${d}s ease-in-out ${del}s infinite`});
+  }
+}

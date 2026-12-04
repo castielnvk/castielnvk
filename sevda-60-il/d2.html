@@ -34,8 +34,8 @@
 <script>
 bokeh(document.getElementById('bk'),16,{seed:21,colors:['rgba(140,185,250,.25)','rgba(255,230,170,.15)'],size:[60,220]});
 const B=document.getElementById('bal');
-balloonCluster(B,40,180,[['gold',60,40,150],['white',0,170,170],['blue',150,120,160],['navy',110,300,140]],{seed:22});
-balloonCluster(B,1560,180,[['white',150,40,165],['gold',60,160,150],['blue',0,60,160],['navy',190,260,140]],{seed:23});
+bouquet(B,200,480,{seed:22,dark:true});
+bouquet(B,1720,480,{seed:23,mirror:true,dark:true});
 const F=document.getElementById('fl');
 place(F,branch(320,'#cfae63',3,1.4),120,860,{rot:-25});place(F,branch(260,'#cfae63',5,1.4),300,1000,{rot:-60});
 place(F,branch(320,'#cfae63',4,1.4),1450,860,{rot:205});place(F,branch(260,'#cfae63',6,1.4),1380,1000,{rot:240});
