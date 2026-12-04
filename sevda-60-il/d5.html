@@ -19,7 +19,7 @@
 </style></head><body><div class="stage">
 <div class="floor"></div>
 <div id="bal"></div>
-<svg class="drape" viewBox="0 0 1920 170" id="drape"></svg>
+
 <div id="fl" style="position:absolute;inset:0;z-index:2"></div>
 <div class="center" style="z-index:3;padding-top:70px">
   <div class="name">Sevda xanım</div>
@@ -30,23 +30,21 @@
 </div>
 <script>
 // bunting / pearl garland along the top
-const d=document.getElementById('drape');let h='<defs><linearGradient id="fl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63b3"/><stop offset="1" stop-color="#0f3570"/></linearGradient><linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe8f6"/></linearGradient><linearGradient id="fl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs>';
-const pts=[];for(let i=0;i<=24;i++){const x=i*80;const y=20+Math.sin(i/24*Math.PI*4-Math.PI/2)*-18+18;pts.push([x,y])}
-h+=`<path d="M${pts.map(p=>p.join(',')).join(' L')}" stroke="#c9a24e" stroke-width="2" fill="none"/>`;
-pts.slice(0,-1).forEach((p,i)=>{const q=pts[i+1];const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;h+=`<g style="transform-origin:${mx}px ${my}px;animation:sway ${[2.5,5][i%2]}s ease-in-out ${-i*.4}s infinite"><path d="M${p[0]+6},${p[1]} L${q[0]-6},${q[1]} L${mx},${my+80}Z" fill="url(#fl${i%3+1})" stroke="#c9a24e" stroke-width="1"/></g>`});
-d.innerHTML=h;
 const B=document.getElementById('bal');
-bouquet(B,210,560,{seed:51,scale:1.1});
-bouquet(B,1710,560,{seed:52,mirror:true,scale:1.1});
 const F=document.getElementById('fl');
-place(F,branch(300,'#c9a24e',53,1.5),330,1000,{rot:-30});
-place(F,hydrangea(220,54),250,870,{anim:'sway 5s ease-in-out infinite'});
-place(F,rose(240,'white'),330,840,{anim:'sway 10s ease-in-out infinite'});
-place(F,rose(170,'blue'),500,920,{rot:25,anim:'sway 5s ease-in-out -2s infinite'});
-place(F,branch(300,'#c9a24e',55,1.5),1500,1000,{rot:210});
-place(F,hydrangea(220,56),1450,870,{anim:'sway 5s ease-in-out -1s infinite'});
-place(F,rose(240,'white'),1350,840,{rot:15,anim:'sway 10s ease-in-out -4s infinite'});
-place(F,rose(170,'blue'),1250,920,{rot:-25,anim:'sway 5s ease-in-out infinite'});
+function corner(br){
+  const T=(x,y)=>br?[1920-x,1080-y]:[x,y];
+  const it=[['branch',300,40,420,br?190:10],['branch',40,300,380,br?260:80],['branch',200,200,360,br?225:45],
+    ['hyd',360,130,250],['hyd',120,380,230],['hyd',560,60,170],
+    ['rose:white',160,150,330],['rose:blue',360,320,210],['rose:ice',520,170,160],['rose:white',70,470,170],
+    ['rose:blue',40,40,170],['rose:white',250,470,140],['rose:ice',640,40,120]];
+  const r=rng(br?77:71);
+  for(const [k,x0,y0,S,rot] of it){const [x,y]=T(x0,y0);const d=pick(r,[5,10]);const del=-r()*d;
+    if(k==='branch'){place(F,branch(S,'#c9a24e',Math.floor(r()*99),1.6),x,y,{rot,origin:'0 0',anim:`sway ${d}s ease-in-out ${del}s infinite`});continue}
+    const html=k==='hyd'?hydrangea(S,Math.floor(r()*99)):rose(S,k.split(':')[1]);
+    place(F,html,x-S/2,y-S/2,{rot:(r()-.5)*40,anim:`sway ${d}s ease-in-out ${del}s infinite`});}
+}
+corner(false);corner(true);
 const fx=document.getElementById('fx');
 sparkles(fx,24,{seed:57,colors:['#e8c977','#ffffff'],avoid:[520,200,900,700]});
 confetti(fx,55,{seed:58,colors:['#d9b866','#7fb3e8','#1f4f95','#ffffff']});

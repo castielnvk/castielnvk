@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.stage{background:linear-gradient(180deg,#ffffff 0%,#f3f8fe 45%,#d6e7fa 100%)}
+.floor{position:absolute;left:-10%;width:120%;bottom:-260px;height:520px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.95),rgba(214,231,250,0) 70%)}
+.drape{position:absolute;top:0;left:0;width:1920px;height:170px}
+.name{font-family:GreatVibes;font-size:200px;line-height:1.1;color:#0f3570;padding:40px 50px 0;margin-top:-40px;text-shadow:0 3px 0 #d8bb73,0 16px 30px rgba(15,53,112,.22)}
+.foil{font-variant-numeric:lining-nums;font-family:Playfair;font-weight:900;font-size:400px;line-height:.9;padding:0 20px;
+  background-image:linear-gradient(180deg,#e9f4ff 0%,#9cc6f2 22%,#3f7bc7 48%,#1b4a8f 62%,#6fa6e4 80%,#d8ebff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+.foilback{position:absolute;inset:0;font-variant-numeric:lining-nums;font-family:Playfair;font-weight:900;font-size:400px;line-height:.9;padding:0 20px;color:#d6b25e;-webkit-text-stroke:12px #d6b25e;filter:drop-shadow(0 8px 0 #a17d33) drop-shadow(0 30px 30px rgba(15,53,112,.3))}
+.foilwrap{position:relative;display:flex;align-items:baseline;animation:bob 5s ease-in-out infinite;--r0:-1deg;--r1:1deg}
+.shine{position:absolute;inset:0;font-variant-numeric:lining-nums;font-family:Playfair;font-weight:900;font-size:400px;line-height:.9;padding:0 20px;
+  background-image:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);background-size:1800px 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%{background-position:-900px 0}60%,100%{background-position:900px 0}}
+.il{font-family:GreatVibes;font-size:220px;padding:0 40px 0 30px;filter:drop-shadow(0 3px 0 #8a6a2f)}
+.sub{font-family:Cormorant;font-weight:600;font-size:36px;letter-spacing:14px;color:#1f4f95;margin-top:16px}
+</style></head><body><div class="stage">
+<div class="floor"></div>
+<div id="bal"></div>
+<svg class="drape" viewBox="0 0 1920 170" id="drape"></svg>
+<div id="fl" style="position:absolute;inset:0;z-index:2"></div>
+<div class="center" style="z-index:3;padding-top:70px">
+  <div class="name">Sevda xanım</div>
+  <div class="foilwrap"><span style="position:relative"><span class="foilback">60</span><span class="foil" style="position:relative">60</span><span class="shine">60</span></span><span class="il gold">il</span></div>
+  <div class="sub">YUBİLEYİNİZ MÜBARƏK</div>
+</div>
+<div id="fx" style="position:absolute;inset:0;z-index:4"></div>
+</div>
+<script>
+// bunting / pearl garland along the top
+const d=document.getElementById('drape');let h='<defs><linearGradient id="fl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63b3"/><stop offset="1" stop-color="#0f3570"/></linearGradient><linearGradient id="fl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dbe8f6"/></linearGradient><linearGradient id="fl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs>';
+const pts=[];for(let i=0;i<=24;i++){const x=i*80;const y=20+Math.sin(i/24*Math.PI*4-Math.PI/2)*-18+18;pts.push([x,y])}
+h+=`<path d="M${pts.map(p=>p.join(',')).join(' L')}" stroke="#c9a24e" stroke-width="2" fill="none"/>`;
+pts.slice(0,-1).forEach((p,i)=>{const q=pts[i+1];const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;h+=`<g style="transform-origin:${mx}px ${my}px;animation:sway ${[2.5,5][i%2]}s ease-in-out ${-i*.4}s infinite"><path d="M${p[0]+6},${p[1]} L${q[0]-6},${q[1]} L${mx},${my+80}Z" fill="url(#fl${i%3+1})" stroke="#c9a24e" stroke-width="1"/></g>`});
+d.innerHTML=h;
+const B=document.getElementById('bal');
+bouquet(B,210,560,{seed:51,scale:1.1});
+bouquet(B,1710,560,{seed:52,mirror:true,scale:1.1});
+const F=document.getElementById('fl');
+place(F,branch(300,'#c9a24e',53,1.5),330,1000,{rot:-30});
+place(F,hydrangea(220,54),250,870,{anim:'sway 5s ease-in-out infinite'});
+place(F,rose(240,'white'),330,840,{anim:'sway 10s ease-in-out infinite'});
+place(F,rose(170,'blue'),500,920,{rot:25,anim:'sway 5s ease-in-out -2s infinite'});
+place(F,branch(300,'#c9a24e',55,1.5),1500,1000,{rot:210});
+place(F,hydrangea(220,56),1450,870,{anim:'sway 5s ease-in-out -1s infinite'});
+place(F,rose(240,'white'),1350,840,{rot:15,anim:'sway 10s ease-in-out -4s infinite'});
+place(F,rose(170,'blue'),1250,920,{rot:-25,anim:'sway 5s ease-in-out infinite'});
+const fx=document.getElementById('fx');
+sparkles(fx,24,{seed:57,colors:['#e8c977','#ffffff'],avoid:[520,200,900,700]});
+confetti(fx,55,{seed:58,colors:['#d9b866','#7fb3e8','#1f4f95','#ffffff']});
+</script></body></html>
