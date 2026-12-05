@@ -122,6 +122,11 @@ _(notes pending)_
     label above the topic.
 - **Story rules:** no cover image for stories ("story üçündür, cover şəklinə ehtiyac yoxdur").
   Keep all text above the Instagram reply bar: the lowest text line ends at y ≈ 1640.
+- Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
+  - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
+    I used the song's own instrumental intro (0:00–0:15; the vocal starts at 0:28), found on
+    SoundCloud with `yt-dlp scsearch`. SoundCloud downloads work from this container; YouTube doesn't.
+  - Project: `kesfet-anons/govher-hesenzade/`.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
