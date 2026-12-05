@@ -15,7 +15,9 @@ mix=np.zeros((2,N))
 def put(y,t,db):
     s=int(t*SR);y=y[:,:max(0,N-s)];mix[:,s:s+y.shape[1]]+=y*10**(db/20)
 sfx=lambda n,**k:load(S+'sfx/'+n+'.wav',**k)
-put(fade(load(S+'song/pb.wav',0.0,DUR),0.01,0.6),0,-6)
+import sys
+MUS=sys.argv[1] if len(sys.argv)>1 else 'song/pb.wav'
+put(fade(load(S+MUS,0.0,DUR),0.01,0.3),0,-6 if MUS.endswith('pb.wav') else -1)
 put(fade(sfx('cassplay',dur=0.6),0.0,0.1),0.0,-8)            # tape machine starts
 put(fade(lp(sfx('proj8',off=3.0,dur=3.0),6000),0.3,0.8),0.0,-17)  # reels turning
 put(fade(sfx('sign1',dur=1.4),0.01,0.2),0.92,-14)             # name written
@@ -27,4 +29,4 @@ put(fade(sfx('whoosh4'),0.01,0.2),9.0-0.30,-15)
 put(fade(lp(sfx('paparazzi2',dur=1.9),9000),0.0,0.3),8.93,-10) # flash burst
 put(fade(lp(sfx('pencil1',off=3.0,dur=4.6),7000),0.4,0.6),10.4,-16) # writing
 mix=np.tanh(mix*0.9)/0.9
-sf.write(S+'gh/out/a.wav',mix.T,SR,subtype='PCM_24')
+sf.write(S+('gh/out/a.wav' if MUS.endswith('pb.wav') else 'gh/out/a_cin.wav'),mix.T,SR,subtype='PCM_24')
