@@ -157,6 +157,11 @@ programmes, 4) everything else.
     holds "BORC" and an empty wallet. `shift 80`; stickers ÇİK! / BOŞDUR! / TELEFON! / QAYTAR!;
     real SFX shutter, paper, velcro wallet, crickets for the empty wallet, mall bed; music "Funk
     Game Loop" (Kevin MacLeod, CC BY 4.0). Feedback pending.
+  - 7 Dec ("Hansı yalana haqq qazandırmaq olar?"): grandpa fakes loving an ugly reindeer-sweater
+    gift. Clip was 704×1280, which broke the old crop; build.py now scales with
+    `force_original_aspect_ratio=increase` so any size fills 1080×1920. `shift 280`, `bigfs 112`;
+    stickers ÇOX GÖZƏL! / HMM... / ƏLA! / YALAN!; real SFX fireplace, sleigh bells, wrapping paper,
+    "hmm", snickers; music "Deck the Halls B" (Kevin MacLeod, CC BY 4.0). Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
