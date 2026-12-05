@@ -84,7 +84,7 @@ if(P==='1'){
   cap('<div class="cap bc" style="background:#FFF6C9;color:#111;font-size:'+(C.fs1||70)+'px">'+C.l1+'</div>',64,1330,E.c1,'#6A2BFF');
   cap('<div class="cap bc" style="background:#FFF6C9;color:#111;font-size:'+(C.fs2||70)+'px">'+C.l2+'</div>',120,1432,E.c2,'#FF3D2E');
   // big word: burst + pop + beat pulse + wiggling question mark
-  const bu=el('','left:-120px;top:1165px;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#FFE500 0 3deg,transparent 3deg 12deg)');
+  const bu=el('','left:-120px;top:1165px;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#FFE500 0 3deg,transparent 3deg 12deg)','qx');
   anims.push(t=>{const k=(t-E.c3)/.5;bu.style.opacity=k<=0||k>=1?0:(1-k);const r=12+k*34;bu.style.maskImage=`radial-gradient(circle,transparent ${r}%,#000 ${r+2}%,#000 ${r+12}%,transparent ${r+15}%)`});
   const c3=el('<div class="cap bc" style="background:#6A2BFF;color:#FFE500;font-size:'+(C.bigfs||130)+'px;padding:6px 36px 14px;box-shadow:11px 11px 0 #8CFF3C">'+C.big+'<span id="qm" style="display:inline-block;transform-origin:50% 85%">?</span></div>','left:64px;top:1534px;transform-origin:20% 60%','qx');
   const qm=c3.querySelector('#qm');
