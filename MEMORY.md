@@ -122,6 +122,9 @@ _(notes pending)_
     label above the topic.
 - **Story rules:** no cover image for stories ("story üçündür, cover şəklinə ehtiyac yoxdur").
   Keep all text above the Instagram reply bar: the lowest text line ends at y ≈ 1640.
+- **Rule (user, 5 Dec):** don't repeat the same elements in every story. No paparazzi flashes by
+  default. Adapt the design, motion and SFX to each guest, topic and video, and make a new
+  template when Partitura doesn't fit.
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
     I used the song's own instrumental intro (0:00–0:15; the vocal starts at 0:28), found on
