@@ -162,6 +162,11 @@ programmes, 4) everything else.
     `force_original_aspect_ratio=increase` so any size fills 1080×1920. `shift 280`, `bigfs 112`;
     stickers ÇOX GÖZƏL! / HMM... / ƏLA! / YALAN!; real SFX fireplace, sleigh bells, wrapping paper,
     "hmm", snickers; music "Deck the Halls B" (Kevin MacLeod, CC BY 4.0). Feedback pending.
+  - 8 Dec ("Sevgidə nə vaxt məsafə lazımdır?"): tea house, two men squeeze grandpa, he drifts off
+    to sit alone. Faces fill the upper half, so the 3 Dec layout again (`tw`, `cs`, `capdy`) with
+    `bigfs 112`; stickers placed on torsos (y 880–1000), not above heads: SIXDIM! / MƏSAFƏ! /
+    RAHATLIQ!. Real SFX leather creak, grunt, chair drag, spoon, slurps, cafe bed; music "Carefree"
+    (Kevin MacLeod, CC BY 4.0). Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
