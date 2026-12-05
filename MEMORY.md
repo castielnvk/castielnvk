@@ -125,6 +125,10 @@ _(notes pending)_
 - **Rule (user, 5 Dec):** don't repeat the same elements in every story. No paparazzi flashes by
   default. Adapt the design, motion and SFX to each guest, topic and video, and make a new
   template when Partitura doesn't fit.
+- **Music lesson (Fidan Hacıyeva, 5 Dec):** the user wants the guest's own recording. CC0 stand-ins
+  were rejected ("WTF is this sound"), and so was a self-written arrangement ("why do you write it
+  yourself? use the original"). When YouTube is blocked or SoundCloud has DRM, ask the user for the
+  file straight away (official audio, m4a) and get the visuals ready meanwhile.
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
     I used the song's own instrumental intro (0:00–0:15; the vocal starts at 0:28), found on
