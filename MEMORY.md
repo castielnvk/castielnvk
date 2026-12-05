@@ -173,6 +173,11 @@ programmes, 4) everything else.
     (fixes a stray bar during a gap). Music gag: "Hidden Agenda" stops with a tape stop at the
     reveal + dramatic piano sting, resumes at 5.4 s. First clip that came WITH its own AI audio;
     I replaced it (unknown content). Feedback pending.
+  - 10 Dec ("Ailəniz qonaqlara sizin hansı əhvalatınızı danışır?"): 5.67 s .mov clip (136 frames),
+    living room then a cut at 3.0 s into the TV's old home video of a kid dancing; loops 2.5×.
+    Layout `tw/cs/capdy` + `shift 120` so the dancer's and kid's faces clear the title. Real SFX
+    family laughing, VHS clunk + static at each cut, "aww"; music "Funky Chunk" (Kevin MacLeod,
+    CC BY 4.0). Stickers HA-HA-HA! / KASET! / OYNA, OYNA! / YENƏ BU?!. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
