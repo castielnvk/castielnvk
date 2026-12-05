@@ -167,6 +167,12 @@ programmes, 4) everything else.
     `bigfs 112`; stickers placed on torsos (y 880–1000), not above heads: SIXDIM! / MƏSAFƏ! /
     RAHATLIQ!. Real SFX leather creak, grunt, chair drag, spoon, slurps, cafe bed; music "Carefree"
     (Kevin MacLeod, CC BY 4.0). Feedback pending.
+  - 9 Dec ("Sizdən nəyi gizlətməyə çalışıblar, amma alınmayıb?"): guys hide a cracked TV behind a
+    wreath; it falls at ~3 s. Layout `tw/cs/capdy` + `shift 250` (grandpa's head was under the
+    100% logo), gap [3.0,5.6] for the reveal. Caption wipe bars now move with the captions
+    (fixes a stray bar during a gap). Music gag: "Hidden Agenda" stops with a tape stop at the
+    reveal + dramatic piano sting, resumes at 5.4 s. First clip that came WITH its own AI audio;
+    I replaced it (unknown content). Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 

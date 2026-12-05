@@ -78,7 +78,7 @@ if(P==='1'){
       for(const s of [bk[i],fn[i]]){s.style.opacity=op;s.style.transform=`translateY(${y}px) scale(${sx*b},${sy*b})`}}});
   const b2=el(ink('MÖVZUSU','an',82,'#fff',11,'#0b0820',ext(8,'#6A2BFF'),9),'left:72px;top:500px;transform-origin:30% 50%');slam(b2,E.m-.06,'rotate(-2deg)',.26);
   // captions: bar wipe reveal
-  const cap=(html,x,y,t0,bar)=>{const c=el(html,`left:${x}px;top:${y}px`,'qx');const br=el('',`left:${x-10}px;top:${y-6}px;width:40px;height:120px;background:${bar};border:6px solid #111`);
+  const cap=(html,x,y,t0,bar)=>{const c=el(html,`left:${x}px;top:${y}px`,'qx');const br=el('',`left:${x-10}px;top:${y-6}px;width:40px;height:120px;background:${bar};border:6px solid #111`,'qx');
     anims.push(t=>{const k=out((t-t0)/.34);const w=c.offsetWidth+20;c.style.opacity=t<t0?0:1;c.style.clipPath=`inset(-20px ${(1-k)*100}% -20px -20px)`;c.style.transform=`translateX(${-30*(1-k)}px) rotate(-1.5deg)`;
       br.style.opacity=t<t0||k>=.999?0:1;br.style.transform=`translateX(${k*w}px) rotate(-1.5deg)`});return c};
   cap('<div class="cap bc" style="background:#FFF6C9;color:#111;font-size:'+(C.fs1||70)+'px">'+C.l1+'</div>',64,1330,E.c1,'#6A2BFF');
