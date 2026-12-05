@@ -178,6 +178,12 @@ programmes, 4) everything else.
     Layout `tw/cs/capdy` + `shift 120` so the dancer's and kid's faces clear the title. Real SFX
     family laughing, VHS clunk + static at each cut, "aww"; music "Funky Chunk" (Kevin MacLeod,
     CC BY 4.0). Stickers HA-HA-HA! / KASET! / OYNA, OYNA! / YENƏ BU?!. Feedback pending.
+  - 11 Dec ("İş yerində hansı zəhmətinizin qiymətini sonradan biliblər?"): first multi-shot clip
+    (15 s, 6 shots: burning pan, overflowing pot, old chef leaving with a suitcase, staff panic,
+    staff begging him back). One sticker per shot; music gag "The Cannery" → tape stop →
+    "Heartbreaking" for the begging; real SFX sizzle, smoke alarm, boiling, suitcase, gasps,
+    clatter. Shot cuts here were dissolves, so frame-difference detection failed; a 0.25 s
+    labelled contact sheet found them. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
