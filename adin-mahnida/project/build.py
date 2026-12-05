@@ -5,22 +5,20 @@ S = 1080
 X = lambda n: (n - 1) * S
 
 L = [  # name, song, credit lines, verified lyric (or None), note (or None), cta, ink colour of the name
- ("Reyhan", "Dağlar qızı Reyhan", ["Musiqi: Fikrət Əmirov", "İlk ifa: Rəşid Behbudov, 1960"], "«Dağlar qızı Reyhan, Reyhan…»",
+ ("Reyhan", "Dağlar qızı Reyhan", ["Musiqi: Fikrət Əmirov", "İfa: Rəşid Behbudov"], "«Dağlar qızı Reyhan, Reyhan…»",
   "Mahnı xaçmazlı gəlin Reyhanın həqiqi hekayəsindən doğub.", "Reyhanı tanıyırsan? Etiketlə 💌", "#b3262e"),
- ("Sara", "Apardı sellər Saranı", ["Azərbaycan xalq mahnısı", "Sözləri Əbülqasım Nəbatiyə aid edilir"], "«Apardı sellər Saranı,<br>Bir ala gözlü balanı…»",
+ ("Sara", "Apardı sellər Saranı", ["Azərbaycan xalq mahnısı", "İfa: Qədir Rüstəmov"], "«Apardı sellər Saranı,<br>Bir ala gözlü balanı…»",
   None, "Saranı tanıyırsan? Etiketlə 💌", "#0e5c68"),
- ("Leyla", "Leylacan", ["Azərbaycan xalq mahnısı"], None,
+ ("Leyla", "Leyla", ["Azərbaycan xalq mahnısı", "Saksofon versiyası"], None,
   "Leylalar üçün xalqın öz mahnısı.", "Leylanı tanıyırsan? Etiketlə 💌", "#7a3b8f"),
- ("Nigar", "Bəstə Nigar", ["Musiqi və ifa: Məhəbbət Kazımov", "Söz: Ramiz Qusarçaylı"], None,
-  "Bu mahnıda Nigar gözəlliyin obrazıdır.", "Nigarı tanıyırsan? Etiketlə 💌", "#b3262e"),
- ("Nazlı", "Nazlı yar", ["Azərbaycan xalq mahnısı"], None,
-  "Adı ilə nazı bir olan.", "Nazlını tanıyırsan? Etiketlə 💌", "#c0612b"),
- ("Zibeydə", "Zibeydə", ["Musiqi: Tofiq Quliyev", "Söz: Zeynal Cabbarzadə"], "«Alagöz Zibeydə,<br>sən qəşəngsən, qəşəng…»",
-  None, "Zibeydə nənəni etiketlə 💌", "#0e5c68"),
- ("Sona", "Ay Sona", ["Azərbaycan xalq mahnısı"], None,
+ ("Sevil", "Sevil", ["Fikrət Əmirovun «Sevil» operasından", "Balaşın ariyası · İfa: Rəşid Behbudov"], None,
+  "Burada Rəşid Behbudov özü «ah, Sevil» oxuyur.", "Sevili tanıyırsan? Etiketlə 💌", "#b3262e"),
+ ("Zibeydə", "Zibeydə", ["Musiqi: Tofiq Quliyev", "Söz: Zeynal Cabbarzadə"], None,
+  "Bu mahnı rus dilində də oxunub.", "Zibeydəni tanıyırsan? Etiketlə 💌", "#0e5c68"),
+ ("Sona", "Sona bülbüllər", ["Azərbaycan xalq mahnısı", "İfa: Qədir Rüstəmov"], None,
   "Sonalar, bu mahnı sizin üçündür.", "Sonanı tanıyırsan? Etiketlə 💌", "#7a3b8f"),
- ("Mürsəl", "Mürsəl", ["Azərbaycan xalq mahnısı"], None,
-  "Kişilər də unudulmayıb 😄", "Mürsəl dayını etiketlə 💌", "#0e5c68"),
+ ("Ceyran", "Məktub (Ceyranım)", ["İfa: Hüseyn Dərya"], None,
+  "Bu mahnı elə özü bir məktubdur 😉", "Ceyranı tanıyırsan? Etiketlə 💌", "#c0612b"),
 ]
 
 def env(x, y, rot, name, z=2, w=420, h=270):
@@ -47,7 +45,7 @@ def letter(n, d):
 <div class="a k" style="left:{x0 + 76}px;top:84px">Məktub №{n - 1}</div>
 <img class="a" src="logo_white.png" style="left:{x0 + 832}px;top:62px;width:176px">
 <div class="back" style="left:{x0 + 170}px;top:640px"></div>
-<div class="sheet" style="left:{x0 + 200}px;top:170px;transform:rotate({rot}deg)">
+<div class="sheet" data-rot="{rot}" style="left:{x0 + 200}px;top:170px;transform:rotate({rot}deg)">
  <div class="kime">Kimə:</div><div class="nm" style="color:{col}">{name}</div>{body}</div>
 <div class="pocket" style="left:{x0 + 170}px;top:840px"></div>
 <div class="seal" style="left:{x0 + 492}px;top:915px;z-index:4">103.3<br>FM</div>
@@ -59,8 +57,8 @@ html = f'''<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Mah
 :root{{--t1:#0e5c68;--paper:#f6eedd;--ink:#1d2b2f;--wax:#b3262e;--gold:#e2bd72}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:#000}}
-#p{{position:relative;width:{10 * S}px;height:1350px;overflow:hidden;font-family:Inter;color:var(--paper);
- background:{",".join(f"radial-gradient(800px 650px at {X(i) + (420 if i % 2 else 660)}px {420 if i % 2 else 600}px,#137080,transparent 70%)" for i in range(1, 11))},linear-gradient(180deg,#0a4a54,#052a30)}}
+#p{{position:relative;width:{9 * S}px;height:1350px;overflow:hidden;font-family:Inter;color:var(--paper);
+ background:{",".join(f"radial-gradient(800px 650px at {X(i) + (420 if i % 2 else 660)}px {420 if i % 2 else 600}px,#137080,transparent 70%)" for i in range(1, 10))},linear-gradient(180deg,#0a4a54,#052a30)}}
 #p::after{{content:"";position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;z-index:99;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}}
 .a{{position:absolute}}
@@ -89,23 +87,27 @@ body{{background:#000}}
 <!-- S1 cover -->
 <div class="a k" style="left:76px;top:84px">Araz FM · Mahnı poçtu</div>
 <img class="a" src="logo_white.png" style="left:832px;top:62px;width:176px">
-{env(60, 170, -8, "Reyhan")}{env(500, 200, 6, "Nigar")}{env(250, 440, -2, "Leyla", 3)}{env(640, 470, 9, "Mürsəl", 2)}
+{env(60, 170, -8, "Reyhan")}{env(500, 200, 6, "Sevil")}{env(250, 440, -2, "Leyla", 3)}{env(640, 470, 9, "Ceyran", 2)}
 <div class="seal" style="left:575px;top:430px;z-index:4">103.3<br>FM</div>
 <div class="a" style="left:76px;top:860px;width:930px;z-index:5">
  <div style="font:800 82px/1.02 'Playfair Display'">Adın mahnıdadırsa,<br><span style="font-style:italic;color:var(--gold)">sənə məktub var</span> 💌</div>
- <div style="font:500 28px/1.4 Inter;margin-top:24px;color:rgba(246,238,221,.85)">8 ad, 8 mahnı. Sürüşdür, adını tap, dostunu etiketlə →</div>
+ <div style="font:500 28px/1.4 Inter;margin-top:24px;color:rgba(246,238,221,.85)">7 ad, 7 mahnı. Səsi aç 🔊, sürüşdür, adını tap, dostunu etiketlə →</div>
 </div>
 {"".join(letter(i + 2, d) for i, d in enumerate(L))}
 
 <!-- S10 closing -->
-<div class="a k" style="left:{X(10) + 76}px;top:84px">Son məktub</div>
-<img class="a" src="logo_white.png" style="left:{X(10) + 832}px;top:62px;width:176px">
-{env(X(10) + 330, 230, -4, "Sən?", 2, 460, 296)}
-<div class="seal" style="left:{X(10) + 690}px;top:430px;z-index:4">103.3<br>FM</div>
-<div class="a" style="left:{X(10) + 76}px;top:700px;width:930px;text-align:center;z-index:5">
+<div class="a k" style="left:{X(9) + 76}px;top:84px">Son məktub</div>
+<img class="a" src="logo_white.png" style="left:{X(9) + 832}px;top:62px;width:176px">
+{env(X(9) + 330, 230, -4, "Sən?", 2, 460, 296)}
+<div class="seal" style="left:{X(9) + 690}px;top:430px;z-index:4">103.3<br>FM</div>
+<div class="a" style="left:{X(9) + 76}px;top:700px;width:930px;text-align:center;z-index:5">
  <div style="font:800 70px/1.05 'Playfair Display'">Adını <span style="font-style:italic;color:var(--gold)">tapmadın?</span></div>
  <div style="font:500 32px/1.45 Inter;margin-top:26px;color:rgba(246,238,221,.9)">Şərhdə adını yaz,<br>sənin adına mahnını biz tapaq 📻</div>
  <div style="font:600 24px/1 Inter;letter-spacing:.24em;margin-top:40px;color:var(--gold)">ARAZ FM · 103.3</div>
 </div>
-</div></body></html>'''
+</div>
+<script>
+window.setT=function(t){{const e=1-Math.pow(1-Math.min(1,Math.max(0,(t-0.15)/0.9)),3);
+ document.querySelectorAll('.sheet').forEach(el=>{{const ty=(1-e)*420;el.style.transform=`translateY(${{ty}}px) rotate(${{el.dataset.rot*e}}deg)`;el.style.clipPath=`inset(0 0 ${{Math.max(0,ty-185)}}px 0)`}})}};
+</script></body></html>'''
 open(sys.argv[1], "w").write(html)
