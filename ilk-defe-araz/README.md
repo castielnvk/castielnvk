@@ -114,3 +114,4 @@ Tələblər: `pip install playwright librosa`; Chromium `/opt/pw-browsers/chromi
 | `episodes/2026-12-01_elgun-sabina-canim` | Elgün & Sabina — «Canım» | 1 Dekabr | `Elgun_Sabina_Canim_Ilk_Defe_Araz_9x16.mp4` (15.8 s, v5; duet, qırmızı studiya, 4 klip) |
 | `episodes/2026-12-03_azad-cin-mesdibad` | Azad & Cin — «Məşdibad» | 3 Dekabr | `Azad_Cin_Mesdibad_Ilk_Defe_Araz_9x16.mp4` (19.4 s, v5; cizgi üslubunda rəqs, 2 klip) |
 | `episodes/2026-12-04_ferqane-qasimova` | Fərqanə Qasımova — «Bu ev dolmur» | 4 Dekabr | `Ferqane_Qasimova_Ilk_Defe_Araz_9x16.mp4` (18.4 s, v5; bir 20 s klip, ghost keçidlər atlanıb) |
+| `episodes/2026-12-08_amir-sevmeye-mecbur` | Amir — «Sevməyə məcbur» | 8 Dekabr | `Amir_Sevmeye_Mecbur_Ilk_Defe_Araz_9x16.mp4` (20.4 s, v5; sahil → gecə şəhəri, xronoloji + fade) |
