@@ -7,12 +7,12 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Montserrat-SemiBold,58,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,0,0,0,0,100,100,0.5,0,1,1.2,3,2,90,90,560,1
-Style: Title,Playfair-SemiBold,124,&H00FFFFFF,&H00FFFFFF,&H50000000,&H96000000,0,0,0,0,100,100,6,0,1,0,4,5,60,60,0,1
-Style: Serif,Cormorant-Medium,76,&H00F0F0F0,&H00FFFFFF,&H50000000,&H96000000,0,0,0,0,100,100,1,0,1,0,3,5,60,60,0,1
+Style: Cap,Inter-SemiBold,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0.3,0,1,0,2.5,2,90,90,560,1
+Style: Title,Oswald-SemiBold,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,6,0,1,0,3,5,60,60,0,1
+Style: Serif,Oswald-Regular,70,&H00EEEEEE,&H00FFFFFF,&H00000000,&H90000000,0,0,0,0,100,100,1.5,0,1,0,2.5,5,60,60,0,1
 Style: OSD,DejaVu Sans Mono,40,&H20FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,2,0,1,0,2,7,80,80,210,1
 Style: AI,Montserrat-Regular,28,&H50FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,0,2,9,80,80,225,1
-Style: End,Montserrat-Regular,32,&H40FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,0,2,5,60,60,0,1
+Style: End,Inter-Regular,32,&H40FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,0,2,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -21,8 +21,6 @@ Dialogue: 0,0:00:01.00,0:00:04.80,Title,,0,0,0,,{\pos(540,880)\fad(600,300)\blur
 Dialogue: 0,0:00:03.00,0:00:04.80,Serif,,0,0,0,,{\pos(540,1010)\fad(400,300)}təkcə Yeni il deyil.
 Dialogue: 0,0:00:04.90,0:00:31.85,OSD,,0,0,0,,{\blur1}▶ PLAY\N{\fs34}DEK. 1989
 Dialogue: 0,0:00:38.80,0:00:42.50,OSD,,0,0,0,,{\blur1}▶ PLAY\N{\fs34}DEK. 1989
-Dialogue: 0,0:00:04.90,0:00:31.85,AI,,0,0,0,,AI ilə canlandırılıb
-Dialogue: 0,0:00:38.80,0:00:42.50,AI,,0,0,0,,AI ilə canlandırılıb
 Dialogue: 0,0:00:05.00,0:00:07.90,Cap,,0,0,0,,{\fad(250,0)}1989.
 Dialogue: 0,0:00:07.90,0:00:09.30,Cap,,0,0,0,,1989. Naxçıvan.
 Dialogue: 0,0:00:09.30,0:00:10.90,Cap,,0,0,0,,{\fad(0,200)}1989. Naxçıvan. Arazın sahili.
@@ -36,7 +34,7 @@ Dialogue: 0,0:00:32.10,0:00:34.00,Cap,,0,0,0,,{\fad(250,150)}Bu gün o gecənin 
 Dialogue: 0,0:00:34.10,0:00:37.30,Cap,,0,0,0,,{\fad(200,150)}Harada olsaq da,\Nnə qədər uzaqda yaşasaq da...
 Dialogue: 0,0:00:37.40,0:00:38.70,Cap,,0,0,0,,{\fad(150,150)}biz bir xalqıq.
 Dialogue: 0,0:00:38.90,0:00:42.40,Serif,,0,0,0,,{\pos(540,860)\fad(500,300)}Araz bizi ayırmadı...
-Dialogue: 0,0:00:41.50,0:00:42.40,Title,,0,0,0,,{\pos(540,1000)\fs112\fad(120,300)}qovuşdurdu.
-Dialogue: 0,0:00:42.90,0:00:45.40,Serif,,0,0,0,,{\pos(540,960)\fs70\fad(500,400)}Həmrəylik Gününüz və\NYeni iliniz mübarək!
-Dialogue: 0,0:00:46.60,0:00:51.00,Serif,,0,0,0,,{\pos(540,1215)\fs64\fad(700,0)}qovuşduran radio
+Dialogue: 0,0:00:41.50,0:00:42.40,Title,,0,0,0,,{\pos(540,1000)\fad(120,300)}QOVUŞDURDU
+Dialogue: 0,0:00:42.90,0:00:45.40,Serif,,0,0,0,,{\pos(540,960)\fs76\fad(500,400)}Həmrəylik Gününüz və\NYeni iliniz mübarək!
+Dialogue: 0,0:00:46.60,0:00:51.00,Serif,,0,0,0,,{\pos(540,1215)\fs50\fsp8\fad(700,0)}QOVUŞDURAN RADIO
 Dialogue: 0,0:00:47.40,0:00:51.00,End,,0,0,0,,{\pos(540,1400)\fad(700,0)}Dünya Azərbaycanlılarının Həmrəylik Günü\Nvə Yeni iliniz mübarək!
