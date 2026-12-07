@@ -377,6 +377,7 @@ def draw_gags(dst, ot):
             lay = clips[o2s(t0+0.01)[0]]['lay']
             if lay == 'stack' and y > 960 and x > 540: x = 170
             if lay != 'stack' and lay != 'call' and 1100 < y < 1480: y = 1010
+            if (lay.startswith('spot') or lay.endswith('-noL')) and y < 760 and x > 540: x, y = 968, 330
         rot = g.get('rot', 0)+math.sin((ot-t0)*g.get('wob_f', 5))*g.get('wob', 4)
         if g.get('fly'):
             fx, fy = g['fly']; fr = min(1, (ot-t0)/g.get('fly_t', 0.6))

@@ -17,7 +17,9 @@ _C = [
     ('c3', dict(a=90.4, b=104.6, lay='spot')),
     ('h4', dict(a=104.6, b=106.4, lay='stack', hide='L')),
     ('a4', dict(a=106.4, b=113.0, lay='stack')),
-    ('c4', dict(a=113.0, b=125.5, lay='spot')),
+    ('c4', dict(a=113.0, b=116.7, lay='spot')),
+    ('a4b', dict(a=116.7, b=118.6, lay='stack')),
+    ('c5', dict(a=118.6, b=125.5, lay='spot')),
     ('a5', dict(a=125.5, b=135.7, lay='stack')),
 ]
 CLIPS = [c for _, c in _C]
@@ -131,7 +133,7 @@ def GAGS(s2o):
     em('1f381', o(119.6), o(122.0), 900, 1100, 160)
     lab('OBA', o(119.6), o(122.0), 540, 1720, 42, emoji='1f381')
     burst('2764', 129.0, None, n=8, dur=2.0)
-    lab('MƏZAHİR DAYI · 100% SƏHƏR ŞOUSU', o(133.3), o(135.6), 540, 1740, 40, emoji='1f44f')
+    lab('MƏZAHİR DAYI · 100% SƏHƏR ŞOUSU', o(133.7), o(135.65), 540, 1740, 40, emoji='1f44f')
     G.extend(GAG_EXTRA)
     return G
 
