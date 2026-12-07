@@ -1,0 +1,338 @@
+{
+  "title": "Amir — Sevməyə məcbur, ilk dəfə Araz FM-də",
+  "fps": 24,
+  "duration": 20.4,
+  "audio": "source/AMIR_SEVMEYE_MECBUR.mp3",
+  "audio_fade_out": 0.5,
+  "output": "Amir_Sevmeye_Mecbur_Ilk_Defe_Araz_9x16.mp4",
+  "clips": {
+    "ai1": "source/ai1.mp4",
+    "ai2": "source/ai2.mp4"
+  },
+  "anchors": {
+    "words": 3.94,
+    "words2": 5.32,
+    "words3": 6.02,
+    "settle": 6.32
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "clip": "ai1",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.42,
+      "depth": true
+    },
+    {
+      "start": 3.94,
+      "clip": "ai1",
+      "src": 4.65,
+      "speed": 0.55,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.5,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.5
+      }
+    },
+    {
+      "start": 6.71,
+      "clip": "ai1",
+      "src": 7.0,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true
+    },
+    {
+      "start": 11.2,
+      "clip": "ai2",
+      "src": 0.0,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.42,
+      "depth": true
+    },
+    {
+      "start": 14.0,
+      "clip": "ai2",
+      "src": 4.0,
+      "speed": 0.88,
+      "z": [
+        1.0,
+        1.04
+      ],
+      "cx": 0.5,
+      "cy": 0.35,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.5
+      }
+    },
+    {
+      "start": 16.6,
+      "clip": "ai2",
+      "src": 7.0,
+      "speed": 0.79,
+      "z": [
+        1.06,
+        1.1
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.5
+      }
+    }
+  ],
+  "rows": [
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#0F7D8C",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 0.35,
+      "out": 3.85
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 90,
+      "dir": 1,
+      "in": 0.5,
+      "out": 3.85
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#0F7D8C",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 0.65,
+      "out": 3.85
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 330,
+      "size": 300,
+      "color": "orange",
+      "speed": 140,
+      "dir": -1,
+      "in": 6.85,
+      "out": 11.2
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 630,
+      "size": 300,
+      "style": "outline",
+      "color": "#0F7D8C",
+      "lw": 5,
+      "speed": 140,
+      "dir": 1,
+      "alpha": 0.85,
+      "in": 6.95,
+      "out": 11.2
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 300,
+      "size": 260,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 11.3,
+      "out": 14.0,
+      "push": 0.02
+    },
+    {
+      "text": "İLK DƏFƏ  “ARAZ”DA  DİNLƏ",
+      "y": 250,
+      "size": 130,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 80,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 14.1,
+      "out": 16.6
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 330,
+      "size": 420,
+      "color": "orange",
+      "speed": 50,
+      "dir": 1,
+      "in": 16.75,
+      "push": 0.015
+    }
+  ],
+  "opening": {
+    "dur": 0.55,
+    "start": -0.22
+  },
+  "wipes": [
+    {
+      "at": 6.71,
+      "dur": 0.42
+    },
+    {
+      "at": 11.2,
+      "dur": 0.42
+    }
+  ],
+  "glints": [],
+  "shine": [
+    9.0,
+    14.0,
+    17.5
+  ],
+  "panel": {
+    "in": 6.32,
+    "edge": 143
+  },
+  "lockup": {
+    "date": "8 DEKABR",
+    "time": "11:00 – 12:00",
+    "l1": "İLK DƏFƏ",
+    "l2": "“ARAZ”DA",
+    "l3": "DİNLƏ",
+    "x": 96,
+    "centerY": 1250,
+    "style": {
+      "date": {
+        "y": 1080,
+        "size": 58
+      },
+      "time": {
+        "y": 1150,
+        "size": 50
+      },
+      "l1": {
+        "y": 1300,
+        "size": 112
+      },
+      "l2": {
+        "y": 1432,
+        "size": 128
+      },
+      "l3": {
+        "y": 1556,
+        "size": 112
+      }
+    }
+  },
+  "logoPos": {
+    "y": 1722,
+    "w": 176
+  },
+  "lockupStyle": "frame",
+  "beats": [
+    7.48,
+    10.01,
+    11.96,
+    13.91,
+    15.07,
+    16.63,
+    17.41,
+    18.58,
+    19.74
+  ],
+  "grade": {
+    "amount": 0.2
+  },
+  "sfx_db": -17,
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.12,
+      "dur": 0.6,
+      "gain": 0.8
+    },
+    {
+      "type": "hit",
+      "at": 3.96,
+      "gain": 0.6
+    },
+    {
+      "type": "hit",
+      "at": 5.34,
+      "gain": 0.7
+    },
+    {
+      "type": "hit",
+      "at": 6.04,
+      "gain": 0.5
+    },
+    {
+      "type": "riser",
+      "at": 6.68,
+      "dur": 0.9,
+      "gain": 0.4
+    },
+    {
+      "type": "whoosh",
+      "at": 6.71,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 6.73,
+      "gain": 0.8
+    },
+    {
+      "type": "riser",
+      "at": 11.17,
+      "dur": 1.2,
+      "gain": 0.45
+    },
+    {
+      "type": "whoosh",
+      "at": 11.2,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 11.22,
+      "gain": 0.8
+    }
+  ],
+  "scrim": 0.65
+}
