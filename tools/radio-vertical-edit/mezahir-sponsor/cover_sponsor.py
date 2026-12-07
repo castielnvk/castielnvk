@@ -145,7 +145,7 @@ def n1():
     paste_c(im, comic_text('MƏZAHİR', 190, WHT, stroke=14, shadow=14, rot=4), 520, 520)
     paste_c(im, comic_text('DAYI!', 200, RED, stroke=14, shadow=14, rot=4), 560, 720)
     bottom_person(im, R, 1060, 600, H)
-    st = sticker(L, 470, outline=12); im.alpha_composite(st, (int(215-st.size[0]/2), 1250))
+    st = sticker(L, 600, outline=12); im.alpha_composite(st, (-(12+5+30)-14, H-st.size[1]+12+5+30+14))
     paste_c(im, bubble(['İNSAFSIZ, NƏ QAYRIM?', 'SEVİRƏM DANA!'], 48, 500, tail=(0.3, 1.0)), 790, 930)
     paste_c(im, esticker('1f697', 140, -10), 130, 880)
     paste_c(im, esticker('1f4f1', 120, 12), 975, 1250)
