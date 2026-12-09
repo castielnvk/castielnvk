@@ -1,15 +1,17 @@
-# Instagram mətni
+# Instagram mətni: «Mahnını tanı» (radio dizaynı)
 
-🎧 Rəşid Behbudovu nə qədər tanıyırsan?
+🎙️ 111 il əvvəl, bu gün Tiflisdə bir səs doğuldu: Rəşid Behbudov.
 
-6 mahnı. 6 saniyə. Səsi aç 🔊 və sürüşdür 👉
-Cavab hər slaydın sonunda açılır. Özünü aldatma 😉
+Bəs sən onu nə qədər tanıyırsan? 📻
+Səsi aç 🔊, sürüşdür və hər mahnını 6 saniyəyə tap. Cavab əqrəb dayananda açılır, tələsmə 😉
 
-Bu gün, 14 dekabrda, əfsanənin 111 yaşı tamam olur. Araz FM efirində bütün gün onun mahnıları səslənir 📻
+Sual çətinləşdikcə qulaq da işə düşür: sonuncunu yalnız əsl pərəstişkarlar tapacaq.
 
-👇 Neçəsini tapdın? Nəticəni şərhdə yaz və bir dostunu yoxla.
+👇 Neçəsini tapdın? Nəticəni şərhdə yaz və bir dostunu yoxla: görək kimin musiqi yaddaşı güclüdür.
 
-#RəşidBehbudov #ArazFM #MahnınıTanı #Azərbaycan #Musiqi #111il
+Bu gün Araz FM efirində əfsanənin mahnıları səslənir. Ad günün mübarək, böyük sənətkar! 🤍
+
+#RəşidBehbudov #ArazFM #MahnınıTanı #111il #AzərbaycanMusiqisi #Nostalji
 
 —
 Fotolar: Wikimedia Commons. Heykəl: Rəcəb Həsənbəyov, CC BY-SA 4.0. Digər fotolar: ictimai mülkiyyət.
