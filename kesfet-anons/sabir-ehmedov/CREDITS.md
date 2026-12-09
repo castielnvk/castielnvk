@@ -11,3 +11,15 @@ The date line says «10 DEKABR». This is provisional: the user didn't give the 
   next line.
 - SFX are CC0, from BigSoundBank: Great page (lyric sheet), Calculator-printer #1 (s3553), Trigger of
   Camera (photographer), Whoosh #4.
+
+## Version 2: own instrumental (user: "the song doesn't fit; make an instrumental, piano etc.")
+`videos/Sabir_Ehmedov_Kesf_Et_story_instrumental.mp4`
+- The chorus melody of «Bakı adamları» was transcribed from the Demucs vocal stem. Key A minor,
+  143.55 BPM, chords Am | Em | Am | D | E | E7 | Am.
+- My arrangement is in `music/compose.py`:
+  - Intro (0–3.25 s): Am → E piano arpeggios and the strings creeping in.
+  - Line 1 on piano (3.25 s), with a shaker groove.
+  - Line 2 in piano octaves (8.27 s), with bass, kick and rim, and a snare roll into the E bar
+    at the PR scene.
+  - Final Am chord with a crash at 13.28 s.
+- Instruments: FreePats Upright Piano KW (CC0) and FluidR3_GM (MIT). Rendered with fluidsynth.
