@@ -252,3 +252,4 @@ _(notes pending)_
 - **Ep 3 «İnanmasanız da, hansı batil inanca əməl edirsiniz?»** (no guest) → `bir-axsam/03-batil-inanc/`. Key subject (black cat) sits low-right, so the headline went to the TOP (y≈300–780) over sky/walls — place text where it does not cover the clip's subject. SFX: only two quiet whooshes (camera clicks did not fit the topic).
 - **Ep 4 «Bəzi insanlar niyə danışdıqca gözdən düşür?»**, guest "Cəlalə Nəzəroğlu – natiqlik təlimçisi" → `bir-axsam/04-gozden-dusur/`. Faces at top/middle, so headline lower (y≈1085–1590). SFX: three quiet whooshes.
 - **Ep 5 «Qaş düzəldən yerdə göz çıxarırıq?»**, guest "Dr. Sevinc Abdullayeva – həkim-kosmetoloq" → `bir-axsam/05-qas-duzelden/`. Faces high, headline low (y≈1175–1585); one yellow line only ("çıxarırıq?").
+- **Ep 6 «Hansı bürclər 2027-də pul, sevgi və şöhrət qazanacaq?»**, guest "Aytən Salami – astroloq" → `bir-axsam/06-burcler-2027/`. Spinning zodiac wheel centre kept clear; headline y≈1235–1600.
