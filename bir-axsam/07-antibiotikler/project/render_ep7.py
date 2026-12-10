@@ -37,9 +37,10 @@ def place2(canvas,sp,cx,cy,scale,rot):
 
 gb2=smooth((yy-1610)/90); gb2=np.where(yy>1690,1,gb2); Ab2=halftone(gb2)[...,None]
 def sprite(spec,canvas_h,rot=0):
-    blk=text_block([spec],1080,canvas_h,rot=rot)
+    spec=list(spec); spec[5]=spec[5]+60
+    blk=text_block([tuple(spec)],1080,canvas_h+120,rot=rot)  # pad: avoid clipping tops
     a=blk[...,3]; ys,xs=np.where(a>2); y0,y1,x0,x1=max(ys.min()-4,0),ys.max()+5,max(xs.min()-4,0),xs.max()+5
-    return prem(blk[y0:y1,x0:x1]),((x0+x1)/2,(y0+y1)/2)
+    return prem(blk[y0:y1,x0:x1]),((x0+x1)/2,(y0+y1)/2-60)
 # (txt,maxw,size,fill,dark,y,stroke,ext)
 TAG,c_tag=sprite(('MÖVSÜMİ RESPİRATOR İNFEKSİYALAR',920,62,ORGF,DARK,0,5,5),200)
 L2,c_l2=sprite(('və antibiotiklər: cəmiyyətdəki',920,90,(CRM_T,CRM_B),DARK,0,7,8),200)
