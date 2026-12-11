@@ -184,6 +184,19 @@ programmes, 4) everything else.
     "Heartbreaking" for the begging; real SFX sizzle, smoke alarm, boiling, suitcase, gasps,
     clatter. Shot cuts here were dissolves, so frame-difference detection failed; a 0.25 s
     labelled contact sheet found them. Feedback pending.
+  - **New container (11 Dec 2026): freesound.org and mixkit.co now answer 403/429 (Cloudflare bot
+    check) from this cloud egress, even though the environment network is unrestricted. Don't
+    route around it. Working CC0/PD source: Wikimedia Commons (`seher-anons/commons_search.py
+    "<query>"`; download from upload.wikimedia.org slowly, 1 file per ~5 s, retry on 429; convert
+    .ogg with ffmpeg because libsndfile can't read some). incompetech.com still works for music.
+    The scratch folder is lost with the container: rebuild it from `seher-anons/` + logos/ +
+    `npm i @fontsource/bangers @fontsource/anton @fontsource/barlow-condensed` + `pip install
+    librosa soundfile scipy`, and re-download the sounds/music named in each CREDITS.md.**
+  - 14 Dec ("Səhərlər sizi ən tez nə əsəbiləşdirir?"): 15 s multi-shot clip (bed → drill close-up →
+    angry grandpa close-up → shaking hallway wall → bed). One real drill recording shaped per shot
+    (muffled through walls, full in the close-up, cut dead at 13.35 s), alarm clock at 0 s; music
+    "Pixel Peeker Polka - faster". Layout `tw/cs/capdy` + `shift 150`. Stickers ZINQ! / DRRRR! /
+    YENƏ?! / QONŞULAR! / BƏSDİR!. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
