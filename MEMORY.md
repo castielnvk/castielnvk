@@ -197,6 +197,13 @@ programmes, 4) everything else.
     (muffled through walls, full in the close-up, cut dead at 13.35 s), alarm clock at 0 s; music
     "Pixel Peeker Polka - faster". Layout `tw/cs/capdy` + `shift 150`. Stickers ZINQ! / DRRRR! /
     YENƏ?! / QONŞULAR! / BƏSDİR!. Feedback pending.
+  - 15 Dec ("Sizi telefonda hansı adla qeyd ediblər?"): tea house, the phone on the table shows the
+    incoming call "Borc istəyən". Kept the phone label readable: compact layout + `gtop 1460` (the
+    bottom shading starts below the label), gap [5.0,7.8]; stickers beside the phone at x 735,
+    y 930. Mixkit worked again (assets.mixkit.co previews); Freesound still 403. Real SFX ringtone,
+    gasp, glass clinks, laugh, restaurant bed; music "Silly Fun". The ringtone pushed the AAC peak
+    to +0.3 dBFS, so build.py's final limiter is now 0.75 (attack 1 ms) — always check the
+    encoded peak, not only the WAV. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 

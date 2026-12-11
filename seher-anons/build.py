@@ -108,7 +108,7 @@ if cfg.get('tapestop'):
     m[i0:i0+nn]=seg; m[i0+nn:]=0; sf.write('aud/mus.wav',m,SR)
 mg=-17-lufs('aud/mus.wav')
 run(f"ffmpeg -v error -y -i aud/mus.wav -i aud/sfx.wav -filter_complex '[0:a]volume={mg:.2f}dB[m];[1:a]volume=1.25[s];[m][s]amix=inputs=2:normalize=0[a]' -map '[a]' aud/mix_pre.wav")
-run(f"ffmpeg -v error -y -i aud/mix_pre.wav -af 'volume={-14-lufs('aud/mix_pre.wav'):.2f}dB,alimiter=limit=0.84:level=false' aud/mix.wav"); print('final LUFS',lufs('aud/mix.wav'))
+run(f"ffmpeg -v error -y -i aud/mix_pre.wav -af 'volume={-14-lufs('aud/mix_pre.wav'):.2f}dB,alimiter=limit=0.75:level=false:attack=1:release=40' aud/mix.wav"); print('final LUFS',lufs('aud/mix.wav'))
 # 5. render + encode
 if len(sys.argv)>2: os.environ['CFG']='cfg_run.json'; run(f"node render2.js 1 339 {sys.argv[2]}"); sys.exit()
 shutil.rmtree('out/N1',ignore_errors=True); os.environ['CFG']='cfg_run.json'; run("node render2.js 1 339")
