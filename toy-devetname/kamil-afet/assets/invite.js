@@ -11,7 +11,7 @@
  *     <p data-cd-message hidden></p>
  *   </div>
  *   <a data-calendar href="/assets/toy.ics">Təqvimə əlavə et</a>
- *   <a href="…bolt…" data-copy="Yeni İmperator Şadlıq Sarayı, Qara Qarayev m.">Bolt</a>   (copies the address on tap)
+ *   <a href="…bolt…" data-copy="Xəmsə Saray, Mikayıl Əliyev küç.">Bolt</a>   (copies the address on tap)
  *
  * [data-countdown] elementinə data-state="upcoming|live|past" yazılır.
  */
@@ -22,12 +22,12 @@
   var START = Date.UTC(2026, 11, 26, 14, 0, 0);
   var END = Date.UTC(2026, 11, 26, 19, 0, 0);
 
-  var WAZE = 'https://waze.com/ul?ll=40.413536,49.931343&navigate=yes';
+  var WAZE = 'https://waze.com/ul?ll=40.4030494,49.9331179&navigate=yes';
   var GOOGLE_CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
     '&text=' + encodeURIComponent('Kamil və Afətin toy məclisi') +
     '&dates=20261226T140000Z/20261226T190000Z' +
     '&ctz=Asia/Baku' +
-    '&location=' + encodeURIComponent('Yeni İmperator Şadlıq Sarayı, Qara Qarayev m., Bakı') +
+    '&location=' + encodeURIComponent('Xəmsə Saray, Mikayıl Əliyev küçəsi, Nizami rayonu, Bakı') +
     '&details=' + encodeURIComponent('Yol üçün Waze: ' + WAZE);
 
   var MESSAGES = {

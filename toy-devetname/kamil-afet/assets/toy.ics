@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:kamil-afet-toy-20261226@devetname
-DTSTAMP:20261130T000000Z
+DTSTAMP:20261211T000000Z
 DTSTART:20261226T140000Z
 DTEND:20261226T190000Z
 SUMMARY:Kamil və Afətin toy məclisi
-LOCATION:Yeni İmperator Şadlıq Sarayı\, Qara Qarayev m.\, Bakı
-GEO:40.413536;49.931343
-DESCRIPTION:Yol üçün Waze: https://waze.com/ul?ll=40.413536\,49.931343&n
- avigate=yes
-URL:https://waze.com/ul?ll=40.413536,49.931343&navigate=yes
+LOCATION:Xəmsə Saray\, Mikayıl Əliyev küçəsi\, Nizami rayonu\, Bakı
+GEO:40.4030494;49.9331179
+DESCRIPTION:Yol üçün Waze: https://waze.com/ul?ll=40.4030494\,49.9331179
+ &navigate=yes
+URL:https://waze.com/ul?ll=40.4030494,49.9331179&navigate=yes
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Sabah Kamil və Afətin toyudur
