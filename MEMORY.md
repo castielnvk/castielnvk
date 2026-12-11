@@ -204,6 +204,11 @@ programmes, 4) everything else.
     gasp, glass clinks, laugh, restaurant bed; music "Silly Fun". The ringtone pushed the AAC peak
     to +0.3 dBFS, so build.py's final limiter is now 0.75 (attack 1 ms) — always check the
     encoded peak, not only the WAV. Feedback pending.
+  - 16 Dec ("Ad günündə hesabı kim verməlidir?"): 12.8 s multi-shot clip (birthday grandpa, metre-long
+    bill, empty wallets, shocked close-up). Shorter than 14.1 s, so it loops once at 12.83 s.
+    `shift 200` + compact layout; music "Merry Go" with a tape stop at the shock; Mixkit SFX party
+    horn/cheer, paper, gasp, sad horn, circus lose. The tighter limiter left the mix at −14.8 LUFS,
+    so build.py now re-normalises after it to −14. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
