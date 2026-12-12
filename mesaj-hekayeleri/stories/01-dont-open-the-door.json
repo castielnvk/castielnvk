@@ -1,0 +1,30 @@
+{
+  "title": "Don't open the door",
+  "contact": "Unknown Number",
+  "clock": "11:47",
+  "day_label": "Today 11:47 PM",
+  "messages": [
+    {"from": "them", "text": "don't open the door.", "sfx": "knock", "fx": "shake", "typing": 0.0, "pause": 0.35},
+    {"from": "me", "text": "?? who is this"},
+    {"from": "them", "text": "the person knocking is not your brother"},
+    {"from": "me", "text": "lol what. Noah literally just texted me he forgot his keys"},
+    {"from": "them", "text": "read his text again"},
+    {"from": "me", "text": "\"open up it's me, forgot my keys 🔑\""},
+    {"from": "them", "text": "Noah never uses emojis.", "typing": 1.4},
+    {"from": "me", "text": "ok that's actually weird"},
+    {"from": "me", "text": "how do you even know that"},
+    {"from": "them", "text": "because I'm Noah.", "typing": 1.7, "fx": "punch", "sfx": "hit"},
+    {"from": "them", "text": "my phone got stolen at the gym an hour ago. this is my friend's phone"},
+    {"from": "me", "text": "wait WHAT"},
+    {"from": "me", "text": "then who is at the door", "after_sfx": "knock_hard", "after_fx": "shake"},
+    {"from": "them", "text": "the guy who took my phone. our address is in it", "pause": 1.4},
+    {"from": "them", "text": "police are on the way. turn off the lights and stay quiet", "mood": "tense"},
+    {"from": "me", "text": "ok"},
+    {"from": "me", "text": "Noah", "pause": 1.6},
+    {"from": "me", "text": "the knocking stopped"},
+    {"from": "them", "text": "good. stay away from the door"},
+    {"from": "me", "text": "no you don't get it"},
+    {"from": "me", "text": "I can hear the BACK door opening", "fx": "red", "sfx": "boom"}
+  ],
+  "ending": {"seen": true, "typing_then_stop": true, "title": "PART 2?", "sub": "Follow so you don't miss it"}
+}
