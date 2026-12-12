@@ -214,6 +214,10 @@ programmes, 4) everything else.
     decodes to 280 — always time events on the frames build.py actually extracts (`fr/N`), not
     on ffprobe's nb_frames. Compact layout; Mixkit SFX engine (muffled in the car shot), puddle
     splash, horn, door, laugh, street bed; music "Life of Riley". Feedback pending.
+  - 18 Dec ("Sizcə, ən yaxşı hədiyyə nədir?"): grandpa's spa day (massage chair, fruit, tea,
+    cucumber slices) while two tired guys serve him. Compact layout + `shift 120`; stickers VİP! /
+    ŞAH KİMİ! / XİYAR! / YORULDUQ! (two moved to the lower right so they don't cover the guys' heads);
+    Mixkit chimes, pour, "humm", slurp, breathing, "aah"; music "Smooth Lovin". Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
