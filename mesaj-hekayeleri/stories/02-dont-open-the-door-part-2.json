@@ -1,0 +1,26 @@
+{
+  "title": "Don't open the door — Part 2",
+  "contact": "Unknown Number",
+  "clock": "11:52",
+  "day_label": "Today 11:52 PM",
+  "messages": [
+    {"from": "them", "text": "HIDE. NOW.", "sfx": "creak", "fx": "shake", "typing": 0.0, "pause": 0.35},
+    {"from": "me", "text": "where??"},
+    {"from": "them", "text": "mom's room. the closet that locks"},
+    {"from": "me", "text": "ok I'm in. it's locked"},
+    {"from": "me", "text": "someone is walking up the stairs", "after_sfx": "footsteps"},
+    {"from": "them", "text": "don't make a sound. police are 2 min away", "mood": "tense"},
+    {"from": "me", "text": "he's right outside the closet"},
+    {"from": "me", "text": "he's saying my name", "fx": "punch", "sfx": "hit"},
+    {"from": "them", "text": "he read our texts. ignore him"},
+    {"from": "me", "text": "Noah he says HE is Noah", "pause": 1.4, "sfx": "hit", "fx": "shake"},
+    {"from": "me", "text": "and that YOU stole his phone"},
+    {"from": "them", "text": "that's exactly what a thief would say", "typing": 1.6},
+    {"from": "me", "text": "prove it. what was our first pet's name"},
+    {"from": "them", "text": "Biscuit. the golden retriever", "typing": 1.9},
+    {"from": "me", "text": "ok", "pause": 1.0},
+    {"from": "me", "text": "he just whispered through the door", "pause": 1.3},
+    {"from": "me", "text": "\"Biscuit was a cat.\"", "fx": "red", "sfx": "boom"}
+  ],
+  "ending": {"seen": true, "typing_then_stop": true, "title": "WHO'S LYING?", "sub": "Comment your answer 👇 Part 3 next"}
+}

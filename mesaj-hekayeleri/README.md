@@ -14,3 +14,4 @@ Asılılıqlar: `pip install skia-python scipy`, `apt-get install libegl1 fonts-
 | # | hekayə | müddət |
 |---|---|---|
 | 01 | Don't open the door (Part 1, cliffhanger) | 46 s |
+| 02 | Don't open the door — Part 2 ("Who's lying?") | 39 s |

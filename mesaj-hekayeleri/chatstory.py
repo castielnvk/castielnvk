@@ -137,6 +137,19 @@ def make_audio(tl, path):
         elif kind == "knock_hard":
             for k in range(5):
                 add(knock(1.3), t + 0.15 * k, 0.6)
+        elif kind == "creak":
+            n = int(1.4 * SR)
+            tt = np.arange(n) / SR
+            f = 150 + 45 * np.sin(2 * np.pi * 0.9 * tt) + 12 * np.sin(2 * np.pi * 7 * tt)
+            ph = np.cumsum(f) / SR
+            saw = 2 * (ph % 1) - 1
+            stick = 0.6 + 0.4 * (np.sin(2 * np.pi * 11 * tt) > 0)
+            b, a = butter(2, [500 / (SR / 2), 2600 / (SR / 2)], "band")
+            env = np.minimum(1, tt / 0.15) * np.minimum(1, (tt[-1] - tt) / 0.3)
+            add(lfilter(b, a, saw * stick) * env, t, 0.5)
+        elif kind == "footsteps":
+            for k in range(4):
+                add(knock(0.6), t + 0.5 * k, 0.45)
         elif kind == "hit":
             add(boom(1.6, 70), t, 0.6)
         elif kind == "boom":
@@ -451,7 +464,9 @@ def _render(args):
             cv.drawPaint(P(C(0, 0, 0, min(238, 700 * u))))
             s = ease_back(u / 0.45)
             cv.save(); cv.translate(W / 2, 880); cv.scale(s, s)
-            text(story["ending"]["title"], 0, 0, 170, C(255, 255, 255), "xb", "c")
+            ttl = story["ending"]["title"]
+            tsz = min(170, 170 * 960 / ty.measure(ttl, 170, "xb"))
+            text(ttl, 0, 0, tsz, C(255, 255, 255), "xb", "c")
             cv.restore()
             a = min(1, max(0, (u - 0.5) / 0.3))
             text(story["ending"]["sub"], W / 2, 1000, 50, C(160, 140, 255), "bold", "c", a)
