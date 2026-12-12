@@ -209,6 +209,11 @@ programmes, 4) everything else.
     `shift 200` + compact layout; music "Merry Go" with a tape stop at the shock; Mixkit SFX party
     horn/cheer, paper, gasp, sad horn, circus lose. The tighter limiter left the mix at −14.8 LUFS,
     so build.py now re-normalises after it to −14. Feedback pending.
+  - 17 Dec ("Ən yaxşı tanışlığınız necə başlayıb?"): two men argue over a parking spot, grandpa's
+    old car takes it, they end up shaking hands. 11.7 s clip whose container claims 361 frames but
+    decodes to 280 — always time events on the frames build.py actually extracts (`fr/N`), not
+    on ffprobe's nb_frames. Compact layout; Mixkit SFX engine (muffled in the car shot), puddle
+    splash, horn, door, laugh, street bed; music "Life of Riley". Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 

@@ -8,7 +8,7 @@ cfg=json.load(open(sys.argv[1])); D=14.125; SR=48000
 run=lambda c:sp.run(c,shell=True,check=True)
 # 1. footage frames
 shutil.rmtree('fr/N',ignore_errors=True); os.makedirs('fr/N')
-run(f"ffmpeg -v error -y -i '{cfg['video']}' -map 0:v:0 -vf 'fps=24,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920' -q:v 2 fr/N/%04d.jpg")
+run(f"ffmpeg -v error -y -i '{cfg['video']}' -map 0:v:0 "+("-fps_mode passthrough " if cfg.get('rawframes') else "")+"-vf '"+("" if cfg.get('rawframes') else "fps=24,")+"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920' -q:v 2 fr/N/%04d.jpg")
 n=len(os.listdir('fr/N'))
 # 2. beat grid of the music from onset strength
 y,sr=librosa.load(cfg['music'],sr=22050,mono=True,offset=max(0,cfg.get('music_from',0)-1),duration=20); o0=max(0,cfg.get('music_from',0)-1)
