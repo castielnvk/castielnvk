@@ -21,3 +21,8 @@
   - Instruments: FreePats Upright Piano KW (CC0) and FluidR3_GM (MIT). No vocals.
 - SFX are CC0, from BigSoundBank: Industrial switch (bars slam), Flag #2 (costume swirl), Whoosh #4
   (bars lift).
+
+## Music, final (user: "it sounds so ugly… the notes were all over the place")
+The own arrangement was rejected. The final uses the original song's instrumental intro, «Halay – Xına
+mahnısı», 0:05.85–0:20.89; Demucs shows no vocal there. The arrangement files in `music/` are kept
+only for reference.
