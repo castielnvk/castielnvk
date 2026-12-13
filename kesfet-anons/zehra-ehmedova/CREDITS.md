@@ -1,7 +1,7 @@
 # Kəşf Et story — Zəhra Əhmədova (15 Dec 2026, Tuesday)
 
 `videos/Zehra_Ehmedova_Kesf_Et_story_15dekabr.mp4`: 1080×1920, 24 fps, 15 s, about −14 LUFS.
-- New design, «Magazine cover»: Bodoni Moda (opsz 14/40), a red coverline bar and gold numerals.
+- New design, «Magazine cover»: Libre Bodoni (Bodoni Moda has no Ə — replaced after the user's font complaint), a red coverline bar and gold numerals.
   - The name and role «Axsam.Az saytının baş redaktoru, jurnalist» appear on the profile shot.
   - On the red carpet, the year counts 2019 → 2026 in outline.
   - When the giant mic appears at 5.6 s, the numerals fill with gold and «MAQAZİN HÖKMÜ» slams

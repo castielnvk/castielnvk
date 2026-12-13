@@ -129,6 +129,10 @@ _(notes pending)_
   were rejected ("WTF is this sound"), and so was a self-written arrangement ("why do you write it
   yourself? use the original"). When YouTube is blocked or SoundCloud has DRM, ask the user for the
   file straight away (official audio, m4a) and get the visuals ready meanwhile.
+- **Font lesson (13 Dec, "Şrift tanımır!!!"):** Bodoni Moda, DM Serif Display and Abril Fatface have
+  NO Ə/ə, so the browser falls back silently. Before using a font, check its glyphs with fontTools
+  (ƏəİıŞşÇçĞğÖöÜü). Verified fonts: Archivo, Playfair Display, Cormorant Garamond, Libre Bodoni.
+- Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
     I used the song's own instrumental intro (0:00–0:15; the vocal starts at 0:28), found on
