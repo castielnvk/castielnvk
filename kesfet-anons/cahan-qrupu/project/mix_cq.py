@@ -27,6 +27,6 @@ steps=[3.62,3.98,4.30,4.66,4.95,5.31,5.62,5.97,6.28,6.62,6.95]
 for k,t in enumerate(steps):
     s0=best[k%len(best)];hit=fade(lp(h[:,s0:s0+int(.3*SR)],2400),0.002,0.08)
     pan=np.array([[1.0-0.25*(k%3==0)],[1.0-0.25*(k%3==2)]])
-    putn(hit*pan,t,-25-(k%3))
+    putn(hit*pan,t,-34-(k%3))
 mix=np.tanh(mix*0.9)/0.9
 sf.write(S+'cq/a.wav',mix.T,SR,subtype='PCM_24')
