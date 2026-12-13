@@ -34,3 +34,12 @@ take and one change:
 - A 0.25 s crossfade inside the turn into video 2, 0–5.85 s (twirl in the gold costume, then its own
   dissolve to the close-up).
 - The cage drops at 5.6 s, when backstage appears, and lifts at 12.0 s on the close-up.
+
+## Revision (user: "remove the bars", "SFX can't be heard")
+- The cage bars were removed, with their slam and lift sounds. The text and timings are unchanged.
+- The SFX are now normalised to a target RMS and the music is ducked 3.5 dB under them:
+  - theatre applause on the stage dance;
+  - dress rustle walking backstage (5.55 s);
+  - skirt swirl on the turn (8.6 s) and the big twirl (9.35 s);
+  - whoosh into the close-up;
+  - warm applause on the smile.
