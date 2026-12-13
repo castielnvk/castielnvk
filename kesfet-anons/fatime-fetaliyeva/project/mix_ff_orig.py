@@ -17,8 +17,8 @@ def put(y,t,db):
 sfx=lambda n,**k:load(S+'sfx/'+n+'.wav',**k)
 put(fade(load(S+'ff/halay.wav',5.85,DUR),0.3,0.6),0,-4)      # original instrumental of «Halay – Xına mahnısı», 0:05.85–0:20.89 (no vocals)
 G=-6
-put(fade(lp(sfx('switch',dur=1.5),5000),0.0,0.5),5.4-0.02,-4+G)        # cage bars slam down
-put(fade(lp(sfx('flag2',off=1.0,dur=1.6),6000),0.15,0.5),5.5,-14+G)    # costume swirl in the twirl
-put(fade(sfx('whoosh4'),0.01,0.2),10.9-0.30,-10+G)                      # bars lift
+put(fade(lp(sfx('switch',dur=1.5),5000),0.0,0.5),5.6-0.02,-4+G)        # cage bars slam down
+put(fade(lp(sfx('flag2',off=1.0,dur=1.6),6000),0.15,0.5),9.25,-14+G)    # costume swirl in the twirl
+put(fade(sfx('whoosh4'),0.01,0.2),12.0-0.30,-10+G)                      # bars lift
 mix=np.tanh(mix*0.9)/0.9
 sf.write(S+'ff/a_orig.wav',mix.T,SR,subtype='PCM_24')

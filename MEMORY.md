@@ -137,6 +137,9 @@ _(notes pending)_
 - **Self-made arrangements (FluidR3/GM + piano) were rejected as ugly** ("it sounds so ugly… the
   notes were all over the place", 16 Dec). Prefer the guest song's own instrumental sections (intro,
   breaks) checked with Demucs. Only compose when there's no other option, and warn the user then.
+- **Editing several AI clips (16 Dec, "kəsimlər bərbatdır"):** don't ping-pong between clips or
+  costumes. Keep each clip's own takes and transitions, change clip at most once, inside a motion,
+  with a short crossfade, and check the transitions on a contact sheet before rendering.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".

@@ -26,3 +26,11 @@
 The own arrangement was rejected. The final uses the original song's instrumental intro, «Halay – Xına
 mahnısı», 0:05.85–0:20.89; Demucs shows no vocal there. The arrangement files in `music/` are kept
 only for reference.
+
+## Edit, final (user: "can't you see the cuts are terrible?")
+The first edit jumped between the two costumes four times. The final edit has one continuous
+take and one change:
+- Video 1, 0–9.45 s, uncut, with its own soft transitions (stage, backstage, turn).
+- A 0.25 s crossfade inside the turn into video 2, 0–5.85 s (twirl in the gold costume, then its own
+  dissolve to the close-up).
+- The cage drops at 5.6 s, when backstage appears, and lifts at 12.0 s on the close-up.

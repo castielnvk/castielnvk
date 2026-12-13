@@ -98,10 +98,10 @@ body.preview{background:#333 url(frames/f14.6.png) center/cover}
   <div class="abs rule" data-a="drawx" data-t="1.9" data-d=".5"></div>
   <div class="abs dt" data-a="up" data-t="2.5">16 DEKABR · ÇƏRŞƏNBƏ</div>
   <div class="abs tm" data-a="up" data-t="2.75">11:00–12:00 · ARAZ FM</div>
-  <div class="abs ml" data-a="up" data-t="5.5">MÖVZU</div>
-  <div class="abs ti" data-a="up" data-t="5.65" data-d=".6">İmicin məhbusları –</div>
+  <div class="abs ml" data-a="up" data-t="5.7">MÖVZU</div>
+  <div class="abs ti" data-a="up" data-t="5.85" data-d=".6">İmicin məhbusları –</div>
   <div class="abs la" data-a="up" data-t="7.95">Məşhurlar özləri kimi yaşaya bilirlər,</div>
-  <div class="abs lb" data-a="up" data-t="10.95">yoxsa yaratdıqları obrazın <b>əsirinə</b> çevriliblər?</div>
+  <div class="abs lb" data-a="up" data-t="12.05">yoxsa yaratdıqları obrazın <b>əsirinə</b> çevriliblər?</div>
 </section>
 
 <section id="d2" class="d">
@@ -210,7 +210,7 @@ window.render=function(t){
  const tm=document.getElementById('tm');if(tm){const q=Math.min(Math.max((t-7.3)/1.4,0),1);const mm=Math.floor(E(q)*30);tm.textContent=String(mm).padStart(2,'0')+':00';}
  const pr=document.getElementById('pr');if(pr){const k=Math.floor(t*24);const r=(n)=>String((k*7919+n*104729)%10);pr.textContent=t<7.7?'0000':(t<9.4? r(1)+r(2)+r(3)+r(4):pr.textContent);document.getElementById('rd').style.transform=`scaleX(${E((t-9.4)/.35)})`;}
  const yr=document.getElementById('yr');if(yr){const q=Math.min(Math.max((t-3.5)/1.5,0),1);yr.textContent=String(2019+Math.round(E(q)*7));const f=Math.min(Math.max((t-5.6)/.3,0),1);yr.style.color=`rgba(230,194,122,${f})`;}
- const cg=document.getElementById('cage');if(cg){let y=-1;if(t>=5.4&&t<10.9)y=-1+EB((t-5.4)/.55);else if(t>=10.9)y=-E((t-10.9)/.7);cg.style.transform=`translateY(${y*100}%)`;}
+ const cg=document.getElementById('cage');if(cg){let y=-1;if(t>=5.6&&t<12.0)y=-1+EB((t-5.6)/.55);else if(t>=12.0)y=-E((t-12.0)/.7);cg.style.transform=`translateY(${y*100}%)`;}
  // flashes
  let fo=0;const sp=[0,0,0];let si=0;
  for(const fl of FL){const dt=t-fl[0];if(dt<0)continue;const v=Math.exp(-dt/0.07);
