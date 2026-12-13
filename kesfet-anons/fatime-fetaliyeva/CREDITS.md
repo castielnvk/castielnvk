@@ -43,3 +43,8 @@ take and one change:
   - skirt swirl on the turn (8.6 s) and the big twirl (9.35 s);
   - whoosh into the close-up;
   - warm applause on the smile.
+
+## Revision (user: "what was that crackling sound? turn the SFX down a bit")
+- The crackling sound was «Flag in the wind #2» (s1633), used for the swirls. It was removed and
+  replaced by soft low-passed Whoosh #8/#4.
+- All SFX are about 5 dB lower and the ducking is reduced to 2 dB.
