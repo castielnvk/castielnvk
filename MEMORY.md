@@ -132,6 +132,8 @@ _(notes pending)_
 - **Font lesson (13 Dec, "Şrift tanımır!!!"):** Bodoni Moda, DM Serif Display and Abril Fatface have
   NO Ə/ə, so the browser falls back silently. Before using a font, check its glyphs with fontTools
   (ƏəİıŞşÇçĞğÖöÜü). Verified fonts: Archivo, Playfair Display, Cormorant Garamond, Libre Bodoni.
+- **Date timing (13 Dec, "Tarixi çox gec yazırsan"):** show the date and air time early, by about
+  2.5–3 s, never at the end.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
