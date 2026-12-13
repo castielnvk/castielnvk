@@ -144,7 +144,7 @@ _(notes pending)_
   RMS (about −17 to −19 dBFS against music at about −15) and duck the music about 3 dB under
   them. Raw BigSoundBank files are quiet. Check the SFX-only stem against the music.
   But don't overdo it: about −23 dBFS RMS was right in the end. Never use «Flag in the wind»
-  (s1633/s1632) for clothing, because it sounds like crackling. Use soft low-passed whooshes.
+  (s1633/s1632) or «Cloth» (s0013) for clothing, because both sound like crackling. Use soft low-passed whooshes.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".

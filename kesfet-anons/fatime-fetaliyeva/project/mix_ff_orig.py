@@ -25,7 +25,6 @@ def dip(t0,t1,db=-3.5):
     env=np.ones(N);env[i0:i1]=g;env[max(0,i0-r):i0]=np.linspace(1,g,i0-max(0,i0-r));env[i1:min(N,i1+r)]=np.linspace(g,1,min(N,i1+r)-i1)
     global duck;duck=np.minimum(duck,env)
 putn(fade(sfx('applause600',off=6.0,dur=5.0),0.4,1.2),0.0,-25)                 # theatre audience while she dances on stage
-putn(fade(lp(sfx('cloth',off=0.3,dur=1.5),6000),0.05,0.4),5.55,-23); dip(5.5,7.1,-2)   # dress rustle walking backstage
 putn(fade(lp(sfx('whoosh8'),4500),0.02,0.3),8.6,-24);  dip(8.55,9.4,-2)            # soft swish on the turn
 putn(fade(lp(sfx('whoosh4'),4500),0.02,0.3),9.3,-23)                                 # soft swish on the twirl
 putn(fade(lp(sfx('whoosh3'),6000),0.0,0.15),11.8-0.34,-22); dip(11.4,12.0,-2)                  # into the close-up

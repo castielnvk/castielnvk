@@ -48,3 +48,7 @@ take and one change:
 - The crackling sound was «Flag in the wind #2» (s1633), used for the swirls. It was removed and
   replaced by soft low-passed Whoosh #8/#4.
 - All SFX are about 5 dB lower and the ducking is reduced to 2 dB.
+
+## Revision (user: "I hear crackling at 0:06–0:07, delete it")
+The «Cloth» rustle (s0013) at 5.55 s was removed. Between 6 and 7 s only the song's own percussion
+remains.
