@@ -1,0 +1,23 @@
+# Kəşf Et story — Fatimə Fətəliyeva (16 Dec 2026, Wednesday)
+
+`videos/Fatime_Fetaliyeva_Kesf_Et_story_16dekabr.mp4`: 1080×1920, 24 fps, 15 s, about −14 LUFS.
+- Edit from the two AI videos:
+  - video 1, 0–5.4 s: stage dance;
+  - video 2, 0–2.5 s: backstage twirl;
+  - video 1, 6.0–9.0 s: backstage;
+  - video 2, 3.0–7.2 s: smiling close-up.
+- New design, «İmicin məhbusları»: Playfair Display italic and Archivo, gold on wine.
+  - The date and air time appear early, at 2.5 s.
+  - Thin gold cage bars drop over the frame at the cut to backstage (5.4 s), with «MÖVZU — İmicin
+    məhbusları –».
+  - «Məşhurlar özləri kimi yaşaya bilirlər,» follows at 7.95 s.
+  - The bars lift at the close-up (10.9 s), revealing «yoxsa yaratdıqları obrazın əsirinə
+    çevriliblər?».
+- Music: my own arrangement of the chorus of «Halay – Xına mahnısı» (the user supplied the original).
+  - The melody was transcribed from the Demucs vocal stem: F minor/hijaz, 136 BPM.
+  - Festive section: piano, oboe, davul and claps.
+  - Caged section: lone oboe over low strings and a heartbeat davul.
+  - Release at 10.9 s: «…sənin fidan boyuna» in piano and string octaves with horns and timpani.
+  - Instruments: FreePats Upright Piano KW (CC0) and FluidR3_GM (MIT). No vocals.
+- SFX are CC0, from BigSoundBank: Industrial switch (bars slam), Flag #2 (costume swirl), Whoosh #4
+  (bars lift).
