@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/300.css"><link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<div style="position:absolute;opacity:0"><span style="font:300 20px Sora">De</span><span style="font:700 20px Sora">De</span><span style="font:800 20px Sora">De</span></div>
+<svg width="0" height="0"><defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+ <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6EC"/><stop offset="1" stop-color="#3FD9C6"/></linearGradient>
+ <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD9C4"/><stop offset=".5" stop-color="#12A5B0"/><stop offset="1" stop-color="#0A5A7C"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17B9B0"/><stop offset=".55" stop-color="#0B7D97"/><stop offset="1" stop-color="#073F5C"/></linearGradient></defs></svg>
+<svg id="A" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wA"></g></svg><svg id="B" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wB"></g></svg><svg id="C" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wC"></g></svg><svg id="D" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wD"></g></svg>
+<script>
+(async()=>{await Promise.all(['300','700','800'].map(w=>document.fonts.load(w+' 100px Sora','Dəex')));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const cv=document.createElement('canvas').getContext('2d');
+// ə = şriftin öz "e" hərfi 180° çevrilmiş
+function word(p,str,x,y,wt,size,fill,anchor='start',ls=0){
+ const font=`${wt} ${size}px Sora`;cv.font=font;
+ const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ let tot=0;const ws=runs.map(r=>{const w=cv.measureText(r==='ə'?'e':r).width+ls*(r==='ə'?1:[...r].length);tot+=w;return w});
+ let cx=anchor==='middle'?x-tot/2:anchor==='end'?x-tot:x;const g=el('g',{},p);
+ runs.forEach((r,i)=>{const a={x:cx,y,'font-family':'Sora','font-weight':wt,'font-size':size,fill,'letter-spacing':ls};
+  if(r==='ə'){const ew=cv.measureText('e').width;const t=el('text',{...a,transform:`rotate(180 ${cx+ew/2} ${y-xh/2})`},g);t.textContent='e';}
+  else{const t=el('text',a,g);t.textContent=r;}
+  cx+=ws[i];});
+ return g;
+}
+const Dp=(a,h)=>`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z`;
+function center(g,cx=750,cy=750){const b=g.getBBox();g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)} ${cy-(b.y+b.height/2)})`)}
+
+function mono(p,opt){const h=300,a=110,t=62,gap=26,m=el('g',{transform:`translate(${opt.x||0} ${opt.y||0}) scale(${opt.k||1}) rotate(${opt.rot??-40})`},p);
+ const outer=Dp(a,h),inner=`M${t},${-h/2+t} H${a} A${h/2-t},${h/2-t} 0 0 1 ${a},${h/2-t} H${t} Z`;
+ if(opt.line){const sw=opt.sw||16;
+  el('path',{d:outer+' '+inner,fill:'none',stroke:opt.r,'stroke-width':sw,'stroke-linejoin':'round',transform:`translate(${gap/2+4} 0)`},m);
+  el('path',{d:outer+' '+inner,fill:'none',stroke:opt.l,'stroke-width':sw,'stroke-linejoin':'round',transform:`translate(${-gap/2-4} 0) scale(-1 1)`},m);}
+ else{el('path',{d:outer+' '+inner,'fill-rule':'evenodd',fill:opt.r,transform:`translate(${gap/2} 0)`},m);
+  el('path',{d:outer+' '+inner,'fill-rule':'evenodd',fill:opt.l,transform:`translate(${-gap/2} 0) scale(-1 1)`},m);}
+ return m}
+const tw=(s,wt,size)=>{cv.font=`${wt} ${size}px Sora`;return cv.measureText(s.replace(/ə/g,'e')).width};
+// A: şaquli
+{const G=el('g',{},document.getElementById('wA'));mono(G,{l:'url(#g2)',r:'url(#g1)',y:0});
+ word(G,'Dərdə Dərman',0,360,700,120,'#0B3C4D','middle');
+ const ww=tw('Dərdə Dərman',700,120),w1=tw('Dərdə ',700,120);G.lastChild.remove();
+ word(G,'Dərdə',-ww/2,360,700,120,'#0B3C4D');word(G,'Dərman',-ww/2+w1,360,800,120,'url(#gh)');center(G);}
+// B: tünd ikon
+{const W=document.getElementById('wB');el('rect',{x:250,y:170,width:1000,height:1000,rx:230,fill:'url(#gd)'},W);
+ const G=el('g',{},W);mono(G,{l:'#9FF3E6',r:'#FFFFFF',k:0.95});center(G,750,600);
+ const T=el('g',{},W);word(T,'Dərdə',0,0,300,110,'#CFFAF3');word(T,'Dərman',tw('Dərdə ',300,110),0,800,110,'#FFFFFF');center(T,750,1010);}
+// C: xətt
+{const G=el('g',{},document.getElementById('wC'));mono(G,{l:'#3FD9C6',r:'#0B6F8C',line:1,sw:14,k:1.05});
+ const T=el('g',{},G);word(T,'Dərdə',330,-40,300,150,'#0B3C4D');word(T,'Dərman',330,120,300,150,'#0E8FA0');center(G);}
+// D: bir sətir
+{const G=el('g',{},document.getElementById('wD'));const sz=150;
+ word(G,'Dərdə',0,0,700,sz,'#0B3C4D');const w1=tw('Dərdə',700,sz);
+ mono(G,{l:'url(#g2)',r:'url(#g1)',k:0.42,x:w1+120,y:-sz*0.36,rot:-40});
+ word(G,'Dərman',w1+240,0,800,sz,'url(#gh)');center(G);}
+window.done=true;})();
+</script></body></html>
