@@ -369,8 +369,8 @@ def swipe_band(dst, u):
 _yy, _xx = np.mgrid[0:CARD[3], 0:CARD[2]]
 _r = np.sqrt(((_xx-CARD[2]/2)/(CARD[2]*0.62))**2+((_yy-CARD[3]*0.45)/(CARD[3]*0.62))**2)
 RED_VIG = (np.clip((_r-0.55)/0.45, 0, 1)**1.5*0.55)[..., None].astype(np.float32)
-def draw_anger(dst, t):
-    h0 = E.HOOK[0]; u = t-h0
+def draw_anger(dst, t, h0, h1):
+    u = t-h0
     for i, (x, y) in enumerate([(880, 560), (200, 600), (900, 700), (180, 520)]):
         t0 = 0.15+i*0.42
         s, op = pop(u, t0, t0+0.9)
@@ -378,10 +378,27 @@ def draw_anger(dst, t):
     for side, x in ((-1, 150), (1, 930)):
         k = (u*1.3) % 1.0
         pil_blend(dst, emoji_badge('1f4a8', 120).transpose(Image.FLIP_LEFT_RIGHT) if side < 0 else emoji_badge('1f4a8', 120), x+side*k*40, 880-k*90, 1-k)
-    s, op = pop(u, 0.5, E.HOOK[1]-h0)
+    s, op = pop(u, 0.5, h1-h0)
     if s > 0: pil_blend(dst, burst_img('ƏSƏBİ TUTDU!', 'R'), 300, 1400, op, s*0.85)
-    s, op = pop(u, 0.25, E.HOOK[1]-h0)
+    s, op = pop(u, 0.25, h1-h0)
     if s > 0: pil_blend(dst, emoji_badge('1f621', 150), 900, 1400, op, s, math.sin(u*20)*8)
+
+@functools.lru_cache(4)
+def prep_label():
+    lab = comic_word('OBRAZA GİRİR...', 58, YEL); e = emoji_badge('1f3ad', 96)
+    im = Image.new('RGBA', (lab.size[0]+e.size[0]+10, max(lab.size[1], e.size[1])), (0, 0, 0, 0))
+    im.alpha_composite(e, (0, (im.size[1]-e.size[1])//2)); im.alpha_composite(lab, (e.size[0]+10, (im.size[1]-lab.size[1])//2))
+    return im
+def draw_prep(dst, t):
+    p0, p1 = E.PREP
+    s, op = pop(t, p0, p1)
+    if s > 0: pil_blend(dst, prep_label(), W/2, 1430+3*math.sin(t*6), op, s)
+    # poof at the switch
+    s, op = pop(t, p1-0.05, p1+0.55)
+    if s > 0:
+        for i, (dx, dy) in enumerate([(-260, -120), (250, -160), (-200, 260), (230, 220), (0, -300)]):
+            pil_blend(dst, emoji_badge('1f4a8', 140), 540+dx*(0.7+0.5*s), 1000+dy*(0.7+0.5*s), op*0.9, s, i*40)
+        pil_blend(dst, burst_img('MƏZAHİR DAYI GƏLDİ!', 'Y'), 540, 1430, op, s*0.8)
 
 # ---------------- frame ----------------
 # ---------------- camera cards ----------------
@@ -440,6 +457,8 @@ def cam_view(src, k, w, h):
 
 def compose(t, camL, camR, mz, hook=False, seg_u=None):
     dst = BG.copy()
+    angry = hook or (E.ANGER[0] <= t <= E.ANGER[1])
+    a0, a1 = (E.HOOK if hook else E.ANGER)
     cards, k = cards_at(t)
     for q in ('L', 'R'):
         if q not in cards: continue
@@ -447,11 +466,13 @@ def compose(t, camL, camR, mz, hook=False, seg_u=None):
         ph = 0.0 if q == 'L' else 1.7
         x += 2.5*math.sin(t*0.6+ph); y += 2*math.sin(t*0.7+ph)
         if q == 'L': src, kk = camL, 'L'
-        elif t >= E.MZ_T0-1e-6 and mz is not None and (k in ('MZ', 'B') or t >= E.MZ_T0): src, kk = mz, 'MZ'
+        elif t >= E.MZ_T0-1e-6 and mz is not None and k in ('MZ', 'B'): src, kk = mz, 'MZ'
         else: src, kk = camR, 'R'
         if q == 'R' and k == 'L': continue
         v = cam_view(src, kk, w, h)
-        if hook:
+        if not hook and 0 <= t-E.ANGER[0] < 0.22:   # transformation flash
+            fl = 1-(t-E.ANGER[0])/0.22; v = v*(1-0.85*fl)+255*0.85*fl
+        if angry:
             x += 7*math.sin(t*41)+4*math.sin(t*67); y += 5*math.sin(t*53)
             u = 0.55+0.45*math.sin(t*14); vg = cv2.resize(RED_VIG, (w, h))[..., None] if RED_VIG.shape[:2] != (h, w) else RED_VIG
             v = v*(1-vg*u)+np.array([230., 20., 30.])*vg*u
@@ -468,9 +489,9 @@ def compose(t, camL, camR, mz, hook=False, seg_u=None):
     if BARIMG is None: BARIMG = build_bar()
     bop = 1.0 if k != 'B' else caption_active(t)
     if bop > 0: blend(dst, BARIMG, 0, 1622, bop)
-    if not hook: draw_graphs(dst, t); draw_memes(dst, t); draw_bits(dst, t)
-    else: draw_anger(dst, t)
-    draw_tags(dst, t); draw_caption(dst, t, big=hook)
+    if not hook: draw_graphs(dst, t); draw_memes(dst, t); draw_bits(dst, t); draw_prep(dst, t)
+    if angry: draw_anger(dst, t, a0, a1)
+    draw_tags(dst, t); draw_caption(dst, t, big=angry)
     return np.clip(dst, 0, 255).astype(np.uint8)
 
 # ---------------- readers ----------------
@@ -526,7 +547,7 @@ def render(out):
             if t >= E.MZ_T0-1e-6:
                 if mzr is None: mzr = mz_reader(max(0, t-E.MZ_T0))
                 mzf = rd(mzr, 1592, VH)
-            enc.stdin.write(compose(t, f[:, :BW], f[:, BW:], mzf, hook=(si == 0 and len(E.SEGS) > 1), seg_u=(i/FPS)/0.26 if si > 0 else None).tobytes())
+            enc.stdin.write(compose(t, f[:, :BW], f[:, BW:], mzf, hook=(si == 0 and len(E.SEGS) > 1), seg_u=(i/FPS)/0.26 if si in getattr(E, 'SWIPE_SEGS', {1}) else None).tobytes())
             done += 1
             if done % 300 == 0: print('frame', done, flush=True)
         mr.kill()

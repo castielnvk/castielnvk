@@ -4,7 +4,13 @@ DUR = 157.70
 MZ_T0 = 138.3333          # HeyGen Məzahir track starts here (mz.mp4 frame 0)
 # output = hook (Məzahir dayı angry, 2-3 s) + the whole video from 0
 HOOK = (138.50, 140.72)
-SEGS = [HOOK, (0.0, DUR)]
+# main video: hay ('ot çəkmək') part removed, speechless gaps cut, long laugh shortened
+MAIN = [(0.0, 2.0), (27.15, 46.0), (47.0, 55.9), (58.25, 61.1), (62.15, 73.05), (74.0, 83.0), (83.55, 89.15),
+        (90.2, 116.6), (118.2, 125.95), (126.85, 145.75), (146.55, DUR)]
+SEGS = [HOOK]+MAIN
+SWIPE_SEGS = {1, 2}          # purple swipe only into the video and over the hay cut; other cuts are plain jump cuts
+ANGER = (138.55, 140.75)     # Məzahir arrives angry (same effects as the intro)
+PREP = (136.70, 138.55)      # Elgün getting into character
 import os as _os
 if _os.environ.get('TESTSEGS'): SEGS = eval(_os.environ['TESTSEGS'])
 
@@ -14,7 +20,7 @@ SHOTS = [   # R/L = one host, B = both hosts (two cards), MZ = Məzahir
     (39.30, 'R'), (46.50, 'L'), (49.60, 'R'), (52.80, 'B'), (58.30, 'R'), (62.10, 'B'), (66.00, 'R'),
     (70.10, 'L'), (74.00, 'B'), (75.30, 'R'), (84.50, 'L'), (86.40, 'R'), (90.20, 'B'), (95.90, 'R'),
     (104.30, 'B'), (110.30, 'R'), (115.50, 'L'), (117.90, 'R'), (121.00, 'B'), (123.50, 'R'), (124.60, 'L'),
-    (126.80, 'R'), (MZ_T0, 'MZ'), (143.00, 'L'), (146.00, 'B'), (148.30, 'L'), (150.25, 'MZ'),
+    (126.80, 'R'), (138.55, 'MZ'), (143.00, 'L'), (146.00, 'B'), (148.30, 'L'), (150.25, 'MZ'),
 ]
 # horizontal framing (centre of the 1080 crop inside the 1430-wide scaled box / mz 1592-wide)
 CX = {'L': 0.47, 'R': 0.42, 'MZ': 0.60}
