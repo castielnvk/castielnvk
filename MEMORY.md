@@ -161,6 +161,30 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Dərdə Dərman — new radio programme, logo concepts (15 Dec 2026)
+- **What:** a new Araz Radio show (health/remedy theme). The user asked for logo examples first, then
+  the project itself. Brief: turquoise gradient; heart, capsule and similar motifs.
+- **Corrections from the user:**
+  - Text only: "Dərdə Dərman". No microphone, tagline or extra words.
+  - Always spell it **"Dərdə Dərman"**, with a capital D in both words.
+  - Wants "more creative" and "high quality": every logo 1:1, delivered at 3000×3000.
+  - "Gəşəy deyil" about the first flat/clip-art set.
+  - Also rejected a third party's logo: a navy "D" with a medical cross and an ECG line. Avoid the
+    generic clinic look (crosses, ECG lines).
+- **Delivered:** 6 concepts in `derde-derman/logo-konseptleri/`, each as a background PNG and a
+  transparent PNG. Sources are `logolar.html` and `logolar_2.html`.
+  1. tablet-ə letters;
+  2. heart made of two capsules;
+  3. D with a heart counter;
+  4. blister pack;
+  5. debossed tablet medallion;
+  6. Dancing Script with a capsule.
+
+  No choice from the user yet.
+- **Font lesson:** Outfit's fontsource files lack a capital Ə (U+018F), so Chromium falls back to a
+  thin font. Montserrat has a proper Ə, but it is rounded and looks lowercase. Fonts load lazily, so
+  preload hidden glyphs before screenshots.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
