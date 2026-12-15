@@ -162,6 +162,14 @@ _(notes pending)_
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
 ### 7. Dərdə Dərman — new radio programme, logo concepts (15 Dec 2026)
+- **Show facts (from the user):** presenter **Aytən Səfərova**, airs **16:00–17:00** (days not
+  stated). Final logo: **DD-kapsul**. The brand package and the PDF deck are in `derde-derman/`
+  (`brend-paketi/`, `Derde_Derman_brend_teqdimati.pdf`).
+- **Rejected later:** neon, sticker and emblem ("cringe"); minimal serif/sans wordmarks ("belə
+  yox"). Never leave placeholder text such as "Başlığı buraya yazın" in a design; the user found it
+  confusing.
+- **Caps Ə:** in Plus Jakarta and Montserrat, a capital Ə in tracked caps looks lowercase. Use
+  normal case for labels containing ə.
 - **What:** a new Araz Radio show (health/remedy theme). The user asked for logo examples first, then
   the project itself. Brief: turquoise gradient; heart, capsule and similar motifs.
 - **Corrections from the user:**
