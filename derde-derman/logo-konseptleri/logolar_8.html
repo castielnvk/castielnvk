@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/300.css"><link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<div style="position:absolute;opacity:0"><span style="font:300 20px Sora">De</span><span style="font:700 20px Sora">De</span><span style="font:800 20px Sora">De</span></div>
+<svg width="0" height="0"><defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+ <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6EC"/><stop offset="1" stop-color="#3FD9C6"/></linearGradient>
+ <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD9C4"/><stop offset=".5" stop-color="#12A5B0"/><stop offset="1" stop-color="#0A5A7C"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="140"/></filter></defs></svg>
+<svg id="A" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wA"></g></svg><svg id="B" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wB"></g></svg><svg id="C" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="wC"></g></svg>
+<script>
+(async()=>{await Promise.all(['300','700','800'].map(w=>document.fonts.load(w+' 100px Sora','Dəex')));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const cv=document.createElement('canvas').getContext('2d');
+// ə = şriftin öz "e" hərfi 180° çevrilmiş
+function word(p,str,x,y,wt,size,fill,anchor='start',ls=0){
+ const font=`${wt} ${size}px Sora`;cv.font=font;
+ const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ let tot=0;const ws=runs.map(r=>{const w=cv.measureText(r==='ə'?'e':r).width+ls*(r==='ə'?1:[...r].length);tot+=w;return w});
+ let cx=anchor==='middle'?x-tot/2:anchor==='end'?x-tot:x;const g=el('g',{},p);
+ runs.forEach((r,i)=>{const a={style:'white-space:pre',x:cx,y,'font-family':'Sora','font-weight':wt,'font-size':size,fill,'letter-spacing':ls};
+  if(r==='ə'){const ew=cv.measureText('e').width;const t=el('text',{...a,transform:`rotate(180 ${cx+ew/2} ${y-xh/2})`},g);t.textContent='e';}
+  else{const t=el('text',a,g);t.textContent=r;}
+  cx+=ws[i];});
+ return g;
+}
+const Dp=(a,h)=>`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z`;
+function center(g,cx=750,cy=750){const b=g.getBBox();g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)} ${cy-(b.y+b.height/2)})`)}
+
+
+function place(g,cx,cy,w){const b=g.getBBox();const k=w/b.width;g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)*k} ${cy-(b.y+b.height/2)*k}) scale(${k})`);return g}
+const tw=(s,wt,size)=>{cv.font=`${wt} ${size}px Sora`;return cv.measureText(s.replace(/ə/g,'e')).width};
+
+function wm(G,x){word(G,'Dərdə',x,-40,700,150,'#0B3C4D');word(G,'Dərman',x,120,800,150,'url(#gh)');}
+const HP=(k)=>`M0,${95*k} C${-150*k},${-5*k} ${-130*k},${-120*k} ${-62*k},${-120*k} C${-25*k},${-120*k} 0,${-95*k} 0,${-70*k} C0,${-95*k} ${25*k},${-120*k} ${62*k},${-120*k} C${130*k},${-120*k} ${150*k},${-5*k} 0,${95*k} Z`;
+// A: iki rəngli kapsul-ürək
+{const W=document.getElementById('wA');const G=el('g',{},W);const S=el('g',{},G);const k=2.3;
+ const x0=-150*k,x1=150*k,y0=-120*k,y1=95*k,c=12*k;
+ const cp=el('clipPath',{id:'hA'},S);el('path',{d:HP(k)},cp);
+ const m=el('mask',{id:'mA2',maskUnits:'userSpaceOnUse',x:x0,y:y0,width:x1-x0,height:y1-y0},S);
+ el('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'#fff'},m);
+ el('line',{x1:x0,y1:x0+c,x2:x1,y2:x1+c,stroke:'#000','stroke-width':28},m);
+ const gg=el('g',{'clip-path':'url(#hA)',mask:'url(#mA2)'},S);
+ el('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'url(#g2)'},gg);
+ el('polygon',{points:`${x0},${x0+c} ${x1},${x1+c} ${x1},${y0} ${x0},${y0}`,fill:'url(#g1)'},gg);
+ wm(G,380);center(G);}
+// B: kapsullardan ürək
+{const W=document.getElementById('wB');const G=el('g',{},W);const S=el('g',{},G);
+ const H=t=>[16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))];
+ const dense=[];for(let i=0;i<=4000;i++){dense.push(H(i/4000*2*Math.PI))}
+ const cum=[0];for(let i=1;i<dense.length;i++){cum.push(cum[i-1]+Math.hypot(dense[i][0]-dense[i-1][0],dense[i][1]-dense[i-1][1]))}
+ const total=cum[cum.length-1],N=16,K=17;
+ for(let j=0;j<N;j++){const target=(j+0.5)/N*total;let i=cum.findIndex(c=>c>=target);const [x,y]=dense[i],[x2,y2]=dense[Math.min(i+5,dense.length-1)];
+  const a=Math.atan2(y2-y,x2-x)*180/Math.PI;const g=el('g',{transform:`translate(${x*K} ${y*K}) rotate(${a})`},S);
+  const len=86,th=40,id='cb'+j;const cp=el('clipPath',{id},g);el('rect',{x:-len/2,y:-th/2,width:len,height:th,rx:th/2},cp);
+  const gi=el('g',{'clip-path':`url(#${id})`},g);el('rect',{x:-len/2,y:-th/2,width:len/2,height:th,fill:'#9EEFE2'},gi);el('rect',{x:0,y:-th/2,width:len/2,height:th,fill:j<N/2?'#14AFB4':'#0A6F8C'},gi);}
+ wm(G,380);center(G);}
+// C: bütöv ürək, içində ağ kapsul
+{const W=document.getElementById('wC');const G=el('g',{},W);const S=el('g',{},G);
+ const m=el('mask',{id:'mC',maskUnits:'userSpaceOnUse',x:-600,y:-600,width:1200,height:1200},S);
+ el('rect',{x:-600,y:-600,width:1200,height:1200,fill:'#fff'},m);
+ const c=el('g',{transform:'translate(0 -18) rotate(-45)'},m);
+ el('rect',{x:-150,y:-56,width:300,height:112,rx:56,fill:'#000'},c);
+ el('path',{d:HP(2.15),fill:'url(#g1)',mask:'url(#mC)'},S);
+ const c2=el('g',{transform:'translate(0 -18) rotate(-45)'},S);
+ el('rect',{x:-128,y:-34,width:128,height:68,rx:34,fill:'#B9F6EC'},c2);el('rect',{x:-64,y:-34,width:64,height:68,fill:'#B9F6EC'},c2);
+ S.setAttribute('transform','translate(0 0)');
+ wm(G,380);center(G);}
+window.done=true;})();
+</script></body></html>
