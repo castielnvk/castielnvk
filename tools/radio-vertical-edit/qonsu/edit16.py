@@ -46,7 +46,6 @@ MEMES = [  # (t0, t1, clip, x, y, max_w, rotation, sound, gain, label) — lower
     (53.00, 55.80, 'dicaprio', 265, 1270, 400, -4, None, 0, None),
     (77.90, 80.20, 'chipmunk', 265, 1270, 400, -4, 'dundun', 0.75, None),
     (81.75, 83.50, 'disappointed', 265, 1270, 400, -4, None, 0, None),
-    (138.40, 140.60, 'cena', 265, 1270, 380, -4, 'vineboom', 0.7, 'VƏ ONUN ADI... MƏZAHİR DAYI!'),
     (146.65, 148.20, 'kane', 265, 1270, 400, -4, 'applause', 0.35, None),
     (152.40, 155.30, 'naruto', 265, 1290, 420, -4, None, 0, None),
     (155.45, 157.60, 'chef', 265, 1270, 400, -4, None, 0, None),
