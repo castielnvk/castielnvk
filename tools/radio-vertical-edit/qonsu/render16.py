@@ -195,12 +195,18 @@ def meme_frames(name, width):
     return [card_frame(Image.fromarray(f.copy())) for f in fr]
 
 def side(t0, cx, rot):
-    if shot_at(t0+0.05)[1] == 'L': return W-cx, -rot
+    k = shot_at(t0+0.05)[1]
+    if k == 'L': return W-cx, -rot
     return cx, rot
+def gag_y(t0, cy):
+    return 660 if shot_at(t0+0.05)[1] == 'B' else cy
+def gag_x(t0, cx):
+    return 868 if shot_at(t0+0.05)[1] == 'B' else cx
 def draw_memes(dst, t):
     for t0, t1, name, cx, cy, w, rot, snd, g, label in E.MEMES:
-        s, op = pop(t, t0, t1); cx, rot = side(t0, cx, rot)
+        s, op = pop(t, t0, t1); cx, rot = side(t0, cx, rot); cy = gag_y(t0, cy); cx = gag_x(t0, cx)
         if s <= 0: continue
+        if shot_at(t0+0.05)[1] == 'B': w = min(w, 320)
         frs = meme_frames(name, w); fr = frs[int((t-t0)*30) % len(frs)]
         pil_blend(dst, fr, cx, cy, op, s, rot)
         if label:
@@ -272,8 +278,9 @@ def map_img(p):
 def draw_graphs(dst, t):
     for (t0, t1), fn, cx, cy, rot, dur in [(E.GAUGE, gauge_img, 265, 1290, -3, 1.6), (E.TOZ, toz_img, 265, 1300, -3, 2.6),
                                            (E.SALAM_CHART, salam_img, 265, 1280, -3, 1.4), (E.MAP, map_img, 265, 1280, -3, 1.8)]:
-        s, op = pop(t, t0, t1); cx, rot = side(t0, cx, rot)
+        s, op = pop(t, t0, t1); cx, rot = side(t0, cx, rot); cy = gag_y(t0, cy); cx = gag_x(t0, cx)
         if s <= 0: continue
+        if shot_at(t0+0.05)[1] == 'B': s *= 0.8
         p = min(1, (t-t0)/dur); p = 1-(1-p)**2
         if fn is gauge_img and p >= 1: p = 1+0.03*math.sin((t-t0)*30)
         pil_blend(dst, fn(min(p, 1.03)), cx, cy, op, s, rot)
@@ -315,17 +322,17 @@ def shot_at(t):
         if a <= t < b: return a, k
     return SH[-1][0], SH[-1][2]
 def swipe(dst, t):
-    for a, b, k in SH[1:]:
+    for i, (a, b, k) in enumerate(SH[1:], 1):
         u = (t-a)/0.26
-        if 0 <= u < 1: swipe_band(dst, u)
+        if 0 <= u < 1 and k != 'B' and SH[i-1][2] != 'B': swipe_band(dst, u)
 def swipe_band(dst, u):
         if True:
             band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(band)
             x = -700+u*(W+1400); wdt = 420
-            y0, y1 = CARD[1], CARD[1]+CARD[3]
+            y0, y1 = int(SINGLE[1]-SINGLE[3]/2), int(SINGLE[1]+SINGLE[3]/2)
             d.polygon([(x, y0), (x+wdt, y0), (x+wdt-300, y1), (x-300, y1)], fill=MAGENTA+(235,))
             d.polygon([(x+wdt, y0), (x+wdt+70, y0), (x+wdt-230, y1), (x+wdt-300, y1)], fill=YEL+(235,))
-            band = np.asarray(band).copy(); band[:, :CARD[0]] = 0; band[:, CARD[0]+CARD[2]:] = 0
+            band = np.asarray(band).copy(); band[:, :22] = 0; band[:, W-22:] = 0
             blend(dst, band[y0:y1], 0, y0)
 
 # ---------------- hook: anger effects ----------------
@@ -347,25 +354,67 @@ def draw_anger(dst, t):
     if s > 0: pil_blend(dst, emoji_badge('1f621', 150), 900, 1400, op, s, math.sin(u*20)*8)
 
 # ---------------- frame ----------------
+# ---------------- camera cards ----------------
+SINGLE = (540, 980, 1036, 984, 0.0)
+BOTH = {'L': (372, 786, 640, 608, -3.0), 'R': (708, 1190, 640, 608, 3.0)}
+def layout(k):
+    if k == 'B': return dict(BOTH)
+    return {('R' if k == 'MZ' else k): SINGLE}
+def ease(u): return 1-(1-u)**3
+def cards_at(t):
+    a, k = shot_at(t); cur = layout(k)
+    prev = None
+    for i, (s0, s1, kk) in enumerate(SH):
+        if s0 == a and i > 0: prev = layout(SH[i-1][2])
+    u = (t-a)/0.38
+    if prev is None or u >= 1 or set(prev) == set(cur) and all(prev[q][2] == cur[q][2] for q in cur): return cur, k
+    u = ease(max(0, u)); out = {}
+    for q in set(cur) | set(prev):
+        if q in cur and q in prev: out[q] = tuple(p0*(1-u)+p1*u for p0, p1 in zip(prev[q], cur[q]))
+        elif q in cur:
+            x, y, w, h, r = cur[q]; sx = -450 if q == 'L' else W+450; out[q] = (sx*(1-u)+x*u, y, w, h, r)
+        else:
+            x, y, w, h, r = prev[q]; sx = -450 if q == 'L' else W+450; out[q] = (x*(1-u)+sx*u, y, w, h, r)
+    return out, k
+def cam_card(v, rot):
+    """v: HxWx3 float -> RGBA uint8 card with white border, outline and offset shadow, rotated"""
+    h, w = v.shape[:2]; b = 14; o = 5; sh = (14, 16); P = 30
+    H2, W2 = h+2*b+2*sh[1]+2*P, w+2*b+2*sh[0]+2*P
+    im = np.zeros((H2, W2, 4), np.float32)
+    x0, y0 = P, P
+    im[y0+sh[1]:y0+h+2*b+sh[1], x0+sh[0]:x0+w+2*b+sh[0]] = (15, 10, 25, 190)
+    im[y0:y0+h+2*b, x0:x0+w+2*b] = (15, 10, 25, 255)
+    im[y0+o:y0+h+2*b-o, x0+o:x0+w+2*b-o] = (255, 255, 255, 255)
+    im[y0+b:y0+b+h, x0+b:x0+b+w, :3] = v; im[y0+b:y0+b+h, x0+b:x0+b+w, 3] = 255
+    if abs(rot) > 0.05:
+        M = cv2.getRotationMatrix2D((W2/2, H2/2), rot, 1.0)
+        im = cv2.warpAffine(im, M, (W2, H2), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    return im
+def cam_view(src, k, w, h):
+    sw = int(round(src.shape[0]*w/h))
+    if sw > src.shape[1]: sw = src.shape[1]; sh_ = int(round(sw*h/w)); src = src[(src.shape[0]-sh_)//2:][:sh_]
+    c = E.CX['MZ'] if k == 'MZ' else 0.5
+    sx = int(max(0, min(src.shape[1]-sw, src.shape[1]*c-sw/2)))
+    return cv2.resize(src[:, sx:sx+sw], (int(w), int(h)), interpolation=cv2.INTER_AREA).astype(np.float32)
+
 def compose(t, camL, camR, mz, hook=False, seg_u=None):
-    global CARD_BACK
-    if CARD_BACK is None: CARD_BACK = _card_back()
     dst = BG.copy()
-    a, k = shot_at(t)
-    if k == 'MZ' and mz is not None:
-        src = mz; x0 = int(src.shape[1]*E.CX['MZ']-W/2)
-    else:
-        src = camL if k == 'L' else camR; x0 = int(BW*E.CX['L' if k == 'L' else 'R']-W/2)
-    cx_, cy_, cw_, ch_ = CARD
-    sw = int(round(src.shape[0]*cw_/ch_)); sx = max(0, min(src.shape[1]-sw, int(src.shape[1]*E.CX.get(k if k != 'R' else 'R', 0.5)*0+ (src.shape[1]-sw)/2)))
-    v = cv2.resize(src[:, sx:sx+sw], (cw_, ch_), interpolation=cv2.INTER_AREA).astype(np.float32)
-    dx = dy = 0
-    if hook:   # small angry shake (no zoom)
-        dx = int(7*math.sin(t*41)+4*math.sin(t*67)); dy = int(5*math.sin(t*53))
-        u = 0.55+0.45*math.sin(t*14)
-        v = v*(1-RED_VIG*u)+np.array([230., 20., 30.])*RED_VIG*u
-    blend(dst, CARD_BACK, cx_-17+dx, cy_-17+dy)
-    dst[cy_+dy:cy_+dy+ch_, cx_+dx:cx_+dx+cw_] = v
+    cards, k = cards_at(t)
+    for q in ('L', 'R'):
+        if q not in cards: continue
+        x, y, w, h, r = cards[q]; w = int(round(w)); h = int(round(h))
+        ph = 0.0 if q == 'L' else 1.7
+        x += 4*math.sin(t*0.6+ph); y += 3*math.sin(t*0.7+ph); r += 0.6*math.sin(t*0.8+ph)
+        if q == 'L': src, kk = camL, 'L'
+        elif t >= E.MZ_T0-1e-6 and mz is not None and (k in ('MZ', 'B') or t >= E.MZ_T0): src, kk = mz, 'MZ'
+        else: src, kk = camR, 'R'
+        if q == 'R' and k == 'L': continue
+        v = cam_view(src, kk, w, h)
+        if hook:
+            x += 7*math.sin(t*41)+4*math.sin(t*67); y += 5*math.sin(t*53)
+            u = 0.55+0.45*math.sin(t*14); vg = cv2.resize(RED_VIG, (w, h))[..., None] if RED_VIG.shape[:2] != (h, w) else RED_VIG
+            v = v*(1-vg*u)+np.array([230., 20., 30.])*vg*u
+        cc = cam_card(v, r); blend(dst, cc, x-cc.shape[1]/2, y-cc.shape[0]/2)
     swipe(dst, t)
     if seg_u is not None and seg_u < 1: swipe_band(dst, seg_u)
     dst = dst*(1-OV_A)+OV_RGB*OV_A
