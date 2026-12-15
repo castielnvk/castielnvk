@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/700.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/800.css">
+<style>body{margin:0;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<svg id="S" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'A',W=1080,H=1920;
+// NÜMUNƏ mətn — real məlumatla əvəz olunacaq
+const D={t1:'Yuxusuzluq:',t2:'niyə yata bilmirik?',guest:'Dr. Leyla Məmmədova',role:'Nevroloq',host:'Aytən Səfərova',date:'17 dekabr, cümə axşamı',time:'16:00–17:00'};
+(async()=>{await Promise.all(['700','800'].map(w=>document.fonts.load(w+' 100px Sora','Dəex')).concat(['500','600','700','800'].map(w=>document.fonts.load(w+' 100px "Plus Jakarta Sans"','DƏəRr'))));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const S=document.getElementById('S');
+S.innerHTML=`<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6EC"/><stop offset="1" stop-color="#3FD9C6"/></linearGradient>
+<linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD9C4"/><stop offset=".5" stop-color="#12A5B0"/><stop offset="1" stop-color="#0A5A7C"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FF0DE"/><stop offset="1" stop-color="#46E8D2"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#139FA8"/><stop offset=".55" stop-color="#0A6C88"/><stop offset="1" stop-color="#063A50"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A5F80"/><stop offset="1" stop-color="#05324A"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6FCF8"/><stop offset="1" stop-color="#9FEFE2"/></linearGradient>
+<linearGradient id="pl" gradientUnits="userSpaceOnUse" x1="0" y1="-560" x2="0" y2="200"><stop offset="0" stop-color="#D6FBF5"/><stop offset=".6" stop-color="#86DED4"/><stop offset="1" stop-color="#3AA8B4"/></linearGradient>
+<linearGradient id="pd" gradientUnits="userSpaceOnUse" x1="0" y1="-560" x2="0" y2="200"><stop offset="0" stop-color="#1E8E9E"/><stop offset=".6" stop-color="#0C5C74"/><stop offset="1" stop-color="#0B3C4D"/></linearGradient>
+<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#063A50" stop-opacity="0"/><stop offset=".4" stop-color="#063A50" stop-opacity=".88"/><stop offset="1" stop-color="#042C3E"/></linearGradient>
+<radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5FF0DC" stop-opacity=".45"/><stop offset="1" stop-color="#5FF0DC" stop-opacity="0"/></radialGradient>
+<radialGradient id="spotW" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="inner" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#1FB7BC"/><stop offset="1" stop-color="#0A5F80"/></radialGradient>
+</defs>`;
+const cv=document.createElement('canvas').getContext('2d');
+function word(p,str,x,y,wt,size,fill){cv.font=`${wt} ${size}px Sora`;const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ let cx=x;const g=el('g',{},p);for(const r of runs){const a={style:'white-space:pre',x:cx,y,'font-family':'Sora','font-weight':wt,'font-size':size,fill};
+  const ew=cv.measureText(r==='ə'?'e':r).width;if(r==='ə'){el('text',{...a,transform:`rotate(180 ${cx+ew/2} ${y-xh/2})`},g).textContent='e'}else el('text',a,g).textContent=r;cx+=ew;}return g}
+const Dp=(a,h)=>`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z`;
+function DD(p,o){const G=el('g',{},p);const h=300,a=110,t=62,gap=26,m=el('g',{transform:'rotate(-40)'},G);
+ const d=Dp(a,h)+` M${t},${-h/2+t} H${a} A${h/2-t},${h/2-t} 0 0 1 ${a},${h/2-t} H${t} Z`;
+ el('path',{d,'fill-rule':'evenodd',fill:o.r,transform:`translate(${gap/2} 0)`},m);el('path',{d,'fill-rule':'evenodd',fill:o.l,transform:`translate(${-gap/2} 0) scale(-1 1)`},m);
+ if(o.text){word(G,'Dərdə',330,-40,700,150,o.t1);word(G,'Dərman',330,120,800,150,o.t2);}return G}
+function fitW(g,x,cy,w){const b=g.getBBox();const k=w/b.width;g.setAttribute('transform',`translate(${x-b.x*k} ${cy-(b.y+b.height/2)*k}) scale(${k})`);return g}
+function place(g,cx,cy,w){const b=g.getBBox();const k=w/b.width;g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)*k} ${cy-(b.y+b.height/2)*k}) scale(${k})`);return g}
+function T(p,str,x,y,wt,size,fill,anchor='start',ls=0){const t=el('text',{x,y,'font-family':'Plus Jakarta Sans','font-weight':wt,'font-size':size,fill,'text-anchor':anchor,'letter-spacing':ls},p);t.textContent=str;return t}
+const Wh={l:'#BDF5EC',r:'#FFFFFF',t1:'#FFFFFF',t2:'#7FF0DE'},C={l:'url(#g2)',r:'url(#g1)',t1:'#0B3C4D',t2:'url(#gh)'};
+// nümunə siluet — real fotonun yeri
+const BODY='M-300,600 L-300,-40 C-292,-170 -205,-238 -80,-262 Q-58,-282 -55,-330 L55,-330 Q58,-282 80,-262 C205,-238 292,-170 300,-40 L300,600 Z';
+function person(p,cx,base,s,face,fill,spot,rim=.35){const g=el('g',{transform:`translate(${cx} ${base}) scale(${s})`},p);
+ if(spot)el('ellipse',{cx:face*30,cy:-330,rx:330,ry:330,fill:spot},g);
+ const b=el('g',{fill},g);el('path',{d:BODY},b);el('ellipse',{cx:face*14,cy:-438,rx:94,ry:116},b);
+ if(rim)el('path',{d:BODY.replace(' Z',''),fill:'none',stroke:'#FFFFFF','stroke-opacity':rim,'stroke-width':4},g);return g}
+function logos(dark){fitW(DD(S,dark?{...Wh,text:1}:{...C,text:1}),78,218,250);
+ const w=195,h=w*194/486;el('image',{href:dark?'araz-radio_white.png':'araz-radio_teal.png',x:W-78-w,y:218-h/2,width:w,height:h},S);}
+function names(y,c1,c2,size=38){T(S,D.guest,70,y,800,size,c1);T(S,D.role,70,y+46,600,30,c2);T(S,D.host,W-70,y,800,size,c1,'end');T(S,'Aparıcı',W-70,y+46,600,30,c2,'end');}
+function dateRow(y,c1,c2,line){el('line',{x1:70,y1:y-58,x2:W-70,y2:y-58,stroke:line,'stroke-opacity':.35,'stroke-width':2},S);T(S,D.date,70,y,700,36,c1);T(S,D.time,W-70,y,800,36,c2,'end');}
+
+if(V==='A'){ // Studiya işığı
+ el('rect',{width:W,height:H,fill:'url(#gd)'},S);
+ const cp=el('clipPath',{id:'ca'},S);el('rect',{width:W,height:1000},cp);
+ const R=el('g',{'clip-path':'url(#ca)'},S);for(let i=0;i<7;i++)el('circle',{cx:540,cy:845,r:180+i*120,fill:'none',stroke:'#BDF5EC','stroke-opacity':(0.13-i*0.016).toFixed(3),'stroke-width':2.5},R);
+ const pb=1330;person(S,300,pb,1.25,1,'url(#pl)','url(#spot)');person(S,785,pb,1.25,-1,'url(#pl)','url(#spot)');
+ el('rect',{x:0,y:pb-330,width:W,height:H-pb+330,fill:'url(#fadeB)'},S);
+ el('circle',{cx:540,cy:pb-150,r:76,fill:'#063A50','fill-opacity':.55,stroke:'#BDF5EC','stroke-opacity':.35,'stroke-width':2},S);place(DD(S,Wh),540,pb-150,92);
+ logos(1);names(pb-40,'#FFFFFF','#7FF0DE');
+ el('rect',{x:70,y:pb+83,width:70,height:6,rx:3,fill:'#46E8D2'},S);
+ T(S,D.t1,70,pb+175,800,84,'#FFFFFF',undefined,-1);T(S,D.t2,70,pb+271,800,84,'url(#gl)',undefined,-1);
+ dateRow(H-150,'#FFFFFF','#7FF0DE','#BDF5EC');
+}
+if(V==='B'){ // Kapsul çərçivələr
+ el('rect',{width:W,height:H,fill:'url(#gd)'},S);
+ for(let i=0;i<5;i++)el('circle',{cx:1080,cy:0,r:300+i*160,fill:'none',stroke:'#BDF5EC','stroke-opacity':(0.10-i*0.016).toFixed(3),'stroke-width':2.5},S);
+ logos(1);
+ T(S,'Bu gün efirdə',70,395,700,32,'#7FF0DE');
+ T(S,D.t1,70,490,800,80,'#FFFFFF',undefined,-1);T(S,D.t2,70,580,800,80,'url(#gl)',undefined,-1);
+ const fr=[[70,780,440,780,300,1,D.guest,D.role,'start'],[570,680,440,780,780,-1,D.host,'Aparıcı','end']];
+ fr.forEach(([x,y,w,h,cx,face,n,r,anc],i)=>{const id='cf'+i;const cp=el('clipPath',{id},S);el('rect',{x,y,width:w,height:h,rx:w/2},cp);
+  el('rect',{x,y,width:w,height:h,rx:w/2,fill:'url(#inner)'},S);
+  const g=el('g',{'clip-path':`url(#${id})`},S);el('circle',{cx:x+w/2,cy:y+260,r:260,fill:'url(#spot)'},g);person(g,x+w/2,y+h+20,1.12,face,'url(#pl)',null,0);
+  el('rect',{x,y,width:w,height:h,rx:w/2,fill:'none',stroke:'#BDF5EC','stroke-opacity':.55,'stroke-width':3},S);
+  const tx=anc==='start'?x+10:x+w-10;T(S,n,tx,y+h+62,800,36,'#FFFFFF',anc);T(S,r,tx,y+h+106,600,30,'#7FF0DE',anc);});
+ // iki kapsulu birləşdirən işarə
+ el('circle',{cx:540,cy:1100,r:70,fill:'#0B3C4D',stroke:'#BDF5EC','stroke-opacity':.55,'stroke-width':3},S);place(DD(S,Wh),540,1100,84);
+ dateRow(H-150,'#FFFFFF','#7FF0DE','#BDF5EC');
+}
+if(V==='C'){ // Açıq, təmiz
+ el('rect',{width:W,height:H,fill:'url(#mint)'},S);
+ el('circle',{cx:540,cy:900,r:520,fill:'url(#spotW)'},S);
+ const big=place(DD(S,C),540,930,900);big.setAttribute('opacity',.9);
+ const pb=1460;person(S,320,pb,1.15,1,'url(#pd)',null,.0);person(S,770,pb,1.15,-1,'url(#pd)',null,0);
+ logos(0);
+ // ad etiketləri
+ const pill=(x,y,n,r,anc)=>{cv.font='800 34px "Plus Jakarta Sans"';const w=Math.max(cv.measureText(n).width,180)+60;const X=anc==='start'?x:x-w;
+  el('rect',{x:X,y:y-56,width:w,height:112,rx:28,fill:'#FFFFFF'},S);const tx=X+30;T(S,n,tx,y-8,800,34,'#0B3C4D');T(S,r,tx,y+34,600,27,'#12A5B0');};
+ pill(60,1330,D.guest,D.role,'start');pill(W-60,1330,D.host,'Aparıcı','end');
+ el('rect',{x:0,y:1440,width:W,height:H-1440,fill:'#0B3C4D'},S);
+ T(S,D.t1,70,1555,800,76,'#FFFFFF',undefined,-1);T(S,D.t2,70,1641,800,76,'url(#gl)',undefined,-1);
+ dateRow(H-110,'#FFFFFF','#7FF0DE','#BDF5EC');
+}
+if(V==='D'){ // İki yarı: dərd və dərman
+ el('rect',{width:W,height:H,fill:'url(#mint)'},S);
+ el('path',{d:'M620,0 L1080,0 L1080,1920 L460,1920 Z',fill:'url(#deep)'},S);
+ el('line',{x1:620,y1:0,x2:460,y2:1920,stroke:'#46E8D2','stroke-width':6},S);
+ fitW(DD(S,{...C,text:1}),78,218,250);
+ {const w=195,h=w*194/486;el('image',{href:'araz-radio_white.png',x:W-78-w,y:218-h/2,width:w,height:h},S);}
+ const pb=1250;person(S,280,pb,1.15,1,'url(#pd)',null,0);person(S,810,pb,1.15,-1,'url(#pl)','url(#spot)',.3);
+ const sx=540-(160*(1000-0)/1920)+ (1000/1920)*0; // tikiş üzərində
+ const my=1000,mx=620-160*my/1920;el('circle',{cx:mx,cy:my,r:78,fill:'#FFFFFF'},S);place(DD(S,C),mx,my,92);
+ el('rect',{x:0,y:1250,width:W,height:H-1250,fill:'#0B3C4D'},S);
+ names(1340,'#FFFFFF','#7FF0DE');
+ el('rect',{x:70,y:1440,width:70,height:6,rx:3,fill:'#46E8D2'},S);
+ T(S,D.t1,70,1532,800,80,'#FFFFFF',undefined,-1);T(S,D.t2,70,1622,800,80,'url(#gl)',undefined,-1);
+ dateRow(H-110,'#FFFFFF','#7FF0DE','#BDF5EC');
+}
+window.done=true;})();
+</script></body></html>
