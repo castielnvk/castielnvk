@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="@fontsource/dm-serif-display/400.css">
 <style>body{margin:0;background:transparent} svg{display:block}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
- <radialGradient id="pill" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9DF7E8"/><stop offset=".35" stop-color="#22D1C0"/><stop offset=".8" stop-color="#0A93A8"/><stop offset="1" stop-color="#076A85"/></radialGradient>
+ <radialGradient id="pill" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#2ED8C6"/><stop offset=".35" stop-color="#14B8B0"/><stop offset=".8" stop-color="#0A93A8"/><stop offset="1" stop-color="#076A85"/></radialGradient>
  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A4F63"/><stop offset="1" stop-color="#083A4D"/></linearGradient>
  <linearGradient id="tq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FF0D9"/><stop offset=".5" stop-color="#14B8B0"/><stop offset="1" stop-color="#075E82"/></linearGradient>
  <linearGradient id="tqv" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#6AF2DD"/><stop offset=".55" stop-color="#16B6B0"/><stop offset="1" stop-color="#086A8A"/></linearGradient>
@@ -37,11 +37,11 @@ function tablet(p,cx,cy,r,rot){
   let x=0;const items=[];for(const p of parts){const w=metr(font,p).width;items.push([p,x,w]);x+=w}
   const ox=(1300-x)/2;
   for(const [s,px,w] of items){
-   if(s==='ə'){const rot=[-5,4,-4][i],id='e'+(i++),cx=ox+px+w/2,cy=base-xh/2;
+   if(s==='ə'){const rot=[0,0,0][i],id='e'+(i++),cx=ox+px+w/2,cy=base-xh/2;
     const cp=el('clipPath',{id},W);const ct=el('text',{x:ox+px,y:base,'font-family':'Outfit','font-weight':700,'font-size':fs,transform:`rotate(${rot} ${cx} ${cy})`},cp);ct.textContent='ə';
     const g=el('g',{filter:'url(#soft)'},W);const gg=el('g',{'clip-path':`url(#${id})`},g);
     el('circle',{cx,cy,r:xh*0.75,fill:'url(#pill)'},gg);
-    el('ellipse',{cx:cx-xh*0.12,cy:cy-xh*0.3,rx:xh*0.38,ry:xh*0.13,fill:'#fff','fill-opacity':.55,transform:`rotate(-18 ${cx} ${cy})`},gg);}
+    el('ellipse',{cx:cx-xh*0.12,cy:cy-xh*0.3,rx:xh*0.26,ry:xh*0.07,fill:'#fff','fill-opacity':.35,transform:`rotate(-18 ${cx} ${cy})`},gg);}
    else{const t=el('text',{x:ox+px,y:base,'font-family':'Outfit','font-weight':700,'font-size':fs,fill:'url(#ink)'},W);t.textContent=s;}
   }
  }
