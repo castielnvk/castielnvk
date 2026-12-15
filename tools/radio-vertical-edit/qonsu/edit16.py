@@ -5,8 +5,8 @@ MZ_T0 = 138.3333          # HeyGen Məzahir track starts here (mz.mp4 frame 0)
 # output = hook (Məzahir dayı angry, 2-3 s) + the whole video from 0
 HOOK = (138.50, 140.72)
 # main video: hay ('ot çəkmək') part removed, speechless gaps cut, long laugh shortened
-MAIN = [(0.0, 2.0), (27.15, 46.0), (47.0, 55.9), (58.25, 61.1), (62.15, 73.05), (74.0, 83.0), (83.55, 89.15),
-        (90.2, 116.6), (118.2, 125.95), (126.85, 145.75), (146.55, DUR)]
+MAIN = [(0.0, 2.0), (27.15, 46.0), (47.0, 55.9), (58.05, 61.1), (62.15, 73.05), (74.0, 83.0), (83.55, 89.15),
+        (90.2, 116.6), (118.2, 145.75), (146.55, DUR)]
 SEGS = [HOOK]+MAIN
 SWIPE_SEGS = {1, 2}          # purple swipe only into the video and over the hay cut; other cuts are plain jump cuts
 ANGER = (138.55, 140.75)     # Məzahir arrives angry (same effects as the intro)
@@ -17,10 +17,10 @@ if _os.environ.get('TESTSEGS'): SEGS = eval(_os.environ['TESTSEGS'])
 # camera: only the speaker; during the phone caller -> a listening host (never L 3-16s: hands at nose)
 SHOTS = [   # R/L = one host, B = both hosts (two cards), MZ = Məzahir
     (0.00, 'R'), (17.60, 'L'), (19.00, 'B'), (22.10, 'L'), (25.30, 'B'), (31.00, 'L'), (36.80, 'B'),
-    (39.30, 'R'), (46.50, 'L'), (49.60, 'R'), (52.80, 'B'), (58.30, 'R'), (62.10, 'B'), (66.00, 'R'),
+    (39.30, 'R'), (46.50, 'L'), (49.60, 'R'), (52.80, 'B'), (58.30, 'R'), (60.35, 'L'), (62.10, 'B'), (66.00, 'R'),
     (70.10, 'L'), (74.00, 'B'), (75.30, 'R'), (84.50, 'L'), (86.40, 'R'), (90.20, 'B'), (95.90, 'R'),
     (104.30, 'B'), (110.30, 'R'), (115.50, 'L'), (117.90, 'R'), (121.00, 'B'), (123.50, 'R'), (124.60, 'L'),
-    (126.80, 'R'), (136.00, 'L'), (138.55, 'MZ'), (143.00, 'L'), (146.00, 'B'), (148.30, 'L'), (150.25, 'MZ'),
+    (126.80, 'R'), (134.00, 'L'), (138.55, 'MZ'), (143.00, 'L'), (145.20, 'B'), (148.30, 'L'), (150.25, 'MZ'),
 ]
 # horizontal framing (centre of the 1080 crop inside the 1430-wide scaled box / mz 1592-wide)
 CX = {'L': 0.47, 'R': 0.42, 'MZ': 0.60}
@@ -73,3 +73,9 @@ EMOJIS = [  # (t0, t1, code, x, y, size)
 SFX = [  # extra small hits (t, name, gain)
     (8.10, 'vineboom', 0.35), (75.35, 'vineboom', 0.45),
 ]
+
+# subtitles from the Gemini transcript, placed on measured word timings: (speaker, [(word, start)], end)
+import json as _json
+CAPW = _json.load(open('/tmp/claude-0/s/567811861160/scratchpad/w19/capw.json', encoding='utf-8'))
+HI_WORDS = {'burnunun', 'ucu', 'ucuna', 'ucundan', 'sara', 'saranın', 'saraya', 'məzahir', 'dayı', 'dayını', 'əsəbləşdi', 'əsəbləşib',
+            'dəyirmançı', 'sabirabada', 'qarpızın', 'fasonda', 'fason', 'ayıb', 'gözləməzdim', 'yaşa', 'nömrəsini', 'qonşu', 'əstağfurullah'}

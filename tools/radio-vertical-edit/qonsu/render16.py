@@ -143,22 +143,18 @@ def speech_span(s0, s1):
     return s0, s1
 def norm(w): return ''.join(c for c in w.lower() if c.isalnum())
 CAPS = []
-for s0, s1, spk, text, hi in E.CAPS:
-    words = text.split(); a, b = speech_span(s0, s1)
-    L = np.cumsum([0]+[len(w)+2 for w in words]); ts = [a+(b-a)*L[i]/L[-1] for i in range(len(words))]
+for spk, words, lend in E.CAPW:
     chunks = []; cur = []
-    for i, w in enumerate(words):
-        if cur and (len(cur) >= 5 or sum(len(words[j])+1 for j in cur)+len(w) > 30): chunks.append(cur); cur = []
+    for i, (w, t_) in enumerate(words):
+        if cur and (len(cur) >= 3 or sum(len(words[j][0])+1 for j in cur)+len(w) > 22): chunks.append(cur); cur = []
         cur.append(i)
-        if w[-1] in '.?!' and len(cur) >= 2 and i < len(words)-1: chunks.append(cur); cur = []
-    if cur:
-        if len(cur) == 1 and chunks and len(chunks[-1]) <= 3: chunks[-1] += cur
-        else: chunks.append(cur)
-    his = {norm(h) for h in hi}
+        if w[-1] in '.?!' and i < len(words)-1: chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
     for j, ch in enumerate(chunks):
-        c0 = s0 if j == 0 else ts[ch[0]]
-        c1 = ts[chunks[j+1][0]]-0.02 if j+1 < len(chunks) else s1+0.35
-        CAPS.append(dict(t0=c0, t1=c1, spk=spk, words=[(words[i], ts[i], norm(words[i]) in his) for i in ch]))
+        c0 = words[ch[0]][1]-0.04
+        c1 = (words[chunks[j+1][0]][1]-0.04) if j+1 < len(chunks) else min(lend+0.35, words[ch[-1]][1]+1.2)
+        c1 = min(c1, words[ch[-1]][1]+1.6)
+        CAPS.append(dict(t0=c0, t1=c1, spk=spk, words=[(words[i][0], words[i][1], norm(words[i][0]) in E.HI_WORDS) for i in ch]))
 CAPS.sort(key=lambda c: c['t0'])
 for j, c in enumerate(CAPS):
     if j+1 < len(CAPS): c['t1'] = min(c['t1'], CAPS[j+1]['t0']-0.02)
@@ -186,8 +182,10 @@ def draw_caption(dst, t, big=False):
         for li, ln in enumerate(lines):
             tw = sum(imgs[k].size[0] for k in ln)+sp*(len(ln)-1); x = W/2-tw/2
             for k in ln:
-                a = min(1, (t-c['t0'])/0.16+0.0); a = max(0, a-0.04*k*0); sc = 0.6+0.4*a+0.12*math.sin(a*math.pi)
-                pil_blend(dst, imgs[k], x+imgs[k].size[0]/2, top+li*lh+lh/2, min(1, a*1.6)*min(1, out), sc)
+                wt = c['words'][k][1]
+                if t >= wt-0.04:
+                    a = min(1, (t-wt+0.04)/0.14); sc = 0.6+0.4*a+0.12*math.sin(a*math.pi)
+                    pil_blend(dst, imgs[k], x+imgs[k].size[0]/2, top+li*lh+lh/2, min(1, a*1.6)*min(1, out), sc)
                 x += imgs[k].size[0]+sp
 
 @functools.lru_cache(16)
