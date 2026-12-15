@@ -185,6 +185,11 @@ _(notes pending)_
   Sora, with every ə drawn as the font's own `e` rotated 180°, so it always matches the font.
   User picked **7 (DD-kapsul)** "hələlik", asked for more options (10–12: ə symbol with capsule
   bar, leaf-capsule, two-tone line heart) and said not to build the full logo package yet.
+  **DD-kapsul is APPROVED.** I twice misread "başqa variantlar / fərqli tərzdə" as variations
+  of DD or more symbol-plus-text layouts, and the user got angry ("AY İNSAN… TAMAMİLƏ BAŞQA
+  TƏRZ"). Once something is approved, "other variants" means completely different styles.
+  Round 5 (13 neon, 14 apothecary emblem with mortar, 15 sticker) uses fonts that really contain
+  ə/Ə: Playfair, Cormorant, Fraunces, Dancing Script, Kaushan, Baloo 2, Lexend, Poppins.
 - **Font lesson:** never trust a font's ə. Draw it as the same font's `e` rotated 180° (lowercase
   only), and lay text out only after `document.fonts.load`. Outfit's fontsource files lack a capital Ə (U+018F), so Chromium falls back to a
   thin font. Montserrat has a proper Ə, but it is rounded and looks lowercase. Fonts load lazily, so
