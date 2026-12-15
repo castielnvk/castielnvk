@@ -390,6 +390,7 @@ def prep_label():
     im.alpha_composite(e, (0, (im.size[1]-e.size[1])//2)); im.alpha_composite(lab, (e.size[0]+10, (im.size[1]-lab.size[1])//2))
     return im
 def draw_prep(dst, t):
+    return
     p0, p1 = E.PREP
     s, op = pop(t, p0, p1)
     if s > 0: pil_blend(dst, prep_label(), W/2, 1430+3*math.sin(t*6), op, s)
