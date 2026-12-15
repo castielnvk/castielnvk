@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/outfit/700.css"><link rel="stylesheet" href="@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="@fontsource/dancing-script/700.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body><div style="position:absolute;opacity:0;font-size:20px"><span style="font-family:Montserrat;font-weight:800">DƏə</span><span style="font-family:Outfit;font-weight:700">Dəə</span><span style="font-family:'Dancing Script';font-weight:700">Dəə</span></div>
+<svg width="0" height="0"><defs>
+ <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#E4F8F5"/><stop offset="1" stop-color="#C6ECE7"/></linearGradient>
+ <linearGradient id="row" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="1300" y2="0"><stop offset="0" stop-color="#2EE0C9"/><stop offset=".55" stop-color="#11A9B0"/><stop offset="1" stop-color="#0A5F82"/></linearGradient>
+ <radialGradient id="dome" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#9FDCD5" stop-opacity=".25"/></radialGradient>
+ <radialGradient id="tab" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#5BEFD9"/><stop offset=".45" stop-color="#17BDB3"/><stop offset=".85" stop-color="#0B8199"/><stop offset="1" stop-color="#0A6B86"/></radialGradient>
+ <radialGradient id="rim" cx=".5" cy=".5" r=".5"><stop offset=".9" stop-color="#fff" stop-opacity="0"/><stop offset=".96" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#05495E" stop-opacity=".5"/></radialGradient>
+ <linearGradient id="tq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FE6CF"/><stop offset=".5" stop-color="#12AAB0"/><stop offset="1" stop-color="#07587C"/></linearGradient>
+ <linearGradient id="tqh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38E3CC"/><stop offset=".55" stop-color="#10A3AE"/><stop offset="1" stop-color="#08557A"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#04424F" flood-opacity=".28"/></filter>
+ <filter id="sh2" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#04424F" flood-opacity=".3"/></filter>
+</defs></svg>
+
+<!-- 4: BLİSTER -->
+<svg id="d" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="dw" transform="translate(750 750) scale(1.04) rotate(-4) translate(-750 -750)"></g></svg>
+<!-- 5: HƏB-MEDALYON -->
+<svg id="e" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="ew"></g></svg>
+<!-- 6: ƏL YAZISI + NƏBZ-ÜRƏK -->
+<svg id="f" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="fw"></g></svg>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,s,a){const t=el('text',a,p);t.textContent=s;return t}
+const HEART=(cx,cy,k)=>`M${cx},${cy+95*k} C${cx-150*k},${cy-5*k} ${cx-130*k},${cy-120*k} ${cx-62*k},${cy-120*k} C${cx-25*k},${cy-120*k} ${cx},${cy-95*k} ${cx},${cy-70*k} C${cx},${cy-95*k} ${cx+25*k},${cy-120*k} ${cx+62*k},${cy-120*k} C${cx+130*k},${cy-120*k} ${cx+150*k},${cy-5*k} ${cx},${cy+95*k} Z`;
+// ---- 4 blister
+(function(){
+ const W=document.getElementById('dw'),cell=168,gap=20,cols=6,sw=cols*cell+(cols-1)*gap+120,shH=2*cell+gap+150+60;
+ const x0=750-sw/2,y0=750-shH/2;
+ el('rect',{x:x0,y:y0,width:sw,height:shH,rx:56,fill:'url(#sheet)',stroke:'#A9DED7','stroke-width':4,filter:'url(#sh)'},W);
+ el('rect',{x:x0+14,y:y0+14,width:sw-28,height:shH-28,rx:44,fill:'none',stroke:'#fff','stroke-opacity':.8,'stroke-width':3},W);
+ // perforasiya
+ const py=y0+60+cell+gap/2+ (75-60)/2+30;
+ el('line',{x1:x0+30,y1:y0+60+cell+gap/2+30,x2:x0+sw-30,y2:y0+60+cell+gap/2+30,stroke:'#9AD5CD','stroke-width':4,'stroke-dasharray':'2 14','stroke-linecap':'round'},W);
+ const rows=[['D','Ə','R','D','Ə','♥'],['D','Ə','R','M','A','N']];
+ rows.forEach((r,ri)=>r.forEach((ch,ci)=>{
+  const cx=x0+60+ci*(cell+gap)+cell/2, cy=y0+60+ri*(cell+gap+60)+cell/2;
+  el('circle',{cx,cy:cy+6,r:cell/2+6,fill:'#04424F','fill-opacity':.12},W);
+  if(ch==='♥'){el('path',{d:HEART(cx,cy+4,0.62),fill:'url(#row)',filter:'url(#sh2)'},W);el('path',{d:`M${cx-48},${cy-38} q14,-22 40,-14`,fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':9,'stroke-linecap':'round'},W);}
+  else{el('circle',{cx,cy,r:cell/2-14,fill:'url(#row)',filter:'url(#sh2)'},W);
+   tx(W,ch,{x:cx,y:cy+34,'text-anchor':'middle','font-family':'Montserrat','font-weight':800,'font-size':96,fill:'#fff'});}
+  el('circle',{cx,cy,r:cell/2,fill:'url(#dome)',stroke:'#fff','stroke-opacity':.9,'stroke-width':3},W);
+ }));
+})();
+// ---- 5 tablet medallion (debossed)
+(function(){
+ const W=document.getElementById('ew'),R=560,c=750;
+ el('circle',{cx:c,cy:c,r:R,fill:'url(#tab)',filter:'url(#sh)'},W);
+ el('circle',{cx:c,cy:c,r:R,fill:'url(#rim)'},W);
+ el('circle',{cx:c,cy:c,r:R-48,fill:'none',stroke:'#05495E','stroke-opacity':.25,'stroke-width':5},W);
+ el('circle',{cx:c,cy:c,r:R-43,fill:'none',stroke:'#fff','stroke-opacity':.28,'stroke-width':4},W);
+ // çərtik
+ el('rect',{x:c-R+70,y:c-9,width:2*R-140,height:18,rx:9,fill:'#05495E','fill-opacity':.45},W);
+ el('rect',{x:c-R+80,y:c+9,width:2*R-160,height:6,rx:3,fill:'#fff','fill-opacity':.35},W);
+ const deb=(s,y)=>{const a={x:c,'text-anchor':'middle','font-family':'Outfit','font-weight':700,'font-size':230,'letter-spacing':-2};
+  tx(W,s,{...a,y:y-5,fill:'#04465A','fill-opacity':.55});tx(W,s,{...a,y:y+5,fill:'#B6FFF3','fill-opacity':.55});tx(W,s,{...a,y,fill:'#FFFFFF','fill-opacity':.96});};
+ deb('Dərdə',c-80); deb('dərman',c+250);
+ el('ellipse',{cx:c-170,cy:c-380,rx:250,ry:70,fill:'#fff','fill-opacity':.18,transform:`rotate(-22 ${c-170} ${c-380})`},W);
+})();
+// ---- 6 script + pulse heart
+(function(){
+ const W=document.getElementById('fw'),g=el('g',{},W);
+ tx(g,'Dərdə',{x:180,y:640,'font-family':'Dancing Script','font-weight':700,'font-size':330,fill:'#0A4F66'});
+ tx(g,'dərman',{x:1330,y:930,'text-anchor':'end','font-family':'Dancing Script','font-weight':700,'font-size':330,fill:'url(#tqh)'});
+ // zərif kapsul-xətt: "Dərdə"dən "dərman"a keçid
+ el('path',{d:'M200,1040 C520,1110 980,1100 1330,1010',fill:'none',stroke:'url(#tqh)','stroke-width':14,'stroke-linecap':'round'},g);
+ const cg=el('g',{transform:'translate(1235 470) rotate(-35)',filter:'url(#sh2)'},g);
+ el('clipPath',{id:'cp6'},cg).appendChild(el('rect',{x:-110,y:-44,width:220,height:88,rx:44}));
+ const ci=el('g',{'clip-path':'url(#cp6)'},cg);
+ el('rect',{x:-110,y:-44,width:110,height:88,fill:'#fff'},ci);el('rect',{x:0,y:-44,width:110,height:88,fill:'url(#tq)'},ci);
+ el('rect',{x:-96,y:-34,width:192,height:18,rx:9,fill:'#fff','fill-opacity':.5},ci);
+ el('rect',{x:-110,y:-44,width:220,height:88,rx:44,fill:'none',stroke:'#0E8C98','stroke-width':6},cg);
+ const bb=g.getBBox();g.setAttribute('transform',`translate(${750-(bb.x+bb.width/2)} ${750-(bb.y+bb.height/2)})`);
+})();
+</script></body></html>
