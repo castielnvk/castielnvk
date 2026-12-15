@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/300.css"><link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<div style="position:absolute;opacity:0"><span style="font:300 20px Sora">De</span><span style="font:700 20px Sora">De</span><span style="font:800 20px Sora">De</span></div>
+<svg width="0" height="0"><defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+ <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6EC"/><stop offset="1" stop-color="#3FD9C6"/></linearGradient>
+ <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD9C4"/><stop offset=".5" stop-color="#12A5B0"/><stop offset="1" stop-color="#0A5A7C"/></linearGradient>
+</defs></svg>
+<svg id="t10" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="aw10"></g></svg><svg id="t11" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="aw11"></g></svg><svg id="t12" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="aw12"></g></svg>
+<script>
+(async()=>{await Promise.all(['300','700','800'].map(w=>document.fonts.load(w+' 100px Sora','Dəex')));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const cv=document.createElement('canvas').getContext('2d');
+// ə = şriftin öz "e" hərfi 180° çevrilmiş
+function word(p,str,x,y,wt,size,fill,anchor='start',ls=0){
+ const font=`${wt} ${size}px Sora`;cv.font=font;
+ const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ let tot=0;const ws=runs.map(r=>{const w=cv.measureText(r==='ə'?'e':r).width+ls*(r==='ə'?1:[...r].length);tot+=w;return w});
+ let cx=anchor==='middle'?x-tot/2:anchor==='end'?x-tot:x;const g=el('g',{},p);
+ runs.forEach((r,i)=>{const a={x:cx,y,'font-family':'Sora','font-weight':wt,'font-size':size,fill,'letter-spacing':ls};
+  if(r==='ə'){const ew=cv.measureText('e').width;const t=el('text',{...a,transform:`rotate(180 ${cx+ew/2} ${y-xh/2})`},g);t.textContent='e';}
+  else{const t=el('text',a,g);t.textContent=r;}
+  cx+=ws[i];});
+ return g;
+}
+const Dp=(a,h)=>`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z`;
+function center(g,cx=750,cy=750){const b=g.getBBox();g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)} ${cy-(b.y+b.height/2)})`)}
+
+function lockup(W,sym){const G=el('g',{},W);G.appendChild(sym);
+ word(G,'Dərdə',330,-40,700,150,'#0B3C4D');word(G,'Dərman',330,120,800,150,'url(#gh)');center(G);}
+function capsule(p,x,y,len,th,rot){const g=el('g',{transform:`translate(${x} ${y}) rotate(${rot})`},p);
+ const id='c'+Math.random().toString(36).slice(2);const cp=el('clipPath',{id},g);el('rect',{x:-len/2,y:-th/2,width:len,height:th,rx:th/2},cp);
+ const gi=el('g',{'clip-path':`url(#${id})`},g);el('rect',{x:-len/2,y:-th/2,width:len/2,height:th,fill:'url(#g2)'},gi);el('rect',{x:0,y:-th/2,width:len/2,height:th,fill:'url(#g1)'},gi);
+ el('rect',{x:-2,y:-th/2,width:4,height:th,fill:'#fff','fill-opacity':.9},gi);return g}
+// 10: ə simvolu, xətti kapsul
+{const S=el('g',{});const R=150,t=58;
+ const ang=-140*Math.PI/180, ex=R*Math.cos(ang), ey=R*Math.sin(ang);
+ el('path',{d:`M${-R},0 A${R},${R} 0 1 0 ${ex},${ey}`,fill:'none',stroke:'url(#g1)','stroke-width':t,'stroke-linecap':'round'},S);
+ capsule(S,0,0,2*R+t,t,0);
+ lockup(document.getElementById('aw10'),S);}
+// 11: yarpaq-kapsul
+{const S=el('g',{});const g=el('g',{transform:'rotate(40)'},S);const w=190;
+ el('path',{d:`M${-w/2},14 H${w/2} V150 A${w/2},${w/2} 0 0 1 ${-w/2},150 Z`,fill:'url(#g2)'},g);
+ el('path',{d:`M${-w/2},-14 C${-w*0.85},-130 ${-w*0.45},-280 0,-320 C${w*0.45},-280 ${w*0.85},-130 ${w/2},-14 Z`,fill:'url(#g1)'},g);
+ el('path',{d:'M0,-40 L0,-270',stroke:'#fff','stroke-width':10,'stroke-linecap':'round',fill:'none'},g);
+ for(const [y,dx] of [[-80,75],[-145,70],[-210,52]]){el('path',{d:`M0,${y} L${-dx},${y-40} M0,${y} L${dx},${y-40}`,stroke:'#fff','stroke-width':8,'stroke-linecap':'round',fill:'none','stroke-opacity':.85},g);}
+ lockup(document.getElementById('aw11'),S);}
+// 12: iki rəngli xətt-ürək, içində kapsul
+{const S=el('g',{});const k=1.45;
+ el('path',{d:`M0,${95*k} C${-150*k},${-5*k} ${-130*k},${-120*k} ${-62*k},${-120*k} C${-25*k},${-120*k} 0,${-95*k} 0,${-70*k}`,fill:'none',stroke:'url(#g2)','stroke-width':40,'stroke-linecap':'round','stroke-linejoin':'round'},S);
+ el('path',{d:`M0,${-70*k} C0,${-95*k} ${25*k},${-120*k} ${62*k},${-120*k} C${130*k},${-120*k} ${150*k},${-5*k} 0,${95*k}`,fill:'none',stroke:'url(#g1)','stroke-width':40,'stroke-linecap':'round','stroke-linejoin':'round'},S);
+ capsule(S,0,-5,150,56,-40);
+ lockup(document.getElementById('aw12'),S);}
+window.done=true;})();
+</script></body></html>

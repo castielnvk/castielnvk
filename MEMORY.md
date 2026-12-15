@@ -183,7 +183,8 @@ _(notes pending)_
   The user rejected all six ("Heçbirini bəyənmədim") and said ə looks different across fonts.
   Round 3 (7–9: DD capsule monogram, capsule speech bubble with heart, light→bold stack) is flat
   Sora, with every ə drawn as the font's own `e` rotated 180°, so it always matches the font.
-  No choice yet.
+  User picked **7 (DD-kapsul)** "hələlik", asked for more options (10–12: ə symbol with capsule
+  bar, leaf-capsule, two-tone line heart) and said not to build the full logo package yet.
 - **Font lesson:** never trust a font's ə. Draw it as the same font's `e` rotated 180° (lowercase
   only), and lay text out only after `document.fonts.load`. Outfit's fontsource files lack a capital Ə (U+018F), so Chromium falls back to a
   thin font. Montserrat has a proper Ə, but it is rounded and looks lowercase. Fonts load lazily, so
