@@ -33,7 +33,7 @@ function tablet(p,cx,cy,r,rot){
 (function(){
  const fs=330,font=`700 ${fs}px Outfit`,W=document.getElementById('aw');
  const xh=metr(font,'o').actualBoundingBoxAscent; let i=0;
- for(const [parts,base] of [[['d','ə','rd','ə'],430],[['d','ə','rman'],800]]){
+ for(const [parts,base] of [[['D','ə','rd','ə'],430],[['D','ə','rman'],800]]){
   let x=0;const items=[];for(const p of parts){const w=metr(font,p).width;items.push([p,x,w]);x+=w}
   const ox=(1300-x)/2;
   for(const [s,px,w] of items){
@@ -60,7 +60,7 @@ function tablet(p,cx,cy,r,rot){
   el('rect',{x:rot<0?-s*0.32:s*0.12,y:-L+s*0.75,width:s*0.2,height:L*0.33,rx:s*0.1,fill:'url(#gl)',opacity:.55},cc);
  }
  const t=el('text',{x:650,y:1150,'text-anchor':'middle','font-family':'DM Serif Display','font-size':190,fill:'#0A4F63'},W);
- t.innerHTML='Dərdə <tspan fill="url(#tq)">dərman</tspan>';
+ t.innerHTML='Dərdə <tspan fill="url(#tq)">Dərman</tspan>';
 })();
 // ---- C: ortaq D, sayğacı ürək
 (function(){

@@ -56,14 +56,14 @@ const HEART=(cx,cy,k)=>`M${cx},${cy+95*k} C${cx-150*k},${cy-5*k} ${cx-130*k},${c
  el('rect',{x:c-R+80,y:c+9,width:2*R-160,height:6,rx:3,fill:'#fff','fill-opacity':.35},W);
  const deb=(s,y)=>{const a={x:c,'text-anchor':'middle','font-family':'Outfit','font-weight':700,'font-size':230,'letter-spacing':-2};
   tx(W,s,{...a,y:y-5,fill:'#04465A','fill-opacity':.55});tx(W,s,{...a,y:y+5,fill:'#B6FFF3','fill-opacity':.55});tx(W,s,{...a,y,fill:'#FFFFFF','fill-opacity':.96});};
- deb('Dərdə',c-80); deb('dərman',c+250);
+ deb('Dərdə',c-80); deb('Dərman',c+250);
  el('ellipse',{cx:c-170,cy:c-380,rx:250,ry:70,fill:'#fff','fill-opacity':.18,transform:`rotate(-22 ${c-170} ${c-380})`},W);
 })();
 // ---- 6 script + pulse heart
 (function(){
  const W=document.getElementById('fw'),g=el('g',{},W);
  tx(g,'Dərdə',{x:180,y:640,'font-family':'Dancing Script','font-weight':700,'font-size':330,fill:'#0A4F66'});
- tx(g,'dərman',{x:1330,y:930,'text-anchor':'end','font-family':'Dancing Script','font-weight':700,'font-size':330,fill:'url(#tqh)'});
+ tx(g,'Dərman',{x:1330,y:930,'text-anchor':'end','font-family':'Dancing Script','font-weight':700,'font-size':330,fill:'url(#tqh)'});
  // zərif kapsul-xətt: "Dərdə"dən "dərman"a keçid
  el('path',{d:'M200,1040 C520,1110 980,1100 1330,1010',fill:'none',stroke:'url(#tqh)','stroke-width':14,'stroke-linecap':'round'},g);
  const cg=el('g',{transform:'translate(1235 470) rotate(-35)',filter:'url(#sh2)'},g);
