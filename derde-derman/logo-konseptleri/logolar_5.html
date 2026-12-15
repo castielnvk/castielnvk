@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/dancing-script/600.css"><link rel="stylesheet" href="@fontsource/dancing-script/700.css">
+<link rel="stylesheet" href="@fontsource/playfair-display/700.css"><link rel="stylesheet" href="@fontsource/cormorant-garamond/600.css">
+<link rel="stylesheet" href="@fontsource/baloo-2/800.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<svg width="0" height="0"><defs>
+ <radialGradient id="wall" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#0E3A44"/><stop offset=".6" stop-color="#071F27"/><stop offset="1" stop-color="#030E12"/></radialGradient>
+ <filter id="neon" x="-30%" y="-50%" width="160%" height="200%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b1"/><feFlood flood-color="#7FFFF0"/><feComposite in2="b1" operator="in" result="g1"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b2"/><feFlood flood-color="#19E0CC"/><feComposite in2="b2" operator="in" result="g2"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="45" result="b3"/><feFlood flood-color="#0FB8B8" flood-opacity=".85"/><feComposite in2="b3" operator="in" result="g3"/>
+  <feMerge><feMergeNode in="g3"/><feMergeNode in="g2"/><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+ <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18B9B0"/><stop offset=".55" stop-color="#0B7D97"/><stop offset="1" stop-color="#073F5C"/></linearGradient>
+ <linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FE6CF"/><stop offset=".55" stop-color="#11A9B2"/><stop offset="1" stop-color="#0A5C80"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#04424F" flood-opacity=".3"/></filter>
+</defs></svg>
+
+<!-- 13 NEON -->
+<svg id="n" width="1500" height="1500" viewBox="0 0 1500 1500">
+ <rect width="1500" height="1500" fill="url(#wall)"/>
+ <g opacity=".07" stroke="#9FE" stroke-width="2">
+  <path d="M0 300H1500M0 600H1500M0 900H1500M0 1200H1500M300 0V300M900 0V300M600 300V600M1200 300V600M300 600V900M900 600V900M600 900V1200M1200 900V1200M300 1200V1500M900 1200V1500"/></g>
+ <g filter="url(#neon)" fill="#F2FFFD">
+  <text x="720" y="690" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="330">Dərdə</text>
+  <text x="790" y="1010" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="330">Dərman</text>
+ </g>
+ <!-- kiçik neon ürək -->
+ <path filter="url(#neon)" fill="none" stroke="#F2FFFD" stroke-width="12" stroke-linejoin="round" d="M1160,520 C1110,488 1105,445 1135,438 C1150,435 1160,445 1160,455 C1160,445 1170,435 1185,438 C1215,445 1210,488 1160,520 Z"/>
+</svg>
+
+<!-- 14 APTEK EMBLEMİ -->
+<svg id="m" width="1500" height="1500" viewBox="0 0 1500 1500">
+ <g transform="translate(750 750)" filter="url(#sh)">
+  <circle r="600" fill="url(#gd)"/>
+  <circle r="570" fill="none" stroke="#CFFAF3" stroke-width="5"/>
+  <circle r="420" fill="none" stroke="#CFFAF3" stroke-width="3"/>
+  <circle r="405" fill="none" stroke="#CFFAF3" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <path id="arcT" d="M-492,0 A492,492 0 0 1 492,0" fill="none"/>
+  <path id="arcB" d="M-492,0 A492,492 0 0 0 492,0" fill="none"/>
+  <text font-family="Playfair Display" font-weight="700" font-size="118" fill="#FFFFFF" letter-spacing="26"><textPath href="#arcT" startOffset="50%" text-anchor="middle" dominant-baseline="middle">DƏRDƏ</textPath></text>
+  <text font-family="Playfair Display" font-weight="700" font-size="118" fill="#FFFFFF" letter-spacing="26"><textPath href="#arcB" startOffset="49.4%" text-anchor="middle" dominant-baseline="middle">DƏRMAN</textPath></text>
+  <g fill="#CFFAF3"><path d="M-492,0 l-16,-16 l-16,16 l16,16z" transform="translate(16 0)"/><path d="M492,0 l16,-16 l16,16 l-16,16z" transform="translate(-16 0)"/></g>
+  <!-- havan-dəstə + yarpaqlar -->
+  <g stroke="#FFFFFF" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-210,10 H210 C200,150 110,215 0,215 C-110,215 -200,150 -210,10 Z" fill="#FFFFFF" fill-opacity=".12"/>
+   <path d="M-80,215 L-110,275 H110 L80,215"/>
+   <path d="M40,0 L170,-230" stroke-width="34"/>
+   <path d="M-40,-20 C-120,-80 -150,-170 -110,-260 C-40,-210 -20,-120 -40,-20 Z" fill="#7FF0DE" fill-opacity=".35"/>
+   <path d="M-40,-20 C-60,-100 -80,-170 -110,-260" stroke-width="8"/>
+   <path d="M-70,-10 C-160,-10 -230,-60 -250,-140 C-170,-150 -100,-110 -70,-10 Z" fill="#7FF0DE" fill-opacity=".2"/>
+  </g>
+  <text y="355" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="58" fill="#CFFAF3" letter-spacing="10">— ✦ —</text>
+ </g>
+</svg>
+
+<!-- 15 STİKER -->
+<svg id="k" width="1500" height="1500" viewBox="0 0 1500 1500">
+ <g transform="translate(750 760) rotate(-7)" filter="url(#sh)">
+  <path id="blob" d="M-560,-180 C-600,-360 -380,-430 -150,-400 C40,-375 260,-450 440,-360 C620,-270 600,-80 560,60 C520,220 600,330 420,400 C240,470 30,380 -170,420 C-380,460 -600,380 -590,180 C-582,40 -530,-50 -560,-180 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="70" stroke-linejoin="round"/>
+  <path d="M-560,-180 C-600,-360 -380,-430 -150,-400 C40,-375 260,-450 440,-360 C620,-270 600,-80 560,60 C520,220 600,330 420,400 C240,470 30,380 -170,420 C-380,460 -600,380 -590,180 C-582,40 -530,-50 -560,-180 Z" fill="url(#gs)"/>
+  <text x="-20" y="-40" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="270" fill="#FFFFFF" transform="rotate(-3)">Dərdə</text>
+  <text x="20" y="230" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="270" fill="#073F5C" transform="rotate(-3)">Dərman</text>
+  <g fill="#FFFFFF"><path d="M470,-300 l14,-40 l14,40 l40,14 l-40,14 l-14,40 l-14,-40 l-40,-14z"/><path d="M-470,300 l10,-28 l10,28 l28,10 l-28,10 l-10,28 l-10,-28 l-28,-10z"/></g>
+ </g>
+ <!-- ürək stikeri -->
+ <g transform="translate(1180 400) rotate(14)" filter="url(#sh)">
+  <path d="M0,95 C-150,-5 -130,-120 -62,-120 C-25,-120 0,-95 0,-70 C0,-95 25,-120 62,-120 C130,-120 150,-5 0,95 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="50" stroke-linejoin="round"/>
+  <path d="M0,95 C-150,-5 -130,-120 -62,-120 C-25,-120 0,-95 0,-70 C0,-95 25,-120 62,-120 C130,-120 150,-5 0,95 Z" fill="#FF7A8A"/>
+ </g>
+</svg>
+<script>(async()=>{await Promise.all(['600 100px "Dancing Script"','700 100px "Dancing Script"','700 100px "Playfair Display"','600 100px "Cormorant Garamond"','800 100px "Baloo 2"'].map(f=>document.fonts.load(f,'DƏəRr')));window.done=true})();</script>
+</body></html>
