@@ -180,8 +180,12 @@ _(notes pending)_
   5. debossed tablet medallion;
   6. Dancing Script with a capsule.
 
-  No choice from the user yet.
-- **Font lesson:** Outfit's fontsource files lack a capital Ə (U+018F), so Chromium falls back to a
+  The user rejected all six ("Heçbirini bəyənmədim") and said ə looks different across fonts.
+  Round 3 (7–9: DD capsule monogram, capsule speech bubble with heart, light→bold stack) is flat
+  Sora, with every ə drawn as the font's own `e` rotated 180°, so it always matches the font.
+  No choice yet.
+- **Font lesson:** never trust a font's ə. Draw it as the same font's `e` rotated 180° (lowercase
+  only), and lay text out only after `document.fonts.load`. Outfit's fontsource files lack a capital Ə (U+018F), so Chromium falls back to a
   thin font. Montserrat has a proper Ə, but it is rounded and looks lowercase. Fonts load lazily, so
   preload hidden glyphs before screenshots.
 

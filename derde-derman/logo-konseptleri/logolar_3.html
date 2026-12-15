@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/300.css"><link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;width:1500px;height:1500px;overflow:hidden} svg{position:absolute;left:0;top:0}</style></head><body>
+<div style="position:absolute;opacity:0"><span style="font:300 20px Sora">De</span><span style="font:700 20px Sora">De</span><span style="font:800 20px Sora">De</span></div>
+<svg width="0" height="0"><defs>
+ <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46E8D2"/><stop offset=".5" stop-color="#14AFB4"/><stop offset="1" stop-color="#0A5F80"/></linearGradient>
+ <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9F6EC"/><stop offset="1" stop-color="#3FD9C6"/></linearGradient>
+ <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2FD9C4"/><stop offset=".5" stop-color="#12A5B0"/><stop offset="1" stop-color="#0A5A7C"/></linearGradient>
+</defs></svg>
+<svg id="p" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="pw"></g></svg>
+<svg id="q" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="qw"></g></svg>
+<svg id="r" width="1500" height="1500" viewBox="0 0 1500 1500"><g id="rw"></g></svg>
+<script>
+(async()=>{await Promise.all(['300','700','800'].map(w=>document.fonts.load(w+' 100px Sora','Dəex')));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+const cv=document.createElement('canvas').getContext('2d');
+// ə = şriftin öz "e" hərfi 180° çevrilmiş
+function word(p,str,x,y,wt,size,fill,anchor='start',ls=0){
+ const font=`${wt} ${size}px Sora`;cv.font=font;
+ const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ let tot=0;const ws=runs.map(r=>{const w=cv.measureText(r==='ə'?'e':r).width+ls*(r==='ə'?1:[...r].length);tot+=w;return w});
+ let cx=anchor==='middle'?x-tot/2:anchor==='end'?x-tot:x;const g=el('g',{},p);
+ runs.forEach((r,i)=>{const a={x:cx,y,'font-family':'Sora','font-weight':wt,'font-size':size,fill,'letter-spacing':ls};
+  if(r==='ə'){const ew=cv.measureText('e').width;const t=el('text',{...a,transform:`rotate(180 ${cx+ew/2} ${y-xh/2})`},g);t.textContent='e';}
+  else{const t=el('text',a,g);t.textContent=r;}
+  cx+=ws[i];});
+ return g;
+}
+const Dp=(a,h)=>`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z`;
+function center(g,cx=750,cy=750){const b=g.getBBox();g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)} ${cy-(b.y+b.height/2)})`)}
+
+// ---- P: iki "D"-dən kapsul (DD monoqram)
+(function(){
+ const W=document.getElementById('pw'),G=el('g',{},W);
+ const h=300,a=110,t=62,gap=26,mono=el('g',{transform:'translate(0 0) rotate(-40)'},G);
+ const outer=Dp(a,h), inner=`M${t},${-h/2+t} H${a} A${h/2-t},${h/2-t} 0 0 1 ${a},${h/2-t} H${t} Z`;
+ el('path',{d:outer+' '+inner,'fill-rule':'evenodd',fill:'url(#g1)',transform:`translate(${gap/2} 0)`},mono);
+ el('path',{d:outer+' '+inner,'fill-rule':'evenodd',fill:'url(#g2)',transform:`translate(${-gap/2} 0) scale(-1 1)`},mono);
+ const wm=el('g',{transform:'translate(0 0)'},G);
+ word(wm,'Dərdə',330,-40,700,150,'#0B3C4D');
+ word(wm,'Dərman',330,120,800,150,'url(#gh)');
+ center(G);
+})();
+// ---- Q: kapsul danışıq buludu, ortasında ürək
+(function(){
+ const W=document.getElementById('qw'),G=el('g',{},W);
+ const w=620,h=300,r=h/2;
+ const bubble=`M${-w/2+r},${-h/2} H${w/2-r} A${r},${r} 0 0 1 ${w/2-r},${h/2} H${-w/2+r+40} L${-w/2+70},${h/2+95} L${-w/2+105},${h/2-4} A${r},${r} 0 0 1 ${-w/2+r},${-h/2} Z`;
+ const cp=el('clipPath',{id:'cb'},G);el('path',{d:bubble},cp);
+ const bg=el('g',{'clip-path':'url(#cb)'},G);
+ el('rect',{x:-w/2-10,y:-h/2-10,width:w/2+10,height:h+120,fill:'url(#g2)'},bg);
+ el('rect',{x:0,y:-h/2-10,width:w/2+10,height:h+120,fill:'url(#g1)'},bg);
+ const k=0.95,hp=`M0,${95*k} C${-150*k},${-5*k} ${-130*k},${-120*k} ${-62*k},${-120*k} C${-25*k},${-120*k} 0,${-95*k} 0,${-70*k} C0,${-95*k} ${25*k},${-120*k} ${62*k},${-120*k} C${130*k},${-120*k} ${150*k},${-5*k} 0,${95*k} Z`;
+ el('path',{d:hp,fill:'#fff',transform:'translate(0 14)'},G);
+ word(G,'Dərdə Dərman',0,h/2+300,700,150,'#0B3C4D','middle');
+ // "Dərman" qradiyentlə: ikinci söz üzərinə
+ const last=G.lastChild; last.remove();
+ const wm=el('g',{},G);cv.font='700 150px Sora';
+ const w1=cv.measureText('Derde ').width,w2=cv.measureText('Derman').width,x0=-(w1+w2)/2;
+ word(wm,'Dərdə',x0,h/2+300,700,150,'#0B3C4D');word(wm,'Dərman',x0+w1,h/2+300,700,150,'url(#gh)');
+ center(G);
+})();
+// ---- R: incədən qalına — "Dərdə" yüngül, "Dərman" güclü; aralarında kapsul
+(function(){
+ const W=document.getElementById('rw'),G=el('g',{},W);
+ word(G,'Dərdə',0,0,300,250,'#0B3C4D','middle',2);
+ const c=el('g',{transform:'translate(0 95)'},G);
+ const cl=el('clipPath',{id:'cr'},c);el('rect',{x:-160,y:-26,width:320,height:52,rx:26},cl);
+ const ci=el('g',{'clip-path':'url(#cr)'},c);
+ el('rect',{x:-160,y:-26,width:160,height:52,fill:'url(#g2)'},ci);el('rect',{x:0,y:-26,width:160,height:52,fill:'url(#g1)'},ci);
+ el('line',{x1:-520,y1:0,x2:-200,y2:0,stroke:'#0B3C4D','stroke-opacity':.25,'stroke-width':4},c);
+ el('line',{x1:200,y1:0,x2:520,y2:0,stroke:'#12A5B0','stroke-width':4},c);
+ word(G,'Dərman',0,390,800,250,'url(#gh)','middle',-2);
+ center(G);
+})();
+window.done=true;})();
+</script></body></html>
