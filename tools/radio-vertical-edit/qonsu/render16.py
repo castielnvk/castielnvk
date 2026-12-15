@@ -39,22 +39,52 @@ def rot_text(text, font, fill, angle):
 
 GRAD = hgrad(W, H, INDIGO, VIOLET, MAGENTA)
 BG = np.asarray(GRAD.convert('RGB')).astype(np.float32)
+def topic_img(style):
+    txt = UP(E.TOPIC)
+    if style == 'A':   # yellow comic chip + white comic text
+        f = F(BANG, 42); chip_f = F(BANG, 36)
+        cw = int(chip_f.getlength('MÖVZU'))+28; ch = 48
+        tw = int(f.getlength(txt))+30
+        im = Image.new('RGBA', (cw+tw+40, 80), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rectangle([5, 21, cw+5, 21+ch], fill=BLK+(255,)); d.rectangle([0, 16, cw, 16+ch], fill=YEL+(255,), outline=BLK+(255,), width=4)
+        d.text((cw/2, 16+ch/2+2), 'MÖVZU', font=chip_f, fill=BLK, anchor='mm')
+        x = cw+16; y = 40
+        d.text((x+3, y+4), txt, font=f, fill=BLK, anchor='lm', stroke_width=5, stroke_fill=BLK)
+        d.text((x, y), txt, font=f, fill=WHT, anchor='lm', stroke_width=5, stroke_fill=BLK)
+        return im
+    else:              # bold Montserrat, yellow MÖVZU, emoji
+        f = F(f'{A}/Montserrat-900.ttf', 34); g = F(f'{A}/Montserrat-900.ttf', 34)
+        a = 'MÖVZU:'; aw = g.getlength(a+' '); tw = f.getlength(txt)
+        im = Image.new('RGBA', (int(aw+tw+90), 80), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for dx, dy in ((2, 3),):
+            d.text((10+dx, 40+dy), a, font=g, fill=(20, 5, 50, 180), anchor='lm'); d.text((10+aw+dx, 40+dy), txt, font=f, fill=(20, 5, 50, 180), anchor='lm')
+        d.text((10, 40), a, font=g, fill=YEL, anchor='lm'); d.text((10+aw, 40), txt, font=f, fill=WHT, anchor='lm')
+        e = Image.open(f'{A}/emoji/1f621.png').convert('RGBA').resize((52, 52), Image.LANCZOS); im.alpha_composite(e, (int(10+aw+tw+14), 14))
+        return im
 def build_overlay():
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    ov.alpha_composite(poly_layer([(0, 0), (W, 0), (W, 250), (0, 250+SL)], GRAD))
-    ov.alpha_composite(poly_layer([(0, 250+SL), (W, 250), (W, 312), (0, 312+SL)], hgrad(W, H, BAR, BAR_HI)))
-    t = rot_text('MÖVZU: '+E.TOPIC, F(IR, 32), WHT, ANG); ov.alpha_composite(t, (int(W/2-t.size[0]/2), int(250+SL/2+31-t.size[1]/2)))
-    yb = 1585
-    ov.alpha_composite(poly_layer([(0, yb+SL), (W, yb), (W, H), (0, H)], GRAD))
-    ov.alpha_composite(poly_layer([(0, yb+SL+30), (W, yb+30), (W, yb+215), (0, yb+SL+215)], hgrad(W, H, BAR, BAR_HI)))
-    d = ImageDraw.Draw(ov); d.line([(0, yb+SL+30), (W, yb+30)], fill=BAR_LINE+(255,), width=3)
-    for x, y, r in [(110, 1690, 16), (985, 1540, 12), (1010, 1880, 14), (60, 1895, 10), (990, 225, 12), (40, 110, 9)]: sparkle(d, x, y, r)
+    d = ImageDraw.Draw(ov)
+    for x, y, r in [(40, 1860, 14), (1040, 1590, 12), (1010, 1880, 14), (60, 1895, 10), (990, 225, 12), (40, 110, 9)]: sparkle(d, x, y, r)
     s = logo('show', 115); a = logo('araz_white', 66)
     for L_, pos in [(s, (71, 132)), (a, (W-71-a.size[0], 163))]:
-        al = L_.split()[3].filter(ImageFilter.GaussianBlur(10)).point(lambda v: v*140//255)
-        sh = Image.new('RGBA', L_.size, (0, 0, 0, 255)); sh.putalpha(al); ov.alpha_composite(sh, (pos[0], pos[1]+4)); ov.alpha_composite(L_, pos)
+        pad = 40; big = Image.new('L', (L_.size[0]+2*pad, L_.size[1]+2*pad), 0); big.paste(L_.split()[3], (pad, pad))
+        al = big.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: min(255, v*230//255))
+        sh = Image.new('RGBA', big.size, (25, 8, 60, 255)); sh.putalpha(al); ov.alpha_composite(sh, (pos[0]-pad, pos[1]-pad+3)); ov.alpha_composite(L_, pos)
     return ov
 CARD_BACK = None
+def build_bar():
+    b = hgrad(W, 186, BAR, BAR_HI); d = ImageDraw.Draw(b); d.line([(0, 1), (W, 1)], fill=BAR_LINE+(255,), width=3); d.line([(0, 184), (W, 184)], fill=BAR_LINE+(255,), width=3)
+    return np.asarray(b)
+BARIMG = None
+def caption_active(t):
+    return max([min(1, (t-c['t0']+0.15)/0.15, (c['t1']+0.15-t)/0.15) for c in CAPS if c['t0']-0.15 <= t <= c['t1']+0.15] or [0])
+def build_strip():
+    st = hgrad(W, 80, BAR, BAR_HI); d = ImageDraw.Draw(st); d.line([(0, 1), (W, 1)], fill=BAR_LINE+(255,), width=3); d.line([(0, 77), (W, 77)], fill=BAR_LINE+(255,), width=3)
+    t = topic_img('A')
+    if t.size[0] > W-40: t = t.resize((W-40, int(t.size[1]*(W-40)/t.size[0])), Image.LANCZOS)
+    st.alpha_composite(t, (int(W/2-t.size[0]/2), int(40-t.size[1]/2)))
+    return np.asarray(st)
+STRIP = None
 OV = build_overlay(); OVA = np.asarray(OV).astype(np.float32); OV_A = OVA[..., 3:4]/255.; OV_RGB = OVA[..., :3]
 # where the overlay is fully opaque the video is never seen; precompute
 
@@ -133,15 +163,15 @@ CAPS.sort(key=lambda c: c['t0'])
 for j, c in enumerate(CAPS):
     if j+1 < len(CAPS): c['t1'] = min(c['t1'], CAPS[j+1]['t0']-0.02)
 
-CAP_CY = 1782
+CAP_CY = 1715
 def draw_tags(dst, t):
     for a, b in E.PHONE:
         if a-0.1 <= t <= b+0.3:
             op = min(1, (t-a+0.1)/0.2, (b+0.3-t)/0.2); tag = tag_img('📞', 'ZƏNG · ŞƏFƏQ XANIM')
-            pil_blend(dst, tag, 40+tag.size[0]/2, 1625, op)
+            pil_blend(dst, tag, 40+tag.size[0]/2, 1856, op)
     a, k = shot_at(t)
     if k == 'MZ':
-        tag = tag_img(None, 'MƏZAHİR DAYI'); pil_blend(dst, tag, 40+tag.size[0]/2, 1625, min(1, (t-a)/0.2))
+        tag = tag_img(None, 'MƏZAHİR DAYI'); pil_blend(dst, tag, 40+tag.size[0]/2, 1856, min(1, (t-a)/0.2))
 def draw_caption(dst, t, big=False):
     for c in CAPS:
         if not (c['t0'] <= t <= c['t1']): continue
@@ -199,9 +229,9 @@ def side(t0, cx, rot):
     if k == 'L': return W-cx, -rot
     return cx, rot
 def gag_y(t0, cy):
-    return 660 if shot_at(t0+0.05)[1] == 'B' else cy
+    return 700 if shot_at(t0+0.05)[1] == 'B' else cy
 def gag_x(t0, cx):
-    return 868 if shot_at(t0+0.05)[1] == 'B' else cx
+    return 870 if shot_at(t0+0.05)[1] == 'B' else cx
 def draw_memes(dst, t):
     for t0, t1, name, cx, cy, w, rot, snd, g, label in E.MEMES:
         s, op = pop(t, t0, t1); cx, rot = side(t0, cx, rot); cy = gag_y(t0, cy); cx = gag_x(t0, cx)
@@ -355,8 +385,9 @@ def draw_anger(dst, t):
 
 # ---------------- frame ----------------
 # ---------------- camera cards ----------------
-SINGLE = (540, 1012, 1036, 1084, 0.0)
-BOTH = {'L': (385, 790, 690, 656, -3.0), 'R': (695, 1238, 690, 656, 3.0)}
+SINGLE = (540, 1022, 1036, 1104, 0.0)
+BOTH = {'L': (540, 465, 1080, 930, 0.0), 'R': (540, 1460, 1080, 920, 0.0)}
+STRIP_Y = {'single': 360, 'B': 960}   # top of the MÖVZU strip
 def layout(k):
     if k == 'B': return dict(BOTH)
     return {('R' if k == 'MZ' else k): SINGLE}
@@ -376,9 +407,18 @@ def cards_at(t):
         else:
             x, y, w, h, r = prev[q]; sx = -450 if q == 'L' else W+450; out[q] = (x*(1-u)+sx*u, y, w, h, r)
     return out, k
-def cam_card(v, rot):
+def strip_y(t):
+    a, k = shot_at(t); cur = STRIP_Y['B' if k == 'B' else 'single']
+    for i, (s0, s1, kk) in enumerate(SH):
+        if s0 == a and i > 0:
+            prev = STRIP_Y['B' if SH[i-1][2] == 'B' else 'single']; u = (t-a)/0.38
+            if u < 1: return prev+(cur-prev)*ease(max(0, u))
+    return cur
+def cam_card(v, rot, border=True):
     """v: HxWx3 float -> RGBA uint8 card with white border, outline and offset shadow, rotated"""
-    h, w = v.shape[:2]; b = 14; o = 5; sh = (14, 16); P = 30
+    h, w = v.shape[:2]
+    if not border: return np.dstack([v, np.full((h, w), 255, np.float32)])
+    b = 14; o = 5; sh = (14, 16); P = 30
     H2, W2 = h+2*b+2*sh[1]+2*P, w+2*b+2*sh[0]+2*P
     im = np.zeros((H2, W2, 4), np.float32)
     x0, y0 = P, P
@@ -392,7 +432,8 @@ def cam_card(v, rot):
     return im
 def cam_view(src, k, w, h):
     sw = int(round(src.shape[0]*w/h))
-    if sw > src.shape[1]: sw = src.shape[1]; sh_ = int(round(sw*h/w)); src = src[(src.shape[0]-sh_)//2:][:sh_]
+    if sw > src.shape[1]:
+        sw = src.shape[1]; sh_ = int(round(sw*h/w)); src = src[:sh_]   # keep the top: heads are never cut
     c = E.CX['MZ'] if k == 'MZ' else 0.5
     sx = int(max(0, min(src.shape[1]-sw, src.shape[1]*c-sw/2)))
     return cv2.resize(src[:, sx:sx+sw], (int(w), int(h)), interpolation=cv2.INTER_AREA).astype(np.float32)
@@ -404,7 +445,7 @@ def compose(t, camL, camR, mz, hook=False, seg_u=None):
         if q not in cards: continue
         x, y, w, h, r = cards[q]; w = int(round(w)); h = int(round(h))
         ph = 0.0 if q == 'L' else 1.7
-        x += 4*math.sin(t*0.6+ph); y += 3*math.sin(t*0.7+ph); r += 0.6*math.sin(t*0.8+ph)
+        x += 2.5*math.sin(t*0.6+ph); y += 2*math.sin(t*0.7+ph)
         if q == 'L': src, kk = camL, 'L'
         elif t >= E.MZ_T0-1e-6 and mz is not None and (k in ('MZ', 'B') or t >= E.MZ_T0): src, kk = mz, 'MZ'
         else: src, kk = camR, 'R'
@@ -414,10 +455,19 @@ def compose(t, camL, camR, mz, hook=False, seg_u=None):
             x += 7*math.sin(t*41)+4*math.sin(t*67); y += 5*math.sin(t*53)
             u = 0.55+0.45*math.sin(t*14); vg = cv2.resize(RED_VIG, (w, h))[..., None] if RED_VIG.shape[:2] != (h, w) else RED_VIG
             v = v*(1-vg*u)+np.array([230., 20., 30.])*vg*u
-        cc = cam_card(v, r); blend(dst, cc, x-cc.shape[1]/2, y-cc.shape[0]/2)
+        full = w >= W-1
+        if full: x, y = cards[q][0], cards[q][1]
+        cc = cam_card(v, r, border=not full); blend(dst, cc, x-cc.shape[1]/2, y-cc.shape[0]/2)
     swipe(dst, t)
     if seg_u is not None and seg_u < 1: swipe_band(dst, seg_u)
     dst = dst*(1-OV_A)+OV_RGB*OV_A
+    global STRIP
+    if STRIP is None: STRIP = build_strip()
+    blend(dst, STRIP, 0, strip_y(t))
+    global BARIMG
+    if BARIMG is None: BARIMG = build_bar()
+    bop = 1.0 if k != 'B' else caption_active(t)
+    if bop > 0: blend(dst, BARIMG, 0, 1622, bop)
     if not hook: draw_graphs(dst, t); draw_memes(dst, t); draw_bits(dst, t)
     else: draw_anger(dst, t)
     draw_tags(dst, t); draw_caption(dst, t, big=hook)
