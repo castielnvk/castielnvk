@@ -126,16 +126,24 @@ for j, c in enumerate(CAPS):
     if j+1 < len(CAPS): c['t1'] = min(c['t1'], CAPS[j+1]['t0']-0.02)
 
 CAP_CY = 1728
-def draw_caption(dst, t):
+def draw_tags(dst, t):
+    for a, b in E.PHONE:
+        if a-0.1 <= t <= b+0.3:
+            op = min(1, (t-a+0.1)/0.2, (b+0.3-t)/0.2); tag = tag_img('📞', 'ZƏNG · ŞƏFƏQ XANIM')
+            pil_blend(dst, tag, 40+tag.size[0]/2, 1560, op)
+    a, k = shot_at(t)
+    if k == 'MZ':
+        tag = tag_img(None, 'MƏZAHİR DAYI'); pil_blend(dst, tag, 40+tag.size[0]/2, 1560, min(1, (t-a)/0.2))
+def draw_caption(dst, t, big=False):
     for c in CAPS:
         if not (c['t0'] <= t <= c['t1']): continue
-        size = 64
+        size = 80 if big else 64
         imgs = [comic_word(UP(w), size, YEL if h else WHT) for w, _, h in c['words']]
         sp = -8; maxw = 960; lines = [[]]; lw = 0
         for k, im in enumerate(imgs):
             if lines[-1] and lw+im.size[0] > maxw: lines.append([]); lw = 0
             lines[-1].append(k); lw += im.size[0]+sp
-        lh = 74; top = CAP_CY-lh*len(lines)/2
+        lh = 90 if big else 74; top = CAP_CY-lh*len(lines)/2
         out = (c['t1']-t)/0.12
         for li, ln in enumerate(lines):
             tw = sum(imgs[k].size[0] for k in ln)+sp*(len(ln)-1); x = W/2-tw/2
@@ -143,10 +151,6 @@ def draw_caption(dst, t):
                 a = min(1, (t-c['t0'])/0.16+0.0); a = max(0, a-0.04*k*0); sc = 0.6+0.4*a+0.12*math.sin(a*math.pi)
                 pil_blend(dst, imgs[k], x+imgs[k].size[0]/2, top+li*lh+lh/2, min(1, a*1.6)*min(1, out), sc)
                 x += imgs[k].size[0]+sp
-        # speaker tag for voices that are not on camera
-        if c['spk'] in ('P', 'M'):
-            tag = tag_img('📞', 'ZƏNG · ŞƏFƏQ XANIM') if c['spk'] == 'P' else tag_img(None, 'MƏZAHİR DAYI')
-            pil_blend(dst, tag, 40+tag.size[0]/2, 1560, min(1, (t-c['t0'])/0.15)*min(1, out))
 
 @functools.lru_cache(16)
 def tag_img(icon, text):
@@ -314,6 +318,24 @@ def swipe_band(dst, u):
             d.polygon([(x+wdt, VY), (x+wdt+70, VY), (x+wdt-230, VY+VH), (x+wdt-300, VY+VH)], fill=YEL+(235,))
             blend(dst, np.asarray(band)[VY:VY+VH], 0, VY)
 
+# ---------------- hook: anger effects ----------------
+_yy, _xx = np.mgrid[0:VH, 0:W]
+_r = np.sqrt(((_xx-W/2)/(W*0.62))**2+((_yy-VH*0.42)/(VH*0.62))**2)
+RED_VIG = (np.clip((_r-0.55)/0.45, 0, 1)**1.5*0.55)[..., None].astype(np.float32)
+def draw_anger(dst, t):
+    h0 = E.HOOK[0]; u = t-h0
+    for i, (x, y) in enumerate([(880, 560), (200, 600), (900, 700), (180, 520)]):
+        t0 = 0.15+i*0.42
+        s, op = pop(u, t0, t0+0.9)
+        if s > 0: pil_blend(dst, emoji_badge('1f4a2', 120), x, y, op, s*1.05, math.sin(u*9+i)*10)
+    for side, x in ((-1, 150), (1, 930)):
+        k = (u*1.3) % 1.0
+        pil_blend(dst, emoji_badge('1f4a8', 120).transpose(Image.FLIP_LEFT_RIGHT) if side < 0 else emoji_badge('1f4a8', 120), x+side*k*40, 880-k*90, 1-k)
+    s, op = pop(u, 0.5, E.HOOK[1]-h0)
+    if s > 0: pil_blend(dst, burst_img('ƏSƏBİ TUTDU!', 'R'), 300, 1400, op, s*0.85)
+    s, op = pop(u, 0.25, E.HOOK[1]-h0)
+    if s > 0: pil_blend(dst, emoji_badge('1f621', 150), 900, 1400, op, s, math.sin(u*20)*8)
+
 # ---------------- frame ----------------
 def compose(t, camL, camR, mz, hook=False, seg_u=None):
     dst = BG.copy()
@@ -323,12 +345,20 @@ def compose(t, camL, camR, mz, hook=False, seg_u=None):
     else:
         src = camL if k == 'L' else camR; x0 = int(BW*E.CX['L' if k == 'L' else 'R']-W/2)
     x0 = max(0, min(src.shape[1]-W, x0))
-    dst[VY:VY+VH] = src[:, x0:x0+W].astype(np.float32)
+    if hook:   # small angry shake (no zoom)
+        dx = int(7*math.sin(t*41)+4*math.sin(t*67)); dy = int(5*math.sin(t*53))
+        x0 = max(0, min(src.shape[1]-W, x0+dx)); v = np.roll(src[:, x0:x0+W], dy, axis=0)
+        dst[VY:VY+VH] = v.astype(np.float32)
+        u = 0.55+0.45*math.sin(t*14)
+        dst[VY:VY+VH] = dst[VY:VY+VH]*(1-RED_VIG*u)+np.array([230., 20., 30.])*RED_VIG*u
+    else:
+        dst[VY:VY+VH] = src[:, x0:x0+W].astype(np.float32)
     swipe(dst, t)
     if seg_u is not None and seg_u < 1: swipe_band(dst, seg_u)
     dst = dst*(1-OV_A)+OV_RGB*OV_A
     if not hook: draw_graphs(dst, t); draw_memes(dst, t); draw_bits(dst, t)
-    draw_caption(dst, t)
+    else: draw_anger(dst, t)
+    draw_tags(dst, t); draw_caption(dst, t, big=hook)
     return np.clip(dst, 0, 255).astype(np.uint8)
 
 # ---------------- readers ----------------
