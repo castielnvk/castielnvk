@@ -44,11 +44,11 @@ def build_overlay():
     ov.alpha_composite(poly_layer([(0, 0), (W, 0), (W, 250), (0, 250+SL)], GRAD))
     ov.alpha_composite(poly_layer([(0, 250+SL), (W, 250), (W, 312), (0, 312+SL)], hgrad(W, H, BAR, BAR_HI)))
     t = rot_text('MÖVZU: '+E.TOPIC, F(IR, 32), WHT, ANG); ov.alpha_composite(t, (int(W/2-t.size[0]/2), int(250+SL/2+31-t.size[1]/2)))
-    yb = 1500
+    yb = 1585
     ov.alpha_composite(poly_layer([(0, yb+SL), (W, yb), (W, H), (0, H)], GRAD))
-    ov.alpha_composite(poly_layer([(0, yb+SL+40), (W, yb+40), (W, yb+270), (0, yb+SL+270)], hgrad(W, H, BAR, BAR_HI)))
-    d = ImageDraw.Draw(ov); d.line([(0, yb+SL+40), (W, yb+40)], fill=BAR_LINE+(255,), width=3)
-    for x, y, r in [(110, 1615, 16), (985, 1455, 12), (1010, 1880, 14), (60, 1895, 10), (990, 225, 12), (40, 110, 9)]: sparkle(d, x, y, r)
+    ov.alpha_composite(poly_layer([(0, yb+SL+30), (W, yb+30), (W, yb+215), (0, yb+SL+215)], hgrad(W, H, BAR, BAR_HI)))
+    d = ImageDraw.Draw(ov); d.line([(0, yb+SL+30), (W, yb+30)], fill=BAR_LINE+(255,), width=3)
+    for x, y, r in [(110, 1690, 16), (985, 1540, 12), (1010, 1880, 14), (60, 1895, 10), (990, 225, 12), (40, 110, 9)]: sparkle(d, x, y, r)
     s = logo('show', 115); a = logo('araz_white', 66)
     for L_, pos in [(s, (71, 132)), (a, (W-71-a.size[0], 163))]:
         al = L_.split()[3].filter(ImageFilter.GaussianBlur(10)).point(lambda v: v*140//255)
@@ -133,15 +133,15 @@ CAPS.sort(key=lambda c: c['t0'])
 for j, c in enumerate(CAPS):
     if j+1 < len(CAPS): c['t1'] = min(c['t1'], CAPS[j+1]['t0']-0.02)
 
-CAP_CY = 1728
+CAP_CY = 1782
 def draw_tags(dst, t):
     for a, b in E.PHONE:
         if a-0.1 <= t <= b+0.3:
             op = min(1, (t-a+0.1)/0.2, (b+0.3-t)/0.2); tag = tag_img('📞', 'ZƏNG · ŞƏFƏQ XANIM')
-            pil_blend(dst, tag, 40+tag.size[0]/2, 1560, op)
+            pil_blend(dst, tag, 40+tag.size[0]/2, 1625, op)
     a, k = shot_at(t)
     if k == 'MZ':
-        tag = tag_img(None, 'MƏZAHİR DAYI'); pil_blend(dst, tag, 40+tag.size[0]/2, 1560, min(1, (t-a)/0.2))
+        tag = tag_img(None, 'MƏZAHİR DAYI'); pil_blend(dst, tag, 40+tag.size[0]/2, 1625, min(1, (t-a)/0.2))
 def draw_caption(dst, t, big=False):
     for c in CAPS:
         if not (c['t0'] <= t <= c['t1']): continue
@@ -355,8 +355,8 @@ def draw_anger(dst, t):
 
 # ---------------- frame ----------------
 # ---------------- camera cards ----------------
-SINGLE = (540, 980, 1036, 984, 0.0)
-BOTH = {'L': (372, 786, 640, 608, -3.0), 'R': (708, 1190, 640, 608, 3.0)}
+SINGLE = (540, 1012, 1036, 1084, 0.0)
+BOTH = {'L': (385, 790, 690, 656, -3.0), 'R': (695, 1238, 690, 656, 3.0)}
 def layout(k):
     if k == 'B': return dict(BOTH)
     return {('R' if k == 'MZ' else k): SINGLE}
