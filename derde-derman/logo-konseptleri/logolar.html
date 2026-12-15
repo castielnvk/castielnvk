@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/baloo-2/800.css">
+<link rel="stylesheet" href="@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="@fontsource/fraunces/700.css">
+<style>body{margin:0;background:transparent} svg{display:block}</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="tq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF2DE"/><stop offset=".45" stop-color="#19C7B8"/><stop offset="1" stop-color="#0A6F86"/></linearGradient>
+ <linearGradient id="tqh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2EE6CF"/><stop offset=".55" stop-color="#11A9AE"/><stop offset="1" stop-color="#0B5E80"/></linearGradient>
+ <linearGradient id="tqd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0B4F6C"/></linearGradient>
+ <linearGradient id="tql" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7F7EA"/><stop offset="1" stop-color="#22C9BA"/></linearGradient>
+ <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF8F3"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#064E5A" flood-opacity=".25"/></filter>
+</defs></svg>
+
+<!-- A: KAPSUL — dərd yarısı ağ, dərman yarısı turkuaz -->
+<svg id="a" width="1800" height="620" viewBox="0 0 1800 620">
+ <g transform="translate(900 300) rotate(-6)" filter="url(#sh)">
+  <clipPath id="ca"><rect x="-820" y="-190" width="1640" height="380" rx="190"/></clipPath>
+  <g clip-path="url(#ca)">
+   <rect x="-820" y="-190" width="790" height="380" fill="url(#shell)"/>
+   <rect x="-30" y="-190" width="850" height="380" fill="url(#tqh)"/>
+   <rect x="-760" y="-165" width="1520" height="90" rx="45" fill="url(#gloss)" opacity=".5"/>
+  </g>
+  <rect x="-820" y="-190" width="1640" height="380" rx="190" fill="none" stroke="#0E8C98" stroke-width="12"/>
+  <line x1="-30" y1="-190" x2="-30" y2="190" stroke="#0E8C98" stroke-width="12"/>
+  <text x="-418" y="52" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" fill="#0B5E73" letter-spacing="2">DƏRDƏ</text>
+  <text x="370" y="52" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="150" fill="#fff" letter-spacing="2">DƏRMAN</text>
+ </g>
+</svg>
+
+<!-- B: İKİ "D"-dən ÜRƏK -->
+<svg id="b" width="1400" height="1200" viewBox="0 0 1400 1200">
+ <g transform="translate(700 440)" filter="url(#sh)">
+  <g transform="translate(-14 0)"><path fill-rule="evenodd" fill="url(#tqd)" d="M0,-150 C0,-250 -180,-280 -250,-170 C-320,-60 -230,70 0,270 Z M-40,-40 C-40,-90 -120,-110 -150,-60 C-180,-10 -130,50 -40,130 Z"/></g>
+  <g transform="translate(14 0)"><path fill-rule="evenodd" fill="url(#tql)" d="M0,-150 C0,-250 180,-280 250,-170 C320,-60 230,70 0,270 Z M40,-40 C40,-90 120,-110 150,-60 C180,-10 130,50 40,130 Z"/></g>
+  <path d="M-205,-170 C-185,-215 -130,-232 -85,-215" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="18" stroke-linecap="round"/>
+ </g>
+ <text x="700" y="960" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="170" fill="#0B5E73" letter-spacing="-2">Dərdə <tspan fill="url(#tqh)">Dərman</tspan></text>
+</svg>
+
+<!-- C: Kontur DƏRDƏ → kapsul → dolu DƏRMAN -->
+<svg id="c" width="1400" height="1200" viewBox="0 0 1400 1200">
+ <mask id="mo" maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1200"><rect width="1400" height="1200" fill="#fff"/><text x="700" y="470" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="300" letter-spacing="8" fill="#000">DƏRDƏ</text></mask><text x="700" y="470" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="300" letter-spacing="8" fill="none" stroke="#0E8C98" stroke-width="16" stroke-linejoin="round" mask="url(#mo)">DƏRDƏ</text>
+ <g transform="translate(700 590) rotate(-20)" filter="url(#sh)">
+  <clipPath id="cc"><rect x="-150" y="-52" width="300" height="104" rx="52"/></clipPath>
+  <g clip-path="url(#cc)"><rect x="-150" y="-52" width="150" height="104" fill="url(#shell)"/><rect x="0" y="-52" width="150" height="104" fill="url(#tqh)"/><rect x="-130" y="-42" width="260" height="26" rx="13" fill="url(#gloss)" opacity=".6"/></g>
+  <rect x="-150" y="-52" width="300" height="104" rx="52" fill="none" stroke="#0E8C98" stroke-width="7"/>
+  <line x1="0" y1="-52" x2="0" y2="52" stroke="#0E8C98" stroke-width="7"/>
+ </g>
+ <g fill="#2EE6CF"><circle cx="520" cy="610" r="10" opacity=".5"/><circle cx="470" cy="570" r="7" opacity=".35"/><circle cx="880" cy="560" r="9" opacity=".5"/><circle cx="930" cy="610" r="6" opacity=".35"/></g>
+ <text x="700" y="900" text-anchor="middle" font-family="'Baloo 2'" font-weight="800" font-size="300" fill="url(#tqh)" letter-spacing="8" filter="url(#sh)">DƏRMAN</text>
+</svg>
+</body></html>
