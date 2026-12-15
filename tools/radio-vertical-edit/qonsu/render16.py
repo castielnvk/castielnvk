@@ -7,7 +7,8 @@ import edit16 as E
 S = '/tmp/claude-0/s/567811861160/scratchpad'; A = f'{S}/assets'; MEM = f'{S}/memes'
 SRC = '/workspace/castielnvk/src_dl7/insta.mp4'; MZ = f'{S}/w17/mz.mp4'
 W, H, FPS = 1080, 1920, 30
-VY, VH = 300, 1360                      # video area
+VY, VH = 300, 1360                      # video area (source frames)
+CARD = (22, 488, 1036, 984)             # framed camera card x,y,w,h (shows the whole camera box)
 BW = 1430                               # scaled box width (both cams), height = VH
 BANG = f'{A}/Bangers.ttf'; IR = '/usr/share/fonts/opentype/inter/Inter-Regular.otf'
 ISB = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'; IXB = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
@@ -53,9 +54,16 @@ def build_overlay():
         al = L_.split()[3].filter(ImageFilter.GaussianBlur(10)).point(lambda v: v*140//255)
         sh = Image.new('RGBA', L_.size, (0, 0, 0, 255)); sh.putalpha(al); ov.alpha_composite(sh, (pos[0], pos[1]+4)); ov.alpha_composite(L_, pos)
     return ov
+CARD_BACK = None
 OV = build_overlay(); OVA = np.asarray(OV).astype(np.float32); OV_A = OVA[..., 3:4]/255.; OV_RGB = OVA[..., :3]
 # where the overlay is fully opaque the video is never seen; precompute
 
+def _card_back():
+    cw, ch = CARD[2], CARD[3]; b = 17
+    im = Image.new('RGBA', (cw+2*b+18, ch+2*b+20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle([16, 18, cw+2*b+16, ch+2*b+18], fill=(15, 10, 25, 200))
+    d.rectangle([0, 0, cw+2*b, ch+2*b], fill=(255, 255, 255, 255), outline=(15, 10, 25, 255), width=6)
+    return np.asarray(im)
 def blend(dst, rgba, x, y, op=1.0):
     """alpha-blend an RGBA uint8/float array into dst (float32 HxWx3) at x,y"""
     h, w = rgba.shape[:2]; x = int(round(x)); y = int(round(y))
@@ -314,13 +322,15 @@ def swipe_band(dst, u):
         if True:
             band = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(band)
             x = -700+u*(W+1400); wdt = 420
-            d.polygon([(x, VY), (x+wdt, VY), (x+wdt-300, VY+VH), (x-300, VY+VH)], fill=MAGENTA+(235,))
-            d.polygon([(x+wdt, VY), (x+wdt+70, VY), (x+wdt-230, VY+VH), (x+wdt-300, VY+VH)], fill=YEL+(235,))
-            blend(dst, np.asarray(band)[VY:VY+VH], 0, VY)
+            y0, y1 = CARD[1], CARD[1]+CARD[3]
+            d.polygon([(x, y0), (x+wdt, y0), (x+wdt-300, y1), (x-300, y1)], fill=MAGENTA+(235,))
+            d.polygon([(x+wdt, y0), (x+wdt+70, y0), (x+wdt-230, y1), (x+wdt-300, y1)], fill=YEL+(235,))
+            band = np.asarray(band).copy(); band[:, :CARD[0]] = 0; band[:, CARD[0]+CARD[2]:] = 0
+            blend(dst, band[y0:y1], 0, y0)
 
 # ---------------- hook: anger effects ----------------
-_yy, _xx = np.mgrid[0:VH, 0:W]
-_r = np.sqrt(((_xx-W/2)/(W*0.62))**2+((_yy-VH*0.42)/(VH*0.62))**2)
+_yy, _xx = np.mgrid[0:CARD[3], 0:CARD[2]]
+_r = np.sqrt(((_xx-CARD[2]/2)/(CARD[2]*0.62))**2+((_yy-CARD[3]*0.45)/(CARD[3]*0.62))**2)
 RED_VIG = (np.clip((_r-0.55)/0.45, 0, 1)**1.5*0.55)[..., None].astype(np.float32)
 def draw_anger(dst, t):
     h0 = E.HOOK[0]; u = t-h0
@@ -338,21 +348,24 @@ def draw_anger(dst, t):
 
 # ---------------- frame ----------------
 def compose(t, camL, camR, mz, hook=False, seg_u=None):
+    global CARD_BACK
+    if CARD_BACK is None: CARD_BACK = _card_back()
     dst = BG.copy()
     a, k = shot_at(t)
     if k == 'MZ' and mz is not None:
         src = mz; x0 = int(src.shape[1]*E.CX['MZ']-W/2)
     else:
         src = camL if k == 'L' else camR; x0 = int(BW*E.CX['L' if k == 'L' else 'R']-W/2)
-    x0 = max(0, min(src.shape[1]-W, x0))
+    cx_, cy_, cw_, ch_ = CARD
+    sw = int(round(src.shape[0]*cw_/ch_)); sx = max(0, min(src.shape[1]-sw, int(src.shape[1]*E.CX.get(k if k != 'R' else 'R', 0.5)*0+ (src.shape[1]-sw)/2)))
+    v = cv2.resize(src[:, sx:sx+sw], (cw_, ch_), interpolation=cv2.INTER_AREA).astype(np.float32)
+    dx = dy = 0
     if hook:   # small angry shake (no zoom)
         dx = int(7*math.sin(t*41)+4*math.sin(t*67)); dy = int(5*math.sin(t*53))
-        x0 = max(0, min(src.shape[1]-W, x0+dx)); v = np.roll(src[:, x0:x0+W], dy, axis=0)
-        dst[VY:VY+VH] = v.astype(np.float32)
         u = 0.55+0.45*math.sin(t*14)
-        dst[VY:VY+VH] = dst[VY:VY+VH]*(1-RED_VIG*u)+np.array([230., 20., 30.])*RED_VIG*u
-    else:
-        dst[VY:VY+VH] = src[:, x0:x0+W].astype(np.float32)
+        v = v*(1-RED_VIG*u)+np.array([230., 20., 30.])*RED_VIG*u
+    blend(dst, CARD_BACK, cx_-17+dx, cy_-17+dy)
+    dst[cy_+dy:cy_+dy+ch_, cx_+dx:cx_+dx+cw_] = v
     swipe(dst, t)
     if seg_u is not None and seg_u < 1: swipe_band(dst, seg_u)
     dst = dst*(1-OV_A)+OV_RGB*OV_A
