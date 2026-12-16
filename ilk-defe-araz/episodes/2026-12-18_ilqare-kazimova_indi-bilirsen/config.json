@@ -57,7 +57,8 @@
       ],
       "cx": 0.5,
       "cy": 0.4,
-      "depth": true
+      "depth": true,
+      "speed": 0.94
     },
     {
       "start": 15.4,
@@ -79,7 +80,7 @@
       "start": 18.0,
       "clip": "ai2",
       "src": 0.0,
-      "speed": 0.75,
+      "speed": 0.62,
       "z": [
         1.0,
         1.04

@@ -186,6 +186,13 @@ _(notes pending)_
   faster-whisper librosa playwright opencv-python-headless==4.10.0.84; render.py extracts 1-based frames
   itself (don't pre-extract with start_number 0). Masks: 449 frames ≈ 15 min at SEG_RES=512x384.
   Preview filenames are rounded to frame times (t019.21.png, not t019.20.png).
+- User feedback (İlqarə v1): "Cutout pis görünür, glitchlər var". Causes and fixes (apply EVERY episode):
+  1. Raw masks leave a soft dark halo round hair and flicker → run `mask_post.py` (temporal smoothing,
+     smoothstep, 1 px erode) after segment.py, before rendering.
+  2. Montserrat woff2 had overlapping contours → outline rows showed stray lines inside letters. Fonts
+     in `fonts/` are now overlap-removed (fontTools removeOverlaps + skia-pathops). Keep them that way.
+  3. A fade shows the OUTGOING shot for `dur` more seconds → make sure that tail doesn't cross a scene
+     cut inside a multi-scene Grok clip (detect cuts by frame difference) or the clip's end (freeze).
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
