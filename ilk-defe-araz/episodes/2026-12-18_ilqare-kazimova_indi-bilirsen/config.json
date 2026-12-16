@@ -6,8 +6,6 @@
   "audio_fade_out": 0.5,
   "output": "Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
-    "ai1": "source/ai1.mp4",
-    "ai2": "source/ai2.mp4",
     "ai3": "source/ai3.mp4",
     "ai4": "source/ai4.mp4"
   },
@@ -32,38 +30,34 @@
     },
     {
       "start": 4.42,
-      "clip": "ai1",
-      "src": 0.0,
-      "speed": 0.44,
+      "clip": "ai3",
+      "src": 4.42,
       "z": [
-        1.0,
-        1.06
+        1.16,
+        1.24
       ],
       "cx": 0.5,
-      "cy": 0.3,
-      "depth": false,
-      "trans": {
-        "type": "fade",
-        "dur": 0.5
-      }
+      "cy": 0.36,
+      "depth": false
     },
     {
       "start": 10.08,
       "clip": "ai4",
       "src": 0.0,
+      "speed": 0.94,
       "z": [
         1.0,
         1.05
       ],
       "cx": 0.5,
       "cy": 0.4,
-      "depth": true,
-      "speed": 0.94
+      "depth": true
     },
     {
       "start": 15.4,
       "clip": "ai4",
       "src": 5.6,
+      "speed": 0.85,
       "z": [
         1.0,
         1.04
@@ -77,29 +71,12 @@
       }
     },
     {
-      "start": 18.0,
-      "clip": "ai2",
-      "src": 0.0,
-      "speed": 0.62,
-      "z": [
-        1.0,
-        1.04
-      ],
-      "cx": 0.5,
-      "cy": 0.38,
-      "depth": true,
-      "trans": {
-        "type": "fade",
-        "dur": 0.5
-      }
-    },
-    {
-      "start": 20.4,
+      "start": 18.6,
       "clip": "ai4",
       "src": 10.2,
       "z": [
         1.0,
-        1.04
+        1.05
       ],
       "cx": 0.5,
       "cy": 0.38,
@@ -181,21 +158,7 @@
       "dir": -1,
       "alpha": 0.85,
       "in": 15.5,
-      "out": 18.0
-    },
-    {
-      "text": "“ARAZ”DA",
-      "y": 300,
-      "size": 260,
-      "style": "outline",
-      "color": "#0F7D8C",
-      "lw": 4,
-      "speed": 70,
-      "dir": 1,
-      "alpha": 0.85,
-      "in": 18.1,
-      "out": 20.4,
-      "push": 0.02
+      "out": 18.6
     },
     {
       "text": "DİNLƏ",
@@ -204,7 +167,7 @@
       "color": "orange",
       "speed": 50,
       "dir": 1,
-      "in": 20.55,
+      "in": 18.75,
       "push": 0.015
     }
   ],
@@ -222,7 +185,7 @@
   "shine": [
     12.3,
     16.7,
-    21.2
+    20.6
   ],
   "panel": {
     "in": 9.7,
@@ -324,7 +287,7 @@
     },
     {
       "type": "shimmer",
-      "at": 20.4,
+      "at": 18.6,
       "dur": 1.2,
       "gain": 0.35
     }

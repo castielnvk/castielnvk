@@ -193,6 +193,10 @@ _(notes pending)_
      in `fonts/` are now overlap-removed (fontTools removeOverlaps + skia-pathops). Keep them that way.
   3. A fade shows the OUTGOING shot for `dur` more seconds → make sure that tail doesn't cross a scene
      cut inside a multi-scene Grok clip (detect cuts by frame difference) or the clip's end (freeze).
+- İlqarə v3: the singer sent a voice note ("1-ci və 2-ci kadrı heç bəyənmədim, 3-cü və 4-cü çox gözəl")
+  → numbered by the order of the uploaded Grok files: removed ai1 (fur coat) and ai2 (studio smile);
+  video is now ai3 (intro + punch-in under the kinetic words) and ai4 (3 scenes). Artists may give
+  feedback this way: clip numbers = upload order.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
