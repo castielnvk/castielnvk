@@ -204,6 +204,10 @@ _(notes pending)_
   too, not only az. Full meaning: "1-ci (iri plan üz) və 2-ci (xəz paltoda) kadrı dəyişin, 3-cü və 4-cü
   kimi" → replace shots 1–2 with night footage, KEEP the rest. v5 = ai4 slow (scene 1 + profile) for
   0–18 s, then ai2 smile and ai4 front as in v2. Don't drop shots the artist didn't mention.
+- User feedback on v5: "Kadrlarda dəhşət çox qalır" — one 15 s shot was far too long. RULE: cut every
+  ~2–2.5 s on beats (e.g. 2.46, 4.42, 5.76, 7.85, 10.08, 12.28, 15.4, 17.9, 20.06). With little footage, use
+  strong reframes of the same continuous time (z 1.0 ↔ 1.4–1.6, different cx/cy) joined by a 0.3 s `push`
+  transition; check every close-up actually frames the FACE (profile shot: eye at x≈0.55, y≈0.46).
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a

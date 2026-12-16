@@ -21,59 +21,135 @@
       "start": 0.0,
       "clip": "ai4s",
       "src": 0.0,
+      "speed": 1.59,
       "z": [
         1.0,
-        1.05
+        1.04
       ],
       "cx": 0.5,
       "cy": 0.4,
       "depth": true
+    },
+    {
+      "start": 2.46,
+      "clip": "ai4s",
+      "src": 3.911,
+      "speed": 1.59,
+      "z": [
+        1.45,
+        1.5
+      ],
+      "cx": 0.5,
+      "cy": 0.3,
+      "depth": true,
+      "trans": {
+        "type": "push",
+        "dur": 0.3
+      }
     },
     {
       "start": 4.42,
       "clip": "ai4s",
-      "src": 4.42,
+      "src": 7.028,
+      "speed": 1.59,
       "z": [
-        1.16,
-        1.24
+        1.0,
+        1.04
       ],
       "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "push",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 5.76,
+      "clip": "ai4s",
+      "src": 9.158,
+      "speed": 1.59,
+      "z": [
+        1.6,
+        1.66
+      ],
+      "cx": 0.45,
+      "cy": 0.3,
+      "depth": false,
+      "trans": {
+        "type": "push",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 7.85,
+      "clip": "ai4s",
+      "src": 12.482,
+      "speed": 1.59,
+      "z": [
+        1.12,
+        1.16
+      ],
+      "cx": 0.6,
       "cy": 0.36,
-      "depth": false
+      "depth": false,
+      "trans": {
+        "type": "push",
+        "dur": 0.3
+      }
     },
     {
       "start": 10.08,
       "clip": "ai4s",
-      "src": 10.08,
-      "z": [
-        1.0,
-        1.05
-      ],
-      "cx": 0.5,
-      "cy": 0.4,
-      "depth": true
-    },
-    {
-      "start": 15.4,
-      "clip": "ai4s",
-      "src": 16.95,
+      "src": 16.86,
+      "speed": 1.74,
       "z": [
         1.0,
         1.04
       ],
       "cx": 0.55,
       "cy": 0.4,
+      "depth": true
+    },
+    {
+      "start": 12.28,
+      "clip": "ai4s",
+      "src": 20.688,
+      "speed": 1.35,
+      "z": [
+        1.35,
+        1.4
+      ],
+      "cx": 0.6,
+      "cy": 0.56,
       "depth": true,
       "trans": {
-        "type": "fade",
-        "dur": 0.5
+        "type": "push",
+        "dur": 0.3
       }
     },
     {
-      "start": 18.0,
+      "start": 15.4,
       "clip": "ai2",
       "src": 0.0,
-      "speed": 0.62,
+      "speed": 0.6,
+      "z": [
+        1.0,
+        1.05
+      ],
+      "cx": 0.5,
+      "cy": 0.38,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.5
+      }
+    },
+    {
+      "start": 17.9,
+      "clip": "ai4",
+      "src": 10.1,
+      "speed": 1.0,
       "z": [
         1.0,
         1.04
@@ -87,19 +163,20 @@
       }
     },
     {
-      "start": 20.4,
+      "start": 20.06,
       "clip": "ai4",
-      "src": 10.2,
+      "src": 12.26,
+      "speed": 1.0,
       "z": [
-        1.0,
-        1.04
+        1.4,
+        1.46
       ],
       "cx": 0.5,
-      "cy": 0.38,
+      "cy": 0.3,
       "depth": true,
       "trans": {
-        "type": "fade",
-        "dur": 0.5
+        "type": "push",
+        "dur": 0.3
       }
     }
   ],
@@ -164,31 +241,27 @@
       "out": 15.4
     },
     {
-      "text": "İLK DƏFƏ  “ARAZ”DA  DİNLƏ",
-      "y": 250,
-      "size": 130,
-      "style": "outline",
-      "color": "#FFFFFF",
-      "lw": 3,
+      "text": "İLK DƏFƏ",
+      "y": 300,
+      "size": 260,
+      "color": "#0F7D8C",
       "speed": 80,
       "dir": -1,
-      "alpha": 0.85,
       "in": 15.5,
-      "out": 18.0
+      "out": 17.9
     },
     {
       "text": "“ARAZ”DA",
       "y": 300,
       "size": 260,
       "style": "outline",
-      "color": "#0F7D8C",
+      "color": "#FFFFFF",
       "lw": 4,
-      "speed": 70,
+      "speed": 80,
       "dir": 1,
       "alpha": 0.85,
-      "in": 18.1,
-      "out": 20.4,
-      "push": 0.02
+      "in": 18.0,
+      "out": 20.06
     },
     {
       "text": "DİNLƏ",
@@ -197,7 +270,7 @@
       "color": "orange",
       "speed": 50,
       "dir": 1,
-      "in": 20.55,
+      "in": 20.15,
       "push": 0.015
     }
   ],
@@ -213,9 +286,9 @@
   ],
   "glints": [],
   "shine": [
-    12.3,
+    12.28,
     16.7,
-    21.2
+    20.06
   ],
   "panel": {
     "in": 9.7,
@@ -317,7 +390,7 @@
     },
     {
       "type": "shimmer",
-      "at": 20.4,
+      "at": 15.4,
       "dur": 1.2,
       "gain": 0.35
     }
