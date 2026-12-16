@@ -163,15 +163,19 @@ function ctxOf(sc, t) {
   s.u = clamp(s.lt / s.d); s.lp = l ? clamp((t - l.t) / Math.max(0.5, l.end - l.t)) : s.u;
   return s;
 }
+let BARE = false; const SPECS = [];
 function drawScene(ctx, sc, t) {
   const s = ctxOf(sc, t);
   ctx.save();
   const push = 1 + 0.035 * eIO(s.u); ctx.translate(W / 2, H / 2); ctx.scale(push, push); ctx.translate(-W / 2, -H / 2);
   const spec = sc.fn(ctx, s);
   ctx.restore();
+  SPECS.push({ sc, spec });
+  if (BARE) return;
   ctx.save(); ctx.globalAlpha = 1; drawLyric(ctx, sc, spec, t); ctx.restore();
 }
-function renderFrame(t) {
+function renderFrame(t, bare = false) {
+  BARE = bare; SPECS.length = 0;
   const k = sceneAt(t), sc = SCENES[k];
   const nxt = SCENES[k + 1], prv = SCENES[k - 1];
   M.globalAlpha = 1; M.globalCompositeOperation = 'source-over'; M.filter = 'none';
@@ -195,6 +199,7 @@ function renderFrame(t) {
       M.fillStyle = g; M.fillRect(0, 0, W, H); M.restore();
     }
   }
+  if (bare) return;
   // finishing
   M.save(); M.globalCompositeOperation = 'overlay'; M.globalAlpha = 0.2; M.drawImage(GRAIN[Math.floor(t * FPS) % GRAIN.length], 0, 0, W, H); M.restore();
   M.drawImage(VIG, 0, 0);
@@ -204,7 +209,7 @@ function renderFrame(t) {
 }
 
 // ------------------------------------------------------------------ main
-const [, , mode, ...args] = process.argv;
+const [, , mode, ...args] = require.main === module ? process.argv : [];
 if (mode === 'still') {
   const out = args[0]; fs.mkdirSync(out, { recursive: true });
   for (const ts of args.slice(1)) { const t = parseFloat(ts); renderFrame(t); fs.writeFileSync(path.join(out, `f_${t.toFixed(2).padStart(7, '0')}.jpg`), main.toBuffer('image/jpeg', 92)); }
@@ -225,4 +230,4 @@ if (mode === 'still') {
 } else if (mode === 'info') {
   SCENES.forEach((s) => console.log(s.idx, s.sec, s.fn.name, s.t0.toFixed(2), s.t1.toFixed(2), s.line ? s.line.text : ''));
 }
-module.exports = { renderFrame, SCENES };
+module.exports = { renderFrame, SCENES, SPECS, layout, main };
