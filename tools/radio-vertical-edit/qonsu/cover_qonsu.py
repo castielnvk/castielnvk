@@ -70,24 +70,25 @@ def burst(text, size, fill=YEL, txtcol=BLK, spikes=16, r1=1.0, r2=0.72, rot=-8, 
     d.text((cx-tw/2-bb[0], cy-th/2-bb[1]), text, font=f, fill=txtcol)
     return im.rotate(rot, Image.BICUBIC, expand=True)
 
-def bubble(lines, size, w, tail=(0.2, 1.0), rot=0):
+def bubble(lines, size, w, tail=(0.3, 1.0), rot=0, tip=(-70, 120)):
     f = bf(size); lh = int(size*1.22)
     h = lh*len(lines)+60
-    im = Image.new('RGBA', (w+60, h+140), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = 20, 20, w+20, h+20
-    tx = x0+(x1-x0)*tail[0]
-    for off, col in [((8, 10), BLK), ((0, 0), None)]:
-        ox, oy = off
-        poly = [(tx-40+ox, y1-6+oy), (tx+30+ox, y1-6+oy), (tx-30+ox, y1+110+oy)]
-        if col:
-            d.ellipse([x0+ox, y0+oy, x1+ox, y1+oy], fill=BLK+(255,)); d.polygon(poly, fill=BLK+(255,))
-        else:
-            d.polygon(poly, fill=WHT+(255,), outline=BLK+(255,), width=7)
-            d.ellipse([x0, y0, x1, y1], fill=WHT+(255,), outline=BLK+(255,), width=7)
-            d.polygon([(tx-34, y1-14), (tx+24, y1-14), (tx-24, y1+6)], fill=WHT+(255,))
+    pad = 140
+    im = Image.new('RGBA', (w+2*pad, h+2*pad), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = pad, pad, pad+w, pad+h
+    cx, cy, rx, ry = (x0+x1)/2, (y0+y1)/2, w/2, h/2
+    tx = x0+w*tail[0]
+    ey = cy+ry*math.sqrt(max(0, 1-((tx-cx)/rx)**2))          # point on the oval's bottom edge
+    base = [(tx-26, ey-30), (tx+30, ey-30)]; tipp = (tx+tip[0], ey+tip[1])
+    for ox, oy in ((8, 10),):
+        d.ellipse([x0+ox, y0+oy, x1+ox, y1+oy], fill=BLK+(255,)); d.polygon([(p[0]+ox, p[1]+oy) for p in base]+[(tipp[0]+ox, tipp[1]+oy)], fill=BLK+(255,))
+    d.polygon(base+[tipp], fill=WHT+(255,), outline=BLK+(255,), width=7)
+    d.ellipse([x0, y0, x1, y1], fill=WHT+(255,), outline=BLK+(255,), width=7)
+    d.polygon([(tx-19, ey-36), (tx+23, ey-36), (tx+tip[0]*0.18, ey+tip[1]*0.18)], fill=WHT+(255,))
     y = y0+30
     for ln in lines:
-        tw = f.getbbox(ln)[2]; d.text(((x0+x1)/2-tw/2, y), ln, font=f, fill=BLK); y += lh
+        tw = f.getbbox(ln)[2]; d.text((cx-tw/2, y), ln, font=f, fill=BLK); y += lh
+    im = im.crop(im.getbbox())
     return im.rotate(rot, Image.BICUBIC, expand=True) if rot else im
 
 def logos(im, y=300, plate=True):
@@ -154,7 +155,7 @@ def n1():
     im.alpha_composite(stM, (int(540-stM.size[0]/2), int(1720-stM.size[1]+padM)))     # Məzahir: big, centre, behind
     stand(L, 540, x_left=-14, foot=1640)                                                # Rüfət: front-left
     stand(EG, 560, x_right=W+14, foot=1640)                                             # Elgün: front-right
-    paste_c(im, bubble(['VER O SARANIN', 'NÖMRƏSİNİ MƏNƏ!'], 42, 370, tail=(0.12, 1.0)), 860, 880)
+    paste_c(im, bubble(['VER O SARANIN', 'NÖMRƏSİNİ MƏNƏ!'], 42, 380, tail=(0.32, 1.0), tip=(-60, 95)), 830, 915)
     paste_c(im, esticker('1f4a2', 115, -10), 110, 880)
     paste_c(im, burst('HA-HA!', 42, fill=CY, txtcol=BLK, rot=-14, w=190), 115, 1035)
     # ground ribbon: both cut-outs stand on it, crop edges hidden; top part shows in the 3:4 grid
