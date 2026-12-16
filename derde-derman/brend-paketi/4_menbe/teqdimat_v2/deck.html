@@ -62,7 +62,7 @@ svg.full{position:absolute;left:0;top:0}
 </div>
 
 <!-- 9. vMix: alt yazılar -->
-<div class="pg" id="p9"><h2>VMIX ŞABLONLARI</h2><div id="vm1"></div></div>
+<div class="pg" id="p9"><h2>VMIX ŞABLONLARI</h2><div id="vm1"></div><div class="cap" style="position:absolute;left:0;right:0;top:1030px;font-size:20px">Kamera görüntüsünün yerində nümunə siluetlər</div></div>
 
 <!-- 10. vMix: tam ekran -->
 <div class="pg" id="p10"><h2>VMIX ŞABLONLARI: TAM EKRAN</h2><div id="vm2"></div>
@@ -142,7 +142,7 @@ function mons(box,items,w,y,cols,gx,gy){const h=w*9/16,tot=cols*w+(cols-1)*gx,x0
  items.forEach(([src,lab],i)=>{const x=x0+(i%cols)*(w+gx),yy=y+Math.floor(i/cols)*(h+gy);
   const d=document.createElement('div');d.className='mon';Object.assign(d.style,{left:x+'px',top:yy+'px',width:w+'px',height:h+'px'});d.innerHTML=`<img src="img/${src}">`;box.appendChild(d);
   const c=document.createElement('div');c.className='cap';Object.assign(c.style,{position:'absolute',left:x+'px',width:w+'px',top:(yy+h+14)+'px',fontSize:'22px'});c.textContent=lab;box.appendChild(c);});}
-mons($('vm1'),[['pv_aparici.jpg','Aparıcı alt yazısı'],['pv_qonaq.jpg','Qonaq alt yazısı'],['pv_movzu.jpg','Mövzu zolağı'],['pv_split.jpg','İki kamera çərçivəsi']],640,190,2,60,64);
+mons($('vm1'),[['pv_aparici.jpg','Aparıcı alt yazısı'],['pv_qonaq.jpg','Qonaq alt yazısı'],['pv_movzu.jpg','Mövzu zolağı'],['pv_split.jpg','İki kamera çərçivəsi']],640,180,2,60,60);
 mons($('vm2'),[['fasile.png','Fasilə: «Birazdan davam edirik»'],['baslangic.png','«Bu gün efirdə» ekranı']],820,300,2,70,0);
 
 // 11. təşəkkür
