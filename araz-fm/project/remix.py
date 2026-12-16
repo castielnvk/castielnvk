@@ -25,9 +25,16 @@ ff('-i', f'{D}/src/a.m4a', '-af',
 linnorm(f'{D}/m_vo_raw.wav', f'{D}/m_vo.wav', -16)
 
 # 2) music: take the section, give it headroom (source is clipped/hot), soften harsh top, normalise
-ff('-ss', str(MUS_OFF), '-t', str(TOTAL), '-i', f'{D}/src/b.mp3', '-af',
-   f"aresample=48000,volume=-6dB,highpass=f=30,equalizer=f=3000:t=q:w=1.5:g=-1.5,afade=t=in:st=0:d=1.5,afade=t=out:st={TOTAL-2.5}:d=2.5",
-   f'{D}/m_mus_raw.wav')
+# slow intro first: music time = T + 0.935 until T=25.515 (just before the track's own build hits),
+# then a beat-matched jump (27.955 s) so the break + hit still land on "qovuşdurdu" (music 81.05 = T 52.16)
+S0 = 0.935; A = 26.45; B = A + 27.955; X = 0.03
+ff('-i', f'{D}/src/b.mp3', '-filter_complex',
+   f"[0:a]aresample=48000,asplit=2[p][q];"
+   f"[p]atrim={S0}:{A+X},asetpts=PTS-STARTPTS[a1];"
+   f"[q]atrim={B-X}:{B-X+TOTAL},asetpts=PTS-STARTPTS[a2];"
+   f"[a1][a2]acrossfade=d={2*X}:c1=tri:c2=tri,atrim=0:{TOTAL},"
+   f"volume=-6dB,highpass=f=30,equalizer=f=3000:t=q:w=1.5:g=-1.5,afade=t=in:st=0:d=2.5,afade=t=out:st={TOTAL-2.5}:d=2.5[m]",
+   '-map', '[m]', f'{D}/m_mus_raw.wav')
 linnorm(f'{D}/m_mus_raw.wav', f'{D}/m_mus.wav', -16)
 
 vo, _ = sf.read(f'{D}/m_vo.wav'); mu, _ = sf.read(f'{D}/m_mus.wav')
