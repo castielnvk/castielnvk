@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/500.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/600.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/700.css"><link rel="stylesheet" href="@fontsource/plus-jakarta-sans/800.css">
+<script src="lib.js"></script>
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;font-variant-ligatures:none}
+body{margin:0;font-family:'Plus Jakarta Sans';color:#0B3C4D}
+.pg{position:relative;width:1920px;height:1080px;overflow:hidden;page-break-after:always;background:radial-gradient(1200px 900px at 100% 100%,#D9F7F2 0%,rgba(217,247,242,0) 70%),#F7FCFB}
+.solid{background:#12A5B0}
+h2{position:absolute;top:96px;left:0;right:0;margin:0;text-align:center;font-weight:800;font-size:40px;letter-spacing:1px;color:#12A5B0}
+.cap{font-weight:600;font-size:24px;color:#5B8A92;text-align:center;line-height:1.35}
+svg.full{position:absolute;left:0;top:0}
+.phone{position:absolute;border:14px solid #0B3C4D;border-radius:58px;overflow:hidden;background:#0B3C4D;box-shadow:0 30px 60px rgba(6,58,80,.18)}
+.phone img{display:block;width:100%;height:100%;border-radius:44px}
+.mon{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(6,58,80,.20)}
+.mon img{display:block;width:100%;height:100%}
+.card{position:absolute;border-radius:36px}
+</style></head><body>
+
+<!-- 1. Üz qabığı -->
+<div class="pg solid" id="p1"><svg class="full" width="1920" height="1080" id="s1"></svg></div>
+
+<!-- 2. Konsept -->
+<div class="pg" id="p2"><h2>KONSEPT DETALLARI</h2><svg class="full" width="1920" height="1080" id="s2"></svg>
+ <div class="cap" style="position:absolute;left:240px;width:400px;top:800px">İki «D»<br>Dərdə və Dərman</div>
+ <div class="cap" style="position:absolute;left:760px;width:400px;top:800px">Kapsul<br>dərmanın, çarənin simvolu</div>
+ <div class="cap" style="position:absolute;left:1280px;width:400px;top:800px">Turkuaz<br>sakitlik, sağlamlıq, etibar</div>
+</div>
+
+<!-- 3. Əsas loqo -->
+<div class="pg" id="p3" style="background:#E6FCF8"><svg class="full" width="1920" height="1080" id="s3"></svg><h2>ƏSAS LOQO</h2></div>
+
+<!-- 4. Flat versiyalar -->
+<div class="pg" id="p4"><h2>FLAT VERSİYALAR</h2><svg class="full" width="1920" height="1080" id="s4"></svg>
+ <div class="cap" style="position:absolute;left:150px;width:500px;top:790px">Açıq fonda: rəngli</div>
+ <div class="cap" style="position:absolute;left:710px;width:500px;top:790px">Tünd fonda və videoda: ağ</div>
+ <div class="cap" style="position:absolute;left:1270px;width:500px;top:790px">Tək rəng: çap və möhür üçün</div>
+</div>
+
+<!-- 5. Rənglər -->
+<div class="pg" id="p5"><h2>RƏNGLƏR</h2><svg class="full" width="1920" height="1080" id="s5"></svg></div>
+
+<!-- 6. Profil -->
+<div class="pg" id="p6"><h2>PROFİL GÖRÜNÜŞÜ</h2><svg class="full" width="1920" height="1080" id="s6"></svg>
+ <img src="img/pf.png" style="position:absolute;left:300px;top:330px;width:460px;height:460px;border-radius:50%;box-shadow:0 30px 60px rgba(6,58,80,.2)">
+</div>
+
+<!-- 7. Vizual üslub -->
+<div class="pg" id="p7"><h2>VİZUAL ÜSLUB</h2>
+ <div class="phone" style="left:343px;top:200px;width:358px;height:615px"><img src="img/cover.png"></div>
+ <div class="phone" style="left:781px;top:200px;width:358px;height:615px"><img src="img/intro.png"></div>
+ <div class="phone" style="left:1219px;top:200px;width:358px;height:615px"><img src="img/outro.png"></div>
+ <div class="cap" style="position:absolute;left:343px;width:358px;top:880px">Reels üz qabığı</div>
+ <div class="cap" style="position:absolute;left:781px;width:358px;top:880px">İntro</div>
+ <div class="cap" style="position:absolute;left:1219px;width:358px;top:880px">Outro</div>
+</div>
+
+<!-- 8. Story nümunələri -->
+<div class="pg" id="p8"><h2>STORY NÜMUNƏLƏRİ</h2>
+ <div id="stories"></div>
+ <div class="cap" style="position:absolute;left:0;right:0;top:990px;font-size:22px">Qonaq posterləri · aparıcı həmişə sağda · şəkillər və mətn nümunədir</div>
+</div>
+
+<!-- 9. vMix: alt yazılar -->
+<div class="pg" id="p9"><h2>VMIX ŞABLONLARI</h2><div id="vm1"></div></div>
+
+<!-- 10. vMix: tam ekran -->
+<div class="pg" id="p10"><h2>VMIX ŞABLONLARI: TAM EKRAN</h2><div id="vm2"></div>
+ <div class="cap" style="position:absolute;left:0;right:0;top:900px;font-size:22px">Bütün şablonlar 1920×1080, şəffaf PNG · ad və mövzu üçün redaktə olunan XAML başlıqlar</div>
+</div>
+
+<!-- 11. Təşəkkür -->
+<div class="pg solid" id="p11"><svg class="full" width="1920" height="1080" id="s11"></svg></div>
+
+<script>
+(async()=>{await fontsReady();
+const $=id=>document.getElementById(id);
+for(const s of document.querySelectorAll('svg.full'))s.innerHTML=DEFS;
+const MINT='#B9F6EC',INKC='#0B3C4D';
+function topline(S){T(S,'ARAZ RADİO',120,130,800,26,MINT,'start',1);el('line',{x1:340,y1:121,x2:1640,y2:121,stroke:MINT,'stroke-opacity':.6,'stroke-width':2},S);T(S,'103.3 FM',1800,130,800,26,MINT,'end',1);}
+
+// 1. üz qabığı
+{const S=$('s1');topline(S);
+ const big=place(DD(S,{l:'#0E8E9A',r:'#0E8E9A'}),1560,640,980);
+ word(S,'Dərdə',120,700,800,210,MINT);word(S,'Dərman',120,900,800,210,MINT);
+ T(S,'Loqo',920,590,800,50,INKC);T(S,'təklifi',920,648,800,50,INKC);}
+
+// 2. konsept ikonları
+{const S=$('s2');
+ // İki D (güzgü əksi)
+ const g1=el('g',{transform:'translate(440 520)'},S);
+ const d=(a,h,t)=>Dp(a,h)+` M${t},${-h/2+t} H${a} A${h/2-t},${h/2-t} 0 0 1 ${a},${h/2-t} H${t} Z`;
+ el('path',{d:d(80,300,58),'fill-rule':'evenodd',fill:'#14AFB4',transform:'translate(14 0)'},g1);
+ el('path',{d:d(80,300,58),'fill-rule':'evenodd',fill:'#7FF0DE',transform:'translate(-14 0) scale(-1 1)'},g1);
+ // klassik kapsul
+ const g2=el('g',{transform:'translate(960 520) rotate(-40)'},S);
+ el('path',{d:'M0,-75 H-130 A75,75 0 0 0 -130,75 H0 Z',fill:'#7FF0DE'},g2);el('path',{d:'M0,-75 H130 A75,75 0 0 1 130,75 H0 Z',fill:'#0A5F80'},g2);
+ el('rect',{x:-150,y:-48,width:70,height:18,rx:9,fill:'#FFFFFF','fill-opacity':.7},g2);
+ // turkuaz zolaq + dalğa
+ el('rect',{x:1405,y:360,width:150,height:330,fill:'url(#g1)'},S);
+ for(let i=0;i<3;i++)el('path',{d:`M1405,${600+i*30} q37,-18 75,0 t75,0`,fill:'none',stroke:'#FFFFFF','stroke-opacity':.55,'stroke-width':5},S);}
+
+// 3. əsas loqo — diaqonal fon
+{const S=$('s3');el('path',{d:'M0,560 L1920,250 L1920,1080 L0,1080 Z',fill:'#B9F6EC'},S);el('path',{d:'M0,820 L1920,600 L1920,1080 L0,1080 Z',fill:'#8EEADB','fill-opacity':.55},S);
+ place(DD(S,{...C,text:1}),960,600,1150);}
+
+// 4. flat versiyalar
+{const S=$('s4');const cards=[[150,'#FFFFFF',C],[710,'url(#gd)',Wh],[1270,'#B9F6EC',INK]];
+ for(const [x,f,o] of cards){el('rect',{x,y:330,width:500,height:420,rx:36,fill:f,stroke:f==='#FFFFFF'?'#DDEFEC':'none','stroke-width':2},S);place(DD(S,{...o,text:1}),x+250,540,380);}}
+
+// 5. rənglər — çəp zolaqlar
+{const S=$('s5');const cols=[['#46E8D2','AÇIQ TURKUAZ',INKC],['#14AFB4','TURKUAZ','#FFFFFF'],['#0A5F80','DƏRİN TURKUAZ','#FFFFFF'],['#B9F6EC','NANƏ',INKC],['#0B3C4D','MÜRƏKKƏB','#FFFFFF']];
+ const x0=120,x1=1800,y0=200,h=148;
+ cols.forEach(([c,n,tc],i)=>{const y=y0+i*(h+12),up=i%2===0;
+  const pts=up?`${x0},${y} ${x1},${y+22} ${x1},${y+h} ${x0},${y+h-6}`:`${x0},${y+18} ${x1},${y} ${x1},${y+h-14} ${x0},${y+h}`;
+  el('polygon',{points:pts,fill:c},S);
+  const L=i%2===0;T(S,c.toUpperCase(),L?x0+32:x1-32,y+48,600,20,tc,L?'start':'end');T(S,n,L?x0+32:x1-32,y+h-34,800,40,tc,L?'start':'end');});}
+
+// 6. profil kartı
+{const S=$('s6');const X=980,Y=250;
+ el('rect',{x:X,y:Y,width:640,height:620,rx:44,fill:'#FFFFFF',stroke:'#CDEFEA','stroke-width':4},S);
+ T(S,'derdederman',X+320,Y+80,800,40,INKC,'middle');
+ const pf=el('image',{href:'img/pf.png',x:X+50,y:Y+130,width:160,height:160,'clip-path':'circle(80px at 80px 80px)'},S);
+ [['xx','paylaşım'],['xx','izləyici'],['xx','izlənilən']].forEach(([a,b],i)=>{const cx=X+300+i*120;T(S,a,cx,Y+200,800,30,INKC,'middle');T(S,b,cx,Y+236,500,22,'#5B8A92','middle');});
+ T(S,'Dərdə Dərman · Araz Radio 103.3 FM',X+50,Y+340,700,24,INKC);T(S,'Həftə içi hər gün, 16:00–17:00',X+50,Y+374,500,22,'#5B8A92');
+ el('rect',{x:X+50,y:Y+400,width:260,height:44,rx:12,fill:'#E6FCF8'},S);el('rect',{x:X+330,y:Y+400,width:260,height:44,rx:12,fill:'#E6FCF8'},S);
+ const hl=[['Qonaqlar','person'],['Suallar','q'],['Efir','play'],['','plus']];
+ hl.forEach(([lab,ic],i)=>{const cx=X+110+i*140,cy=Y+520;el('circle',{cx,cy,r:48,fill:'#E6FCF8',stroke:'#7FF0DE','stroke-width':3},S);
+  if(ic==='person'){el('circle',{cx,cy:cy-12,r:13,fill:'#14AFB4'},S);el('path',{d:`M${cx-24},${cy+24} q24,-34 48,0 Z`,fill:'#14AFB4'},S);}
+  if(ic==='q')T(S,'?',cx,cy+17,800,48,'#14AFB4','middle');
+  if(ic==='play')el('path',{d:`M${cx-12},${cy-18} L${cx+20},${cy} L${cx-12},${cy+18} Z`,fill:'#14AFB4'},S);
+  if(ic==='plus')T(S,'+',cx,cy+16,600,48,'#14AFB4','middle');
+  if(lab)T(S,lab,cx,cy+82,600,20,'#5B8A92','middle');});}
+
+// 8. story telefonları
+{const box=$('stories');const w=300,h=Math.round(w*16/9)+28,gap=60,tot=4*(w+28)+3*gap,x0=(1920-tot)/2;
+ 'ABCD'.split('').forEach((v,i)=>{const d=document.createElement('div');d.className='phone';Object.assign(d.style,{left:(x0+i*(w+28+gap))+'px',top:'200px',width:(w+28)+'px',height:h+'px'});d.innerHTML=`<img src="img/story_${v}.png">`;box.appendChild(d);
+  const c=document.createElement('div');c.className='cap';Object.assign(c.style,{position:'absolute',left:(x0+i*(w+28+gap))+'px',width:(w+28)+'px',top:(200+h+24)+'px'});c.textContent=['Studiya işığı','Kapsul çərçivələr','Açıq, təmiz','İki yarı'][i];box.appendChild(c);});}
+
+// 9-10. vMix
+function mons(box,items,w,y,cols,gx,gy){const h=w*9/16,tot=cols*w+(cols-1)*gx,x0=(1920-tot)/2;
+ items.forEach(([src,lab],i)=>{const x=x0+(i%cols)*(w+gx),yy=y+Math.floor(i/cols)*(h+gy);
+  const d=document.createElement('div');d.className='mon';Object.assign(d.style,{left:x+'px',top:yy+'px',width:w+'px',height:h+'px'});d.innerHTML=`<img src="img/${src}">`;box.appendChild(d);
+  const c=document.createElement('div');c.className='cap';Object.assign(c.style,{position:'absolute',left:x+'px',width:w+'px',top:(yy+h+14)+'px',fontSize:'22px'});c.textContent=lab;box.appendChild(c);});}
+mons($('vm1'),[['pv_aparici.jpg','Aparıcı alt yazısı'],['pv_qonaq.jpg','Qonaq alt yazısı'],['pv_movzu.jpg','Mövzu zolağı'],['pv_split.jpg','İki kamera çərçivəsi']],640,190,2,60,64);
+mons($('vm2'),[['fasile.png','Fasilə: «Birazdan davam edirik»'],['baslangic.png','«Bu gün efirdə» ekranı']],820,300,2,70,0);
+
+// 11. təşəkkür
+{const S=$('s11');topline(S);place(DD(S,{l:'#0E8E9A',r:'#0E8E9A'}),1560,640,980);
+ word(S,'Təşəkkür',120,760,800,190,MINT);word(S,'edirik!',120,950,800,190,MINT);}
+window.done=true;})();
+</script></body></html>

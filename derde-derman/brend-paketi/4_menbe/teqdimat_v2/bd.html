@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0}svg{position:absolute;left:0;top:0}</style><script src="lib.js"></script></head><body>
+<svg id="S" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><script>
+const S=document.getElementById('S');S.innerHTML=`<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A4A52"/><stop offset="1" stop-color="#1A2228"/></linearGradient>
+<linearGradient id="pp" gradientUnits="userSpaceOnUse" x1="0" y1="-560" x2="0" y2="200"><stop offset="0" stop-color="#9AAAB0"/><stop offset="1" stop-color="#55666E"/></linearGradient>
+<radialGradient id="lt" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9D6DA" stop-opacity=".25"/><stop offset="1" stop-color="#C9D6DA" stop-opacity="0"/></radialGradient></defs>`;
+el('rect',{width:1920,height:1080,fill:'url(#bg)'},S);
+const BODY='M-300,600 L-300,-40 C-292,-170 -205,-238 -80,-262 Q-58,-282 -55,-330 L55,-330 Q58,-282 80,-262 C205,-238 292,-170 300,-40 L300,600 Z';
+const mode=new URLSearchParams(location.search).get('m')||'two';
+const P=mode==='two'?[[560,1180,1.35,1],[1360,1180,1.35,-1]]:mode==='l'?[[480,1150,1.5,1]]:[[1440,1150,1.5,-1]];
+for(const [cx,b,s,f] of P){const g=el('g',{transform:`translate(${cx} ${b}) scale(${s})`},S);el('ellipse',{cx:0,cy:-380,rx:380,ry:380,fill:'url(#lt)'},g);
+ el('path',{d:BODY,fill:'url(#pp)'},g);el('ellipse',{cx:f*14,cy:-438,rx:94,ry:116,fill:'url(#pp)'},g);}
+window.done=true;</script></body></html>
