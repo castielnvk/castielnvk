@@ -143,21 +143,20 @@ def n1():
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([-300, 1000, 1380, 2400], fill=170); im.paste(ht, (0, 0), m.filter(ImageFilter.GaussianBlur(60)))
     speedlines(im, 540, 1150, col=WHT, a=110)
     plogos(im, 345)
-    paste_c(im, comic_text('MƏZAHİR DAYI', 150, WHT, stroke=13, shadow=13, rot=4), 540, 540)
-    paste_c(im, comic_text('ƏSƏBİLƏŞDİ!', 180, RED, stroke=14, shadow=14, rot=4), 560, 735)
+    paste_c(im, comic_text('MƏZAHİR DAYI', 140, WHT, stroke=13, shadow=13, rot=4), 540, 520)
+    paste_c(im, comic_text('ƏSƏBİLƏŞDİ!', 165, RED, stroke=14, shadow=14, rot=4), 560, 700)
     # three people standing on the ribbon: Rüfət left, Məzahir centre (front), Elgün right
     def stand(src, w, x_left=None, x_right=None, foot=1640, outline=12):
         st = sticker(src, w, outline=outline); pad = outline+5+30
         x = (x_left-pad) if x_left is not None else (x_right-st.size[0]+pad+14)
         im.alpha_composite(st, (int(x), int(foot-st.size[1]+pad)))
-    stand(L, 420, x_left=-14, foot=1630)
-    stand(EG, 480, x_right=W+14, foot=1630)
-    stM = sticker(R, 560, outline=14); padM = 14+5+30
-    im.alpha_composite(stM, (int(590-stM.size[0]/2), int(1668-stM.size[1]+padM)))
-    paste_c(im, bubble(['VER O SARANIN', 'NÖMRƏSİNİ MƏNƏ!'], 46, 420, tail=(0.3, 1.0)), 770, 975)
-    paste_c(im, esticker('1f4a2', 120, -10), 115, 870)
-    paste_c(im, esticker('1f4de', 105, 12), 975, 1150)
-    paste_c(im, burst('HA-HA!', 46, fill=CY, txtcol=BLK, rot=-14, w=210), 130, 1095)
+    stM = sticker(R, 880, outline=14); padM = 14+5+30
+    im.alpha_composite(stM, (int(540-stM.size[0]/2), int(1720-stM.size[1]+padM)))     # Məzahir: big, centre, behind
+    stand(L, 540, x_left=-14, foot=1640)                                                # Rüfət: front-left
+    stand(EG, 560, x_right=W+14, foot=1640)                                             # Elgün: front-right
+    paste_c(im, bubble(['VER O SARANIN', 'NÖMRƏSİNİ MƏNƏ!'], 42, 370, tail=(0.12, 1.0)), 860, 880)
+    paste_c(im, esticker('1f4a2', 115, -10), 110, 880)
+    paste_c(im, burst('HA-HA!', 42, fill=CY, txtcol=BLK, rot=-14, w=190), 115, 1035)
     # ground ribbon: both cut-outs stand on it, crop edges hidden; top part shows in the 3:4 grid
     rib = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(rib)
     poly = [(0, 1575), (W, 1545), (W, H), (0, H)]
