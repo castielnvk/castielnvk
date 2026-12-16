@@ -193,10 +193,13 @@ _(notes pending)_
      in `fonts/` are now overlap-removed (fontTools removeOverlaps + skia-pathops). Keep them that way.
   3. A fade shows the OUTGOING shot for `dur` more seconds → make sure that tail doesn't cross a scene
      cut inside a multi-scene Grok clip (detect cuts by frame difference) or the clip's end (freeze).
-- İlqarə v3: the singer sent a voice note ("1-ci və 2-ci kadrı heç bəyənmədim, 3-cü və 4-cü çox gözəl")
-  → numbered by the order of the uploaded Grok files: removed ai1 (fur coat) and ai2 (studio smile);
-  video is now ai3 (intro + punch-in under the kinetic words) and ai4 (3 scenes). Artists may give
-  feedback this way: clip numbers = upload order.
+- İlqarə v3/v4: the singer sent a voice note ("1-ci və 2-ci kadrı heç bəyənmədim, 3-cü və 4-cü çox gözəl,
+  ancaq 3-ü və 4-ü"). v3 wrongly read the numbers as upload order. User: "o sıra deyil, hazır videonu
+  atmışdım" → numbers = SHOTS AS SEEN IN THE FINISHED VIDEO. v4 uses only ai4 scene 1 (night 3/4 view)
+  + scene 2 (profile, usable to src 8.7 s; hair morphs after). Too little footage → 3× slow-motion with
+  ffmpeg minterpolate (mci/aobmc/bidir, scd=fdiff) saved as source/ai4_slow.mp4 — looks clean on slow
+  portraits; prefer it over speed <0.5 frame repeats. Reframe cuts (punch-in on the same continuous time)
+  add variety without breaking chronology.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a

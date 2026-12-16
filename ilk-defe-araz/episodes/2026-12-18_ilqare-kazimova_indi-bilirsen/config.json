@@ -6,8 +6,7 @@
   "audio_fade_out": 0.5,
   "output": "Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
-    "ai3": "source/ai3.mp4",
-    "ai4": "source/ai4.mp4"
+    "ai4s": "source/ai4_slow.mp4"
   },
   "anchors": {
     "words": 4.42,
@@ -18,7 +17,7 @@
   "shots": [
     {
       "start": 0.0,
-      "clip": "ai3",
+      "clip": "ai4s",
       "src": 0.0,
       "z": [
         1.0,
@@ -30,7 +29,7 @@
     },
     {
       "start": 4.42,
-      "clip": "ai3",
+      "clip": "ai4s",
       "src": 4.42,
       "z": [
         1.16,
@@ -42,9 +41,8 @@
     },
     {
       "start": 10.08,
-      "clip": "ai4",
-      "src": 0.0,
-      "speed": 0.94,
+      "clip": "ai4s",
+      "src": 10.08,
       "z": [
         1.0,
         1.05
@@ -55,9 +53,8 @@
     },
     {
       "start": 15.4,
-      "clip": "ai4",
-      "src": 5.6,
-      "speed": 0.85,
+      "clip": "ai4s",
+      "src": 16.95,
       "z": [
         1.0,
         1.04
@@ -72,19 +69,15 @@
     },
     {
       "start": 18.6,
-      "clip": "ai4",
-      "src": 10.2,
+      "clip": "ai4s",
+      "src": 20.15,
       "z": [
-        1.0,
-        1.05
+        1.12,
+        1.17
       ],
-      "cx": 0.5,
-      "cy": 0.38,
-      "depth": true,
-      "trans": {
-        "type": "fade",
-        "dur": 0.5
-      }
+      "cx": 0.6,
+      "cy": 0.36,
+      "depth": true
     }
   ],
   "rows": [
