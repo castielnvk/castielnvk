@@ -207,7 +207,11 @@ _(notes pending)_
 - User feedback on v5: "Kadrlarda dəhşət çox qalır" — one 15 s shot was far too long. RULE: cut every
   ~2–2.5 s on beats (e.g. 2.46, 4.42, 5.76, 7.85, 10.08, 12.28, 15.4, 17.9, 20.06). With little footage, use
   strong reframes of the same continuous time (z 1.0 ↔ 1.4–1.6, different cx/cy) joined by a 0.3 s `push`
-  transition; check every close-up actually frames the FACE (profile shot: eye at x≈0.55, y≈0.46).
+  transition — BUT the user then said "ZOOM IN ETMƏ": no punch-ins/reframe zooms and no slow push-ins
+  (z [1,1]). Get the ~2 s rhythm from cutting between different clips/scenes with 0.35 s fades instead.
+- İlqarə v7 (current): user re-sent ai4 + ai2 and a NEW 15 s studio clip (ai5, same poster as ai2; scenes:
+  smile 0–1.9, reclining+sunglasses 3.75–5.9, sunglasses close 8.6–9.95, walk 11.25–12.6, portrait 13.75–15;
+  ghost dissolves between). Night (ai4) and studio (ai5) alternate, each in its own chronological order.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a

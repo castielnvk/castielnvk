@@ -7,7 +7,7 @@
   "output": "Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
     "ai4s": "source/ai4_slow.mp4",
-    "ai2": "source/ai2.mp4",
+    "ai5s": "source/ai5_slow.mp4",
     "ai4": "source/ai4.mp4"
   },
   "anchors": {
@@ -21,91 +21,74 @@
       "start": 0.0,
       "clip": "ai4s",
       "src": 0.0,
-      "speed": 1.59,
+      "speed": 2.16,
       "z": [
         1.0,
-        1.04
+        1.0
       ],
       "cx": 0.5,
       "cy": 0.4,
       "depth": true
     },
     {
-      "start": 2.46,
-      "clip": "ai4s",
-      "src": 3.911,
-      "speed": 1.59,
-      "z": [
-        1.45,
-        1.5
-      ],
-      "cx": 0.5,
-      "cy": 0.3,
-      "depth": true,
-      "trans": {
-        "type": "push",
-        "dur": 0.3
-      }
-    },
-    {
       "start": 4.42,
-      "clip": "ai4s",
-      "src": 7.028,
-      "speed": 1.59,
+      "clip": "ai5s",
+      "src": 0.0,
+      "speed": 3.0,
       "z": [
         1.0,
-        1.04
+        1.0
       ],
       "cx": 0.5,
       "cy": 0.4,
       "depth": false,
       "trans": {
-        "type": "push",
-        "dur": 0.3
+        "type": "fade",
+        "dur": 0.35
       }
     },
     {
       "start": 5.76,
-      "clip": "ai4s",
-      "src": 9.158,
-      "speed": 1.59,
+      "clip": "ai5s",
+      "src": 11.25,
+      "speed": 2.52,
       "z": [
-        1.6,
-        1.66
+        1.0,
+        1.0
       ],
       "cx": 0.45,
-      "cy": 0.3,
+      "cy": 0.4,
       "depth": false,
       "trans": {
-        "type": "push",
-        "dur": 0.3
+        "type": "fade",
+        "dur": 0.35
       }
     },
     {
       "start": 7.85,
       "clip": "ai4s",
-      "src": 12.482,
-      "speed": 1.59,
+      "src": 9.6,
+      "speed": 3.0,
       "z": [
-        1.12,
-        1.16
+        1.0,
+        1.0
       ],
-      "cx": 0.6,
-      "cy": 0.36,
+      "cx": 0.55,
+      "cy": 0.4,
       "depth": false,
       "trans": {
-        "type": "push",
-        "dur": 0.3
+        "type": "fade",
+        "dur": 0.35
       }
     },
     {
       "start": 10.08,
       "clip": "ai4s",
       "src": 16.86,
-      "speed": 1.74,
+      "speed": 2.7,
       "z": [
         1.0,
-        1.04
+        1.0
       ],
       "cx": 0.55,
       "cy": 0.4,
@@ -113,70 +96,87 @@
     },
     {
       "start": 12.28,
-      "clip": "ai4s",
-      "src": 20.688,
-      "speed": 1.35,
-      "z": [
-        1.35,
-        1.4
-      ],
-      "cx": 0.6,
-      "cy": 0.56,
-      "depth": true,
-      "trans": {
-        "type": "push",
-        "dur": 0.3
-      }
-    },
-    {
-      "start": 15.4,
-      "clip": "ai2",
-      "src": 0.0,
-      "speed": 0.6,
+      "clip": "ai5s",
+      "src": 25.95,
+      "speed": 2.67,
       "z": [
         1.0,
-        1.05
+        1.0
       ],
       "cx": 0.5,
-      "cy": 0.38,
+      "cy": 0.4,
       "depth": true,
       "trans": {
         "type": "fade",
-        "dur": 0.5
+        "dur": 0.35
       }
     },
     {
-      "start": 17.9,
+      "start": 13.4,
+      "clip": "ai5s",
+      "src": 33.75,
+      "speed": 2.55,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 14.51,
+      "clip": "ai4s",
+      "src": 22.8,
+      "speed": 1.3,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.55,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 16.74,
+      "clip": "ai5s",
+      "src": 41.25,
+      "speed": 1.5,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.35
+      }
+    },
+    {
+      "start": 18.95,
       "clip": "ai4",
       "src": 10.1,
       "speed": 1.0,
       "z": [
         1.0,
-        1.04
+        1.0
       ],
       "cx": 0.5,
       "cy": 0.38,
       "depth": true,
       "trans": {
         "type": "fade",
-        "dur": 0.5
-      }
-    },
-    {
-      "start": 20.06,
-      "clip": "ai4",
-      "src": 12.26,
-      "speed": 1.0,
-      "z": [
-        1.4,
-        1.46
-      ],
-      "cx": 0.5,
-      "cy": 0.3,
-      "depth": true,
-      "trans": {
-        "type": "push",
-        "dur": 0.3
+        "dur": 0.35
       }
     }
   ],
@@ -225,7 +225,7 @@
       "speed": 140,
       "dir": -1,
       "in": 10.2,
-      "out": 15.4
+      "out": 12.28
     },
     {
       "text": "İLK DƏFƏ",
@@ -238,30 +238,40 @@
       "dir": 1,
       "alpha": 0.85,
       "in": 10.3,
-      "out": 15.4
+      "out": 12.28
     },
     {
       "text": "İLK DƏFƏ",
       "y": 300,
       "size": 260,
       "color": "#0F7D8C",
+      "speed": 90,
+      "dir": -1,
+      "in": 12.35,
+      "out": 14.51
+    },
+    {
+      "text": "İLK DƏFƏ  “ARAZ”DA  DİNLƏ",
+      "y": 250,
+      "size": 130,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
       "speed": 80,
       "dir": -1,
-      "in": 15.5,
-      "out": 17.9
+      "alpha": 0.85,
+      "in": 14.6,
+      "out": 16.74
     },
     {
       "text": "“ARAZ”DA",
       "y": 300,
       "size": 260,
-      "style": "outline",
-      "color": "#FFFFFF",
-      "lw": 4,
+      "color": "#0F7D8C",
       "speed": 80,
       "dir": 1,
-      "alpha": 0.85,
-      "in": 18.0,
-      "out": 20.06
+      "in": 16.8,
+      "out": 18.95
     },
     {
       "text": "DİNLƏ",
@@ -270,7 +280,7 @@
       "color": "orange",
       "speed": 50,
       "dir": 1,
-      "in": 20.15,
+      "in": 19.1,
       "push": 0.015
     }
   ],
@@ -287,8 +297,8 @@
   "glints": [],
   "shine": [
     12.28,
-    16.7,
-    20.06
+    16.74,
+    21.18
   ],
   "panel": {
     "in": 9.7,
@@ -390,7 +400,7 @@
     },
     {
       "type": "shimmer",
-      "at": 15.4,
+      "at": 4.42,
       "dur": 1.2,
       "gain": 0.35
     }
