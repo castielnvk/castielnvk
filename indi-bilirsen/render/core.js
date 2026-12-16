@@ -4,6 +4,11 @@ const path = require('path');
 const AUDIO = require('./audio.json');
 
 const W = 1920, H = 1080, FPS = 30, TAU = Math.PI * 2;
+// guard against negative radii (scenes are also drawn slightly before their start during dissolves)
+{ const proto = Object.getPrototypeOf(createCanvas(2, 2).getContext('2d'));
+  const arc = proto.arc, ell = proto.ellipse;
+  proto.arc = function (x, y, r, a0, a1, ccw) { return arc.call(this, x, y, Math.max(0, r), a0, a1, ccw); };
+  proto.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { return ell.call(this, x, y, Math.max(0, rx), Math.max(0, ry), rot, a0, a1, ccw); }; }
 const F = (n) => path.join(__dirname, 'fonts', n + '.ttf');
 [['CormorantGaramond_300Light', 'CorL'], ['CormorantGaramond_300Light_Italic', 'CorLI'], ['CormorantGaramond_400Regular_Italic', 'CorI'],
  ['CormorantGaramond_500Medium_Italic', 'CorMI'], ['CormorantGaramond_600SemiBold', 'CorSB'], ['Inter_200ExtraLight', 'InterXL'],

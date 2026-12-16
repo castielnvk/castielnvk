@@ -149,9 +149,9 @@ function eqCity(ctx, s) {
   bgGrad(ctx, '#01050d', '#06142a');
   ctx.save(); ctx.filter = 'blur(10px)'; ctx.globalAlpha = 0.7; ctx.drawImage(SKY_FAR, -500 + lt * 10, -200); ctx.restore();
   const base = 700, n = 46, bw = W / n;
-  for (let pass = 0; pass < 2; pass++) {
+  const EQ = eqCity.buf || (eqCity.buf = canvas()), ex = EQ.getContext('2d'); ex.clearRect(0, 0, W, H);
+  { const ctx = ex;
     ctx.save();
-    if (pass === 1) { ctx.translate(0, base * 2); ctx.scale(1, -1); ctx.globalAlpha = 0.35; ctx.filter = 'blur(6px)'; }
     for (let k = 0; k < n; k++) {
       const f = k / n, e = lerp(bass(t - f * 0.15), treble(t - (1 - f) * 0.15), f) * 0.7 + loud(t) * 0.3;
       const h = 110 + hash(k) * 220 + e * 330 * (0.4 + noise1(k * 0.7 + t * 2, 3));
@@ -165,6 +165,8 @@ function eqCity(ctx, s) {
     }
     ctx.restore();
   }
+  ctx.drawImage(EQ, 0, 0);
+  ctx.save(); ctx.translate(0, base * 2); ctx.scale(1, -1); ctx.globalAlpha = 0.35; ctx.filter = 'blur(6px)'; ctx.drawImage(EQ, 0, 0); ctx.restore();
   // wet street with headlight streaks
   ctx.fillStyle = 'rgba(1,4,10,0.55)'; ctx.fillRect(0, base, W, H - base);
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
@@ -306,7 +308,7 @@ function crowdUmbrellas(ctx, s) {
   for (let k = 0; k < 3; k++) { const ph = (lt * 0.5 + k / 3) % 1; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.arc(lx, ly, 90 + ph * 260, 0, TAU); ctx.stroke(); }
   ctx.restore();
   rainFall(ctx, t, 8, 200, 0.12, 40, 0.05, 1400);
-  return { x: 960, y: 800, align: 'center', w: 1400, plate: 0.5 };
+  return { x: 960, y: 760, align: 'center', w: 1400, plate: 0.5 };
 }
 
 // ------------------------------------------------------------------ V1 L6: «Minlər içində gəzirəm tənha» — perspective plaza of thousands, one in a spotlight
@@ -871,7 +873,7 @@ function emptyCup(ctx, s) {
   ctx.restore();
   dust(ctx, t, 99, 100, 0, 120, W, 950, P.ice, 0.25);
   beam(ctx, W + 100, -100, Math.PI * 0.72, 0.25, 1600, P.azure, 0.1);
-  return { x: 960, y: 900, align: 'center', w: 1500, plate: 0.6 };
+  return { x: 960, y: 790, align: 'center', w: 1500, plate: 0.6 };
 }
 
 module.exports = { intro, citySound, eqCity, callDecline, missedStack, crowdUmbrellas, plaza, moonLeaves, bookChapter,

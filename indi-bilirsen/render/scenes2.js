@@ -100,6 +100,13 @@ function hookSeen(ctx, s) {
   return { x: 120, y: 560, align: 'left', w: 1250, allBig: true };
 }
 
+const TILES = [0, 1, 2, 3, 4, 5].map((k) => {
+  const cw = 300, c = canvas(cw, cw), x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, cw, cw); g.addColorStop(0, `rgba(${30 + hash(k) * 40},${70 + hash(k + 1) * 60},${130 + hash(k + 2) * 80},0.8)`); g.addColorStop(1, 'rgba(5,15,35,0.9)');
+  x.fillStyle = g; x.fillRect(0, 0, cw, cw); x.filter = 'blur(6px)'; x.fillStyle = 'rgba(5,10,20,0.7)';
+  for (const dx of [0.36 + hash(k + 5) * 0.06, 0.62]) { x.beginPath(); x.arc(cw * dx, cw * 0.45, cw * 0.09, 0, TAU); x.fill(); x.beginPath(); x.ellipse(cw * dx, cw * 0.85, cw * 0.15, cw * 0.28, 0, 0, TAU); x.fill(); }
+  return c;
+});
 // ------------------------------------------------------------------ BRIDGE (instrumental, ~105 → 127): face lit by the screen, scrolling memories, deleting
 function bridge(ctx, s) {
   const t = s.t, lt = s.lt;
@@ -127,12 +134,8 @@ function bridge(ctx, s) {
       const cx = ox + (k % cols) * (cw + gap), cy = 160 + Math.floor(k / cols) * (cw + gap) - scroll % ((cw + gap) * 2) - (cw + gap);
       if (cy > H || cy < -cw) continue;
       ctx.save(); ctx.globalAlpha = B * (1 - sel * 0.8);
-      const g = ctx.createLinearGradient(cx, cy, cx + cw, cy + cw); g.addColorStop(0, `rgba(${30 + hash(k) * 40},${70 + hash(k + 1) * 60},${130 + hash(k + 2) * 80},0.8)`); g.addColorStop(1, 'rgba(5,15,35,0.9)');
-      ctx.fillStyle = g; ctx.fillRect(cx, cy, cw, cw);
-      // two blurred silhouettes in each memory
-      ctx.filter = 'blur(6px)'; ctx.fillStyle = 'rgba(5,10,20,0.7)';
-      for (const dx of [0.36, 0.62]) { ctx.beginPath(); ctx.arc(cx + cw * dx, cy + cw * 0.45, cw * 0.09, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(cx + cw * dx, cy + cw * 0.85, cw * 0.15, cw * 0.28, 0, 0, TAU); ctx.fill(); }
-      ctx.filter = 'none'; ctx.restore();
+      ctx.drawImage(TILES[k % TILES.length], cx, cy, cw, cw);
+      ctx.restore();
     }
     if (sel > 0) {
       const big = lerp(300, 820, eIO(sel)), cx = 960, cy = 540;
@@ -255,7 +258,7 @@ function windows(ctx, s) {
   ctx.fillStyle = '#04101e'; ctx.beginPath(); ctx.arc(x + ww * 0.55, y + wh * 0.42, 5, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(x + ww * 0.55, y + wh, 8, 12, 0, 0, TAU); ctx.fill();
   ctx.restore();
   rainFall(ctx, t, 41, 260, 0.14, 60, 0.06, 1600);
-  return { x: 960, y: 900, align: 'center', w: 1500, plate: 0.65 };
+  return { x: 960, y: 790, align: 'center', w: 1500, plate: 0.65 };
 }
 
 // V2 L22 «Qəmli gəldi eşqimin son fəsli» — the last reel: projector beam, flickering leaf film, burn-out on «fəsli»

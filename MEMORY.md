@@ -239,3 +239,9 @@ _(notes pending)_
   tape, marionette bar, caged bird, eye, speech bubble, arrows, vines, flames, dying bulb, broken
   heart, rose losing petals, healed wings in the final chorus), extruded type, HUD (artist/title,
   section label, timecode). Lesson for lyric videos: rich scene per line, never text-only.
+
+### 8. İlgara Kazımova — «İndi bilirsən» (lyric video, 16:9, 2026-12-16)
+- User asked for 4-5 preview stills first and NO full render until they write "render et". Chose concept 3 "Göy işıq" (cold blue phone light) and asked for "dəhşətli dərəcədə creative, visual çox rich".
+- Approach that was approved: one illustrated scene per sung line (call declined on «bəsdir», thread snaps on «Qırıldı», ECG flatlines on «eşqsiz», coffee grounds form a broken heart, chat message typed in sync with the voice…); second chorus uses different variants of each scene; story clock 03:14→03:17 in the HUD.
+- The docx lyrics differed from what is sung (verse 2 «Telefon üzümə…» is not sung; «Məni eşq xumarı etmiş dəli / İndi ömrüm olub çox fərqli» is). Show only what is actually sung; turn unsung ideas into wordless visuals.
+- Renderer lessons: `ctx.filter = 'blur()'` left on while drawing hundreds of shapes makes frames take seconds — draw to an offscreen canvas and blur once. Scenes are drawn ~0.35 s before their start during dissolves, so guard negative radii (core.js patches arc/ellipse). Master is ~218 MB → keep it out of git, commit a 2-pass 3.5 Mbps web copy (<100 MB).
