@@ -178,6 +178,14 @@ _(notes pending)_
   (xAI grok-imagine-video) API — needs an api.x.ai key via request_credential, user hasn't decided.
 - Fonts lacking ə/Ə: Bodoni Moda, DM Serif, Gloock, Instrument Serif, Syne, Manrope, Outfit, Sora.
   Anton lacks all Azerbaijani capitals.
+- Episode 15: İlqarə Kazımova — «İndi bilirsən», 18 Dekabr, 22.8 s (whisper heard "İlqara"; spelling
+  İlqarə not yet confirmed by the user). Four clips: ai3 bokeh sweater (intro + depth rows), ai1 fur coat
+  2.5 s at 0.44× under the kinetic words, teal wipe at the song entry 10.08 → ai4 night (3 scenes),
+  ai2 1.8 s smile at 0.75×, ai4 front for the finale. ai1 has a tiny green dot on the wall (from the source).
+- New container setup (~6 min): pip torch/torchvision (cpu index) + transformers timm kornia einops
+  faster-whisper librosa playwright opencv-python-headless==4.10.0.84; render.py extracts 1-based frames
+  itself (don't pre-extract with start_number 0). Masks: 449 frames ≈ 15 min at SEG_RES=512x384.
+  Preview filenames are rounded to frame times (t019.21.png, not t019.20.png).
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
