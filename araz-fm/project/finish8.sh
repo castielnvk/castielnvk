@@ -2,7 +2,7 @@ set -e
 D=/tmp/claude-0/s/941751227324/scratchpad/araz4; A2=/tmp/claude-0/s/941751227324/scratchpad/araz2; cd $D
 FIT="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1"
 ffmpeg -v error -y -loop 1 -i seg/last.png -filter_complex "[0:v]$FIT,gblur=sigma=22,eq=brightness=-0.30:saturation=0.55,vignette=PI/3.5,fps=24,fade=t=in:st=0:d=0.8,fade=t=out:st=8.5:d=1.0[o]" -map "[o]" -frames:v 228 -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -r 24 seg5/s12.mp4
-(cd seg5 && for i in 00 01 02 03 04 05 06 07 08 09 10 11 12; do echo "file 's$i.mp4'"; done > list.txt)
+(cd seg5 && for i in 00 01 02 03 04 05 06 07 08 09 10 12; do echo "file 's$i.mp4'"; done > list.txt)
 ffmpeg -v error -y -f concat -safe 0 -i seg5/list.txt -c copy seg5/base.mp4
 ffprobe -v error -show_entries format=duration -of csv=p=0 seg5/base.mp4
 ffmpeg -v error -y -i seg5/base.mp4 -i $A2/scan.png -loop 1 -i $A2/logo_c.png -loop 1 -i logo_small.png -filter_complex "\

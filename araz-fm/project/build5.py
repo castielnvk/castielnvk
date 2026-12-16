@@ -8,7 +8,7 @@ VHS = ("scale=540:960:flags=bilinear,scale=1080:1920:flags=bicubic,rgbashift=rh=
        "eq=saturation=0.72:contrast=0.97,curves=all='0/0.05 0.5/0.48 1/0.93',"
        "colorbalance=rs=0.03:bs=-0.03:rh=0.03:bh=-0.02,noise=alls=13:allf=t+u,vignette=PI/4.2")
 MOD = "eq=contrast=1.04:saturation=1.05,colorbalance=rs=0.02:bs=-0.02,noise=alls=4:allf=t,vignette=PI/5"
-HW = '/tmp/claude-0/s/941751227324/scratchpad/araz3/src/hw.mov'; V1 = f'{A2}/src/v1.mp4'; V3 = f'{A2}/src/v3.mp4'
+HW = '/tmp/claude-0/s/941751227324/scratchpad/araz3/src/hw.mov'; V1 = f'{A2}/src/v1.mp4'; V3 = f'{A2}/src/v3.mp4'; V5 = f'{A2}/src/v5.mp4'
 NAR = '/tmp/claude-0/s/941751227324/scratchpad/araz/src/1.mp4'
 plan = [
     ('s00', HW, 0.0, 3.1, 4.64, MOD, 'fade=t=in:st=0:d=0.3'),
@@ -18,11 +18,10 @@ plan = [
     ('s04', HW, 8.1, 12.0, 25.6, VHS, ''),
     ('s05', V3, 2.4, 5.14, 29.0, VHS, ''),
     ('s06', HW, 12.07, 17.0, 37.56, VHS, 'END_WHITE'),
-    ('s07', NAR, 1.0, 3.3, 41.0, MOD, 'fade=t=in:st=0:d=0.35:color=white'),
-    ('s08', HW, 17.05, 18.2, 43.1, MOD, ''),
-    ('s09', HW, 24.1, 26.0, 46.9, MOD, ''),
-    ('s10', HW, 26.03, 27.0, 49.2, MOD, ''),
-    ('s11', HW, 27.0, 30.08, 54.0, MOD, 'END_BLACK'),
+    ('s07', V5, 0.3, 6.0, 43.26, MOD, 'fade=t=in:st=0:d=0.35:color=white'),
+    ('s08', HW, 24.1, 26.0, 46.9, MOD, ''),
+    ('s09', HW, 26.03, 27.0, 49.2, MOD, ''),
+    ('s10', HW, 27.0, 30.08, 54.0, MOD, 'END_BLACK'),
 ]
 only = set(sys.argv[1:])
 f0 = 0
