@@ -107,12 +107,12 @@ def border(im, col=BLK, w=14):
 
 
 def plogos(im, y=300):
-    a, m = C.logo_png('araz_white', 100, 0); b, m2 = C.logo_png('show', 140, 0)
-    A = Image.fromarray(a); B = Image.fromarray(b)
-    for L_, pos in [(B, (int(56-m2), int(y-B.size[1]/2))), (A, (int(W-52+m-A.size[0]), int(y-A.size[1]/2)))]:
-        al = L_.split()[3].filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: min(255, int(v*1.6)))
-        sh = Image.new('RGBA', L_.size, (20, 10, 40, 255)); sh.putalpha(al.point(lambda v: int(v*0.85)))
-        im.alpha_composite(sh, pos); im.alpha_composite(L_, pos)
+    """clean transparent logos, no shadow; Araz in brand teal so it reads on yellow"""
+    A_ = os.path.join(BASE, '..', 'assets')
+    sh = Image.open(f'{A_}/logo_show.png').convert('RGBA'); sh = sh.resize((round(sh.size[0]*140/sh.size[1]), 140), Image.LANCZOS)
+    az = Image.open(f'{A_}/logo_araz_white.png').convert('RGBA'); az = az.resize((round(az.size[0]*92/az.size[1]), 92), Image.LANCZOS)
+    teal = Image.new('RGBA', az.size, (9, 93, 106, 255)); teal.putalpha(az.split()[3]); az = teal
+    im.alpha_composite(sh, (60, int(y-sh.size[1]/2))); im.alpha_composite(az, (W-60-az.size[0], int(y-az.size[1]/2)))
 def esticker(code, size, rot=0):
     e = emoji(code, size, 12)
     a = e.split()[3]
