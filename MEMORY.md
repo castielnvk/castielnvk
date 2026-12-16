@@ -200,6 +200,10 @@ _(notes pending)_
   ffmpeg minterpolate (mci/aobmc/bidir, scd=fdiff) saved as source/ai4_slow.mp4 — looks clean on slow
   portraits; prefer it over speed <0.5 frame repeats. Reframe cuts (punch-in on the same continuous time)
   add variety without breaking chronology.
+- İlqarə v5 (final so far): the voice note was half RUSSIAN — transcribe artist notes with language auto/ru
+  too, not only az. Full meaning: "1-ci (iri plan üz) və 2-ci (xəz paltoda) kadrı dəyişin, 3-cü və 4-cü
+  kimi" → replace shots 1–2 with night footage, KEEP the rest. v5 = ai4 slow (scene 1 + profile) for
+  0–18 s, then ai2 smile and ai4 front as in v2. Don't drop shots the artist didn't mention.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
