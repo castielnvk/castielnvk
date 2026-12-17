@@ -253,6 +253,73 @@ function word12(c) {
   return `<div class="wm" style="font-family:'Inter';letter-spacing:.32em"><span style="font-weight:600;color:${c.t1}">VIS</span><span style="font-weight:600;color:${c.t2}">GLOBAL</span></div>`;
 }
 
+// ---------- Slot-4 typographic options (v5) ----------
+function miniGlobe(fill, line, id) {
+  return `<svg viewBox="-50 -50 100 100" style="width:100%;height:100%;display:block" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="mg${id}"><circle r="46"/></clipPath></defs><circle r="46" fill="${fill}"/>
+  <g clip-path="url(#mg${id})" fill="none" stroke="${line}" stroke-width="6"><ellipse rx="19" ry="46"/><line x1="-46" x2="46"/><line x1="-46" x2="46" y1="-23" y2="-23"/><line x1="-46" x2="46" y1="23" y2="23"/></g></svg>`;
+}
+
+// A: lowercase, the dot of the i is a globe
+const P13 = { name: 'i-nöqtəsi qlobus', sub: '“i” hərfinin nöqtəsi — yer kürəsi', ocean: '#0B3954', green: '#217A55', foam: '#A8DADC' };
+function dotI(c, id) {
+  return `<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;width:.34em;height:.34em;transform:translateX(-50%);top:-.05em">${miniGlobe(c.globe, c.gline, id)}</span></span>`;
+}
+function word13(c, bg, id) {
+  return `<div class="wm" style="font-family:'Inter Display';font-weight:700;letter-spacing:-.025em">
+    <span style="color:${c.t1}">v${dotI(c, id)}s</span><span style="color:${c.t2}">global</span></div>`;
+}
+function icon13(c, bg, id) {
+  return `<div style="font-family:'Inter Display';font-weight:700;font-size:112px;line-height:1;color:${c.t1};display:flex;justify-content:center;align-items:center;height:100%;transform:translateY(12px)">${dotI(c, id)}</div>`;
+}
+
+// B: VIS as a visa stamp pressed onto the word
+const P14 = { name: 'Viza möhürü yazı', sub: '“VIS” — pasporta vurulan möhür', ink: '#1B2A41', green: '#2E7D5B', paper: '#EFE6D2' };
+function stampVIS(c, id, txt) {
+  return `<span style="position:relative;display:inline-block;transform:rotate(-7deg);margin:0 .14em 0 .04em;padding:.07em .16em .05em;color:${c.stamp};border:.055em solid ${c.stamp};border-radius:.1em;box-shadow:inset 0 0 0 .03em ${c.bgfill},inset 0 0 0 .055em ${c.stamp};font-weight:800;letter-spacing:.04em">${txt}
+    <span style="position:absolute;right:-.2em;top:-.26em;width:.36em;height:.36em;background:${c.bgfill};border-radius:50%;padding:.03em"><svg viewBox="-24 -24 48 48" style="width:100%;height:100%;display:block"><path d="${PLANE}" transform="rotate(-35)" fill="${c.stamp}"/></svg></span></span>`;
+}
+function word14(c, bg, id) {
+  return `<div class="wm" style="font-family:'Inter';display:flex;align-items:center">${stampVIS({ ...c, bgfill: bg }, id, 'VIS')}<span style="font-weight:800;color:${c.t2};letter-spacing:.02em">GLOBAL</span></div>`;
+}
+function icon14(c, bg, id) {
+  return `<div style="font-family:'Inter';font-size:72px;line-height:1;display:flex;justify-content:center;align-items:center;height:100%">${stampVIS({ ...c, bgfill: bg }, id, 'VG')}</div>`;
+}
+
+// C: the S is a runway / flight route ending in a take-off
+const P15 = { name: 'S-marşrut', sub: '“S” hərfi — uçuş zolağı', mid: '#102542', green: '#2D6A4F', silver: '#C9D1D9' };
+function routeS(c, bg, id) {
+  const d = 'M8 62C16 74 56 72 55 54C54 37 9 39 9 20C9 4 42 1 52 12';
+  return `<svg viewBox="0 -14 70 92" style="height:1em;width:.76em;display:block;overflow:visible" xmlns="http://www.w3.org/2000/svg">
+    <path d="${d}" fill="none" stroke="${c.road}" stroke-width="15" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${c.dash}" stroke-width="2.6" stroke-dasharray="5 5"/>
+    <circle cx="8" cy="62" r="4.5" fill="${c.dash}"/>
+    <path d="${PLANE}" transform="translate(63 -2) rotate(-45) scale(.62)" fill="${c.plane}" stroke="${bg}" stroke-width="5" paint-order="stroke"/></svg>`;
+}
+function word15(c, bg, id) {
+  return `<div class="wm" style="font-family:'Inter';font-weight:800;display:flex;align-items:center;letter-spacing:.02em">
+    <span style="color:${c.t1}">VI</span><span style="display:inline-block;margin:0 .04em 0 .03em;transform:translateY(.005em)">${routeS(c, bg, id)}</span><span style="color:${c.t2}">GLOBAL</span></div>`;
+}
+function icon15(c, bg, id) {
+  return `<div style="font-size:120px;display:flex;justify-content:center;align-items:center;height:100%">${routeS(c, bg, id)}</div>`;
+}
+
+// D: equator — the word is sliced by a flight line; top half blue, bottom half green
+const P16 = { name: 'Ekvator', sub: 'Söz ekvatorla kəsilir, təyyarə xətt boyu uçur', blue: '#0E2C63', green: '#1F5F3F', leaf: '#5DBB8A' };
+function word16(c, bg, id) {
+  return `<div class="wm" style="font-family:'Inter';font-weight:800;letter-spacing:.03em;display:flex;align-items:center;position:relative">
+    <span style="display:inline-block;line-height:.74;padding-top:.01em;background:linear-gradient(to bottom,${c.t1} 0 50%,${c.t2} 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative">VISGLOBAL
+      <span style="position:absolute;left:0;right:0;top:calc(50% - .025em);height:.05em;background:${bg}"></span></span>
+    <span style="display:inline-flex;align-items:center;margin-left:.06em">
+      <span style="width:.7em;height:0;border-top:.035em dashed ${c.line}"></span>
+      <svg viewBox="-24 -24 48 48" style="width:.55em;height:.55em;display:block"><path d="${PLANE}" fill="${c.plane}"/></svg></span></div>`;
+}
+function icon16(c, bg, id) {
+  return `<div style="font-size:96px;display:flex;justify-content:center;align-items:center;height:100%;font-family:'Inter';font-weight:800">
+    <span style="display:inline-block;line-height:.74;background:linear-gradient(to bottom,${c.t1} 0 50%,${c.t2} 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative">VG
+    <span style="position:absolute;left:-.1em;right:-.1em;top:calc(50% - .025em);height:.05em;background:${bg}"></span></span></div>`;
+}
+
 // ---------- concept table ----------
 const concepts = [
   {
@@ -324,13 +391,36 @@ const concepts = [
     dark: { t1: '#fff', t2: P12.sand, ring: '#fff', lines: P12.sand, n: P12.sand, n2: '#CDB277', s: '#3D7A5E', s2: P12.pine }, darkBg: P12.petrol,
     icon: icon12, word: word12, appBg: P12.petrol, app: {},
   },
+  {
+    n: 13, p: P13, swatches: [['Ocean', P13.ocean], ['Forest', P13.green], ['Seafoam', P13.foam]], wordOnly: true, htmlIcon: true,
+    light: { t1: P13.ocean, t2: P13.green, globe: P13.green, gline: '#fff' },
+    dark: { t1: '#fff', t2: P13.foam, globe: P13.green, gline: P13.foam }, darkBg: P13.ocean,
+    icon: icon13, word: word13, appBg: P13.ocean, app: {},
+  },
+  {
+    n: 14, p: P14, swatches: [['Ink', P14.ink], ['Stamp Green', P14.green], ['Paper', P14.paper]], wordOnly: true, htmlIcon: true,
+    light: { t2: P14.ink, stamp: P14.green }, dark: { t2: '#fff', stamp: '#7CCBA2' }, darkBg: P14.ink,
+    icon: icon14, word: word14, appBg: P14.paper, appCut: P14.paper, app: { stamp: P14.green },
+  },
+  {
+    n: 15, p: P15, swatches: [['Midnight', P15.mid], ['Forest', P15.green], ['Silver', P15.silver]], wordOnly: true, htmlIcon: true,
+    light: { t1: P15.mid, t2: P15.mid, road: P15.green, dash: '#fff', plane: P15.green },
+    dark: { t1: '#fff', t2: '#fff', road: P15.green, dash: P15.silver, plane: P15.silver }, darkBg: P15.mid,
+    icon: icon15, word: word15, appBg: P15.mid, app: {},
+  },
+  {
+    n: 16, p: P16, swatches: [['Deep Blue', P16.blue], ['Forest', P16.green], ['Leaf', P16.leaf]], wordOnly: true, htmlIcon: true,
+    light: { t1: P16.blue, t2: P16.green, line: P16.leaf, plane: P16.green },
+    dark: { t1: '#fff', t2: P16.leaf, line: P16.leaf, plane: P16.leaf }, darkBg: P16.blue,
+    icon: icon16, word: word16, appBg: P16.blue, app: {},
+  },
 ];
 // SET=v1 -> original four; SET=v2 (default) -> V monogram (chosen) + three new concepts
-const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7], v3: [3, 7, 8], v4: [9, 10, 11, 12] };
+const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7], v3: [3, 7, 8], v4: [9, 10, 11, 12], v5: [13, 14, 15, 16] };
 const CHOSEN = [3, 7];
-const SET = process.env.SET || 'v4';
+const SET = process.env.SET || 'v5';
 const LETTER = SET === 'v4';
-const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: SET === 'v4' ? 'ABCD'[i] : i + 1 }));
+const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: ['v4', 'v5'].includes(SET) ? 'ABCD'[i] : i + 1 }));
 const OUT = path.join(__dirname, SET === 'v1' ? 'previews' : 'previews-' + SET);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -346,12 +436,12 @@ function card(c) {
   const cut = c.darkCut || c.darkBg;
   const appCut = c.appCut || c.appBg;
   return `<section class="card" id="c${c.n}">
-  <header><span class="num">${SET === 'v4' ? '4-CÜ YER · SEÇİM' : 'KONSEPT'} ${c.k}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
+  <header><span class="num">${['v4', 'v5'].includes(SET) ? '4-CÜ YER · SEÇİM' : 'KONSEPT'} ${c.k}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
   <div class="hero">${lockup(c, c.light, LIGHT, 'h' + c.n, 96, 230)}</div>
   <div class="row">
     <div class="tile" style="background:${c.darkBg}">${lockup(c, c.dark, cut, 'd' + c.n, 40, 100)}<span class="cap" style="color:#ffffffb0">Tünd fonda</span></div>
     <div class="tile" style="background:#E9ECF0">
-      <div class="app" style="background:${c.appBg}"><div style="width:${c.wordOnly ? 104 : 140}px;height:${c.wordOnly ? 104 : 140}px">${c.icon({ ...c.dark, ...c.app }, appCut, 'a' + c.n)}</div></div>
+      <div class="app" style="background:${c.appBg}"><div style="width:${c.htmlIcon ? 150 : c.wordOnly ? 104 : 140}px;height:${c.htmlIcon ? 150 : c.wordOnly ? 104 : 140}px">${c.icon({ ...c.dark, ...c.app }, appCut, 'a' + c.n)}</div></div>
       <span class="cap">İkon · avatar</span></div>
     <div class="tile pal" style="background:#fff">
       ${c.swatches.map(([n, v]) => `<div class="sw"><div class="chip" style="background:${v}"></div><b>${n}</b><i>${v.startsWith('#') ? v : 'navy → green'}</i></div>`).join('')}
@@ -361,8 +451,8 @@ function card(c) {
 
 function overview() {
   return `<section class="ov" id="ov">
-  <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">${SET === 'v4' ? '4-cü loqo üçün seçimlər' : '4 loqo istiqaməti — ilkin baxış'}</span></header>
-  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}${SET === 'v3' && CHOSEN.includes(c.n) ? ' · ✓ seçilib' : ''}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 42, 116)}</div>`).join('')}${active.length === 3 ? '<div class="cell"><span class="tag">4 · növbəti</span><span style="font-size:22px;color:#b3bac5">gələcək konsept</span></div>' : ''}</div></section>`;
+  <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">${SET === 'v5' ? '4-cü loqo: söz loqoları' : SET === 'v4' ? '4-cü loqo üçün seçimlər' : '4 loqo istiqaməti — ilkin baxış'}</span></header>
+  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}${SET === 'v3' && CHOSEN.includes(c.n) ? ' · ✓ seçilib' : ''}</span>${lockup(c, c.light, '#fff', 'o' + c.n, c.htmlIcon ? 64 : 42, 116)}</div>`).join('')}${active.length === 3 ? '<div class="cell"><span class="tag">4 · növbəti</span><span style="font-size:22px;color:#b3bac5">gələcək konsept</span></div>' : ''}</div></section>`;
 }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
