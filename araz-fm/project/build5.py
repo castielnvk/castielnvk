@@ -21,7 +21,7 @@ plan = [
     ('s07', V5, 0.3, 6.0, 43.26, MOD, 'fade=t=in:st=0:d=0.35:color=white'),
     ('s08', HW, 24.1, 26.0, 46.9, MOD, ''),
     ('s09', HW, 26.03, 27.0, 49.2, MOD, ''),
-    ('s10', HW, 27.0, 30.08, 54.0, MOD, 'END_BLACK'),
+    ('s10', HW, 27.0, 30.08, 55.2, MOD, 'END_BLACK'),
 ]
 only = set(sys.argv[1:])
 f0 = 0
