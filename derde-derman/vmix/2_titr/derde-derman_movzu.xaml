@@ -3,7 +3,7 @@
      derde-derman_titr_zolaq_seffaf.png-nin ÜSTÜNDƏ istifadə olunur. Şrift: Montserrat SemiBold (Sriftler qovluğu).
      Uzun mövzu avtomatik kiçilir və zolaqdan çıxmır. -->
 <Canvas Width="1920" Height="1080">
- <Viewbox Canvas.Left="507" Canvas.Top="936" MaxWidth="895" StretchDirection="DownOnly" Stretch="Uniform">
+ <Viewbox Canvas.Left="507" Canvas.Top="936" MaxWidth="950" StretchDirection="DownOnly" Stretch="Uniform">
   <TextBlock x:Name="Movzu" Text="Qışda immunitet: necə güclənək?" FontFamily="Montserrat SemiBold, Montserrat" FontWeight="SemiBold" FontSize="34" Foreground="#FFFFFF"/>
  </Viewbox>
 </Canvas>

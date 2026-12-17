@@ -7,7 +7,7 @@ const TOPIC='Qışda immunitet: necə güclənək?'; // NÜMUNƏ
 // Kamera pəncərələri (Biznes Mərkəzi düzümü ilə eyni yerlər)
 const CAM=[[80,120,815,770],[1025,120,815,770]];
 // Titr zolağı
-const BAR={x:110,y:912,w:1320,h:150},BOX={x:1450,y:912,w:360,h:150},ROW=1006;
+const BAR={x:110,y:912,w:1700,h:150},RC=330,ROW=1006;
 (async()=>{await fontsReady();const S=document.getElementById('S');
 S.innerHTML=`<defs>
 <radialGradient id="bg" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#1B6A41"/><stop offset=".55" stop-color="#11482D"/><stop offset="1" stop-color="#082A19"/></radialGradient>
@@ -41,14 +41,15 @@ function titleBar(text){
  const tx=BAR.x+258,ty=BAR.y+60;
  const lab=T(S,'Mövzu:',tx,ty,{w:700,s:34,c:'#8FB89B'});const lw=lab.getBBox().width;window.TOPIC_X=tx+lw+14;window.TOPIC_Y=ty;
  if(text)T(S,text,tx+lw+14,ty,{w:600,s:34,c:'#FFFFFF'});
- el('line',{x1:tx,y1:ROW+4,x2:BAR.x+BAR.w-24,y2:ROW+4,stroke:'#8FB89B','stroke-opacity':.35,'stroke-width':1.5},S);
+ el('line',{x1:tx,y1:ROW+4,x2:BAR.x+BAR.w-RC-24,y2:ROW+4,stroke:'#8FB89B','stroke-opacity':.35,'stroke-width':1.5},S);
  // əlaqə sətri
  const items=[['tel','(099) 301 10 33'],['wa','(099) 800 10 33'],['ig','arazfm.az'],['tt','arazfm.az'],['fb','Araz Fm']];
  let x=tx+12;const cy=ROW+31;
  for(const [k,t] of items){icon(k,x,cy,'#CFE3D5');const e=T(S,t,x+20,cy+8,{f:'Inter',w:500,s:22,c:'#E3EFE6'});x+=20+e.getBBox().width+44}
- // Dərdə Dərman xanası (OBA-nın yeri)
- el('rect',{x:BOX.x,y:BOX.y,width:BOX.w,height:BOX.h,rx:10,fill:'#F0F5F1',filter:'url(#sh)'},S);
- place(DD(S,'yan','orig'),BOX.x+BOX.w/2,BOX.y+BOX.h/2,290);
+ // Dərdə Dərman xanası — sağda, Araz kimi ağ
+ const rx=BAR.x+BAR.w-RC;
+ el('line',{x1:rx,y1:BAR.y+18,x2:rx,y2:BAR.y+BAR.h-18,stroke:'#8FB89B','stroke-opacity':.5,'stroke-width':2},S);
+ place(DD(S,'yan','ag'),rx+RC/2,BAR.y+BAR.h/2,250);
 }
 function fasile(){background(true);
  araz(S,W/2,95,210);
