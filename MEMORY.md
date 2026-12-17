@@ -164,6 +164,12 @@ _(notes pending)_
 ### 7. Dərdə Dərman — new radio programme, logo concepts (15 Dec 2026)
 - **Show facts (from the user):** presenter **Aytən Səfərova**, airs **weekdays (həftə içi hər gün), 16:00–17:00**. Final logo: **DD-kapsul** (confirmed again after concepts 16–25: "DD'də qalaq"). The brand package and the PDF deck are in `derde-derman/`
   (`brend-paketi/`, `Derde_Derman_brend_teqdimati.pdf`).
+- **Latest direction (17 Dec 2026):** after concepts 26–58 (neutral, letter-based, navy monoline in the
+  «Dərdə Çarə» style) the client liked a photo of their own on-air graphic: **two D's facing each other
+  with a cardiogram (ECG) line in the middle**, green, caps "DƏRDƏ DƏRMAN". The user asked to copy its
+  colour and logo. I first misread the middle as a chain link; it is an ECG ("ortasında kardioqramdır").
+  The clean redraw is in `derde-derman/loqo-yasil/` (green #178056, Montserrat 800 caps). Here the client
+  explicitly wants the ECG, which overrides the earlier "no ECG" lesson.
 - **17 Dec 2026 — DD-kapsul REJECTED** ("Logo bəyənilmədi"). New brief: the logo must be **neutral**, not
   medical. Guests are not only doctors (craftsmen/ustalar etc. too), so no capsules, hearts, crosses or
   pills. Neutral concepts 26–31 (untangled knot, speech-bubble key, ?→✓, two speech bubbles, puzzle,
