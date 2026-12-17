@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;overflow:hidden}svg{position:absolute;left:0;top:0}</style>
+<script src="lib.js"></script></head><body>
+<svg id="S" width="1500" height="1500" viewBox="0 0 1500 1500"></svg>
+<script>
+const Q=new URLSearchParams(location.search),K=Q.get('k'),BG=Q.get('bg');
+(async()=>{await fontsReady();const S=document.getElementById('S');
+S.innerHTML=DEFS+`<defs>
+<linearGradient id="lr" gradientUnits="userSpaceOnUse" x1="-330" y1="0" x2="330" y2="0"><stop offset="0" stop-color="#0B3C4D"/><stop offset=".55" stop-color="#14AFB4"/><stop offset="1" stop-color="#46E8D2"/></linearGradient>
+<linearGradient id="ud" gradientUnits="userSpaceOnUse" x1="0" y1="-230" x2="0" y2="60"><stop offset="0" stop-color="#0B3C4D"/><stop offset="1" stop-color="#14AFB4"/></linearGradient>
+</defs>`;
+if(BG)el('rect',{width:1500,height:1500,fill:'#F4FBFA'},S);
+const INKC='#0B3C4D';
+const G=el('g',{},S);
+function wm(p,x,y,size,anchor){const a=word(p,'Dərdə',x,y,700,size,INKC,anchor);const b=word(p,'Dərman',x,y+size*1.02,800,size,'url(#gh)',anchor);return [a,b]}
+function sym(){return el('g',{},G)}
+
+if(K==='26'){ // Açılan düyün: dolaşıq xətt düzəlir
+ const s=sym();
+ el('path',{d:'M-330,70 C-230,70 -150,60 -120,-20 C-95,-95 -150,-160 -215,-135 C-285,-108 -265,-10 -185,30 C-110,68 -10,70 80,70 L300,70',fill:'none',stroke:'url(#lr)','stroke-width':58,'stroke-linecap':'round','stroke-linejoin':'round'},s);
+ el('circle',{cx:300,cy:70,r:0},s);
+ wm(G,0,340,150,'middle');}
+
+if(K==='27'){ // Açar: başı danışıq balonu
+ const s=sym();
+ const mk=el('mask',{id:'kh'},S);el('rect',{x:-1000,y:-1000,width:2000,height:2000,fill:'#fff'},mk);el('circle',{cx:-180,cy:0,r:50,fill:'#000'},mk);
+ const bw=el('g',{mask:'url(#kh)',fill:'url(#g1)'},s);el('circle',{cx:-180,cy:0,r:130},bw);el('path',{d:'M-290,40 L-330,150 L-210,105 Z'},bw);
+ el('path',{d:'M-70,-36 H300 a36,36 0 0 1 0,72 H280 v70 a28,28 0 0 1 -56,0 v-70 H196 v46 a28,28 0 0 1 -56,0 v-46 H-70 z',fill:'url(#g1)'},s);
+ wm(G,0,330,150,'middle');}
+
+if(K==='28'){ // Sualdan cavaba: sual işarəsinin nöqtəsi "✓" olur
+ const s=sym();
+ el('path',{d:'M-95,-120 C-95,-230 95,-235 95,-125 C95,-55 0,-50 0,20',fill:'none',stroke:'url(#ud)','stroke-width':62,'stroke-linecap':'round'},s);
+ el('path',{d:'M-62,140 L-8,192 L96,86',fill:'none',stroke:'#46E8D2','stroke-width':62,'stroke-linecap':'round','stroke-linejoin':'round'},s);
+ wm(G,250,-40,140,'start');}
+
+if(K==='29'){ // İki danışıq balonu, kəsişmə — çarə
+ const s=sym();const cp=el('clipPath',{id:'cl'},S);el('circle',{cx:-90,cy:0,r:165},cp);
+ el('circle',{cx:-90,cy:0,r:165,fill:INKC},s);el('path',{d:'M-215,100 L-270,200 L-150,150 Z',fill:INKC},s);
+ el('circle',{cx:90,cy:0,r:165,fill:'#46E8D2'},s);el('path',{d:'M215,100 L270,200 L150,150 Z',fill:'#46E8D2'},s);
+ el('circle',{cx:90,cy:0,r:165,fill:'#FFFFFF','clip-path':'url(#cl)'},s);
+ wm(G,0,400,150,'middle');}
+if(K==='30'){ // Yapboz: problem və həll bir-birini tamamlayır
+ const s=sym();const r=46,R=30;
+ el('path',{d:`M-262,-120 H-${R+12} q-0,0 0,0 V-${r} a${r},${r} 0 1 1 0,${2*r} V120 H-262 a0,0 0 0 1 0,0 Z`,fill:INKC,transform:'translate(0 0)'},s);
+ // sol parça: yuvarlaq künclər üçün yenidən
+ s.innerHTML='';
+ el('path',{d:`M-232,-130 H-12 V-50 a50,50 0 1 1 0,100 V130 H-232 a30,30 0 0 1 -30,-30 V-100 a30,30 0 0 1 30,-30 Z`,fill:INKC},s);
+ el('path',{d:`M12,-130 H232 a30,30 0 0 1 30,30 V100 a30,30 0 0 1 -30,30 H12 V50 a50,50 0 1 0 0,-100 Z`,fill:'url(#g1)'},s);
+ s.setAttribute('transform','rotate(-8)');
+ wm(G,0,360,150,'middle');}
+
+if(K==='31'){ // Danışıq balonunda işıq: söhbətdən çıxan həll
+ const s=sym();
+ el('path',{d:'M-200,-190 H200 a70,70 0 0 1 70,70 V90 a70,70 0 0 1 -70,70 H-60 L-150,240 L-140,160 H-200 a70,70 0 0 1 -70,-70 V-120 a70,70 0 0 1 70,-70 Z',fill:INKC},s);
+ el('path',{d:'M0,-130 a95,95 0 0 1 58,170 v20 H-58 v-20 A95,95 0 0 1 0,-130 Z',fill:'#46E8D2'},s);
+ el('rect',{x:-46,y:72,width:92,height:22,rx:11,fill:'#46E8D2'},s);el('rect',{x:-32,y:104,width:64,height:20,rx:10,fill:'#46E8D2'},s);
+ wm(G,0,420,150,'middle');}
+
+// mərkəzlə və ölçülə
+const b=G.getBBox(),k=Math.min(1100/b.width,1000/b.height);G.setAttribute('transform',`translate(${750-(b.x+b.width/2)*k} ${750-(b.y+b.height/2)*k}) scale(${k})`);
+window.done=true;})();
+</script></body></html>

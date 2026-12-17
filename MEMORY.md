@@ -164,6 +164,11 @@ _(notes pending)_
 ### 7. Dərdə Dərman — new radio programme, logo concepts (15 Dec 2026)
 - **Show facts (from the user):** presenter **Aytən Səfərova**, airs **weekdays (həftə içi hər gün), 16:00–17:00**. Final logo: **DD-kapsul** (confirmed again after concepts 16–25: "DD'də qalaq"). The brand package and the PDF deck are in `derde-derman/`
   (`brend-paketi/`, `Derde_Derman_brend_teqdimati.pdf`).
+- **17 Dec 2026 — DD-kapsul REJECTED** ("Logo bəyənilmədi"). New brief: the logo must be **neutral**, not
+  medical. Guests are not only doctors (craftsmen/ustalar etc. too), so no capsules, hearts, crosses or
+  pills. Neutral concepts 26–31 (untangled knot, speech-bubble key, ?→✓, two speech bubbles, puzzle,
+  bulb in a bubble) are in `derde-derman/logo-konseptleri/neytral/`. The brand package, posters, vMix
+  templates and intro/outro are still built on DD-kapsul and must be redone once a new logo is chosen.
 - **Rejected later:** neon, sticker and emblem ("cringe"); minimal serif/sans wordmarks ("belə
   yox"). Never leave placeholder text such as "Başlığı buraya yazın" in a design; the user found it
   confusing.
