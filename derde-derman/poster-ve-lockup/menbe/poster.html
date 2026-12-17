@@ -4,10 +4,10 @@
 const V=new URLSearchParams(location.search).get('v')||'A',W=1080,H=1920,M=70;
 // NÜMUNƏ məlumat — hər efir üçün real qonaq, mövzu və foto ilə əvəz olunur
 const DATA={
- A:{h:['Kirayə evdə:','kimin haqqı,','kimin borcu?'],guest:'Kamran Abbasov',role:'Hüquqşünas'},
- B:{h:['Qışda borular','niyə partlayır?'],guest:'Rəşad Əliyev',role:'Usta-santexnik'},
+ A:{h:['Qışda immunitet:','necə güclənək?'],guest:'Dr. Kamran Abbasov',role:'Terapevt'},
+ B:{h:['Bel ağrısı:','nə vaxt həkimə','getməli?'],guest:'Dr. Rəşad Əliyev',role:'Ortoped-travmatoloq'},
  C:{h:['Yuxusuzluq:','niyə yata bilmirik?'],guest:'Dr. Leyla Məmmədova',role:'Nevroloq'},
- D:{h:['Uşaqla necə','danışmalı?'],guest:'Nərmin Həsənova',role:'Psixoloq'}};
+ D:{h:['Uşaqda qızdırma:','nə etməli?'],guest:'Dr. Nərmin Həsənova',role:'Pediatr'}};
 const D=DATA[V],HOST='Aytən Səfərova';
 (async()=>{await fontsReady();const S=document.getElementById('S');
 S.innerHTML=`<defs>
