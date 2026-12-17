@@ -161,6 +161,31 @@ function word7(c) {
     <span style="font-weight:700;color:${c.t1}">VIS</span><span style="font-weight:700;color:${c.t2}">GLOBAL</span></div>`;
 }
 
+// ---------- Concept 8: Passport (Claude's pick) ----------
+const P8 = { name: 'Pasport', sub: 'Vizanın evi — pasportdan uçuşa', navy: '#14213D', green: '#2F5D50', apricot: '#F29E4C' };
+function icon8(c, bg, id) {
+  return `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="pc${id}"><circle cx="4" cy="-14" r="30"/></clipPath></defs>
+  <g transform="rotate(-8)">
+    <rect x="-62" y="-82" width="124" height="164" rx="14" fill="${c.cover}"/>
+    <rect x="-62" y="-82" width="16" height="164" rx="8" fill="${c.spine}"/>
+    <rect x="-52" y="-82" width="6" height="164" fill="${c.spine}"/>
+    <circle cx="4" cy="-14" r="30" fill="none" stroke="${c.emb}" stroke-width="4.5"/>
+    <g clip-path="url(#pc${id})" fill="none" stroke="${c.emb}" stroke-width="3">
+      <ellipse cx="4" cy="-14" rx="12" ry="30"/><line x1="-26" x2="34" y1="-14" y2="-14"/><line x1="-26" x2="34" y1="-29" y2="-29"/><line x1="-26" x2="34" y1="1" y2="1"/>
+    </g>
+    <rect x="-22" y="34" width="52" height="6" rx="3" fill="${c.emb}"/>
+    <rect x="-12" y="48" width="32" height="6" rx="3" fill="${c.emb}" opacity=".6"/>
+  </g>
+  <path d="M30-38C48-54 60-66 70-78" fill="none" stroke="${c.trail}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(80 -88) rotate(-50) scale(1.3)" fill="${c.plane}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+</svg>`;
+}
+function word8(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:.03em">
+    <span style="font-weight:800;color:${c.t1}">VIS</span><span style="font-weight:500;color:${c.t2}">GLOBAL</span></div>`;
+}
+
 // ---------- concept table ----------
 const concepts = [
   {
@@ -202,10 +227,17 @@ const concepts = [
     dark: { t1: '#fff', t2: P7.mint, ring: '#fff', bar: P7.mint, mer: '#ffffff55', plane: P7.mint }, darkBg: P7.navy,
     icon: icon7, word: word7, appBg: P7.navy, app: {},
   },
+  {
+    n: 8, p: P8, swatches: [['Midnight', P8.navy], ['Forest', P8.green], ['Apricot', P8.apricot]],
+    light: { t1: P8.navy, t2: P8.green, cover: P8.green, spine: P8.navy, emb: P8.apricot, trail: P8.apricot, plane: P8.apricot },
+    dark: { t1: '#fff', t2: P8.apricot, cover: P8.green, spine: '#0A1428', emb: P8.apricot, trail: P8.apricot, plane: P8.apricot }, darkBg: P8.navy,
+    icon: icon8, word: word8, appBg: P8.navy, app: {},
+  },
 ];
 // SET=v1 -> original four; SET=v2 (default) -> V monogram (chosen) + three new concepts
-const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7] };
-const SET = process.env.SET || 'v2';
+const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7], v3: [3, 7, 8] };
+const CHOSEN = [3, 7];
+const SET = process.env.SET || 'v3';
 const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: i + 1 }));
 const OUT = path.join(__dirname, SET === 'v1' ? 'previews' : 'previews-' + SET);
 fs.mkdirSync(OUT, { recursive: true });
@@ -238,7 +270,7 @@ function card(c) {
 function overview() {
   return `<section class="ov" id="ov">
   <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">4 loqo istiqaməti — ilkin baxış</span></header>
-  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}</div></section>`;
+  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}${SET === 'v3' && CHOSEN.includes(c.n) ? ' · ✓ seçilib' : ''}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}${active.length === 3 ? '<div class="cell"><span class="tag">4 · növbəti</span><span style="font-size:22px;color:#b3bac5">gələcək konsept</span></div>' : ''}</div></section>`;
 }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
