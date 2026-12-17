@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/lexend/600.css"><link rel="stylesheet" href="@fontsource/kaushan-script/400.css">
+<link rel="stylesheet" href="@fontsource/fraunces/800.css"><link rel="stylesheet" href="@fontsource/fraunces/600.css"><link rel="stylesheet" href="@fontsource/baloo-2/800.css">
+<link rel="stylesheet" href="@fontsource/poppins/800.css"><link rel="stylesheet" href="@fontsource/poppins/600.css"><link rel="stylesheet" href="@fontsource/playfair-display/800.css"><link rel="stylesheet" href="@fontsource/playfair-display/700.css">
+<link rel="stylesheet" href="@fontsource/montserrat/800.css"><link rel="stylesheet" href="@fontsource/montserrat/600.css">
+<style>body{margin:0;background:transparent;overflow:hidden}svg{position:absolute;left:0;top:0}text{font-variant-ligatures:none}</style>
+<script src="lib.js"></script></head><body>
+<svg id="S" width="1500" height="1500" viewBox="0 0 1500 1500"></svg>
+<script>
+const Q=new URLSearchParams(location.search),K=Q.get('k'),BG=Q.get('bg');
+// Palitra 3 — adaçayı yaşılı; Palitra 4 — tünd göy + günəş sarısı
+const P3={ink:'#1F4D3A',mid:'#4F7F63',acc:'#8DB89A',bg:'#F3EFE4'},P4={ink:'#13294B',mid:'#3C5A8C',acc:'#FFC845',bg:'#FBF7EE'};
+const FL=[['Lexend',600],['Kaushan Script',400],['Fraunces',800],['Fraunces',600],['Baloo 2',800],['Poppins',800],['Poppins',600],['Playfair Display',800],['Playfair Display',700],['Montserrat',800],['Montserrat',600]];
+// ə: şriftin öz "e" hərfi 180° çevrilir (skript şriftlərdə şriftin öz ə-si)
+function wordF(p,str,x,y,fam,wt,size,fill,anchor='start',native=false,ls=0){
+ const font=`${wt} ${size}px "${fam}"`;cv.font=font;const xh=cv.measureText('x').actualBoundingBoxAscent;
+ const runs=[];let buf='';for(const ch of str){if(ch==='ə'&&!native){if(buf)runs.push(buf);runs.push('ə');buf=''}else buf+=ch}if(buf)runs.push(buf);
+ const ws=runs.map(r=>cv.measureText(r==='ə'?'e':r).width+ls*[...r].length);const tot=ws.reduce((a,b)=>a+b,0);
+ let cx=anchor==='middle'?x-tot/2:anchor==='end'?x-tot:x;const g=el('g',{},p);
+ runs.forEach((r,i)=>{const a={style:'white-space:pre',x:cx,y,'font-family':`'${fam}'`,'font-weight':wt,'font-size':size,fill,'letter-spacing':ls};
+  if(r==='ə')el('text',{...a,transform:`rotate(180 ${cx+(ws[i]-ls)/2} ${y-xh/2})`},g).textContent='e';else el('text',a,g).textContent=r;cx+=ws[i];});
+ g.w=tot;return g}
+(async()=>{await Promise.all(FL.map(([f,w])=>document.fonts.load(`${w} 100px "${f}"`,'Dəexmanr')));
+const S=document.getElementById('S');S.innerHTML=DEFS;
+const pal=['32','33','34'].includes(K)?P3:P4;
+if(BG)el('rect',{width:1500,height:1500,fill:pal.bg},S);
+const G=el('g',{},S);
+
+if(K==='32'){ // Dalğalı D → düz D (monoxətt)
+ const sw=46,h=420,r=210;
+ function Dpath(x0,wavy){let d=`M${x0},${h/2} V${-h/2} H${x0+40}`;const N=120;
+  for(let i=0;i<=N;i++){const t=-Math.PI/2+Math.PI*i/N;const amp=wavy?22*Math.sin(Math.PI*i/N):0;const rr=r+amp*Math.sin(i/N*Math.PI*9);d+=` L${x0+40+rr*Math.cos(t)},${rr*Math.sin(t)*(h/2)/r}`;}
+  return d+` L${x0},${h/2} Z`;}
+ el('path',{d:Dpath(-300,true),fill:'none',stroke:pal.ink,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round'},G);
+ el('path',{d:Dpath(60,false),fill:'none',stroke:pal.acc,'stroke-width':sw,'stroke-linejoin':'round'},G);
+ const a=wordF(G,'Dərdə ',0,0,'Lexend',600,120,pal.ink),b=wordF(G,'Dərman',0,0,'Lexend',600,120,pal.mid);
+ const tot=a.w+b.w;a.setAttribute('transform',`translate(${-tot/2} 440)`);b.setAttribute('transform',`translate(${-tot/2+a.w} 440)`);}
+
+if(K==='33'){ // Qarışıq əl yazısından səliqəli hərfə
+ const b=wordF(G,'Dərman',0,120,'Fraunces',800,270,pal.ink,'middle');
+ const a=wordF(G,'Dərdə',-60,-110,'Kaushan Script',400,210,pal.acc,'middle',true);a.setAttribute('transform','rotate(-7 -60 -150)');
+ el('path',{d:'M-380,190 C-180,230 160,160 400,200',fill:'none',stroke:pal.acc,'stroke-width':14,'stroke-linecap':'round'},G);}
+
+if(K==='34'){ // Cücərən hərf: D-dən çıxan yarpaqlar
+ const a=wordF(G,'Dərdə',0,0,'Baloo 2',800,230,pal.ink,'middle'),b=wordF(G,'Dərman',0,215,'Baloo 2',800,230,pal.ink,'middle');
+ cv.font="800 230px 'Baloo 2'";const m=cv.measureText('D');const tx=+a.querySelector('text').getAttribute('x');const sx=tx-m.actualBoundingBoxLeft+30,sy=-m.actualBoundingBoxAscent+6; // D-nin gövdəsi üstü
+ const L=el('g',{transform:`translate(${sx} ${sy})`},G);
+ el('path',{d:'M0,0 C0,-40 4,-70 10,-95',fill:'none',stroke:pal.mid,'stroke-width':12,'stroke-linecap':'round'},L);
+ el('path',{d:'M8,-80 C-40,-120 -100,-110 -118,-70 C-70,-40 -20,-50 8,-80 Z',fill:pal.acc},L);
+ el('path',{d:'M12,-98 C40,-160 110,-175 140,-140 C110,-95 50,-85 12,-98 Z',fill:pal.mid},L);}
+
+if(K==='35'){ // Ortaq kök: "Dər" bir dəfə, "də" və "man" budaqlanır
+ const root=wordF(G,'Dər',0,0,'Poppins',800,330,pal.ink,'end');
+ const rb=root.getBBox();
+ wordF(G,'də',30,rb.y+150,'Poppins',800,165,pal.mid);
+ wordF(G,'man',30,0,'Poppins',800,165,pal.acc);
+ el('rect',{x:14,y:rb.y+12,width:10,height:-rb.y-12,rx:5,fill:pal.acc},G);}
+
+if(K==='36'){ // Açar yeri: böyük D-nin içində
+ const D=wordF(G,'D',0,0,'Playfair Display',800,760,pal.ink,'middle');
+ const db=D.getBBox();const cx=db.x+db.width*0.47,cy=db.y+db.height*0.52;
+ el('circle',{cx,cy:cy-38,r:46,fill:pal.acc},G);el('path',{d:`M${cx-26},${cy-20} L${cx+26},${cy-20} L${cx+40},${cy+90} L${cx-40},${cy+90} Z`,fill:pal.acc},G);
+ wordF(G,'Dərdə Dərman',0,db.y+db.height+150,'Playfair Display',700,118,pal.ink,'middle');}
+
+if(K==='37'){ // D hərfindən lampa
+ const D=wordF(G,'D',0,0,'Montserrat',800,520,pal.acc,'middle');const db=D.getBBox();
+ const cx=db.x+db.width/2,cy=db.y+db.height/2;D.setAttribute('transform',`rotate(-90 ${cx} ${cy})`);
+ const base=cy+db.width/2+30;
+ el('rect',{x:cx-db.height*0.32,y:base,width:db.height*0.64,height:34,rx:17,fill:pal.ink},G);
+ el('rect',{x:cx-db.height*0.22,y:base+52,width:db.height*0.44,height:34,rx:17,fill:pal.ink},G);
+ const top=cy-db.width/2;[[-1,1],[0,1],[1,1]].forEach(([s])=>{const a=-Math.PI/2+s*0.6,r1=db.height/2+40,r2=r1+70;el('line',{x1:cx+r1*Math.cos(a),y1:cy+r1*Math.sin(a),x2:cx+r2*Math.cos(a),y2:cy+r2*Math.sin(a),stroke:pal.acc,'stroke-width':22,'stroke-linecap':'round'},G);});
+ wordF(G,'Dərdə',cx,base+250,'Montserrat',800,140,pal.ink,'middle');wordF(G,'Dərman',cx,base+390,'Montserrat',800,140,pal.mid,'middle');}
+
+const b=G.getBBox(),k=Math.min(1100/b.width,1050/b.height);G.setAttribute('transform',`translate(${750-(b.x+b.width/2)*k} ${750-(b.y+b.height/2)*k}) scale(${k})`);
+window.done=true;})();
+</script></body></html>
