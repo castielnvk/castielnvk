@@ -1,0 +1,205 @@
+// VISGLOBAL logo concepts — preview renderer
+// node build.js  -> writes previews/*.png
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const OUT = path.join(__dirname, 'previews');
+fs.mkdirSync(OUT, { recursive: true });
+
+// Plane silhouette, nose pointing to +x, ~42 units long, centred on origin
+const PLANE = 'M21 0c0-1.6-1.3-2.6-3-2.6H6L-5-19h-5l5.5 16.4H-12L-16-8h-4l2.5 8-2.5 8h4l4-5.4h7L-10 19h5L6 2.6h12c1.7 0 3-1 3-2.6z';
+
+// ---------- Concept 1: Orbit ----------
+const P1 = { name: 'Orbit', sub: 'Klassik və etibarlı', navy: '#0A1F44', green: '#1E5E3B', mint: '#3DDC97' };
+function icon1(c, bg, id) {
+  return `<svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="o${id}" gradientUnits="userSpaceOnUse" x1="-112" y1="40" x2="110" y2="-10">
+    <stop offset="0" stop-color="${c.orbitA}" stop-opacity="0"/><stop offset=".35" stop-color="${c.orbitA}"/><stop offset="1" stop-color="${P1.mint}"/></linearGradient></defs>
+  <circle r="72" fill="${P1.green}"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5">
+    <ellipse rx="30" ry="72"/><line x1="-72" x2="72"/><line x1="-62" x2="62" y1="-36" y2="-36"/><line x1="-62" x2="62" y1="36" y2="36"/><line y1="-72" y2="72"/>
+  </g>
+  <path d="M-112 30C-80 105 85 100 108-8" fill="none" stroke="${bg}" stroke-width="22" stroke-linecap="round"/>
+  <path d="M-112 30C-80 105 85 100 108-8" fill="none" stroke="url(#o${id})" stroke-width="9" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(112 -26) rotate(-78) scale(1.25)" fill="${P1.mint}" stroke="${bg}" stroke-width="3" paint-order="stroke"/>
+</svg>`;
+}
+function word1(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:.06em">
+    <span style="font-weight:800;color:${c.t1}">VIS</span><span style="font-weight:300;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+// ---------- Concept 2: Visa stamp ----------
+const P2 = { name: 'Viza möhürü', sub: 'Emosional və yaddaqalan', navy: '#0D1B2A', green: '#0F7B5F', gold: '#C9A227' };
+function star(x, y, r, fill) {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+    d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(2) + ' ' + (y + rr * Math.sin(a)).toFixed(2);
+  }
+  return `<path d="${d}Z" fill="${fill}"/>`;
+}
+function icon2(c, bg, id) {
+  const stars = [-22, 0, 22].map(a => {
+    const t = (90 + a) * Math.PI / 180;
+    return star(97 * Math.cos(t), 97 * Math.sin(t), a === 0 ? 9 : 6.5, P2.gold);
+  }).join('');
+  return `<svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs><path id="arc${id}" d="M-91 0A91 91 0 0 1 91 0"/>
+    <clipPath id="gc${id}"><circle r="62"/></clipPath></defs>
+  <circle r="121" fill="none" stroke="${c.ring}" stroke-width="6"/>
+  <circle r="78" fill="none" stroke="${c.ring}" stroke-width="2"/>
+  <text font-family="Inter" font-weight="800" font-size="25" letter-spacing="7" fill="${c.ring}">
+    <textPath href="#arc${id}" startOffset="50%" text-anchor="middle">VISGLOBAL</textPath></text>
+  ${stars}
+  <circle cx="-97" r="3.5" fill="${P2.gold}"/><circle cx="97" r="3.5" fill="${P2.gold}"/>
+  <circle r="62" fill="${P2.green}"/>
+  <g clip-path="url(#gc${id})" fill="none" stroke="${P2.gold}" stroke-opacity=".55" stroke-width="2.5">
+    <ellipse rx="26" ry="62"/><line x1="-62" x2="62"/><line x1="-62" x2="62" y1="-31" y2="-31"/><line x1="-62" x2="62" y1="31" y2="31"/><line y1="-62" y2="62"/>
+  </g>
+  <line x1="-72" y1="54" x2="24" y2="-19" stroke="${P2.gold}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(42 -33) rotate(-37) scale(1.45)" fill="${P2.gold}" stroke="${P2.green}" stroke-width="3" paint-order="stroke"/>
+</svg>`;
+}
+function word2(c) {
+  return `<div class="wm" style="font-family:'Inter';letter-spacing:.14em">
+    <span style="font-weight:800;color:${c.t1}">VIS</span><span style="font-weight:800;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+// ---------- Concept 3: V monogram ----------
+const P3 = { name: 'V monoqram', sub: 'Müasir və minimal', blue: '#123C8C', green: '#13896F' };
+function icon3(c, bg, id) {
+  return `<svg viewBox="-100 -100 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="g${id}" gradientUnits="userSpaceOnUse" x1="-60" y1="-60" x2="70" y2="60">
+    <stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></linearGradient></defs>
+  <g fill="none" stroke="url(#g${id})" stroke-opacity=".28" stroke-width="3">
+    <circle r="80"/><ellipse rx="36" ry="80"/><line x1="-80" x2="80"/>
+  </g>
+  <line x1="-50" y1="-50" x2="-6" y2="50" stroke="${bg}" stroke-width="34" stroke-linecap="round"/>
+  <path d="M-6 50Q18-14 46-40" fill="none" stroke="${bg}" stroke-width="28" stroke-linecap="round"/>
+  <line x1="-50" y1="-50" x2="-6" y2="50" stroke="url(#g${id})" stroke-width="24" stroke-linecap="round"/>
+  <path d="M-6 50Q18-14 46-40" fill="none" stroke="url(#g${id})" stroke-width="16" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(62 -55) rotate(-43) scale(1.2)" fill="${c.b}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+</svg>`;
+}
+function word3(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:-.02em;text-transform:lowercase">
+    <span style="font-weight:700;color:${c.t1}">vis</span><span style="font-weight:700;color:${c.t2}">global</span></div>`;
+}
+
+// ---------- Concept 4: GL(globe)BAL wordmark ----------
+const P4 = { name: 'GLOBAL wordmark', sub: 'Təmiz və korporativ', navy: '#102A43', green: '#3E8E68' };
+function globeO(c, bg, id) {
+  return `<svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="oc${id}"><circle r="40"/></clipPath></defs>
+  <circle r="40" fill="none" stroke="${c.o}" stroke-width="12"/>
+  <g clip-path="url(#oc${id})" fill="none" stroke="${c.o}" stroke-width="4.5"><ellipse rx="15" ry="40"/><line x1="-40" x2="40"/></g>
+  <path d="${PLANE}" transform="translate(30 -31) rotate(-45) scale(1.05)" fill="${c.plane}" stroke="${bg}" stroke-width="5" paint-order="stroke"/>
+</svg>`;
+}
+function word4(c, bg, id, size) {
+  const o = size * 0.86;
+  return `<div class="wm" style="font-family:'Inter';font-weight:800;letter-spacing:.01em;display:flex;align-items:center">
+    <span style="color:${c.t1}">VIS</span><span style="color:${c.t2}">GL</span>
+    <span style="display:inline-block;width:${o}px;height:${o}px;margin:0 ${size*0.01}px;transform:translateY(${size*0.005}px)">${globeO(c, bg, id)}</span>
+    <span style="color:${c.t2}">BAL</span></div>`;
+}
+
+// ---------- concept table ----------
+const concepts = [
+  {
+    n: 1, p: P1, swatches: [['Deep Navy', P1.navy], ['Forest Green', P1.green], ['Mint', P1.mint]],
+    light: { t1: P1.navy, t2: P1.green, orbitA: P1.navy }, dark: { t1: '#fff', t2: P1.mint, orbitA: '#fff' }, darkBg: P1.navy,
+    icon: icon1, word: word1, appBg: P1.navy, app: { orbitA: '#fff' },
+  },
+  {
+    n: 2, p: P2, swatches: [['Midnight', P2.navy], ['Emerald', P2.green], ['Gold', P2.gold]],
+    light: { t1: P2.navy, t2: P2.green, ring: P2.navy }, dark: { t1: '#fff', t2: P2.gold, ring: '#fff' }, darkBg: P2.navy,
+    icon: icon2, word: word2, appBg: P2.navy, app: { ring: '#fff' },
+  },
+  {
+    n: 3, p: P3, swatches: [['Royal Blue', P3.blue], ['Teal Green', P3.green], ['Qradiyent', `linear-gradient(135deg,${P3.blue},${P3.green})`]],
+    light: { t1: P3.blue, t2: P3.green, a: P3.blue, b: P3.green }, dark: { t1: '#fff', t2: '#6FE3C2', a: '#fff', b: '#6FE3C2' },
+    darkBg: `linear-gradient(135deg,${P3.blue},${P3.green})`, darkCut: '#125F7E',
+    icon: icon3, word: word3, appBg: `linear-gradient(135deg,${P3.blue},${P3.green})`, appCut: '#125F7E', app: { a: '#fff', b: '#fff' },
+  },
+  {
+    n: 4, p: P4, swatches: [['Navy', P4.navy], ['Forest Sage', P4.green], ['Mist', '#E8EFEA']],
+    light: { t1: P4.navy, t2: P4.green, o: P4.green, plane: P4.navy }, dark: { t1: '#fff', t2: '#7FC8A2', o: '#7FC8A2', plane: '#fff' }, darkBg: P4.navy,
+    icon: globeO, word: word4, wordOnly: true, appBg: P4.navy, app: { o: '#7FC8A2', plane: '#fff' },
+  },
+];
+
+const LIGHT = '#F6F7F9';
+
+function lockup(c, cols, bg, id, size, iconSize) {
+  if (c.wordOnly) return `<div style="font-size:${size}px">${c.word(cols, bg, id, size)}</div>`;
+  return `<div class="lock" style="font-size:${size}px">
+    <div style="width:${iconSize}px;height:${iconSize}px">${c.icon(cols, bg, id)}</div>${c.word(cols)}</div>`;
+}
+
+function card(c) {
+  const cut = c.darkCut || c.darkBg;
+  const appCut = c.appCut || c.appBg;
+  return `<section class="card" id="c${c.n}">
+  <header><span class="num">KONSEPT ${c.n}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
+  <div class="hero">${lockup(c, c.light, LIGHT, 'h' + c.n, 96, 230)}</div>
+  <div class="row">
+    <div class="tile" style="background:${c.darkBg}">${lockup(c, c.dark, cut, 'd' + c.n, 40, 100)}<span class="cap" style="color:#ffffffb0">Tünd fonda</span></div>
+    <div class="tile" style="background:#E9ECF0">
+      <div class="app" style="background:${c.appBg}"><div style="width:${c.wordOnly ? 104 : 140}px;height:${c.wordOnly ? 104 : 140}px">${c.icon({ ...c.dark, ...c.app }, appCut, 'a' + c.n)}</div></div>
+      <span class="cap">İkon · avatar</span></div>
+    <div class="tile pal" style="background:#fff">
+      ${c.swatches.map(([n, v]) => `<div class="sw"><div class="chip" style="background:${v}"></div><b>${n}</b><i>${v.startsWith('#') ? v : 'navy → green'}</i></div>`).join('')}
+      <span class="cap">Rəng palitrası · Inter</span></div>
+  </div></section>`;
+}
+
+function overview() {
+  return `<section class="ov" id="ov">
+  <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">4 loqo istiqaməti — ilkin baxış</span></header>
+  <div class="grid">${concepts.map(c => `<div class="cell"><span class="tag">${c.n} · ${c.p.name}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}</div></section>`;
+}
+
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{background:#ccc;font-family:Inter}
+.card{width:1200px;height:900px;background:${LIGHT};display:flex;flex-direction:column;margin-bottom:20px}
+header{height:70px;display:flex;align-items:center;padding:0 48px;gap:16px;border-bottom:1px solid #e2e5ea;background:#fff}
+.num{font-weight:700;font-size:13px;letter-spacing:.18em;color:#8a93a3}
+.ttl{font-weight:700;font-size:20px;color:#1b2536}
+.sub{font-size:15px;color:#6b7585}
+.brand{margin-left:auto;font-size:13px;letter-spacing:.12em;color:#9aa2af;font-weight:600}
+.hero{flex:1;display:flex;align-items:center;justify-content:center}
+.lock{display:flex;align-items:center;gap:.28em}
+.wm{line-height:1;white-space:nowrap}
+.row{height:270px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;padding:0 24px 24px}
+.tile{border-radius:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cap{position:absolute;left:18px;bottom:12px;font-size:12px;letter-spacing:.08em;color:#7b8494;text-transform:uppercase;font-weight:600}
+.app{width:170px;height:170px;border-radius:40px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px #0003}
+.pal{gap:14px;padding-bottom:20px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#1b2536}
+.chip{width:72px;height:72px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+.sw i{font-style:normal;color:#7b8494;font-size:11px}
+.ov{width:1200px;height:900px;background:#fff;display:flex;flex-direction:column}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:#e5e8ec}
+.cell{background:${LIGHT};display:flex;align-items:center;justify-content:center;position:relative}
+.tag{position:absolute;top:18px;left:22px;font-size:13px;font-weight:600;color:#7b8494;letter-spacing:.06em}
+</style></head><body>${overview()}${concepts.map(card).join('')}</body></html>`;
+
+fs.writeFileSync(path.join(__dirname, 'previews.html'), html);
+
+(async () => {
+  const b = await chromium.launch();
+  const pg = await b.newPage({ viewport: { width: 1240, height: 1000 }, deviceScaleFactor: 2 });
+  await pg.setContent(html);
+  await pg.evaluate(() => document.fonts.ready);
+  await (await pg.$('#ov')).screenshot({ path: path.join(OUT, '0-umumi-baxis.png') });
+  for (const c of concepts) {
+    const slug = c.p.name.toLowerCase().replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-');
+    await (await pg.$('#c' + c.n)).screenshot({ path: path.join(OUT, `${c.n}-${slug}.png`) });
+  }
+  await b.close();
+  console.log(fs.readdirSync(OUT));
+})();
