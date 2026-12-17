@@ -110,7 +110,6 @@ function variantSlide(v, page) {
       <p style="font-size:17px;line-height:1.6;color:#3B4556;margin-top:22px">${v.idea}</p>
       <div style="margin-top:28px;display:grid;grid-template-columns:130px 1fr;row-gap:12px;font-size:15px">
         <span style="color:${MUTED}">Xarakter</span><span style="font-weight:600">${v.mood}</span>
-        <span style="color:${MUTED}">Ən yaxşı yeri</span><span style="font-weight:600">${v.best}</span>
       </div>
       <div style="margin-top:30px;display:flex;flex-direction:column;gap:12px">${sw}</div>
     </div>
