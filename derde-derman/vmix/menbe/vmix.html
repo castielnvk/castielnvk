@@ -1,0 +1,70 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="dd.js"></script><script src="common.js"></script></head><body>
+<svg id="S" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+// v: fon | fon-cerciveli | titr | titr-numune | fasile | numune
+const V=new URLSearchParams(location.search).get('v')||'fon',W=1920,H=1080;
+const TOPIC='Qışda immunitet: necə güclənək?'; // NÜMUNƏ
+// Kamera pəncərələri (Biznes Mərkəzi düzümü ilə eyni yerlər)
+const CAM=[[80,120,815,770],[1025,120,815,770]];
+// Titr zolağı
+const BAR={x:110,y:912,w:1320,h:150},BOX={x:1450,y:912,w:360,h:150},ROW=1006;
+(async()=>{await fontsReady();const S=document.getElementById('S');
+S.innerHTML=`<defs>
+<radialGradient id="bg" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#1B6A41"/><stop offset=".55" stop-color="#11482D"/><stop offset="1" stop-color="#082A19"/></radialGradient>
+<radialGradient id="glow" cx="1" cy="0" r="1"><stop offset="0" stop-color="#DDEBE0" stop-opacity=".55"/><stop offset=".45" stop-color="#8FB89B" stop-opacity=".12"/><stop offset="1" stop-color="#8FB89B" stop-opacity="0"/></radialGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14512F"/><stop offset="1" stop-color="#0B3220"/></linearGradient>
+<filter id="sh" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#021209" flood-opacity=".5"/></filter>
+</defs>`;
+function background(glow){el('rect',{width:W,height:H,fill:'url(#bg)'},S);
+ if(glow)el('rect',{width:W,height:H,fill:'url(#glow)'},S);
+ // böyük, solğun loqo simvolu (fon naxışı)
+ const g=DD(S,'sym','ag');g.setAttribute('opacity',.06);place(g,1560,820,1100);
+ const g2=DD(S,'sym','ag');g2.setAttribute('opacity',.04);place(g2,180,260,700);}
+SCH.ag={'#0E3C25':'#FFFFFF','#739677':'#FFFFFF','#427156':'#FFFFFF'};
+function frames(){for(const [x,y,w,h] of CAM){el('rect',{x,y,width:w,height:h,rx:6,fill:'#06200F','fill-opacity':.55,filter:'url(#sh)'},S);
+ el('rect',{x:x-2,y:y-2,width:w+4,height:h+4,rx:8,fill:'none',stroke:'#CFE3D5','stroke-opacity':.55,'stroke-width':3},S)}}
+// sadə ikonlar (monoxətt)
+function icon(kind,x,cy,c){const g=el('g',{transform:`translate(${x} ${cy})`,fill:'none',stroke:c,'stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},S);
+ if(kind==='tel')el('path',{d:'M-6,-11 h4 l2,6 -3,2 a12,12 0 0 0 6,6 l2,-3 6,2 v4 a3,3 0 0 1 -3,3 a17,17 0 0 1 -17,-17 a3,3 0 0 1 3,-3 z'},g);
+ if(kind==='wa'){el('path',{d:'M-8.5,8.5 l1.5,-5 a10,10 0 1 1 3.5,3.5 z'},g);el('path',{d:'M-3.5,-3.5 c0,4 3,7 7,7 l1,-2 -2.5,-1 -1,1 c-1.5,-.5 -3,-2 -3.5,-3.5 l1,-1 -1,-2.5 z','stroke-width':1.6},g)}
+ if(kind==='ig'){el('rect',{x:-10,y:-10,width:20,height:20,rx:6},g);el('circle',{cx:0,cy:0,r:4.6},g);el('circle',{cx:5.3,cy:-5.3,r:.8,fill:c,stroke:'none'},g)}
+ if(kind==='tt'){el('path',{d:'M1,-11 v14 a4.5,4.5 0 1 1 -4.5,-4.5 M1,-11 c.5,3.5 3,6 7,6'},g)}
+ if(kind==='fb'){el('rect',{x:-10,y:-10,width:20,height:20,rx:5},g);el('path',{d:'M3,-6 h-2 a2.5,2.5 0 0 0 -2.5,2.5 v13.5 M-4.5,0 h7'},g)}}
+function titleBar(text){
+ // əsas zolaq
+ el('rect',{x:BAR.x,y:BAR.y,width:BAR.w,height:BAR.h,rx:10,fill:'url(#bar)',filter:'url(#sh)'},S);
+ el('rect',{x:BAR.x,y:BAR.y,width:BAR.w,height:BAR.h,rx:10,fill:'none',stroke:'#8FB89B','stroke-opacity':.45,'stroke-width':2},S);
+ // Araz xanası
+ const ax=BAR.x+115;araz(S,ax,BAR.y+BAR.h/2,170);
+ el('line',{x1:BAR.x+230,y1:BAR.y+18,x2:BAR.x+230,y2:BAR.y+BAR.h-18,stroke:'#8FB89B','stroke-opacity':.5,'stroke-width':2},S);
+ // Mövzu sətri
+ const tx=BAR.x+258,ty=BAR.y+60;
+ const lab=T(S,'Mövzu:',tx,ty,{w:700,s:34,c:'#8FB89B'});const lw=lab.getBBox().width;window.TOPIC_X=tx+lw+14;window.TOPIC_Y=ty;
+ if(text)T(S,text,tx+lw+14,ty,{w:600,s:34,c:'#FFFFFF'});
+ el('line',{x1:tx,y1:ROW+4,x2:BAR.x+BAR.w-24,y2:ROW+4,stroke:'#8FB89B','stroke-opacity':.35,'stroke-width':1.5},S);
+ // əlaqə sətri
+ const items=[['tel','(099) 301 10 33'],['wa','(099) 800 10 33'],['ig','arazfm.az'],['tt','arazfm.az'],['fb','Araz Fm']];
+ let x=tx+12;const cy=ROW+31;
+ for(const [k,t] of items){icon(k,x,cy,'#CFE3D5');const e=T(S,t,x+20,cy+8,{f:'Inter',w:500,s:22,c:'#E3EFE6'});x+=20+e.getBBox().width+44}
+ // Dərdə Dərman xanası (OBA-nın yeri)
+ el('rect',{x:BOX.x,y:BOX.y,width:BOX.w,height:BOX.h,rx:10,fill:'#F0F5F1',filter:'url(#sh)'},S);
+ place(DD(S,'yan','orig'),BOX.x+BOX.w/2,BOX.y+BOX.h/2,290);
+}
+function fasile(){background(true);
+ araz(S,W/2,95,210);
+ place(DD(S,'yan','tund'),W/2,440,820);
+ T(S,'HƏFTƏ İÇİ HƏR GÜN',W/2,730,{w:800,s:58,c:'#FFFFFF',a:'middle',ls:2});
+ el('rect',{x:W/2-185,y:770,width:370,height:86,rx:12,fill:'#FFFFFF'},S);
+ T(S,'16:00–17:00',W/2,830,{w:700,s:50,c:'#0E3C25',a:'middle'});
+ T(S,'www.arazfm.az',W/2,975,{f:'Inter',w:500,s:36,c:'#E3EFE6',a:'middle'});}
+
+if(V==='fon')background(true);
+if(V==='fon-cerciveli'){background(true);frames()}
+if(V==='titr')titleBar(null);
+if(V==='titr-numune')titleBar(TOPIC);
+if(V==='fasile')fasile();
+if(V==='numune'){background(true);frames();
+ for(const [x,y,w,h] of CAM)T(S,'KAMERA',x+w/2,y+h/2+14,{w:700,s:40,c:'#CFE3D5',a:'middle',op:.45,ls:6});
+ titleBar(TOPIC)}
+window.done=true})();
+</script></body></html>

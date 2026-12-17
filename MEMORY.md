@@ -181,6 +181,12 @@ _(notes pending)_
   `loqo-yasil/` (my redraw) is superseded.
 - **17 Dec 2026 — the show is ONLY for doctors** ("Həkimlərə aiddir ancaq"). This overrides the earlier
   "neutral, ustalar too" brief: guests are always doctors, medical topics, "Dr." + specialty.
+- **vMix (17 Dec 2026):** `derde-derman/vmix/` + `Derde_Derman_vMix.zip`, modelled on the Biznes Mərkəzi on-air
+  layout (two camera frames, bottom bar: Araz cell | "Mövzu:" + contacts row | separate light box where the
+  sponsor (OBA) sits → Dərdə Dərman logo). Ad-break screen like theirs (Araz top, logo, "HƏFTƏ İÇİ HƏR GÜN",
+  white pill 16:00–17:00, www.arazfm.az). Topic is an XAML text layer over the PNG bar (untested in vMix).
+  Montserrat TTFs from fontsource have broken names ("Montserrat Thin") — rename the name table before shipping.
+  The old DD-kapsul package, intro/outro, PDF, ZIP and `loqo-yasil` were deleted from the repo (git history only).
 - **9:16 video overlays (17 Dec 2026):** `logos/overlays/derde-derman_overlay*.png` (normal / all-white / with top
   shade), same positions as the other show overlays. Source: `derde-derman/poster-ve-lockup/menbe/overlay.html`.
 - **Posters + Araz lockup (17 Dec 2026):** `derde-derman/poster-ve-lockup/` — 4 guest posters 9:16 (A studio

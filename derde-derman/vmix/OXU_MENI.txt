@@ -1,0 +1,32 @@
+Dərdə Dərman — vMix qrafikası (1920×1080)
+
+1_fon/
+  derde-derman_fon_1920x1080.png            — təmiz yaşıl fon
+  derde-derman_fon_cerciveli_1920x1080.png  — eyni fon, iki kamera üçün çərçivələrlə
+     Kameraların yeri (piksel):  sol  x 80–895,   y 120–890
+                                 sağ  x 1025–1840, y 120–890
+     vMix: fonu ən alt qata qoyun, kameraları bu çərçivələrin içinə yerləşdirin.
+
+2_titr/
+  derde-derman_titr_zolaq_seffaf.png  — aşağı zolaq: Araz loqosu, "Mövzu:", əlaqə nömrələri,
+                                        sağda Dərdə Dərman loqosu. Fon şəffafdır.
+  derde-derman_movzu.xaml             — yalnız mövzu yazısı; vMix-in özündə dəyişmək üçün
+  derde-derman_titr_numune.png        — necə görünəcəyinə nümunə (mövzu NÜMUNƏDİR)
+  Sriftler/Montserrat-SemiBold.ttf    — XAML üçün lazım olan şrift
+
+  Quraşdırma:
+   1. Sriftler/Montserrat-SemiBold.ttf → sağ klik → "Install for all users". Sonra vMix-i yenidən açın.
+   2. Zolaq PNG-ni Image input kimi əlavə edin, Overlay 1-ə qoyun.
+   3. Add Input → Title/XAML → derde-derman_movzu.xaml. Overlay 2-yə qoyun.
+   4. Mövzunu dəyişmək: XAML input → Edit Title → "Movzu" sahəsi.
+      Uzun mövzu avtomatik kiçilir, zolaqdan çıxmır.
+  Qeyd: XAML vMix-də yoxlanılmayıb. Yazı 1–2 piksel sürüşsə, fayldakı Canvas.Top="936"
+  rəqəmini dəyişin. Alternativ: vMix-in öz Title-ını bu zolağın üstünə qoymaq olar.
+
+3_reklam_arasi/
+  derde-derman_reklam_arasi_1920x1080.png — reklam arası tam ekran:
+       Araz loqosu, Dərdə Dərman loqosu, "Həftə içi hər gün 16:00–17:00", www.arazfm.az
+
+hamisi_birlikde_numune.png — fon + kameralar + titr birlikdə necə görünür (yalnız baxmaq üçün)
+
+menbe/ — mənbə faylları (yenidən yaratmaq üçün: node menbe/render.js)
