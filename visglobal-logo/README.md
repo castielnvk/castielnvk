@@ -9,10 +9,10 @@ Müştəriyə ən azı 4 paket təqdim ediləcək.
 - **G-qlobus SEÇİLİB** (2026-12-17).
 - Seçilmiş loqoların rəngləri DƏYİŞMƏMƏLİDİR (istifadəçinin göstərişi). Qalan 2 loqo fərqli palitralarla olacaq.
 - 3-cü yer: **Pasport** (Claude-un öz seçimi, Midnight #14213D / Forest #2F5D50 / Apricot #F29E4C). İstifadəçinin rəyi gözlənilir.
-- 4-cü yer hələ boşdur.
+- 4-cü yer üçün seçimlər (v4): A Qanadlı qlobus (Navy/Forest/Gold), B Xəritə pini (Ocean/Emerald/Sky), C Sonsuz marşrut (Indigo/Forest/Lime), D Kompas (Petrol/Pine/Sand). İstifadəçi seçəcək.
 - v2-də rədd edilib: Açar dəliyi, Origami.
 - Rədd edilib (v1): Orbit, Viza möhürü, GLOBAL wordmark.
 
 ## Fayllar
-- `build.js`: bütün konseptlər burada SVG kimi yazılıb. `node build.js` → `previews-v3/`, `SET=v2 node build.js` → `previews-v2/`, `SET=v1 node build.js` → `previews/`.
+- `build.js`: bütün konseptlər burada SVG kimi yazılıb. `node build.js` → `previews-v4/`, `SET=v3 node build.js` → `previews-v3/`, `SET=v2 node build.js` → `previews-v2/`, `SET=v1 node build.js` → `previews/`.
 - Şrift: Inter (mühitdə Google Fonts yüklənmədi). Final versiyada daha xarakterli şrift seçmək olar.

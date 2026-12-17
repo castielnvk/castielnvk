@@ -186,6 +186,73 @@ function word8(c) {
     <span style="font-weight:800;color:${c.t1}">VIS</span><span style="font-weight:500;color:${c.t2}">GLOBAL</span></div>`;
 }
 
+// ---------- Slot-4 options ----------
+const P9 = { name: 'Qanadlı qlobus', sub: 'Premium, aviasiya nişanı', navy: '#0B1F3A', green: '#2E5E4E', gold: '#C8A24A' };
+function icon9(c, bg, id) {
+  const f = [[-52, -16, -122, -42], [-55, 0, -110, -18], [-52, 16, -96, 4]];
+  const wings = f.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${-x1}" y1="${y1}" x2="${-x2}" y2="${y2}"/>`).join('');
+  return `<svg viewBox="-128 -66 256 132" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="wq${id}"><circle r="44"/></clipPath></defs>
+  <g stroke="${c.wing}" stroke-width="11" stroke-linecap="round">${wings}</g>
+  <circle r="50" fill="${bg}"/><circle r="44" fill="${c.globe}"/>
+  <g clip-path="url(#wq${id})" fill="none" stroke="${c.lines}" stroke-opacity=".45" stroke-width="3"><ellipse rx="18" ry="44"/><line x1="-44" x2="44"/><line x1="-44" x2="44" y1="-22" y2="-22"/><line x1="-44" x2="44" y1="22" y2="22"/></g>
+  <path d="${PLANE}" transform="rotate(-35) scale(1.35)" fill="${c.plane}" stroke="${c.globe}" stroke-width="3" paint-order="stroke"/>
+</svg>`;
+}
+function word9(c) {
+  return `<div class="wm" style="font-family:'Inter';letter-spacing:.26em"><span style="font-weight:800;color:${c.t1}">VIS</span><span style="font-weight:800;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+const P10 = { name: 'Xəritə pini', sub: 'Hədəfin — istədiyin ölkə', ocean: '#0A2F5C', green: '#0E7C61', sky: '#7FB8F0' };
+function icon10(c, bg, id) {
+  return `<svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="mp${id}"><circle cy="-22" r="38"/></clipPath></defs>
+  <path d="M0 100C-18 64-60 30-60-22A60 60 0 1 1 60-22C60 30 18 64 0 100Z" fill="${c.pin}"/>
+  <circle cy="-22" r="38" fill="${c.globe}"/>
+  <g clip-path="url(#mp${id})" fill="none" stroke="${c.lines}" stroke-opacity=".6" stroke-width="3"><ellipse cy="-22" rx="16" ry="38"/><line x1="-38" x2="38" y1="-22" y2="-22"/><line x1="-38" x2="38" y1="-41" y2="-41"/><line x1="-38" x2="38" y1="-3" y2="-3"/></g>
+  <path d="M-100 22Q0 74 86-28" fill="none" stroke="${bg}" stroke-width="18" stroke-linecap="round"/>
+  <path d="M-100 22Q0 74 86-28" fill="none" stroke="${c.orbit}" stroke-width="6" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(96 -44) rotate(-50) scale(1.3)" fill="${c.plane}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+</svg>`;
+}
+function word10(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:.02em"><span style="font-weight:700;color:${c.t1}">VIS</span><span style="font-weight:700;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+const P11 = { name: 'Sonsuz marşrut', sub: '∞ — sonsuz imkanlar', indigo: '#1E2A78', green: '#1F6F4A', lime: '#A7D948' };
+function icon11(c, bg, id) {
+  const inf = 'M0 0C30-48 98-48 98 0C98 48 30 48 0 0C-30-48-98-48-98 0C-98 48-30 48 0 0Z';
+  return `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="in${id}"><circle cx="-52" r="26"/></clipPath></defs>
+  <path d="${inf}" fill="none" stroke="${c.loop}" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="-52" r="26" fill="${c.globe}"/>
+  <g clip-path="url(#in${id})" fill="none" stroke="${c.lines}" stroke-opacity=".6" stroke-width="2.5"><ellipse cx="-52" rx="11" ry="26"/><line x1="-78" x2="-26"/></g>
+  <path d="${PLANE}" transform="translate(60 -35) scale(1.25)" fill="${c.plane}" stroke="${bg}" stroke-width="5" paint-order="stroke"/>
+</svg>`;
+}
+function word11(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:.04em"><span style="font-weight:700;color:${c.t1}">VIS</span><span style="font-weight:300;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+const P12 = { name: 'Kompas', sub: 'Düzgün istiqamət, etibarlı bələdçi', petrol: '#0F3B4C', pine: '#234F3C', sand: '#E2C98F' };
+function icon12(c, bg, id) {
+  const ticks = [0, 90, 180, 270].map(a => `<line x1="0" y1="-92" x2="0" y2="-76" transform="rotate(${a})"/>`).join('')
+    + [45, 135, 225, 315].map(a => `<line x1="0" y1="-92" x2="0" y2="-84" transform="rotate(${a})"/>`).join('');
+  return `<svg viewBox="-120 -120 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="kp${id}"><circle r="68"/></clipPath></defs>
+  <circle r="100" fill="none" stroke="${c.ring}" stroke-width="8"/>
+  <g stroke="${c.ring}" stroke-width="5" stroke-linecap="round">${ticks}</g>
+  <g clip-path="url(#kp${id})" fill="none" stroke="${c.lines}" stroke-width="2.5" opacity=".5"><circle r="68"/><ellipse rx="30" ry="68"/><line x1="-68" x2="68"/></g>
+  <path d="M0 0L-14-14L52-52Z" fill="${c.n}"/><path d="M0 0L14 14L52-52Z" fill="${c.n2}"/>
+  <path d="M0 0L-14-14L-52 52Z" fill="${c.s}"/><path d="M0 0L14 14L-52 52Z" fill="${c.s2}"/>
+  <path d="${PLANE}" transform="translate(66 -66) rotate(-45) scale(1.15)" fill="${c.n}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+  <circle r="6" fill="${bg}"/>
+</svg>`;
+}
+function word12(c) {
+  return `<div class="wm" style="font-family:'Inter';letter-spacing:.32em"><span style="font-weight:600;color:${c.t1}">VIS</span><span style="font-weight:600;color:${c.t2}">GLOBAL</span></div>`;
+}
+
 // ---------- concept table ----------
 const concepts = [
   {
@@ -233,12 +300,37 @@ const concepts = [
     dark: { t1: '#fff', t2: P8.apricot, cover: P8.green, spine: '#0A1428', emb: P8.apricot, trail: P8.apricot, plane: P8.apricot }, darkBg: P8.navy,
     icon: icon8, word: word8, appBg: P8.navy, app: {},
   },
+  {
+    n: 9, p: P9, swatches: [['Navy', P9.navy], ['Forest', P9.green], ['Gold', P9.gold]],
+    light: { t1: P9.navy, t2: P9.green, wing: P9.navy, globe: P9.green, lines: '#fff', plane: P9.gold },
+    dark: { t1: '#fff', t2: P9.gold, wing: P9.gold, globe: P9.green, lines: '#fff', plane: '#fff' }, darkBg: P9.navy,
+    icon: icon9, word: word9, aspect: 1.5, appBg: P9.navy, app: {},
+  },
+  {
+    n: 10, p: P10, swatches: [['Ocean', P10.ocean], ['Emerald', P10.green], ['Sky', P10.sky]],
+    light: { t1: P10.ocean, t2: P10.green, pin: P10.ocean, globe: P10.green, lines: '#fff', orbit: P10.sky, plane: P10.green },
+    dark: { t1: '#fff', t2: P10.sky, pin: '#fff', globe: P10.green, lines: '#fff', orbit: P10.sky, plane: P10.sky }, darkBg: P10.ocean,
+    icon: icon10, word: word10, appBg: P10.ocean, app: {},
+  },
+  {
+    n: 11, p: P11, swatches: [['Indigo', P11.indigo], ['Forest', P11.green], ['Lime', P11.lime]],
+    light: { t1: P11.indigo, t2: P11.green, loop: P11.indigo, globe: P11.green, lines: '#fff', plane: P11.green },
+    dark: { t1: '#fff', t2: P11.lime, loop: '#fff', globe: P11.green, lines: '#fff', plane: P11.lime }, darkBg: P11.indigo,
+    icon: icon11, word: word11, appBg: P11.indigo, app: {},
+  },
+  {
+    n: 12, p: P12, swatches: [['Petrol', P12.petrol], ['Pine', P12.pine], ['Sand', P12.sand]],
+    light: { t1: P12.petrol, t2: P12.pine, ring: P12.petrol, lines: P12.pine, n: P12.pine, n2: '#3D7A5E', s: P12.sand, s2: '#CDB277' },
+    dark: { t1: '#fff', t2: P12.sand, ring: '#fff', lines: P12.sand, n: P12.sand, n2: '#CDB277', s: '#3D7A5E', s2: P12.pine }, darkBg: P12.petrol,
+    icon: icon12, word: word12, appBg: P12.petrol, app: {},
+  },
 ];
 // SET=v1 -> original four; SET=v2 (default) -> V monogram (chosen) + three new concepts
-const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7], v3: [3, 7, 8] };
+const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7], v3: [3, 7, 8], v4: [9, 10, 11, 12] };
 const CHOSEN = [3, 7];
-const SET = process.env.SET || 'v3';
-const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: i + 1 }));
+const SET = process.env.SET || 'v4';
+const LETTER = SET === 'v4';
+const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: SET === 'v4' ? 'ABCD'[i] : i + 1 }));
 const OUT = path.join(__dirname, SET === 'v1' ? 'previews' : 'previews-' + SET);
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -247,14 +339,14 @@ const LIGHT = '#F6F7F9';
 function lockup(c, cols, bg, id, size, iconSize) {
   if (c.wordOnly) return `<div style="font-size:${size}px">${c.word(cols, bg, id, size)}</div>`;
   return `<div class="lock" style="font-size:${size}px">
-    <div style="width:${iconSize}px;height:${iconSize}px">${c.icon(cols, bg, id)}</div>${c.word(cols)}</div>`;
+    <div style="width:${iconSize * (c.aspect || 1)}px;height:${iconSize}px">${c.icon(cols, bg, id)}</div>${c.word(cols)}</div>`;
 }
 
 function card(c) {
   const cut = c.darkCut || c.darkBg;
   const appCut = c.appCut || c.appBg;
   return `<section class="card" id="c${c.n}">
-  <header><span class="num">KONSEPT ${c.k}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
+  <header><span class="num">${SET === 'v4' ? '4-CÜ YER · SEÇİM' : 'KONSEPT'} ${c.k}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
   <div class="hero">${lockup(c, c.light, LIGHT, 'h' + c.n, 96, 230)}</div>
   <div class="row">
     <div class="tile" style="background:${c.darkBg}">${lockup(c, c.dark, cut, 'd' + c.n, 40, 100)}<span class="cap" style="color:#ffffffb0">Tünd fonda</span></div>
@@ -269,8 +361,8 @@ function card(c) {
 
 function overview() {
   return `<section class="ov" id="ov">
-  <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">4 loqo istiqaməti — ilkin baxış</span></header>
-  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}${SET === 'v3' && CHOSEN.includes(c.n) ? ' · ✓ seçilib' : ''}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}${active.length === 3 ? '<div class="cell"><span class="tag">4 · növbəti</span><span style="font-size:22px;color:#b3bac5">gələcək konsept</span></div>' : ''}</div></section>`;
+  <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">${SET === 'v4' ? '4-cü loqo üçün seçimlər' : '4 loqo istiqaməti — ilkin baxış'}</span></header>
+  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}${SET === 'v3' && CHOSEN.includes(c.n) ? ' · ✓ seçilib' : ''}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 42, 116)}</div>`).join('')}${active.length === 3 ? '<div class="cell"><span class="tag">4 · növbəti</span><span style="font-size:22px;color:#b3bac5">gələcək konsept</span></div>' : ''}</div></section>`;
 }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
