@@ -10,7 +10,11 @@ Müştəriyə ən azı 4 paket təqdim ediləcək.
 - Seçilmiş loqoların rəngləri DƏYİŞMƏMƏLİDİR (istifadəçinin göstərişi). Qalan 2 loqo fərqli palitralarla olacaq.
 - 3-cü yer: **Pasport** (Claude-un öz seçimi, Midnight #14213D / Forest #2F5D50 / Apricot #F29E4C). İstifadəçinin rəyi gözlənilir.
 - 4-cü yer üçün seçimlər (v4): A Qanadlı qlobus (Navy/Forest/Gold), B Xəritə pini (Ocean/Emerald/Sky), C Sonsuz marşrut (Indigo/Forest/Lime), D Kompas (Petrol/Pine/Sand). Hamısı rədd edildi: istifadəçi söz əsaslı (tipoqrafik) kreativ loqo istədi.
-- 4-cü yer üçün söz loqoları (v5): A i-nöqtəsi qlobus, B Viza möhürü yazı, C S-marşrut, D Ekvator. İstifadəçi seçəcək.
+- 4-cü yer üçün söz loqoları (v5): A i-nöqtəsi qlobus, B Viza möhürü yazı, C S-marşrut, D Ekvator. İstifadəçi B-ni seçdi (Viza möhürü yazı).
+
+## Final 4 (müştəriyə təqdim olunur)
+1. V monoqram  2. G-qlobus  3. Pasport  4. Viza möhürü yazı
+- PDF təqdimat: `VISGLOBAL-loqo-teqdimati.pdf` (`node presentation.js`), 7 səhifə.
 - v2-də rədd edilib: Açar dəliyi, Origami.
 - Rədd edilib (v1): Orbit, Viza möhürü, GLOBAL wordmark.
 

@@ -283,7 +283,7 @@ function word14(c, bg, id) {
   return `<div class="wm" style="font-family:'Inter';display:flex;align-items:center">${stampVIS({ ...c, bgfill: bg }, id, 'VIS')}<span style="font-weight:800;color:${c.t2};letter-spacing:.02em">GLOBAL</span></div>`;
 }
 function icon14(c, bg, id) {
-  return `<div style="font-family:'Inter';font-size:72px;line-height:1;display:flex;justify-content:center;align-items:center;height:100%">${stampVIS({ ...c, bgfill: bg }, id, 'VG')}</div>`;
+  return `<div style="font-family:'Inter';font-size:60px;line-height:1;display:flex;justify-content:center;align-items:center;height:100%">${stampVIS({ ...c, bgfill: bg }, id, 'VG')}</div>`;
 }
 
 // C: the S is a runway / flight route ending in a take-off
@@ -483,7 +483,8 @@ header{height:70px;display:flex;align-items:center;padding:0 48px;gap:16px;borde
 
 
 
-(async () => {
+module.exports = { concepts, lockup, LIGHT };
+if (require.main === module) (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1240, height: 1000 }, deviceScaleFactor: 2 });
   await pg.setContent(html);
