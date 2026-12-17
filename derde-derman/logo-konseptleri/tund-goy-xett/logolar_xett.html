@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@fontsource/sora/700.css"><link rel="stylesheet" href="@fontsource/sora/800.css">
+<style>body{margin:0;background:transparent;overflow:hidden}svg{position:absolute;left:0;top:0}</style>
+<script src="lib.js"></script></head><body>
+<svg id="S" width="1500" height="1500" viewBox="0 0 1500 1500"></svg>
+<script>
+const Q=new URLSearchParams(location.search),K=Q.get('k'),BG=Q.get('bg');
+const NAVY='#14305A',W='#FFFFFF';
+(async()=>{await fontsReady();const S=document.getElementById('S');S.innerHTML=DEFS;
+if(BG)el('rect',{width:1500,height:1500,fill:NAVY},S);
+const G=el('g',{},S),I=el('g',{},G);
+const st={fill:'none',stroke:W,'stroke-width':30,'stroke-linecap':'round','stroke-linejoin':'round'};
+const P=(d,extra={})=>el('path',{d,...st,...extra},I);
+
+if(K==='38'){ // D formalı danışıq balonu, içində D
+ P('M-150,-130 H10 A125,120 0 0 1 10,110 H-60 L-135,170 L-115,110 H-150 Z');
+ P('M-85,-55 V40 H-25 A47,47 0 0 0 -25,-55 Z');}
+if(K==='39'){ // Düyün açılır və D olur
+ P('M-215,140 C-165,140 -112,118 -106,66 C-100,8 -176,6 -166,66 C-156,122 -70,140 -10,140 V-140 H30 A140,140 0 0 1 30,140 H-10');}
+if(K==='40'){ // Açar: başı D hərfi
+ P('M-190,-100 V100 H-135 A100,100 0 0 0 -135,-100 Z');P('M-30,0 H190');P('M135,0 V58');P('M182,0 V44');}
+if(K==='41'){ // D-lampa: yan çevrilmiş D
+ P('M-105,70 V-5 A105,105 0 0 1 105,-5 V70 Z');P('M-62,118 H62');P('M-36,160 H36');
+ P('M0,-158 V-205');P('M-108,-118 L-140,-150');P('M108,-118 L140,-150');}
+function interlock(d1,d2,clip){P(d1);el('path',{d:d2,...st,stroke:NAVY,'stroke-width':70},I);P(d2);
+ const id='c'+Math.random().toString(36).slice(2);const cp=el('clipPath',{id},S);el('rect',clip,cp);
+ const t=el('g',{'clip-path':`url(#${id})`},I);el('path',{d:d1,...st,stroke:NAVY,'stroke-width':70},t);el('path',{d:d1,...st},t);}
+if(K==='42'){ // Bir-birinə keçən iki D — birlik, dəstək
+ interlock('M-140,-110 V110 H-80 A110,110 0 0 0 -80,-110 Z','M140,-110 V110 H80 A110,110 0 0 1 80,-110 Z',{x:-50,y:-170,width:100,height:130});}
+if(K==='43'){ // İki danışıq balonu: D və güzgü D — dialoq
+ interlock('M-200,-110 H-90 A100,100 0 0 1 -90,90 H-145 L-190,145 L-183,90 H-200 Z','M200,-150 H90 A100,100 0 0 0 90,50 H145 L190,105 L183,50 H200 Z',{x:-40,y:-130,width:80,height:90});}
+if(K==='44'){ // İki D arasında açılan düyün
+ P('M-260,140 V-140 H-210 A140,140 0 0 1 -210,140 H-40 C10,140 40,100 30,60 C20,10 -40,20 -20,70 C-5,115 50,140 100,140 V-140 H150 A140,140 0 0 1 150,140 H100');
+ P('M-260,140 H-120');}
+if(K==='45'){ // Yapboz parçası, içində D
+ P('M-150,-150 H-40 A40,40 0 1 1 40,-150 H150 V-40 A40,40 0 1 1 150,40 V150 H-150 Z');P('M-80,-60 V60 H-25 A60,60 0 0 0 -25,-60 Z');}
+if(K==='46'){ // Sual işarəsi, nöqtəsi D
+ P('M-100,-100 C-100,-215 100,-215 100,-105 C100,-40 0,-35 0,25');P('M-30,95 V175 H5 A40,40 0 0 0 5,95 Z');}
+if(K==='47'){ // Ev, qapısı D — usta, məişət, gündəlik dərdlər
+ P('M-190,-20 L0,-185 L190,-20');P('M-140,-60 V165 H140 V-60');P('M-45,165 V45 H-5 A60,60 0 0 1 -5,165');}
+if(K==='48'){ // Danışıq balonunda lampa
+ P('M-170,-160 H170 A40,40 0 0 1 210,-120 V80 A40,40 0 0 1 170,120 H-40 L-110,190 L-100,120 H-170 A40,40 0 0 1 -210,80 V-120 A40,40 0 0 1 -170,-160 Z');
+ P('M-32,48 V25 A62,62 0 1 1 32,25 V48 Z');P('M-24,85 H24');}
+if(K==='49'){ // Böyüdücü şüşə, içində D — həll axtarışı
+ el('circle',{cx:-40,cy:-40,r:125,...st},I);P('M50,50 L160,160');P('M-95,-100 V20 H-60 A60,60 0 0 0 -60,-100 Z');}
+if(K==='50'){ // D-dən cücərən yarpaq — ümid
+ P('M-120,170 V-70 H-40 A120,120 0 0 1 -40,170 Z');P('M-120,-70 V-150');
+ P('M-120,-125 C-160,-185 -230,-180 -245,-150 C-205,-110 -150,-108 -120,-125 Z');P('M-120,-150 C-90,-220 -10,-232 22,-200 C-8,-148 -78,-138 -120,-150 Z');}
+
+{const b0=I.getBBox(),kk=330/b0.height;I.setAttribute('transform',`scale(${kk})`);I.querySelectorAll('path,circle').forEach(e=>{const w=+e.getAttribute('stroke-width');if(w)e.setAttribute('stroke-width',w/kk*(w>40?1:1));});}
+const ib0=I.getBBox(),kk2=330/ib0.height;const ib={x:ib0.x*kk2,y:ib0.y*kk2,width:ib0.width*kk2,height:ib0.height*kk2};
+const a=word(G,'Dərdə',0,0,800,150,W),b=word(G,'Dərman',0,0,800,150,W);
+const tx=ib.x+ib.width+70,mid=ib.y+ib.height/2;
+a.setAttribute('transform',`translate(${tx} ${mid-12})`);b.setAttribute('transform',`translate(${tx} ${mid+138})`);
+const bb=G.getBBox(),k=Math.min(1150/bb.width,900/bb.height);G.setAttribute('transform',`translate(${750-(bb.x+bb.width/2)*k} ${750-(bb.y+bb.height/2)*k}) scale(${k})`);
+window.done=true;})();
+</script></body></html>
