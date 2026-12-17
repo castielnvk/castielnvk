@@ -170,6 +170,13 @@ _(notes pending)_
   colour and logo. I first misread the middle as a chain link; it is an ECG ("ortasında kardioqramdır").
   The clean redraw is in `derde-derman/loqo-yasil/` (green #178056, Montserrat 800 caps). Here the client
   explicitly wants the ECG, which overrides the earlier "no ECG" lesson.
+- **17 Dec 2026 — FINAL LOGO CHOSEN by the client** (they sent the files: `derde-derman/secilmis-loqo/`).
+  Two capsule-like D's on a −40° diagonal, **lower-left D dark green #103D28, upper-right D sage #79957E**,
+  a thin ECG line crossing between them; wordmark caps "DƏRDƏ" (dark green) / "DƏRMAN" (sage), two lines.
+  Their typography deck: **Montserrat Bold/ExtraBold for logo/headings, Inter Regular/Medium for body**.
+  Only raster versions so far (mockups on concrete + ~800px crop from the PDF). Do NOT redraw it; ask for the
+  source file (AI/SVG/PDF vector or large transparent PNG). `loqo-yasil/` (my redraw) is now superseded.
+  Everything in the old package (posters, vMix, intro/outro, PDF) must be rebuilt with this logo once asked.
 - **17 Dec 2026 — DD-kapsul REJECTED** ("Logo bəyənilmədi"). New brief: the logo must be **neutral**, not
   medical. Guests are not only doctors (craftsmen/ustalar etc. too), so no capsules, hearts, crosses or
   pills. Neutral concepts 26–31 (untangled knot, speech-bubble key, ?→✓, two speech bubbles, puzzle,
