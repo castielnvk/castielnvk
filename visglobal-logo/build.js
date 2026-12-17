@@ -4,8 +4,6 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const OUT = path.join(__dirname, 'previews');
-fs.mkdirSync(OUT, { recursive: true });
 
 // Plane silhouette, nose pointing to +x, ~42 units long, centred on origin
 const PLANE = 'M21 0c0-1.6-1.3-2.6-3-2.6H6L-5-19h-5l5.5 16.4H-12L-16-8h-4l2.5 8-2.5 8h4l4-5.4h7L-10 19h5L6 2.6h12c1.7 0 3-1 3-2.6z';
@@ -106,6 +104,63 @@ function word4(c, bg, id, size) {
     <span style="color:${c.t2}">BAL</span></div>`;
 }
 
+// ---------- Concept 5: Keyhole (visa opens doors) ----------
+const P5 = { name: 'Açar dəliyi', sub: 'Viza = dünyaya açılan qapı', navy: '#0B2545', green: '#1B5E45', mint: '#7BD3A6' };
+function icon5(c, bg, id) {
+  return `<svg viewBox="-110 -110 220 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="kc${id}"><circle cy="-25" r="40"/></clipPath></defs>
+  <circle cy="-25" r="54" fill="${c.body}"/>
+  <path d="M-20 10L-38 84Q-40 94-30 94H30Q40 94 38 84L20 10Z" fill="${c.body}"/>
+  <circle cy="-25" r="40" fill="${c.globe}"/>
+  <g fill="none" stroke="${c.lines}" stroke-width="3" clip-path="url(#kc${id})">
+    <ellipse cy="-25" rx="17" ry="40"/><line x1="-40" x2="40" y1="-25" y2="-25"/><line x1="-40" x2="40" y1="-45" y2="-45"/><line x1="-40" x2="40" y1="-5" y2="-5"/>
+  </g>
+  <path d="M0 78C0 30 22-38 52-68" fill="none" stroke="${c.trail}" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/>
+  <path d="${PLANE}" transform="translate(64 -80) rotate(-45) scale(1.35)" fill="${c.plane}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+</svg>`;
+}
+function word5(c) {
+  return `<div class="wm" style="font-family:'Inter';letter-spacing:.05em">
+    <span style="font-weight:300;color:${c.t1}">VIS</span><span style="font-weight:800;color:${c.t2}">GLOBAL</span></div>`;
+}
+
+// ---------- Concept 6: Origami paper plane over a globe of flight paths ----------
+const P6 = { name: 'Origami', sub: 'Yüngül, kreativ, trend', navy: '#0A1A33', green: '#1F6B4A', leaf: '#3BAF7A' };
+function icon6(c, bg, id) {
+  return `<svg viewBox="-115 -115 230 230" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="${c.dots}" stroke-linecap="round">
+    <circle r="98" stroke-width="4" stroke-dasharray="0.1 11"/>
+    <ellipse rx="42" ry="98" stroke-width="3.5" stroke-dasharray="0.1 11" stroke-opacity=".6"/>
+    <line x1="-98" x2="98" stroke-width="3.5" stroke-dasharray="0.1 11" stroke-opacity=".6"/>
+  </g>
+  <g stroke="${bg}" stroke-width="3" stroke-linejoin="round">
+    <path d="M84-56L-88-8L-26 14Z" fill="${c.f1}"/>
+    <path d="M84-56L-26 14L-16 66Z" fill="${c.f2}"/>
+    <path d="M-26 14L-16 66L-44 38Z" fill="${c.f3}"/>
+  </g>
+</svg>`;
+}
+function word6(c) {
+  return `<div class="wm" style="font-family:'Inter Display';letter-spacing:-.01em">
+    <span style="font-weight:600;color:${c.t1}">Vis</span><span style="font-weight:600;color:${c.t2}">Global</span></div>`;
+}
+
+// ---------- Concept 7: G-globe ----------
+const P7 = { name: 'G-qlobus', sub: 'Güclü, korporativ simvol', navy: '#102A54', green: '#2D6A4F', mint: '#52B788' };
+function icon7(c, bg, id) {
+  return `<svg viewBox="-110 -110 220 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="gq${id}"><circle r="62"/></clipPath></defs>
+  <g clip-path="url(#gq${id})" fill="none" stroke="${c.mer}" stroke-width="4"><ellipse rx="28" ry="62"/><line y1="-62" y2="62"/></g>
+  <path d="M55.2-46.3A72 72 0 1 0 71.3 10" fill="none" stroke="${c.ring}" stroke-width="22"/>
+  <line x1="6" x2="83" stroke="${c.bar}" stroke-width="20"/>
+  <path d="${PLANE}" transform="translate(80 -40) rotate(-42) scale(1.35)" fill="${c.plane}" stroke="${bg}" stroke-width="4" paint-order="stroke"/>
+</svg>`;
+}
+function word7(c) {
+  return `<div class="wm" style="font-family:'Inter';letter-spacing:.16em">
+    <span style="font-weight:700;color:${c.t1}">VIS</span><span style="font-weight:700;color:${c.t2}">GLOBAL</span></div>`;
+}
+
 // ---------- concept table ----------
 const concepts = [
   {
@@ -129,7 +184,31 @@ const concepts = [
     light: { t1: P4.navy, t2: P4.green, o: P4.green, plane: P4.navy }, dark: { t1: '#fff', t2: '#7FC8A2', o: '#7FC8A2', plane: '#fff' }, darkBg: P4.navy,
     icon: globeO, word: word4, wordOnly: true, appBg: P4.navy, app: { o: '#7FC8A2', plane: '#fff' },
   },
+  {
+    n: 5, p: P5, swatches: [['Deep Navy', P5.navy], ['Forest', P5.green], ['Mint', P5.mint]],
+    light: { t1: P5.navy, t2: P5.green, body: P5.navy, globe: '#fff', lines: P5.green, trail: P5.mint, plane: P5.green },
+    dark: { t1: '#fff', t2: P5.mint, body: '#fff', globe: P5.navy, lines: P5.mint, trail: P5.mint, plane: P5.mint }, darkBg: P5.navy,
+    icon: icon5, word: word5, appBg: P5.green, app: { body: '#fff', globe: P5.green, lines: P5.mint, trail: P5.mint, plane: P5.mint },
+  },
+  {
+    n: 6, p: P6, swatches: [['Midnight', P6.navy], ['Forest', P6.green], ['Leaf', P6.leaf]],
+    light: { t1: P6.navy, t2: P6.green, dots: P6.navy, f1: P6.leaf, f2: P6.navy, f3: P6.green },
+    dark: { t1: '#fff', t2: P6.leaf, dots: '#ffffff', f1: P6.leaf, f2: '#fff', f3: P6.green }, darkBg: P6.navy,
+    icon: icon6, word: word6, appBg: P6.navy, app: {},
+  },
+  {
+    n: 7, p: P7, swatches: [['Deep Blue', P7.navy], ['Forest', P7.green], ['Mint', P7.mint]],
+    light: { t1: P7.navy, t2: P7.green, ring: P7.navy, bar: P7.green, mer: P7.green, plane: P7.mint },
+    dark: { t1: '#fff', t2: P7.mint, ring: '#fff', bar: P7.mint, mer: '#ffffff55', plane: P7.mint }, darkBg: P7.navy,
+    icon: icon7, word: word7, appBg: P7.navy, app: {},
+  },
 ];
+// SET=v1 -> original four; SET=v2 (default) -> V monogram (chosen) + three new concepts
+const SETS = { v1: [1, 2, 3, 4], v2: [3, 5, 6, 7] };
+const SET = process.env.SET || 'v2';
+const active = SETS[SET].map((n, i) => ({ ...concepts.find(c => c.n === n), k: i + 1 }));
+const OUT = path.join(__dirname, SET === 'v1' ? 'previews' : 'previews-' + SET);
+fs.mkdirSync(OUT, { recursive: true });
 
 const LIGHT = '#F6F7F9';
 
@@ -143,7 +222,7 @@ function card(c) {
   const cut = c.darkCut || c.darkBg;
   const appCut = c.appCut || c.appBg;
   return `<section class="card" id="c${c.n}">
-  <header><span class="num">KONSEPT ${c.n}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
+  <header><span class="num">KONSEPT ${c.k}</span><span class="ttl">${c.p.name}</span><span class="sub">${c.p.sub}</span><span class="brand">VISGLOBAL · loqo təklifi</span></header>
   <div class="hero">${lockup(c, c.light, LIGHT, 'h' + c.n, 96, 230)}</div>
   <div class="row">
     <div class="tile" style="background:${c.darkBg}">${lockup(c, c.dark, cut, 'd' + c.n, 40, 100)}<span class="cap" style="color:#ffffffb0">Tünd fonda</span></div>
@@ -159,7 +238,7 @@ function card(c) {
 function overview() {
   return `<section class="ov" id="ov">
   <header><span class="brand" style="margin:0">VISGLOBAL</span><span class="sub" style="margin-left:16px">4 loqo istiqaməti — ilkin baxış</span></header>
-  <div class="grid">${concepts.map(c => `<div class="cell"><span class="tag">${c.n} · ${c.p.name}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}</div></section>`;
+  <div class="grid">${active.map(c => `<div class="cell"><span class="tag">${c.k} · ${c.p.name}</span>${lockup(c, c.light, '#fff', 'o' + c.n, 46, 120)}</div>`).join('')}</div></section>`;
 }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -186,9 +265,9 @@ header{height:70px;display:flex;align-items:center;padding:0 48px;gap:16px;borde
 .grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1px;background:#e5e8ec}
 .cell{background:${LIGHT};display:flex;align-items:center;justify-content:center;position:relative}
 .tag{position:absolute;top:18px;left:22px;font-size:13px;font-weight:600;color:#7b8494;letter-spacing:.06em}
-</style></head><body>${overview()}${concepts.map(card).join('')}</body></html>`;
+</style></head><body>${overview()}${active.map(card).join('')}</body></html>`;
 
-fs.writeFileSync(path.join(__dirname, 'previews.html'), html);
+
 
 (async () => {
   const b = await chromium.launch();
@@ -196,9 +275,9 @@ fs.writeFileSync(path.join(__dirname, 'previews.html'), html);
   await pg.setContent(html);
   await pg.evaluate(() => document.fonts.ready);
   await (await pg.$('#ov')).screenshot({ path: path.join(OUT, '0-umumi-baxis.png') });
-  for (const c of concepts) {
-    const slug = c.p.name.toLowerCase().replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-');
-    await (await pg.$('#c' + c.n)).screenshot({ path: path.join(OUT, `${c.n}-${slug}.png`) });
+  for (const c of active) {
+    const slug = c.p.name.toLowerCase().replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ə/g, 'e').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-');
+    await (await pg.$('#c' + c.n)).screenshot({ path: path.join(OUT, `${c.k}-${slug}.png`) });
   }
   await b.close();
   console.log(fs.readdirSync(OUT));
