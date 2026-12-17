@@ -174,8 +174,11 @@ _(notes pending)_
   Two capsule-like D's on a −40° diagonal, **lower-left D dark green #103D28, upper-right D sage #79957E**,
   a thin ECG line crossing between them; wordmark caps "DƏRDƏ" (dark green) / "DƏRMAN" (sage), two lines.
   Their typography deck: **Montserrat Bold/ExtraBold for logo/headings, Inter Regular/Medium for body**.
-  Only raster versions so far (mockups on concrete + ~800px crop from the PDF). Do NOT redraw it; ask for the
-  source file (AI/SVG/PDF vector or large transparent PNG). `loqo-yasil/` (my redraw) is now superseded.
+  The client then sent the **vector source** (`derde-derman-logo.ps`, actually a cairo PDF, 3 colour paths:
+  dark #0E3C25, sage #739677, ECG #427156). Exact paths reused, not redrawn → `derde-derman/loqo-yekun/`
+  (PNG 3000×3000 + SVG; yan/üst/işarə/profil; white and dark-bg variants; dark bg uses white + #8FB89B
+  like their own deck). Gotcha: keep each colour's subpaths in ONE evenodd path, or letter counters fill in.
+  `loqo-yasil/` (my redraw) is superseded.
   Everything in the old package (posters, vMix, intro/outro, PDF) must be rebuilt with this logo once asked.
 - **17 Dec 2026 — DD-kapsul REJECTED** ("Logo bəyənilmədi"). New brief: the logo must be **neutral**, not
   medical. Guests are not only doctors (craftsmen/ustalar etc. too), so no capsules, hearts, crosses or
