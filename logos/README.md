@@ -14,6 +14,9 @@ positions: the programme logo upper left, Araz Radio upper right. Composite the 
 | `biznes-merkezi_overlay_1080x1920.png` | Biznes Mərkəzi (dark blue) | teal | light backgrounds |
 | `biznes-merkezi_overlay_white_1080x1920.png` | Biznes Mərkəzi (white) | white | dark backgrounds |
 | `kesfet_overlay_1080x1920.png` | Kəşfet (green/gold badge) | white | dark backgrounds |
+| `derde-derman_overlay_1080x1920.png` | Dərdə Dərman (white + sage, from the client's vector file) | white | dark/mid backgrounds |
+| `derde-derman_overlay_ag_1080x1920.png` | Dərdə Dərman (all white) | white | busy or mid backgrounds |
+| `derde-derman_overlay_kolgeli_1080x1920.png` | Dərdə Dərman (white + sage) + soft dark top shade | white | bright footage |
 
 ## `individual/` — single logos
 

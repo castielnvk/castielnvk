@@ -181,6 +181,8 @@ _(notes pending)_
   `loqo-yasil/` (my redraw) is superseded.
 - **17 Dec 2026 — the show is ONLY for doctors** ("Həkimlərə aiddir ancaq"). This overrides the earlier
   "neutral, ustalar too" brief: guests are always doctors, medical topics, "Dr." + specialty.
+- **9:16 video overlays (17 Dec 2026):** `logos/overlays/derde-derman_overlay*.png` (normal / all-white / with top
+  shade), same positions as the other show overlays. Source: `derde-derman/poster-ve-lockup/menbe/overlay.html`.
 - **Posters + Araz lockup (17 Dec 2026):** `derde-derman/poster-ve-lockup/` — 4 guest posters 9:16 (A studio
   rings, B −40° diagonal, C light bg + ECG, D capsule frames), presenter always on the RIGHT, silhouettes
   are placeholders for real cut-out photos; sample guests are all doctors (therapist, orthopaedist, neurologist, paediatrician).

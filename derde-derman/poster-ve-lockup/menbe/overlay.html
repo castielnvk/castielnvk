@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="dd.js"></script><script src="common.js"></script></head><body>
+<svg id="S" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// 9:16 video üzlüyü: proqram loqosu solda yuxarıda, Araz Radio sağda yuxarıda (logos/overlays ilə eyni yerlər)
+const q=new URLSearchParams(location.search),SC=q.get('s')||'tund',SH=q.get('k')==='1';
+(async()=>{await fontsReady();const S=document.getElementById('S');
+ S.innerHTML=`<defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".55" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`;
+ if(SH)el('rect',{width:1080,height:420,fill:'url(#sh)'},S);
+ SCH.ag={'#0E3C25':'#FFFFFF','#739677':'#FFFFFF','#427156':'#FFFFFF'};
+ const cy=212;place(DD(S,'yan',SC),78+135,cy,270);araz(S,1002-85,cy,170);
+ window.done=true})();
+</script></body></html>
