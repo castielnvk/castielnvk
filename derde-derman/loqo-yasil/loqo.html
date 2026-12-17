@@ -13,18 +13,16 @@ const S=document.getElementById('S');S.innerHTML='<defs></defs>';const defs=S.fi
 if(col.bg)el('rect',{width:1500,height:1500,fill:col.bg},S);
 const G=el('g',{},S);
 // Ekrandakı loqonun təkrarı: iki qalın D (düz tərəfləri üz-üzə), ortadan keçən kardioqram xətti
-const h=300,a=165,t=78,gap=30;
+const h=300,a=110,t=62,gap=118;
 const D=`M0,${-h/2} H${a} A${h/2},${h/2} 0 0 1 ${a},${h/2} H0 Z M${t},${-h/2+t} H${a} A${h/2-t},${h/2-t} 0 0 1 ${a},${h/2-t} H${t} Z`;
 const M=el('g',{transform:'rotate(-40)'},G);
-const LL=gap/2+a+h/2-t-34; // xətt sayğacın içində bitir
-const ECG=`M${-LL},0 H-46 L-30,-26 L-12,58 L8,-78 L24,30 L36,0 H${LL}`;
-const lw=30,halo=16;
-const mk=el('mask',{id:'ek',maskUnits:'userSpaceOnUse',x:-1000,y:-1000,width:2000,height:2000},defs);
-el('rect',{x:-1000,y:-1000,width:2000,height:2000,fill:'#fff'},mk);
-el('path',{d:ECG,fill:'none',stroke:'#000','stroke-width':lw+halo*2,'stroke-linejoin':'round','stroke-linecap':'round'},mk);
-const Dg=el('g',{mask:'url(#ek)'},M);
-el('path',{d:D,'fill-rule':'evenodd',fill:col.fg,transform:`translate(${gap/2} -34)`},Dg);
-el('path',{d:D,'fill-rule':'evenodd',fill:col.fg,transform:`translate(${-gap/2} 34) scale(-1 1)`},Dg);
+const LL=gap/2+a+h/2-t-46; // xətt D-lərin içində yuvarlaq bitir
+// kardioqram: düz xətt → yuxarı sıçrayış (sol) → aşağı sıçrayış (sağ) → düz xətt
+const ECG=`M${-LL},0 H-34 L-19,-104 L-4,0 L11,104 L26,0 H${LL}`;
+const lw=32;
+const Dg=el('g',{},M);
+el('path',{d:D,'fill-rule':'evenodd',fill:col.fg,transform:`translate(${gap/2} 0)`},Dg);
+el('path',{d:D,'fill-rule':'evenodd',fill:col.fg,transform:`translate(${-gap/2} 0) scale(-1 1)`},Dg);
 el('path',{d:ECG,fill:'none',stroke:col.fg,'stroke-width':lw,'stroke-linejoin':'round','stroke-linecap':'round'},M);
 // yazı
 const T1=el('text',{'font-family':'Liberation Sans','font-weight':700,'font-size':245,fill:col.fg,'letter-spacing':-7,stroke:col.fg,'stroke-width':11,'stroke-linejoin':'round'},G);T1.textContent='DƏRDƏ';
