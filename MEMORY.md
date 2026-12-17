@@ -179,6 +179,12 @@ _(notes pending)_
   (PNG 3000×3000 + SVG; yan/üst/işarə/profil; white and dark-bg variants; dark bg uses white + #8FB89B
   like their own deck). Gotcha: keep each colour's subpaths in ONE evenodd path, or letter counters fill in.
   `loqo-yasil/` (my redraw) is superseded.
+- **Posters + Araz lockup (17 Dec 2026):** `derde-derman/poster-ve-lockup/` — 4 guest posters 9:16 (A studio
+  rings, B −40° diagonal, C light bg + ECG, D capsule frames), presenter always on the RIGHT, silhouettes
+  are placeholders for real cut-out photos; sample guests are neutral (lawyer, plumber, doctor, psychologist).
+  Lockups Araz × Dərdə Dərman: 1920×1080 (dark/transparent), 1080 square, 9:16 story. All on dark green
+  because the Araz logo exists only in white (486 px) — need a large colour Araz logo for light backgrounds.
+  User was annoyed at being asked again about the old logo: the DD-kapsul is dead, never mention it.
   Everything in the old package (posters, vMix, intro/outro, PDF) must be rebuilt with this logo once asked.
 - **17 Dec 2026 — DD-kapsul REJECTED** ("Logo bəyənilmədi"). New brief: the logo must be **neutral**, not
   medical. Guests are not only doctors (craftsmen/ustalar etc. too), so no capsules, hearts, crosses or
