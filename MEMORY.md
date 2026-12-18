@@ -146,6 +146,9 @@ _(notes pending)_
   But don't overdo it: about −23 dBFS RMS was right in the end. Footsteps under music should be
   about −34 dBFS RMS; −25 was "çox loud" (17 Dec). Never use «Flag in the wind»
   (s1633/s1632) or «Cloth» (s0013) for clothing, because both sound like crackling. Use soft low-passed whooshes.
+- **Music choice when the guest has no song:** pick recognisable Azerbaijani works that fit the
+  topic, e.g. Qara Qarayev's «Yeddi gözəl» waltz for a theatre actor (21 Dec). SoundCloud (non-DRM)
+  works for downloads. Never use Armenian composers (e.g. Khachaturian); it's sensitive for Araz FM.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
