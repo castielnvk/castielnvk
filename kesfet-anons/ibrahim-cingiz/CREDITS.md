@@ -18,3 +18,7 @@
     unsuitable for an Azerbaijani programme.
 - SFX: single shoe hits from Heels #3 (BigSoundBank, CC0), low-passed, on his steps, kept quiet
   under the waltz intro (about −47 to −40 dBFS RMS).
+
+## Music, final (the user sent «Romantic.mp3»)
+The «Yeddi gözəl» waltz was replaced by the user's track «Romantic.mp3». It is fully instrumental
+(checked with Demucs), and 0:00.85–0:15.89 is used. Footsteps are re-levelled to about −37/−33 dBFS RMS.

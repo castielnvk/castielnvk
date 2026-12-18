@@ -23,7 +23,7 @@ if MUS: put(fade(load(MUS,float(sys.argv[2]),DUR),0.3,0.8),0,float(sys.argv[3]) 
 h=sfx('heels3');mono=librosa.to_mono(h)
 st=librosa.onset.onset_strength(y=mono,sr=SR);ot=librosa.onset.onset_detect(onset_envelope=st,sr=SR,units='samples',backtrack=True)
 best=[s for _,s in sorted(zip(st[librosa.samples_to_frames(ot)],ot),reverse=True)[:6]]
-steps=[(0.42,-47),(0.98,-47),(1.53,-46),(2.08,-46),(2.63,-45),(3.18,-45),(3.73,-44),(4.28,-44),(5.9,-40),(6.5,-42)]
+steps=[(0.42,-37),(0.98,-37),(1.53,-37),(2.08,-36),(2.63,-36),(3.18,-36),(3.73,-36),(4.28,-36),(5.9,-33),(6.5,-35)]
 for k,(t,db) in enumerate(steps):
     s0=best[k%len(best)];putn(fade(lp(h[:,s0:s0+int(.3*SR)],2200),0.002,0.08),t,db)
 mix=np.tanh(mix*0.9)/0.9
