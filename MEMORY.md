@@ -212,6 +212,11 @@ _(notes pending)_
 - İlqarə v7 (current): user re-sent ai4 + ai2 and a NEW 15 s studio clip (ai5, same poster as ai2; scenes:
   smile 0–1.9, reclining+sunglasses 3.75–5.9, sunglasses close 8.6–9.95, walk 11.25–12.6, portrait 13.75–15;
   ghost dissolves between). Night (ai4) and studio (ai5) alternate, each in its own chronological order.
+- Episode 16: Camal — «Çək gözünü məndən», 22 Dekabr, 19.2 s (speech to 7.24, song entry + wipe 7.27).
+  ai1 15 s multi-scene with ghost dissolves; ai2 10 s with fast whip cuts (1.2, 2.5, 3.9, 5.2, 6.6, 8.1 s).
+  Built with the new rules from the start: 14 shots alternating ai1/ai2 (each chronological), cuts on
+  beats every ~1.2–2 s, 0.3 s fades, z [1,1] (no zoom), fade tails checked against dissolves/cuts.
+  Crowd shots: depth off (mask would grab the crowd). Delivered without waiting for preview OK.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a

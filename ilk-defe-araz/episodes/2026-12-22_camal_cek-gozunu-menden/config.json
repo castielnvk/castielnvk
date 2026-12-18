@@ -1,0 +1,470 @@
+{
+  "title": "Camal — Çək gözünü məndən, ilk dəfə Araz FM-də",
+  "fps": 24,
+  "duration": 19.18,
+  "audio": "source/CAMAL_EKSKLUZIV.mp3",
+  "audio_fade_out": 0.5,
+  "output": "Camal_Cek_Gozunu_Menden_Ilk_Defe_Araz_9x16.mp4",
+  "clips": {
+    "ai1": "source/ai1.mp4",
+    "ai2": "source/ai2.mp4"
+  },
+  "anchors": {
+    "words": 2.88,
+    "words2": 4.06,
+    "words3": 6.38,
+    "settle": 6.7
+  },
+  "shots": [
+    {
+      "start": 0.0,
+      "clip": "ai1",
+      "src": 0.0,
+      "speed": 0.9,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true
+    },
+    {
+      "start": 2.0,
+      "clip": "ai2",
+      "src": 0.0,
+      "speed": 0.78,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 3.2,
+      "clip": "ai1",
+      "src": 2.75,
+      "speed": 0.88,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 4.41,
+      "clip": "ai2",
+      "src": 1.38,
+      "speed": 0.78,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 5.48,
+      "clip": "ai1",
+      "src": 4.65,
+      "speed": 0.92,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 7.27,
+      "clip": "ai2",
+      "src": 2.62,
+      "speed": 0.83,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true
+    },
+    {
+      "start": 8.45,
+      "clip": "ai1",
+      "src": 7.0,
+      "speed": 1.0,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 9.66,
+      "clip": "ai2",
+      "src": 3.92,
+      "speed": 0.9,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 10.73,
+      "clip": "ai1",
+      "src": 9.15,
+      "speed": 0.68,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 11.91,
+      "clip": "ai2",
+      "src": 5.35,
+      "speed": 0.8,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 13.1,
+      "clip": "ai1",
+      "src": 10.68,
+      "speed": 0.65,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 14.33,
+      "clip": "ai2",
+      "src": 6.83,
+      "speed": 0.8,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 15.51,
+      "clip": "ai2",
+      "src": 8.2,
+      "speed": 0.88,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": false,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    },
+    {
+      "start": 17.32,
+      "clip": "ai1",
+      "src": 12.4,
+      "speed": 1.0,
+      "z": [
+        1.0,
+        1.0
+      ],
+      "cx": 0.5,
+      "cy": 0.4,
+      "depth": true,
+      "trans": {
+        "type": "fade",
+        "dur": 0.3
+      }
+    }
+  ],
+  "rows": [
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 0.25,
+      "out": 2.0
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 90,
+      "dir": 1,
+      "in": 0.4,
+      "out": 2.0
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 0.55,
+      "out": 2.0
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 330,
+      "size": 300,
+      "color": "orange",
+      "speed": 140,
+      "dir": -1,
+      "in": 7.4,
+      "out": 9.66
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 630,
+      "size": 300,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 5,
+      "speed": 140,
+      "dir": 1,
+      "alpha": 0.85,
+      "in": 7.5,
+      "out": 9.66
+    },
+    {
+      "text": "İLK DƏFƏ  “ARAZ”DA  DİNLƏ",
+      "y": 250,
+      "size": 130,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 3,
+      "speed": 80,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 9.76,
+      "out": 11.91
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 300,
+      "size": 260,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 80,
+      "dir": 1,
+      "alpha": 0.85,
+      "in": 12.0,
+      "out": 14.33
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 300,
+      "size": 260,
+      "color": "orange",
+      "speed": 90,
+      "dir": -1,
+      "in": 14.43,
+      "out": 15.51
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 330,
+      "size": 420,
+      "color": "orange",
+      "speed": 50,
+      "dir": 1,
+      "in": 17.45,
+      "push": 0.015
+    }
+  ],
+  "opening": {
+    "dur": 0.55,
+    "start": -0.22
+  },
+  "wipes": [
+    {
+      "at": 7.27,
+      "dur": 0.42
+    }
+  ],
+  "glints": [],
+  "shine": [
+    9.66,
+    13.1,
+    17.32
+  ],
+  "panel": {
+    "in": 6.7,
+    "edge": 143
+  },
+  "lockup": {
+    "date": "22 DEKABR",
+    "time": "11:00 – 12:00",
+    "l1": "İLK DƏFƏ",
+    "l2": "“ARAZ”DA",
+    "l3": "DİNLƏ",
+    "x": 96,
+    "centerY": 1250,
+    "style": {
+      "date": {
+        "y": 1080,
+        "size": 58
+      },
+      "time": {
+        "y": 1150,
+        "size": 50
+      },
+      "l1": {
+        "y": 1300,
+        "size": 112
+      },
+      "l2": {
+        "y": 1432,
+        "size": 128
+      },
+      "l3": {
+        "y": 1556,
+        "size": 112
+      }
+    }
+  },
+  "logoPos": {
+    "y": 1722,
+    "w": 176
+  },
+  "lockupStyle": "frame",
+  "beats": [
+    7.87,
+    9.06,
+    10.24,
+    11.31,
+    12.52,
+    13.72,
+    14.91,
+    16.11,
+    17.32,
+    18.5
+  ],
+  "grade": {
+    "amount": 0.2
+  },
+  "sfx_db": -17,
+  "sfx": [
+    {
+      "type": "whoosh",
+      "at": 0.12,
+      "dur": 0.6,
+      "gain": 0.8
+    },
+    {
+      "type": "hit",
+      "at": 2.9,
+      "gain": 0.6
+    },
+    {
+      "type": "hit",
+      "at": 4.08,
+      "gain": 0.7
+    },
+    {
+      "type": "hit",
+      "at": 6.4,
+      "gain": 0.5
+    },
+    {
+      "type": "riser",
+      "at": 6.35,
+      "dur": 0.95,
+      "gain": 0.45
+    },
+    {
+      "type": "whoosh",
+      "at": 7.25,
+      "dur": 0.7,
+      "gain": 0.9
+    },
+    {
+      "type": "hit",
+      "at": 7.29,
+      "gain": 0.8
+    }
+  ],
+  "scrim": 0.65
+}

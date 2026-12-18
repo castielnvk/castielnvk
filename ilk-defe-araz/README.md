@@ -115,4 +115,5 @@ Tələblər: `pip install playwright librosa`; Chromium `/opt/pw-browsers/chromi
 | `episodes/2026-12-03_azad-cin-mesdibad` | Azad & Cin — «Məşdibad» | 3 Dekabr | `Azad_Cin_Mesdibad_Ilk_Defe_Araz_9x16.mp4` (19.4 s, v5; cizgi üslubunda rəqs, 2 klip) |
 | `episodes/2026-12-04_ferqane-qasimova` | Fərqanə Qasımova — «Bu ev dolmur» | 4 Dekabr | `Ferqane_Qasimova_Ilk_Defe_Araz_9x16.mp4` (18.4 s, v5; bir 20 s klip, ghost keçidlər atlanıb) |
 | `episodes/2026-12-08_amir-sevmeye-mecbur` | Amir — «Sevməyə məcbur» | 8 Dekabr | `Amir_Sevmeye_Mecbur_Ilk_Defe_Araz_9x16.mp4` (20.4 s, v5; sahil → gecə şəhəri, xronoloji + fade) |
-| `episodes/2026-12-18_ilqare-kazimova_indi-bilirsen` | İlqarə Kazımova — «İndi bilirsən» | 18 Dekabr | `Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4` (22.8 s, v5; 4 klip, mahnı girişində wipe, qalan keçidlər fade) |
+| `episodes/2026-12-18_ilqare-kazimova_indi-bilirsen` | İlqarə Kazımova — «İndi bilirsən» | 18 Dekabr | `Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4` (22.8 s, v7; gecə + studiya növbə ilə, ~2 s kəsiklər, zoom yox) |
+| `episodes/2026-12-22_camal_cek-gozunu-menden` | Camal — «Çək gözünü məndən» | 22 Dekabr | `Camal_Cek_Gozunu_Menden_Ilk_Defe_Araz_9x16.mp4` (19.2 s; 2 klip növbə ilə, ~1.2–2 s kəsiklər, fade, zoom yox) |
