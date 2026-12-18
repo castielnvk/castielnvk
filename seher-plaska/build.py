@@ -50,8 +50,8 @@ def place(canvas, img, xy, mask=None):
     canvas.alpha_composite(lay)
 
 # ---- geometry ----
-X0, X1 = 220, 1700           # whole plate
-TILE_W = 180
+X0, X1 = 186, 1450           # whole plate; right side (to 1824) kept free for the sponsor
+TILE_W = 170
 BX = X0 + TILE_W + 10        # bar left
 BAR_Y, BAR_H = 838, 120
 STR_Y, STR_H = BAR_Y + BAR_H + 8, 44
@@ -84,14 +84,15 @@ def build(with_text=None):
     # contact strip
     st = grad(bw, STR_H, (58, 10, 170), (78, 28, 200))
     place(c, st, (BX, STR_Y), rmask(bw, STR_H, 24, corners=(False, False, True, False)))
-    d = ImageDraw.Draw(c); f = ImageFont.truetype(F5, 21)
+    d = ImageDraw.Draw(c); f = ImageFont.truetype(F5, 20)
     x = BX + 30
     for ic, lab in zip(ICONS, LABELS):
-        ic2 = ic.resize((round(ic.width * 24 / ic.height), 24), Image.LANCZOS)
-        c.alpha_composite(ic2, (x, STR_Y + (STR_H - 24) // 2)); x += ic2.width + 10
+        ic2 = ic.resize((round(ic.width * 22 / ic.height), 22), Image.LANCZOS)
+        c.alpha_composite(ic2, (x, STR_Y + (STR_H - 22) // 2)); x += ic2.width + 8
         bb = d.textbbox((0, 0), lab, font=f)
         d.text((x, STR_Y + (STR_H - (bb[3] - bb[1])) // 2 - bb[1]), lab, font=f, fill=(236, 228, 255))
-        x += bb[2] + 36
+        x += bb[2] + 24
+    global STRIP_END; STRIP_END = x - 24
     # yellow "MÖVZU" tab
     ft = ImageFont.truetype(F7, 20); lab = "MÖVZU"
     bb = d.textbbox((0, 0), lab, font=ft, )
@@ -113,12 +114,12 @@ def build(with_text=None):
     return c
 
 plate = build()
-plate.save(OUT + "seher_plaska_v2.png")
+plate.save(OUT + "seher_plaska_v3.png")
 # preview
 bg = Image.new("RGBA", (W, H)); dd = ImageDraw.Draw(bg)
 for y in range(H): dd.line([(0, y), (W, y)], fill=(70 + 40 * y // H, 62 + 30 * y // H, 58 + 25 * y // H, 255))
 dd.ellipse((560, 120, 1360, 1300), fill=(150, 120, 105, 255)); bg = bg.filter(ImageFilter.GaussianBlur(40))
-bg.alpha_composite(build("Səhər yeməyini atlamaq zərərlidirmi?"))
-bg.convert("RGB").save(OUT + "seher_plaska_v2_onizleme.png")
+bg.alpha_composite(build("Sizcə, ən yaxşı hədiyyə nədir?"))
+bg.convert("RGB").save(OUT + "seher_plaska_v3_onizleme.png")
 print("strip end x:", x) if False else None
-print("text box:", BX + 30, BAR_Y + 14, X1 - 200 - (BX + 30), BAR_H - 20)
+print("strip end:", STRIP_END, "text box:", BX + 30, 870, X1 - 190 - (BX + 30), 62)
