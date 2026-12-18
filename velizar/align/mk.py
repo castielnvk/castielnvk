@@ -1,10 +1,10 @@
 import json
 L=[ (0.00,"Dosta güvəndim, inandım,"),(2.78,"Bunlar boş yerə gəlmir başıma"),
- (5.32,"Yazdığım hər şey yaddaşıma,"),(7.36,"Ona görə hər kəsə yaddaşıram"),
- (9.76,"Bir anda dayandım, ayıldım,"),(12.02,"Deyəsən desə gəlmir, xoşu var"),
- (14.34,"Hər səfərində savaşdım özümlə,"),(16.82,"Daha yadlamış daşıram"),
- (19.30,"Bir günüm əvəzdim minaya,"),(21.62,"Bu boyda dünyada tənhaya"),
- (23.90,"Sevdim, düşdüm bəlaya,"),(26.20,"Başıma gələnlər"),(27.56,"vay vay vay vay"),
+ (5.32,"Yazdın hər şeyi yaddaşıma,"),(7.36,"Ona görə hər kəsə yadlaşıram"),
+ (9.76,"Bir anda dayandım, ayıldım,"),(12.02,"Deyəsən nəsə gəlmir xoşuva"),
+ (14.34,"Hər səfərində savaşdım özümlə,"),(16.82,"Daha həyatla mırtdaşıram"),
+ (19.30,"Bir günüm əvəzdi min aya,"),(21.62,"Bu boyda dünyada tənhayam"),
+ (23.90,"Sevdim, düşdüm bəlaya,"),(26.20,"Başıma gələnlər"),(27.56,"vay vay vay vay vay"),
  (30.00,"Vay vay vay vay vay"),(32.00,"Vay vay vay vay vay"),
  (35.00,"Başıma gələnlər"),(36.68,"Vay vay vay vay vay"),(38.52,"Vay vay vay vay vay"),(40.60,"Vay vay vay vay vay"),
  (44.50,"Başıma gələnlər"),(45.82,"Vay vay vay vay vay")]

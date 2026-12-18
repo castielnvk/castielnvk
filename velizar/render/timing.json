@@ -62,22 +62,22 @@
 "sec": "v",
 "t": 5.48,
 "end": 7.329,
-"text": "Yazdığım hər şey yaddaşıma,",
+"text": "Yazdın hər şeyi yaddaşıma,",
 "words": [
 {
-"text": "Yazdığım",
+"text": "Yazdın",
 "s": 5.48,
-"e": 6.063
+"e": 5.922
 },
 {
 "text": "hər",
-"s": 6.083,
+"s": 6.043,
 "e": 6.223
 },
 {
-"text": "şey",
+"text": "şeyi",
 "s": 6.344,
-"e": 6.485
+"e": 6.565
 },
 {
 "text": "yaddaşıma,",
@@ -91,7 +91,7 @@
 "sec": "v",
 "t": 7.821,
 "end": 9.709,
-"text": "Ona görə hər kəsə yaddaşıram",
+"text": "Ona görə hər kəsə yadlaşıram",
 "words": [
 {
 "text": "Ona",
@@ -114,7 +114,7 @@
 "e": 8.805
 },
 {
-"text": "yaddaşıram",
+"text": "yadlaşıram",
 "s": 8.885,
 "e": 9.709
 }
@@ -153,8 +153,8 @@
 "i": 5,
 "sec": "v",
 "t": 12.32,
-"end": 14.249,
-"text": "Deyəsən desə gəlmir, xoşu var",
+"end": 14.188,
+"text": "Deyəsən nəsə gəlmir xoşuva",
 "words": [
 {
 "text": "Deyəsən",
@@ -162,47 +162,42 @@
 "e": 12.822
 },
 {
-"text": "desə",
+"text": "nəsə",
 "s": 12.883,
 "e": 13.124
 },
 {
-"text": "gəlmir,",
+"text": "gəlmir",
 "s": 13.184,
 "e": 13.666
 },
 {
-"text": "xoşu",
+"text": "xoşuva",
 "s": 13.726,
-"e": 14.028
-},
-{
-"text": "var",
-"s": 14.068,
-"e": 14.249
+"e": 14.188
 }
 ]
 },
 {
 "i": 6,
 "sec": "v",
-"t": 14.52,
+"t": 14.519,
 "end": 16.769,
 "text": "Hər səfərində savaşdım özümlə,",
 "words": [
 {
 "text": "Hər",
-"s": 14.52,
-"e": 14.801
+"s": 14.519,
+"e": 14.8
 },
 {
 "text": "səfərində",
 "s": 14.861,
-"e": 15.544
+"e": 15.564
 },
 {
 "text": "savaşdım",
-"s": 15.725,
+"s": 15.724,
 "e": 16.327
 },
 {
@@ -217,7 +212,7 @@
 "sec": "v",
 "t": 17.14,
 "end": 18.948,
-"text": "Daha yadlamış daşıram",
+"text": "Daha həyatla mırtdaşıram",
 "words": [
 {
 "text": "Daha",
@@ -225,13 +220,13 @@
 "e": 17.381
 },
 {
-"text": "yadlamış",
-"s": 17.642,
-"e": 18.245
+"text": "həyatla",
+"s": 17.442,
+"e": 18.004
 },
 {
-"text": "daşıram",
-"s": 18.305,
+"text": "mırtdaşıram",
+"s": 18.064,
 "e": 18.948
 }
 ]
@@ -241,7 +236,7 @@
 "sec": "v",
 "t": 19.71,
 "end": 21.569,
-"text": "Bir günüm əvəzdim minaya,",
+"text": "Bir günüm əvəzdi min aya,",
 "words": [
 {
 "text": "Bir",
@@ -254,13 +249,18 @@
 "e": 20.344
 },
 {
-"text": "əvəzdim",
+"text": "əvəzdi",
 "s": 20.384,
-"e": 20.866
+"e": 20.826
 },
 {
-"text": "minaya,",
+"text": "min",
 "s": 20.886,
+"e": 21.127
+},
+{
+"text": "aya,",
+"s": 21.368,
 "e": 21.569
 }
 ]
@@ -269,8 +269,8 @@
 "i": 9,
 "sec": "v",
 "t": 22.001,
-"end": 23.889,
-"text": "Bu boyda dünyada tənhaya",
+"end": 23.949,
+"text": "Bu boyda dünyada tənhayam",
 "words": [
 {
 "text": "Bu",
@@ -288,9 +288,9 @@
 "e": 23.085
 },
 {
-"text": "tənhaya",
+"text": "tənhayam",
 "s": 23.166,
-"e": 23.889
+"e": 23.949
 }
 ]
 },
@@ -341,8 +341,8 @@
 "i": 12,
 "sec": "h0",
 "t": 27.72,
-"end": 28.84,
-"text": "vay vay vay vay",
+"end": 29.139999999999997,
+"text": "vay vay vay vay vay",
 "words": [
 {
 "text": "vay",
@@ -363,6 +363,11 @@
 "text": "vay",
 "s": 28.6,
 "e": 28.84
+},
+{
+"text": "vay",
+"s": 28.9,
+"e": 29.139999999999997
 }
 ]
 },

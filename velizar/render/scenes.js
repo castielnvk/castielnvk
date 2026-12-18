@@ -196,7 +196,7 @@ S.freeze = (ctx, s) => {
 // 5 — Deyəsən desə gəlmir, xoşu var — neon sign on a brick wall
 S.neon = (ctx, s) => {
   ctx.drawImage(BRICK, 0, 0);
-  const lay = layoutLine(s.words, { y: 900, size: 150, f: 'OswL', kf: 'BodI', keys: [3, 4], kscale: 1.3, breaks: [1, 2, 3] });
+  const lay = layoutLine(s.words, { y: 900, size: 150, f: 'OswL', kf: 'BodI', keys: [3], kscale: 1.3, breaks: [1, 2, 3] });
   for (const it of lay.items) {
     const on = s.t - it.w.s; if (on < -0.02) { // unlit tube, barely visible
       ctx.save(); ctx.strokeStyle = 'rgba(60,40,40,0.35)'; ctx.lineWidth = 2; tracked(ctx, it.str, it.x, it.y, it.f, it.sz, it.track, 'left', 0, {}); ctx.restore(); continue; }
@@ -240,7 +240,7 @@ S.tunnel = (ctx, s) => {
     glow(ctx, cx, cy - h * 0.5, 90 * sc, P.sodium, 0.3 * a);
   }
   glow(ctx, cx, cy, 300, P.sodium, 0.1);
-  lyric(ctx, s, { y: 1460, size: 138, keys: [2], kscale: 1.35, kcol: P.gold, breaks: [2] });
+  lyric(ctx, s, { y: 1460, size: 138, keys: [2], kscale: 1.08, kcol: P.gold, breaks: [2] });
 };
 // 8 — Bir günüm əvəzdim minaya — split-flap counter 0001 → 1000
 function flap(ctx, x, y, w, h, ch, prog, col) {
@@ -259,7 +259,7 @@ S.counter = (ctx, s) => {
   [...str].forEach((c, i) => flap(ctx, x0 + i * (fw + 10), 470, fw, fh, c, s.t >= kw.s ? hit(s.t, kw.s, 6) : (s.t > sp ? (s.t * 9 + i * 0.3) % 1 : 0), s.t >= kw.s ? P.amber : P.cream));
   caption(ctx, 'gün', W / 2, 840, smooth(0, 0.4, s.lt), { col: rgba(P.cream, 0.5) });
   if (s.t >= kw.s) glow(ctx, W / 2, 620, 600, P.amber, 0.25 * hit(s.t, kw.s, 3));
-  lyric(ctx, s, { y: 1300, size: 128, keys: [3], kscale: 1.45, kcol: P.amber, breaks: [2, 3] });
+  lyric(ctx, s, { y: 1300, size: 128, keys: [3, 4], kscale: 1.45, kcol: P.amber, breaks: [2, 3] });
 };
 // 9 — Bu boyda dünyada tənhaya — top-down city pulling out, one lonely light
 S.map = (ctx, s) => {
