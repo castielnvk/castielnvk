@@ -217,6 +217,11 @@ _(notes pending)_
   Built with the new rules from the start: 14 shots alternating ai1/ai2 (each chronological), cuts on
   beats every ~1.2–2 s, 0.3 s fades, z [1,1] (no zoom), fade tails checked against dissolves/cuts.
   Crowd shots: depth off (mask would grab the crowd). Delivered without waiting for preview OK.
+- User on Camal v1: "cutout çox pisdir" — low-res masks lost hair on DARK footage (text ran over his head).
+  When I then removed the cutout the user said "Yox, niyə çıxarırsan!" → NEVER drop the depth effect; fix
+  the masks. Fix that works: SEG_RES=1024x768 SEG_GAMMA=0.55 (brightened model input), lite model,
+  ~12 s/frame; compute every 2nd frame + mask_fill.py, then mask_post.py. Check a zoomed cutout frame
+  before delivering. Full BiRefNet (SEG_MODEL=ZhengPeng7/BiRefNet) is ~2× slower, not visibly better.
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
