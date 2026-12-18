@@ -1,6 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 import sys
 S = "/tmp/claude-0/s/327832765798/scratchpad/"
+OUT = "/workspace/castielnvk/seher-plaska/"
 L = "/workspace/castielnvk/logos/individual/"
 W, H = 1920, 1080
 F7, F5 = S + "f/Montserrat-700.ttf", S + "f/Montserrat-500.ttf"
@@ -16,8 +17,16 @@ def icon(x0, x1, y0=164, y1=202):
     out = Image.new("RGBA", box.size, (255, 255, 255, 0)); out.putalpha(a)
     return out.crop(out.getbbox())
 
-ICONS = [icon(*r) for r in [(253, 280), (482, 507), (722, 745), (891, 910), (1053, 1065)]]
-LABELS = ["(099) 301 10 33", "(099) 800 10 33", "arazfm.az", "arazfm.az", "Araz Fm"]
+def yt_icon(h=96):
+    w = round(h * 1.42)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), round(h * 0.28), fill=(255, 255, 255, 255))
+    cx, cy, r = w / 2 + h * 0.04, h / 2, h * 0.22
+    d.polygon([(cx - r * 0.8, cy - r), (cx - r * 0.8, cy + r), (cx + r, cy)], fill=(0, 0, 0, 0))
+    return im
+
+ICONS = [icon(*r) for r in [(253, 280), (482, 507), (722, 745), (891, 910), (1053, 1065)]] + [yt_icon()]
+LABELS = ["(099) 301 10 33", "(099) 800 10 33", "arazfm.az", "arazfm.az", "Araz Fm", "@araz-fm"]
 
 def grad(w, h, c0, c1, vertical=False):
     g = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(g)
@@ -82,7 +91,7 @@ def build(with_text=None):
         c.alpha_composite(ic2, (x, STR_Y + (STR_H - 24) // 2)); x += ic2.width + 10
         bb = d.textbbox((0, 0), lab, font=f)
         d.text((x, STR_Y + (STR_H - (bb[3] - bb[1])) // 2 - bb[1]), lab, font=f, fill=(236, 228, 255))
-        x += bb[2] + 44
+        x += bb[2] + 36
     # yellow "MÖVZU" tab
     ft = ImageFont.truetype(F7, 20); lab = "MÖVZU"
     bb = d.textbbox((0, 0), lab, font=ft, )
@@ -104,11 +113,12 @@ def build(with_text=None):
     return c
 
 plate = build()
-plate.save(S + "seher_plaska_v2.png")
+plate.save(OUT + "seher_plaska_v2.png")
 # preview
 bg = Image.new("RGBA", (W, H)); dd = ImageDraw.Draw(bg)
 for y in range(H): dd.line([(0, y), (W, y)], fill=(70 + 40 * y // H, 62 + 30 * y // H, 58 + 25 * y // H, 255))
 dd.ellipse((560, 120, 1360, 1300), fill=(150, 120, 105, 255)); bg = bg.filter(ImageFilter.GaussianBlur(40))
 bg.alpha_composite(build("Səhər yeməyini atlamaq zərərlidirmi?"))
-bg.convert("RGB").save(S + "seher_plaska_v2_onizleme.png")
+bg.convert("RGB").save(OUT + "seher_plaska_v2_onizleme.png")
+print("strip end x:", x) if False else None
 print("text box:", BX + 30, BAR_Y + 14, X1 - 200 - (BX + 30), BAR_H - 20)
