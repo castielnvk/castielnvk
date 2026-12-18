@@ -222,6 +222,8 @@ _(notes pending)_
   the masks. Fix that works: SEG_RES=1024x768 SEG_GAMMA=0.55 (brightened model input), lite model,
   ~12 s/frame; compute every 2nd frame + mask_fill.py, then mask_post.py. Check a zoomed cutout frame
   before delivering. Full BiRefNet (SEG_MODEL=ZhengPeng7/BiRefNet) is ~2× slower, not visibly better.
+- Camal v3: user still disliked the cutout on the tiny full-body wide shot → don't use depth/intro rows on
+  wide shots with a small person; open on a close-up / medium shot (here ai1 close face, 3× interpolated).
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
