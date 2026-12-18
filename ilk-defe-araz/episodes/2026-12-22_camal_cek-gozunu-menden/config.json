@@ -7,7 +7,8 @@
   "output": "Camal_Cek_Gozunu_Menden_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
     "ai1": "source/ai1.mp4",
-    "ai2": "source/ai2.mp4"
+    "ai2": "source/ai2.mp4",
+    "ai1s": "source/ai1_slow.mp4"
   },
   "anchors": {
     "words": 2.88,
@@ -18,9 +19,9 @@
   "shots": [
     {
       "start": 0.0,
-      "clip": "ai1",
-      "src": 0.0,
-      "speed": 0.9,
+      "clip": "ai1s",
+      "src": 8.16,
+      "speed": 1.66,
       "z": [
         1.0,
         1.0
@@ -48,9 +49,9 @@
     },
     {
       "start": 3.2,
-      "clip": "ai1",
-      "src": 2.75,
-      "speed": 0.88,
+      "clip": "ai1s",
+      "src": 13.95,
+      "speed": 2.1,
       "z": [
         1.0,
         1.0
@@ -82,9 +83,9 @@
     },
     {
       "start": 5.48,
-      "clip": "ai1",
-      "src": 4.65,
-      "speed": 0.92,
+      "clip": "ai1s",
+      "src": 16.5,
+      "speed": 1.26,
       "z": [
         1.0,
         1.0
