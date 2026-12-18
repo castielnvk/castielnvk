@@ -53,8 +53,8 @@ def place(canvas, img, xy, mask=None):
 X0, X1 = 186, 1450           # whole plate; right side (to 1824) kept free for the sponsor
 TILE_W = 170
 BX = X0 + TILE_W + 10        # bar left
-BAR_Y, BAR_H = 838, 120
-STR_Y, STR_H = BAR_Y + BAR_H + 8, 44
+BAR_Y, BAR_H = 808, 104   # plate bottom at y=958 so it is not cut off
+STR_Y, STR_H = BAR_Y + BAR_H + 6, 40
 BOT = STR_Y + STR_H
 
 def build(with_text=None):
@@ -106,7 +106,7 @@ def build(with_text=None):
     c.alpha_composite(glow.filter(ImageFilter.GaussianBlur(8)))
     c.alpha_composite(pl, (lx, ly))
     if with_text:
-        fz = ImageFont.truetype(F7, 44)
+        fz = ImageFont.truetype(F7, 40)
         bb = d.textbbox((0, 0), with_text, font=fz)
         ty = BAR_Y + 8 + (BAR_H - 8 - (bb[3] - bb[1])) // 2 - bb[1]
         d.text((BX + 32, ty + 3), with_text, font=fz, fill=(30, 0, 80, 130))
@@ -114,12 +114,12 @@ def build(with_text=None):
     return c
 
 plate = build()
-plate.save(OUT + "seher_plaska_v3.png")
+plate.save(OUT + "seher_plaska_v4.png")
 # preview
 bg = Image.new("RGBA", (W, H)); dd = ImageDraw.Draw(bg)
 for y in range(H): dd.line([(0, y), (W, y)], fill=(70 + 40 * y // H, 62 + 30 * y // H, 58 + 25 * y // H, 255))
 dd.ellipse((560, 120, 1360, 1300), fill=(150, 120, 105, 255)); bg = bg.filter(ImageFilter.GaussianBlur(40))
 bg.alpha_composite(build("Sizcə, ən yaxşı hədiyyə nədir?"))
-bg.convert("RGB").save(OUT + "seher_plaska_v3_onizleme.png")
+bg.convert("RGB").save(OUT + "seher_plaska_v4_onizleme.png")
 print("strip end x:", x) if False else None
 print("strip end:", STRIP_END, "text box:", BX + 30, 870, X1 - 190 - (BX + 30), 62)
