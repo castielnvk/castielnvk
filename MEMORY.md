@@ -245,3 +245,10 @@ _(notes pending)_
 - Approach that was approved: one illustrated scene per sung line (call declined on «bəsdir», thread snaps on «Qırıldı», ECG flatlines on «eşqsiz», coffee grounds form a broken heart, chat message typed in sync with the voice…); second chorus uses different variants of each scene; story clock 03:14→03:17 in the HUD.
 - The docx lyrics differed from what is sung (verse 2 «Telefon üzümə…» is not sung; «Məni eşq xumarı etmiş dəli / İndi ömrüm olub çox fərqli» is). Show only what is actually sung; turn unsung ideas into wordless visuals.
 - Renderer lessons: `ctx.filter = 'blur()'` left on while drawing hundreds of shapes makes frames take seconds — draw to an offscreen canvas and blur once. Scenes are drawn ~0.35 s before their start during dissolves, so guard negative radii (core.js patches arc/ellipse). Master is ~218 MB → keep it out of git, commit a 2-pass 3.5 Mbps web copy (<100 MB).
+
+### 9. VELIZAR — «Vay Vay Vay» (9:16 lyric video, 2026-12-18)
+- The user sent a TikTok .mov only as an audio carrier (no mp3). Use ONLY its audio, never the footage or watermark.
+- The user did NOT want any human figure: "Digerleri kimi lyrics video isteyirem why is there a man". Lyric videos = typography + atmosphere/graphics, NO people/silhouettes.
+- No official lyrics online; transcribed with Demucs + faster-whisper (az + tr) + CTC alignment (`velizar/align/`). Some phrases uncertain (yaddaşıram, "deyəsən desə gəlmir", "yadlamış daşıram", "bir günüm əvəzdim minaya") — ask the user to confirm.
+- Renderer `velizar/render/` (1080x1920): night-Baku city (flame-tower neon), one graphic idea per line (fogged glass, neon sign, puddle mirror, split-flap 1000, top-down map, neon heart), VAY slams/grids/tunnel/kaleidoscope in the hook, title outro. Renders ~4 min on 4 cores.
+- Bug lesson: `tracked()` with `stroke` overwrote lineWidth → neon looked thin; pass stroke:-1 to keep the caller's width. Uppercasing English with tr-TR gives "LYRİC" — write English captions pre-uppercased.

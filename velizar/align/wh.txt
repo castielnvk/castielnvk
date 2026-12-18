@@ -1,0 +1,48 @@
+== az
+  0.00-  5.28  Dostlar güvəndim, inandım, bunlar boş yerə gəlmir başıma.
+    Dostlar@0.00 güvəndim,@1.22 inandım,@2.06 bunlar@2.80 boş@3.32 yerə@3.78 gəlmir@4.20 başıma.@4.62
+  5.32-  9.46  Yazdığım hər şey yaddaşıma, ona görə hər kəsə yaddaşıram.
+    Yazdığım@5.32 hər@5.86 şey@6.24 yaddaşıma,@6.40 ona@7.36 görə@7.84 hər@8.24 kəsə@8.54 yaddaşıram.@8.76
+  9.76- 14.12  Bir anda dayandım, ayıldım, deyəsən desə gəlmir xoşu var.
+    Bir@9.76 anda@10.06 dayandım,@10.34 ayıldım,@11.20 deyəsən@12.02 desə@12.64 gəlmir@13.10 xoşu@13.56 var.@13.94
+ 14.34- 18.70  Hər səfərində savaşdım özümlə, daha yadlamış daşıram.
+    Hər@14.34 səfərində@14.76 savaşdım@15.48 özümlə,@16.26 daha@16.82 yadlamış@17.28 daşıram.@18.14
+ 19.70- 23.70  Bir günüm əvəzdim minaya, bu boyda dünyada tənhaya.
+    Bir@19.28 günüm@19.74 əvəzdim@20.30 minaya,@20.82 bu@21.62 boyda@22.02 dünyada@22.40 tənhaya.@22.98
+ 23.92- 28.84  Sevdim, düşdüm bəlaya, başıma gələnlər vay vay vay vay.
+    Sevdim,@23.92 düşdüm@24.78 bəlaya,@25.34 başıma@26.20 gələnlər@26.92 vay@27.62 vay@27.94 vay@28.24 vay.@28.58
+ 30.00- 59.70  Vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay, vay
+    Vay,@30.00 vay,@30.24 vay,@30.52 vay,@30.98 vay,@31.10 vay,@31.44 vay,@32.48 vay,@32.78 vay,@33.04 vay,@33.34 vay,@33.46 vay,@33.70 vay,@34.30 vay,@35.84 vay,@36.16 vay,@37.02 vay,@38.16 vay,@38.56 vay,@38.92 vay,@39.32 vay,@39.88 vay,@40.16 vay,@40.18 vay,@40.34 vay,@40.92 vay,@41.32 vay,@41.32 vay,@41.44 vay,@41.58 vay,@41.70 vay,@42.16 vay,@42.46 vay,@42.72 vay,@42.80 vay,@42.80 vay,@42.80 vay,@42.80 vay,@42.80 vay,@42.80 vay,@42.82 vay,@42.98 vay,@42.98 vay,@44.74 vay,@44.74 vay,@44.74 vay,@44.74 vay,@44.74 vay,@44.76 vay,@44.82 vay,@45.04 vay,@45.04 vay,@45.04 vay,@45.04 vay,@45.34 vay,@46.00 vay,@46.14 vay,@46.18 vay,@47.04 vay,@47.74 vay,@47.88 vay,@48.02 vay,@48.02 vay,@48.02 vay,@48.02 vay,@48.02 vay,@48.02 vay,@48.16 vay,@48.16 vay,@48.16 vay,@48.16 vay,@48.18 vay,@48.48 vay,@49.08 vay,@52.06 vay@54.38
+ 59.70- 59.72  İNSTAGRAM.COM.AZERBAYCAN
+    İNSTAGRAM@59.70 .COM@59.72 .AZERBAYCAN@59.72
+== tr
+  0.00-  5.28  Dostluğa güvendim, inandım, bunlar boş yerə gəlmir başıma.
+    Dostluğa@0.00 güvendim,@1.22 inandım,@2.06 bunlar@2.78 boş@3.34 yerə@3.78 gəlmir@4.20 başıma.@4.62
+  5.32-  9.46  Yazdığım her şeyi yaddaşıma, ona göre herkese yaddaşıram.
+    Yazdığım@5.32 her@5.86 şeyi@6.14 yaddaşıma,@6.44 ona@7.36 göre@7.82 herkese@8.06 yaddaşıram.@8.72
+  9.76- 14.14  Bir anda dayandım, ayıldım, diye sendese gelmir hoşu var.
+    Bir@9.76 anda@10.06 dayandım,@10.36 ayıldım,@11.20 diye@12.00 sendese@12.38 gelmir@12.98 hoşu@13.54 var.@13.94
+ 14.34- 18.72  Her seferinde savaştım özümle, daha yadlamış taşıram.
+    Her@14.34 seferinde@14.64 savaştım@15.36 özümle,@16.26 daha@16.82 yadlamış@17.26 taşıram.@18.18
+ 19.70- 23.72  Bir günüm ebeddi minaya, bu boyda dünyada tenhaya.
+    Bir@19.32 günüm@19.76 ebeddi@20.34 minaya,@20.74 bu@21.62 boyda@22.02 dünyada@22.40 tenhaya.@22.98
+ 23.90- 28.82  Sevdim, düştüm bəlaya, başıma gəlenler vay vay vay vay.
+    Sevdim,@23.90 düştüm@24.74 bəlaya,@25.30 başıma@26.20 gəlenler@26.90 vay@27.54 vay@27.94 vay@28.24 vay.@28.54
+ 30.00- 31.44  Vay vay vay vay vay
+    Vay@30.00 vay@30.16 vay@30.48 vay@30.84 vay@31.14
+ 32.00- 34.06  Vay vay vay vay vay
+    Vay@32.00 vay@32.32 vay@32.76 vay@33.08 vay@33.38
+ 35.40- 36.68  Hoşuma gelenler
+    Hoşuma@35.40 gelenler@36.04
+ 36.68- 38.00  Vay vay vay vay vay
+    Vay@36.68 vay@36.96 vay@37.34 vay@37.64 vay@37.94
+ 38.52- 40.60  Vay vay vay vay vay
+    Vay@38.52 vay@39.28 vay@39.62 vay@39.94 vay@40.24
+ 40.60- 42.66  Vay vay vay vay vay
+    Vay@40.60 vay@41.52 vay@41.90 vay@42.20 vay@42.50
+ 42.66- 43.36  Vay vay vay vay vay
+    Vay@42.66 vay@42.92 vay@43.36 vay@43.36 vay@43.36
+ 44.54- 45.82  Hoşuma gelenler
+    Hoşuma@44.54 gelenler@45.18
+ 45.82- 47.42  Vay vay vay vay vay
+    Vay@45.82 vay@46.18 vay@46.50 vay@46.80 vay@47.10
