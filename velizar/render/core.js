@@ -8,8 +8,9 @@ const W = 1080, H = 1920, FPS = 30, TAU = Math.PI * 2, DUR = 59.7;
   const arc = proto.arc, ell = proto.ellipse;
   proto.arc = function (x, y, r, a0, a1, ccw) { return arc.call(this, x, y, Math.max(0, r), a0, a1, ccw); };
   proto.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { return ell.call(this, x, y, Math.max(0, rx), Math.max(0, ry), rot, a0, a1, ccw); }; }
-[['Oswald_700Bold', 'OswB'], ['Oswald_300Light', 'OswL'], ['Oswald_200ExtraLight', 'OswXL'], ['BodoniModa_900Black_Italic', 'BodBI'],
- ['BodoniModa_400Regular_Italic', 'BodI'], ['BodoniModa_700Bold', 'BodB'], ['Inter_300Light', 'InterL'], ['Inter_500Medium', 'InterM']]
+[['Oswald_700Bold', 'OswB'], ['Oswald_300Light', 'OswL'], ['Oswald_200ExtraLight', 'OswXL'], ['PlayfairDisplay_900Black_Italic', 'PFBI'],
+ ['PlayfairDisplay_400Regular_Italic', 'PFI'], ['Anton_400Regular', 'Anton'], ['Unbounded_900Black', 'Unb'], ['SpaceMono_400Regular', 'Mono'],
+ ['SpaceMono_700Bold', 'MonoB'], ['Fraunces_100Thin_Italic', 'FrTI'], ['Inter_300Light', 'InterL'], ['Inter_500Medium', 'InterM']]
   .forEach(([f, n]) => GlobalFonts.registerFromPath(path.join(__dirname, 'fonts', f + '.ttf'), n));
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -185,6 +186,7 @@ function city(ctx, t, o = {}) {
         ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.9)'; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + side * 10 * s, hz + zz * 500); ctx.stroke(); ctx.restore();
         glow(ctx, x, y, 90 * s, P.sodium, 0.5 * amber * z);
         glow(ctx, x, y, 22 * s, P.gold, 0.9 * amber * z);
+        if (z > 0.35) streak(ctx, x - 160 * s, y, x + 160 * s, y, 0.8 * s, P.amber, 0.35 * amber * z); // anamorphic flare
         // reflection streak on wet street
         const ry = hz + (hz - y) * 0.35;
         streak(ctx, x, ry, x + side * 6, ry + 260 * s, 3 * s, P.sodium, 0.10 * amber * z);
@@ -231,5 +233,10 @@ function tracked(ctx, str, x, y, f, size, track, align = 'left', reveal = 1, o =
   return total;
 }
 
-module.exports = { W, H, FPS, TAU, DUR, P, clamp, lerp, smooth, eOut, eIn, eIO, eBack, rng, hash, noise1, up, rgba, canvas, Path2D,
+function goldFill(ctx, y0, y1, k = 'gold') {
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  const st = { gold: ['#fff6dc', '#ffc760', '#d9780f', '#ffd27a'], red: ['#ffd0d4', '#ff4757', '#a3001a', '#ff6b78'], chrome: ['#ffffff', '#cfe9e6', '#5d7f80', '#f4ecdc'] }[k];
+  st.forEach((c, i) => g.addColorStop(i / (st.length - 1), c)); return g;
+}
+module.exports = { goldFill, W, H, FPS, TAU, DUR, P, clamp, lerp, smooth, eOut, eIn, eIO, eBack, rng, hash, noise1, up, rgba, canvas, Path2D,
   BEATS, beatPulse, bass, treble, loud, hit, glow, streak, rain, dust, bokeh, city, flameTowerPath, GRAIN, VIG, meas, font, tracked };
