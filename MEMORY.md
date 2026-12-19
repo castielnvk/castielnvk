@@ -232,6 +232,11 @@ programmes, 4) everything else.
     BRAVO! / LAAAA! / QULAQLARIM! / ƏLA OXUDUN! / YENƏ?! top right. Music gag: "Stringed Disco"
     cut by a record scratch when they plug their ears, back on the loop. Mixkit throat clear,
     applause, mic squeal, "ow". Feedback pending.
+  - 24 Dec ("Hansı WhatsApp qrupundan çıxmağa çəkinirsiniz?"): grandpa taps "Qrupdan çıx" in the
+    "Qohumlar" chat, the relatives call at once, he hides. Kept the in-phone text readable:
+    compact layout + `shift 120`, gap [6.55,9.2] for the incoming-call screen. Music gag "Sneaky
+    Snitch" → tape stop at the call → ringtone only → "Run Amok" for the hiding. Mixkit pings, tap,
+    ringtone, gasp, laughter. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
