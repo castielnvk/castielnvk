@@ -218,6 +218,10 @@ programmes, 4) everything else.
     cucumber slices) while two tired guys serve him. Compact layout + `shift 120`; stickers VİP! /
     ŞAH KİMİ! / XİYAR! / YORULDUQ! (two moved to the lower right so they don't cover the guys' heads);
     Mixkit chimes, pour, "humm", slurp, breathing, "aah"; music "Smooth Lovin". Feedback pending.
+  - 21 Dec ("Bu il hansı arzunuz çin oldu?"): grandpa is on a giant billboard (his wish came true).
+    The billboard sits top-right, so stickers move per shot (left over the sky in wide shots,
+    lower right in close-ups). Compact layout, no shift. Mixkit reveal tones, paparazzi flashes,
+    shutters, cheer, fair bed; music "Happy Alley". Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
