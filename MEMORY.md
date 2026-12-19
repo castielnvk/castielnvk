@@ -237,6 +237,11 @@ programmes, 4) everything else.
     compact layout + `shift 120`, gap [6.55,9.2] for the incoming-call screen. Music gag "Sneaky
     Snitch" → tape stop at the call → ringtone only → "Run Amok" for the hiding. Mixkit pings, tap,
     ringtone, gasp, laughter. Feedback pending.
+  - 25 Dec ("Uşaq vaxtı ilk pulunuzu necə qazanmısınız?"): the presenters as kids selling eggs at a
+    winter market; coins, then a hen knocks the eggs over and lands on a kid's head. Compact
+    layout + `shift 200`; stickers İLK PUL! / CİNG! / TOYUQ! / İFLAS!; Mixkit coins, hens, egg
+    cracks, game-over sting, kids laughing; music "Kool Kats" with a tape stop at the crash.
+    incompetech sometimes resets the connection — retry after a pause. Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
