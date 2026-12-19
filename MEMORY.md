@@ -227,6 +227,11 @@ programmes, 4) everything else.
     behind the small title), long first line `fs1 50`. Stickers CƏSARƏT! / O GƏLİR! / GÜL! / QIZARDI!
     on the right; Mixkit heartbeat, gulp, creak, heels, sparkle, laugh, café bed; music "Easy
     Lemon". Feedback pending.
+  - 23 Dec ("Hansı tərifə inanmırsınız?"): karaoke — grandpa sings badly, the guys clap, plug their
+    ears, then fake-praise him. 8.55 s clip, loops once. Compact layout, no shift; stickers
+    BRAVO! / LAAAA! / QULAQLARIM! / ƏLA OXUDUN! / YENƏ?! top right. Music gag: "Stringed Disco"
+    cut by a record scratch when they plug their ears, back on the loop. Mixkit throat clear,
+    applause, mic squeal, "ow". Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
