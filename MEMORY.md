@@ -222,6 +222,11 @@ programmes, 4) everything else.
     The billboard sits top-right, so stickers move per shot (left over the sky in wide shots,
     lower right in close-ups). Compact layout, no shift. Mixkit reveal tones, paparazzi flashes,
     shutters, cheer, fair bed; music "Happy Alley". Feedback pending.
+  - 22 Dec ("Sizcə, ilk addımı kim atmalıdır, qadın, yoxsa kişi?"): shy grandpa with roses; grandma
+    walks over and gives him a rose; he blushes. Compact layout + `shift 200` (grandpa's face was
+    behind the small title), long first line `fs1 50`. Stickers CƏSARƏT! / O GƏLİR! / GÜL! / QIZARDI!
+    on the right; Mixkit heartbeat, gulp, creak, heels, sparkle, laugh, café bed; music "Easy
+    Lemon". Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
