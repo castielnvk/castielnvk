@@ -1,4 +1,4 @@
-# «Son reys»: remembrance carousel for the AZAL crash anniversary (25.12.2025)
+# «Son reys»: remembrance carousel for the AZAL crash anniversary (25.12.2026, the second anniversary)
 
 Concept 3, chosen by the user: a night sky with a thin dotted flight line that runs through every slide and becomes a star at the end.
 Tone: remembrance. No emoji, no wreckage photos, no victims' private photos, no statement about the cause; music either none or very quiet.
