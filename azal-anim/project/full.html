@@ -1,0 +1,93 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Son reys</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Inter:wght@200..700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+#p{position:relative;width:8640px;height:1350px;overflow:hidden;font-family:Inter;color:#eef2f7;
+ background:radial-gradient(1200px 800px at 1500px 1350px,rgba(40,80,120,.35),transparent 70%),radial-gradient(1400px 900px at 7800px 500px,rgba(70,110,160,.35),transparent 70%),linear-gradient(180deg,#03070f 0%,#071426 55%,#0b1f33 100%)}
+#p::after{content:"";position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;pointer-events:none;z-index:99;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.k{font:500 19px/1 Inter;letter-spacing:.42em;text-transform:uppercase;color:rgba(238,242,247,.6)}
+.rule{width:120px;height:1px;background:rgba(238,242,247,.5);margin:34px 0 28px}
+.t{font:300 32px/1.5 Inter;color:rgba(238,242,247,.85)}
+.por{position:absolute;width:380px;height:380px;border-radius:50%;background-size:cover;background-position:center;
+ box-shadow:0 0 0 2px rgba(238,242,247,.7),0 0 0 14px rgba(3,7,15,.7),0 0 0 15px rgba(238,242,247,.25),0 0 80px rgba(150,190,240,.35)}
+.role{font:400 21px/1 Inter;letter-spacing:.32em;text-transform:uppercase;color:rgba(238,242,247,.6)}
+.nm{font:500 76px/1.05 'Playfair Display';margin-top:20px}
+.hero{font:italic 400 32px/1.3 'Playfair Display';color:#cfe0f5;margin-top:22px}
+</style></head><body><div id="p">
+<svg class="a" style="left:0;top:0" width="8640" height="1350" id="sky"></svg>
+<div id="ui"></div>
+</div>
+<script>
+const S=1080,X=n=>(n-1)*S;
+const ui=document.getElementById('ui');let h='';
+const logo=n=>`<img class="a" src="logo_white.png" style="left:${X(n)+850}px;top:64px;width:158px;opacity:.85">`;
+// 1
+h+=`<div class="a k" style="left:76px;top:86px">Anım · 25.12</div>${logo(1)}
+<div class="a" style="left:76px;top:820px;width:900px"><div style="font:italic 500 150px/1 'Playfair Display'">Son reys</div><div class="rule"></div>
+<div class="t" style="font-size:34px">25 dekabr 2024.<br>İki il keçdi. Unutmuruq.</div></div>`;
+// 2
+h+=`<div class="a k" style="left:${X(2)+76}px;top:86px">25.12.2024</div>${logo(2)}
+<div class="a" style="left:${X(2)+76}px;top:760px;width:900px"><div style="font:300 22px/1 Inter;letter-spacing:.34em;color:rgba(238,242,247,.6)">REYS J2-8243</div>
+<div style="font:500 84px/1.05 'Playfair Display';margin-top:22px">Bakı — Qroznı</div><div class="rule"></div>
+<div class="t">«Embraer 190».<br>Göyə 67 nəfər qalxdı:<br>62 sərnişin və 5 ekipaj üzvü.</div></div>`;
+// 3
+h+=`<div class="a k" style="left:${X(3)+76}px;top:86px">Aktau yaxınlığında</div>${logo(3)}
+<div class="a" style="left:${X(3)+330}px;top:170px;width:700px">
+ <div style="display:flex;gap:80px;align-items:flex-end">
+  <div><div style="font:400 220px/1 'Playfair Display';color:#eef2f7">38</div><div class="t" style="margin-top:6px">nəfər həlak oldu</div></div>
+  <div><div style="font:400 220px/1 'Playfair Display';color:rgba(238,242,247,.45)">29</div><div class="t" style="margin-top:6px">nəfər sağ qaldı</div></div>
+ </div></div>
+<div class="a" style="left:${X(3)+76}px;top:860px;width:900px"><div class="t">Reys yarımçıq qaldı.<br>Amma onların xatirəsi yarımçıq qalmayacaq.</div></div>`;
+// 4-6 heroes
+const H=[['Kapitan','İqor Kşnyakin','kshnyakin'],['İkinci pilot','Aleksandr Kalyaninov','kalyaninov'],['Bortbələdçi','Hökümə Əliyeva','aliyeva']];
+H.forEach(([r,n,f],i)=>{const x=X(4+i);
+ h+=`<div class="a k" style="left:${x+76}px;top:86px">Səmanın qəhrəmanları · ${i+1}/3</div>${logo(4+i)}
+ <div class="por" style="left:${x+350}px;top:250px;background-image:url(raw/${f}.jpg)"></div>
+ <div class="a" style="left:${x+76}px;top:800px;width:930px;text-align:center"><div class="role">${r}</div><div class="nm">${n}</div>
+ <div style="width:120px;height:1px;background:rgba(238,242,247,.5);margin:30px auto 0"></div>
+ <div class="hero">Azərbaycanın Milli Qəhrəmanı</div></div>`});
+// 7
+h+=`<div class="a k" style="left:${X(7)+76}px;top:86px">Səmanın qəhrəmanları</div>${logo(7)}
+<div class="a" style="left:${X(7)+76}px;top:420px;width:930px;text-align:center">
+ <div class="role">Bortbələdçilər</div>
+ <div class="nm" style="font-size:70px;margin-top:26px">Zülfiqar Əsədov</div><div class="nm" style="font-size:70px;margin-top:10px">Aydan Rəhimli</div>
+ <div style="width:120px;height:1px;background:rgba(238,242,247,.5);margin:36px auto 0"></div>
+ <div class="hero">1-ci dərəcəli «Rəşadət» ordeni ilə təltif olunublar</div></div>`;
+// 8
+h+=`<div class="a k" style="left:${X(8)+76}px;top:86px">25.12.2024 — 25.12.2026</div>${logo(8)}
+<div class="a" style="left:${X(8)+76}px;top:800px;width:930px;text-align:center">
+ <div style="font:italic 500 78px/1.1 'Playfair Display'">Yolunuz səmada<br>davam edir</div>
+ <div style="width:120px;height:1px;background:rgba(238,242,247,.5);margin:34px auto 28px"></div>
+ <div class="t">Həlak olanlara Allahdan rəhmət diləyirik.<br>Unutmuruq.</div>
+ <div style="font:500 20px/1 Inter;letter-spacing:.34em;color:rgba(238,242,247,.55);margin-top:34px">ARAZ FM · 103.3</div></div>`;
+ui.innerHTML=h;
+// sky
+const NS='http://www.w3.org/2000/svg',sky=document.getElementById('sky');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sky).appendChild(e);return e}
+const d=el('defs',{});const g=el('filter',{id:'gl',x:'-50%',y:'-50%',width:'200%',height:'200%'},d);el('feGaussianBlur',{stdDeviation:4,result:'b'},g);const m=el('feMerge',{},g);el('feMergeNode',{in:'b'},m);el('feMergeNode',{in:'SourceGraphic'},m);
+const g2=el('filter',{id:'gl2',x:'-100%',y:'-100%',width:'300%',height:'300%'},d);el('feGaussianBlur',{stdDeviation:14,result:'b'},g2);const m2=el('feMerge',{},g2);el('feMergeNode',{in:'b'},m2);el('feMergeNode',{in:'SourceGraphic'},m2);
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<1700;i++){const x=r()*8640,y=r()*760,rad=r()<.06?1.8:r()*1.1+.3;el('circle',{cx:x,cy:y,r:rad,fill:'#fff',opacity:(.15+r()*.6).toFixed(2)})}
+// sea horizon on slide 3
+for(let k=0;k<6;k++)el('line',{x1:X(3)+40,x2:X(3)+1040,y1:1040+k*28,y2:1040+k*28,stroke:'#eef2f7','stroke-opacity':(.10-k*.012).toFixed(3)});
+// flight line part 1: Baku -> over the sea, fading out on slide 3
+const p1='M150 720 C 420 690, 640 520, 900 430 S 1450 300, 1700 330 S 2050 420, 2300 520 S 2800 760, 3000 820';
+const grad=el('linearGradient',{id:'fade',gradientUnits:'userSpaceOnUse',x1:2500,y1:0,x2:3010,y2:0},d);el('stop',{offset:0,'stop-color':'#eef2f7','stop-opacity':.85},grad);el('stop',{offset:1,'stop-color':'#eef2f7','stop-opacity':0},grad);
+const gradA=el('linearGradient',{id:'all',gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:3010,y2:0},d);el('stop',{offset:0,'stop-color':'#eef2f7','stop-opacity':.85},gradA);el('stop',{offset:.83,'stop-color':'#eef2f7','stop-opacity':.85},gradA);el('stop',{offset:1,'stop-color':'#eef2f7','stop-opacity':0},gradA);
+el('path',{d:p1,fill:'none',stroke:'url(#all)','stroke-width':2.2,'stroke-dasharray':'2 10','stroke-linecap':'round',filter:'url(#gl)'});
+el('circle',{cx:150,cy:720,r:7,fill:'#eef2f7',filter:'url(#gl)'});el('circle',{cx:150,cy:720,r:20,fill:'none',stroke:'#eef2f7','stroke-opacity':.35});el('circle',{cx:150,cy:720,r:36,fill:'none',stroke:'#eef2f7','stroke-opacity':.15});
+const t=el('text',{x:150,y:775,'text-anchor':'middle','font-family':'Inter','font-size':17,'letter-spacing':'5',fill:'rgba(238,242,247,.75)'});t.textContent='BAKI';
+// part 2: a line of light rising again through the heroes into a star
+const P=[[X(4)+540,440],[X(5)+540,440],[X(6)+540,440]];
+const p2=`M ${X(3)+700} 700 C ${X(3)+950} 560, ${X(4)+200} 460, ${P[0][0]-190} 440 M ${P[0][0]+190} 440 C ${X(5)+100} 440, ${X(5)+200} 440, ${P[1][0]-190} 440 M ${P[1][0]+190} 440 C ${X(6)+100} 440, ${X(6)+200} 440, ${P[2][0]-190} 440 M ${P[2][0]+190} 440 C ${X(7)+200} 440, ${X(7)+500} 300, ${X(7)+800} 260 S ${X(8)+300} 300, ${X(8)+540} 440`;
+el('path',{d:p2,fill:'none',stroke:'#cfe0f5','stroke-width':2,'stroke-dasharray':'2 10','stroke-linecap':'round',opacity:.75,filter:'url(#gl)'});
+// final star
+const cx=X(8)+540,cy=440;
+el('circle',{cx,cy,r:150,fill:'#9cc4ff',opacity:.12,filter:'url(#gl2)'});
+let pts=[];for(let k=0;k<16;k++){const a=Math.PI/2+k*Math.PI/8,rr=k%2?14:(k%4?70:110);pts.push(`${cx+rr*Math.cos(a)},${cy-rr*Math.sin(a)}`)}
+el('polygon',{points:pts.join(' '),fill:'#f4f8ff',filter:'url(#gl2)'});
+el('circle',{cx,cy,r:10,fill:'#fff'});
+</script></body></html>
