@@ -11,7 +11,8 @@ const DATA={
 const REAL=new URLSearchParams(location.search).get('r')==='1';
 // REAL efir məlumatı (fotolar: img/qonaq.png, img/aparici.png)
 const EP={h:null,guest:'Natəvan Axundova',role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],foot:'5 YANVAR',
- topic:['Hormonlar və','qadın sağlamlığı']}; // mövzu (kapsul variantında aparıcının altında)
+ topic:['Hormonlar və','qadın sağlamlığı'],
+ role5:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya','kafedrasının professoru,','Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq']}; // mövzu (kapsul variantında aparıcının altında)
 const D=REAL?EP:DATA[V],HOST='Aytən Səfərova';
 // foto: k miqyas, bx fotoda bədənin mərkəzi; (cx, top) posterdə başın yeri
 const PH={q:{src:'img/qonaq.png',bx:470,ty:5},a:{src:'img/aparici.png',bx:400,ty:1}};
@@ -78,7 +79,49 @@ if(V==='C'){ // Kardioqram: açıq fon, ortadan kardioqram xətti
   L('hTx');T(S,HOST,W-M,y,{w:800,s:38,c:C.dk,a:'end'});T(S,'Aparıcı',W-M,y+48,{f:'Inter',w:500,s:30,c:C.sg,a:'end'})}
  L('bot');el('rect',{x:0,y:H-200,width:W,height:200,fill:C.dk},S);L('ft');footer(H-82,'#FFFFFF',C.sgL,C.lt);
 }
-if(V==='D'){ // Kapsul çərçivələr: loqodakı D-lər kimi iki kapsul
+if(V==='D'&&REAL&&D.topic){ // KAPSUL v3 (müştəri rəyi 21 Dek): teksturalı fon, böyük şəkillər, iri yazılar, mövzu ortada
+ const fw=480,fh=850,GX=290,GT=305,HX=790,HT=232,RS=31;
+ // fon: düz yaşıl deyil — dərinlik üçün rəngli işıqlar + tibbi ikonlar naxışı + loqodakı kardioqram xətti
+ S.insertAdjacentHTML('beforeend',`<defs>
+ <radialGradient id="gl1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3F8F5F" stop-opacity=".55"/><stop offset="1" stop-color="#3F8F5F" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gl2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8FB89B" stop-opacity=".30"/><stop offset="1" stop-color="#8FB89B" stop-opacity="0"/></radialGradient>
+ <pattern id="ico" width="180" height="180" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+  <g fill="none" stroke="#C5DCCB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M30,18 v24 M18,30 h24"/>
+   <g transform="translate(118 38) rotate(-40)"><rect x="-26" y="-11" width="52" height="22" rx="11"/><path d="M0,-11 v22"/></g>
+   <path d="M54,128 c-8,-12 -26,-6 -20,8 c4,9 20,18 20,18 c0,0 16,-9 20,-18 c6,-14 -12,-20 -20,-8z"/>
+   <path d="M100,112 h14 l6,-14 l8,28 l7,-20 l5,6 h14"/>
+   <circle cx="150" cy="160" r="4"/>
+  </g></pattern>
+ <linearGradient id="capQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FAE8B"/><stop offset=".5" stop-color="#3C7A55"/><stop offset="1" stop-color="#1D5236"/></linearGradient>
+ <linearGradient id="capA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C9B1"/><stop offset=".5" stop-color="#5E9271"/><stop offset="1" stop-color="#2C6447"/></linearGradient>
+ <pattern id="plus" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M23,17 v12 M17,23 h12" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2.4" stroke-linecap="round"/></pattern>
+ </defs>`);
+ L('bg');el('rect',{width:W,height:H,fill:'url(#bgD)'},S);
+ el('ellipse',{cx:160,cy:420,rx:700,ry:620,fill:'url(#gl1)'},S);el('ellipse',{cx:980,cy:1500,rx:640,ry:560,fill:'url(#gl2)'},S);
+ el('rect',{id:'icoR',x:-200,y:-200,width:W+400,height:H+400,fill:'url(#ico)',opacity:.09},S);
+ // loqonun kardioqramı — aparıcının altındakı boş yerdə
+ el('path',{id:'bgEcg',d:ECG(575,W-M+20,1345,120),fill:'none',stroke:'#8FB89B','stroke-opacity':.7,'stroke-width':7,'stroke-linejoin':'round','stroke-linecap':'round'},S);
+ async function frame(cx,top,stroke,fill,face){const id='f'+cx;const cp=el('clipPath',{id},S);el('rect',{x:cx-fw/2,y:top,width:fw,height:fh,rx:fw/2},cp);
+  el('rect',{x:cx-fw/2,y:top,width:fw,height:fh,rx:fw/2,fill},S);
+  el('rect',{x:cx-fw/2,y:top,width:fw,height:fh,rx:fw/2,fill:'url(#plus)'},S);
+  const g=el('g',{'clip-path':`url(#${id})`},S);el('ellipse',{cx,cy:top+300,rx:330,ry:330,fill:'url(#spot)'},g);
+  await photo(g,face>0?'q':'a',cx,top+95,face>0?1.12:1.0);
+  el('rect',{x:cx-fw/2-8,y:top-8,width:fw+16,height:fh+16,rx:fw/2+8,fill:'none',stroke,'stroke-width':10,class:'rim'},S)}
+ L('fQ');await frame(GX,GT,'#FFFFFF','url(#capQ)',1);L('fA');await frame(HX,HT,C.sgL,'url(#capA)',-1);
+ L('lg');logos();
+ L('gTx');{const y=GT+fh+78;T(S,D.guest,GX,y,{w:800,s:44,c:'#fff',a:'middle'});D.role5.forEach((l,i)=>T(S,l,GX,y+50+i*RS*1.3,{f:'Inter',w:500,s:RS,c:'#C5DCCB',a:'middle'}))}
+ L('hTx');{const y=HT+fh+78;T(S,HOST,HX,y,{w:800,s:44,c:'#fff',a:'middle'});T(S,'Aparıcı',HX,y+50,{f:'Inter',w:500,s:RS,c:'#C5DCCB',a:'middle'})}
+ L('tp');{const cx=W/2,y0=1560;
+  el('rect',{x:M,y:y0-58,width:W-2*M,height:226,rx:36,fill:'#FFFFFF','fill-opacity':.09,stroke:C.sgL,'stroke-opacity':.5,'stroke-width':2},S);
+  const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:600,s:22,c:'#C5DCCB',a:'middle',ls:6});const bw=lab.getComputedTextLength()+48;
+  el('rect',{x:cx-bw/2,y:y0-29,width:bw,height:43,rx:21.5,fill:'none',stroke:'#C5DCCB','stroke-opacity':.85,'stroke-width':2},S);
+  const tl=D.topic.map((l,i)=>T(S,l,cx,y0+74+i*66,{w:800,s:60,c:i?'#A9D1B4':'#fff',a:'middle'}));
+  const k=Math.min(1,...tl.map(t=>880/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',60*k))}
+ L('ft');{const y=H-78;el('line',{x1:M,y1:y-66,x2:W-M,y2:y-66,stroke:C.sgL,'stroke-opacity':.5,'stroke-width':2},S);
+  T(S,D.foot,M,y,{w:800,s:48,c:'#fff',ls:2});T(S,'16:00 – 17:00',W-M,y,{w:800,s:48,c:'#fff',a:'end'})}
+}
+else if(V==='D'){ // Kapsul çərçivələr: loqodakı D-lər kimi iki kapsul
  L('bg');el('rect',{width:W,height:H,fill:'url(#bgD)'},S);
  const TP=REAL&&D.topic; // mövzu varsa kapsullar kiçilir, mövzu ortada böyük yazılır
  const fw=TP?400:REAL?470:430,fh=TP?730:REAL?860:760,GX=REAL?290:300,GT=TP?420:REAL?500:470,HX=REAL?790:780,HT=TP?300:REAL?340:330,sc=fw/470;

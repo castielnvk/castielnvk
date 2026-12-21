@@ -195,6 +195,11 @@ _(notes pending)_
   Animation (`menbe/anim2.js`, `node render_anim.js <dir> 30 all "poster.html?v=D&r=1&a=1"`): everything must be
   open by ~2 s ("adamın səbri daralır"). Music: "Inspired" — Kevin MacLeod, CC BY 4.0 (credit in the post);
   user said "DO NOT COMPOSE, FIND A SONG" for poster animations. SFX `menbe/audio/sfx.py <out> kapsul`.
+  CLIENT FEEDBACK 21 Dec (voice notes) on capsule v2 → v3: NO light sweep/sheen over the poster ("heç bəyənmədim");
+  flat green "like chroma key" hurts the eyes → background must have texture: medical icon pattern (cross,
+  capsule, heart, ECG) at ~9% + colour glows, capsule interiors gradient + fine plus pattern, logo ECG line in
+  the empty space under the presenter; too much empty space → bigger capsules/photos (fw 480, fh 850); info text
+  was too small → names 44 px, titles 31 px (Inter), date/time 48 px. Template: D REAL+topic branch in poster.html.
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
