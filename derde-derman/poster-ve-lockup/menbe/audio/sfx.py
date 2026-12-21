@@ -1,26 +1,32 @@
-# Soft SFX for the 15 s animated poster, timed to anim.js
+# Soft SFX for the 15 s animated posters, timed to anim.js / anim2.js
+# python3 sfx.py out.wav [klinika|kardioqram|kapsul]
 import sys, numpy as np, wave
 sys.path.insert(0, '/workspace/castielnvk/sozumun-cani/shared')
 import audiolib as A
 A.N = int(A.SR * 15); A.DUR = 15
 from audiolib import *
 b = Bus()
+V = sys.argv[2] if len(sys.argv) > 2 else 'klinika'
 def silk(d, g): return lpf(bpf(noise(d), 600, 2600), 2200) * np.sin(np.linspace(0, np.pi, int(d*SR)))**2 * g
 def tick(g): return lpf(click(0.04, 1, 1800), 2500) * g
 def heart(t, g=1.0):
     b.put(t, lpf(thump(52, 0.5), 300), 0.55*g); b.put(t+0.22, lpf(thump(46, 0.45), 300), 0.40*g)
 heart(0.12); heart(0.95, 0.8)
-b.put(1.05, lpf(bell(880, 1.6), 2200), 0.10)           # soft ECG peak tone (bell, not a beep)
+if V != 'kapsul': b.put(1.05, lpf(bell(880, 1.6), 2200), 0.10)           # soft ECG peak tone (bell, not a beep)
 b.put(0.85, whoosh(0.5, 300, 1200), 0.10, -0.2)          # logos drop
 b.put(1.45, whoosh(0.6, 250, 1400), 0.16, -0.6)          # guest from left
 b.put(1.85, whoosh(0.6, 250, 1400), 0.16, 0.6)           # presenter from right
 b.put(3.05, lpf(drop(700), 1800), 0.16, 0.3)              # presenter card
 b.put(3.85, lpf(drop(600), 1800), 0.16, -0.3)             # guest card
 b.put(4.85, whoosh(0.55, 200, 900), 0.14)                 # date bar
-for k in range(5):                                         # clock ticks while hand rotates
-    b.put(5.25 + k*0.22, tick(0.10 - k*0.012), 1.0, 0.4)
+if V == 'klinika':
+    for k in range(5):                                     # clock ticks while hand rotates
+        b.put(5.25 + k*0.22, tick(0.10 - k*0.012), 1.0, 0.4)
+else:
+    b.put(5.45, lpf(drop(520), 1600), 0.12, 0.3)          # time text lands
 b.put(6.85, silk(0.9, 0.10), 1.0, -0.3)                   # glass sheen
-heart(9.0, 0.7); b.put(9.15, lpf(bell(880, 1.6), 2200), 0.07)
+heart(9.0, 0.7)
+if V != 'kapsul': b.put(9.15, lpf(bell(880, 1.6), 2200), 0.07)
 b.put(10.85, silk(0.9, 0.09), 1.0, 0.3)
 L, R = reverb(b.L, b.R, 2.0, 0.22, 2400)
 m = max(np.abs(L).max(), np.abs(R).max()); L, R = L/m*0.7, R/m*0.7
