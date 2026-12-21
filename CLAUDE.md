@@ -32,6 +32,9 @@ Review the episode, identify the programme and adapt editorial choices to it.
 - **«Sözümün Canı»** (word-of-the-day narration Reels, audio-only source): follow
   `sozumun-cani/CLAUDE.md`; those rules replace the livestream-clip rules below for that series.
 
+**All written copy (captions, posts, bios, on-screen text, scripts) must follow `yazi-qaydalari.md`:
+no signs of AI writing, per the user's standing request.**
+
 **Always read `MEMORY.md` first.** It holds earlier projects, the user's exact corrections, the
 approved styles and technical lessons.
 - For other programmes, infer the treatment from content and branding. Never apply the morning
