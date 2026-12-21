@@ -181,6 +181,11 @@ _(notes pending)_
   `loqo-yasil/` (my redraw) is superseded.
 - **17 Dec 2026 — the show is ONLY for doctors** ("Həkimlərə aiddir ancaq"). This overrides the earlier
   "neutral, ustalar too" brief: guests are always doctors, medical topics, "Dr." + specialty.
+- **Poster style the client wants (21 Dec 2026):** like their «Dərdə Çarə» poster — blurred clinic-corridor
+  background, guest (doctor) left in front, presenter right, large cut-outs to the bottom edge, frosted-glass
+  name cards (caps name + long title; presenter card higher), glass date|time bar with calendar/clock icons,
+  ECG line + glass crosses. Template: `poster-ve-lockup/menbe/poster2.html` (node rp2.js); real photos go in
+  `menbe/img/qonaq.png` and `img/aparici.png` (background-removed PNG), else silhouettes are drawn.
 - **vMix (17 Dec 2026):** `derde-derman/vmix/` + `Derde_Derman_vMix.zip`, modelled on the Biznes Mərkəzi on-air
   layout (two camera frames, bottom bar: Araz cell | "Mövzu:" + contacts row | separate light box where the
   sponsor (OBA) sits → user wants DD logo INSIDE the same bar, right cell, white like Araz — no separate box). Ad-break screen like theirs (Araz top, logo, "HƏFTƏ İÇİ HƏR GÜN",
