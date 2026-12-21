@@ -21,3 +21,8 @@ Müştəriyə ən azı 4 paket təqdim ediləcək.
 ## Fayllar
 - `build.js`: bütün konseptlər burada SVG kimi yazılıb. `node build.js` → `previews-v5/`, `SET=v4 node build.js` → `previews-v4/`, `SET=v3 node build.js` → `previews-v3/`, `SET=v2 node build.js` → `previews-v2/`, `SET=v1 node build.js` → `previews/`.
 - Şrift: Inter (mühitdə Google Fonts yüklənmədi). Final versiyada daha xarakterli şrift seçmək olar.
+
+## MÜŞTƏRİ SEÇDİ: V monoqram (2026-12-21)
+- Final paket: `final/VISGLOBAL-loqo.zip` (SVG, PDF, PNG, sosial media, brend təlimatı, OXU-MENI.txt).
+- Yenidən qurmaq: `cd final && python3 make_svgs.py && node finalize.js && node guide.js` (lazımdır: `pip install fonttools uharfbuzz`).
+- Yazı Inter Display Bold ilə əyrilərə çevrilib (HarfBuzz kerninqi, -0.02em tracking).

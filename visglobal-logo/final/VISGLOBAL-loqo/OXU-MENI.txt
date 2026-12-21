@@ -1,0 +1,30 @@
+VISGLOBAL — loqo faylları
+=========================
+
+Qovluqlar
+---------
+SVG/            Vektor fayllar: sayt, dizayn proqramları, istənilən ölçü üçün.
+PDF/            Vektor fayllar: mətbəə və çap üçün.
+PNG/            Şəffaf fonlu şəkillər: Word, PowerPoint, sosial media üçün.
+Sosial-media/   Profil şəkli (1080×1080), tətbiq ikonu (512×512), favikon (64×64).
+VISGLOBAL-brend-telimati.pdf   Loqonun düzgün istifadə qaydaları, rənglər və şriftlər.
+
+Fayl adları
+-----------
+ufuqi   — əsas loqo: ikon solda, yazı sağda
+saquli  — ikon yuxarıda, yazı aşağıda
+ikon    — yalnız V işarəsi
+yazi    — yalnız "visglobal" yazısı
+
+reng      — rəngli, açıq (ağ) fon üçün
+tund-fon  — rəngli, tünd fon üçün
+ag        — tam ağ, rəngli və ya foto fon üçün
+qara      — tam qara, birrəngli çap üçün
+
+Rənglər
+-------
+Royal Blue  #123C8C
+Teal Green  #13896F
+Mint        #6FE3C2  (yalnız tünd fonda)
+
+Şrift: Inter Display Bold (loqo), Inter (mətnlər) — pulsuz, SIL Open Font License.
