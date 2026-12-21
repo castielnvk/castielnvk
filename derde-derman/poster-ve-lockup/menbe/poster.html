@@ -10,7 +10,7 @@ const DATA={
  D:{h:['Uşaqda qızdırma:','nə etməli?'],guest:'Dr. Nərmin Həsənova',role:'Pediatr'}};
 const REAL=new URLSearchParams(location.search).get('r')==='1';
 // REAL efir məlumatı (fotolar: img/qonaq.png, img/aparici.png)
-const EP={h:['Mama-ginekoloq,','endokrinoloq'],guest:'Natəvan Axundova',role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],foot:'5 YANVAR'};
+const EP={h:null,guest:'Natəvan Axundova',role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],foot:'5 YANVAR'};
 const D=REAL?EP:DATA[V],HOST='Aytən Səfərova';
 // foto: k miqyas, bx fotoda bədənin mərkəzi; (cx, top) posterdə başın yeri
 const PH={q:{src:'img/qonaq.png',bx:470,ty:5},a:{src:'img/aparici.png',bx:400,ty:1}};
@@ -37,7 +37,7 @@ function logos(y=150){place(DD(S,'yan','tund'),M+170,y,340);araz(S,W-M-105,y,210
 function roleT(x,y,c,a,s=30){const L=[].concat(D.role);const ss=L.length>1?27:s;L.forEach((l,i)=>T(S,l,x,y+i*ss*1.3,{f:'Inter',w:500,s:ss,c,a}))}
 function names(y,c1,c2){T(S,D.guest,M,y,{w:800,s:38,c:c1});roleT(M,y+46,c2,'start');
  T(S,HOST,W-M,y,{w:800,s:38,c:c1,a:'end'});T(S,'Aparıcı',W-M,y+48,{f:'Inter',w:500,s:30,c:c2,a:'end'})}
-function headline(x,y,c1,c2,s=92,a='start'){D.h.forEach((l,i)=>T(S,l,x,y+i*s*1.12,{w:800,s,c:i===D.h.length-1?c2:c1,a,ls:-1}))}
+function headline(x,y,c1,c2,s=92,a='start'){if(!D.h)return;D.h.forEach((l,i)=>T(S,l,x,y+i*s*1.12,{w:800,s,c:i===D.h.length-1?c2:c1,a,ls:-1}))}
 function footer(y,c1,c2,line){el('line',{x1:M,y1:y-62,x2:W-M,y2:y-62,stroke:line,'stroke-opacity':.4,'stroke-width':2},S);
  T(S,D.foot||'BU GÜN EFİRDƏ',M,y,{w:700,s:D.foot?38:30,c:D.foot?c1:c2,ls:D.foot?2:4});T(S,'16:00 – 17:00',W-M,y,{w:800,s:40,c:c1,a:'end'})}
 const ECG=(x0,x1,y,a)=>{const m=(x0+x1)/2;return `M${x0},${y} H${m-90} l25,${-a*0.35} l25,${a*0.35} l20,${-a} l25,${a*1.8} l25,${-a*1.1} l18,${a*0.25} H${x1}`};
@@ -65,8 +65,8 @@ if(V==='C'){ // Kardioqram: açıq fon, ortadan kardioqram xətti
  el('rect',{width:W,height:300,fill:C.dk},S);logos(150);
  el('ellipse',{cx:540,cy:1150,rx:640,ry:560,fill:'url(#spotL)'},S);
  const pb=REAL?1440:1560;
- if(REAL){el('path',{d:ECG(0,W,1060,150),fill:'none',stroke:C.sg,'stroke-width':12,'stroke-linejoin':'round','stroke-linecap':'round'},S);
-  await photo(S,'a',780,700,0.83,1);await photo(S,'q',290,700,0.95,1);}
+ if(REAL){el('path',{d:ECG(0,W,840,170),fill:'none',stroke:C.sg,'stroke-width':12,'stroke-linejoin':'round','stroke-linecap':'round'},S);
+  await photo(S,'a',785,400,1.0,1);await photo(S,'q',285,410,1.12,1);}
  else{person(S,275,pb,1.3,1,'url(#pD)',null,0);person(S,805,pb,1.3,-1,'url(#pD)',null,0);
  el('path',{d:ECG(0,W,1200,150),fill:'none',stroke:C.sg,'stroke-width':12,'stroke-linejoin':'round','stroke-linecap':'round'},S);}
  el('rect',{x:0,y:pb-20,width:W,height:H-pb+20,fill:C.lt},S);
@@ -83,9 +83,9 @@ if(V==='D'){ // Kapsul çərçivələr: loqodakı D-lər kimi iki kapsul
   el('rect',{x:cx-fw/2-8,y:top-8,width:fw+16,height:fh+16,rx:fw/2+8,fill:'none',stroke,'stroke-width':10},S)}
  await frame(300,470,'#FFFFFF','#1D5236',1);await frame(780,330,C.sgL,'#2C6447',-1);
  logos();
- T(S,D.guest,300,470+fh+75,{w:800,s:36,c:'#fff',a:'middle'});roleT(300,470+fh+118,C.sgL,'middle',29);
+ T(S,D.guest,300,470+fh+75,{w:800,s:36,c:'#fff',a:'middle'});if(!REAL)roleT(300,470+fh+118,C.sgL,'middle',29);
  T(S,HOST,780,330+fh+75,{w:800,s:36,c:'#fff',a:'middle'});T(S,'Aparıcı',780,330+fh+120,{f:'Inter',w:500,s:29,c:C.sgL,a:'middle'});
- headline(M,REAL?1590:1530,'#FFFFFF',C.sgL,REAL?78:86);footer(H-100,'#FFFFFF',C.sgL,C.sgL);
+ if(REAL)D.role.forEach((l,i)=>T(S,l,M,1470+i*62,{w:600,s:44,c:i===3?C.sgL:'#FFFFFF'}));else headline(M,1530,'#FFFFFF',C.sgL,86);footer(H-100,'#FFFFFF',C.sgL,C.sgL);
 }
 window.done=true})();
 </script></body></html>
