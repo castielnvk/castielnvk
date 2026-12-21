@@ -189,7 +189,8 @@ _(notes pending)_
   Presenter photo supplied 21 Dec (black suit, curly hair) → `menbe/img/aparici.png`, reuse it every time.
   First real poster: guest Natəvan Axundova (ATU I Mamalıq-Ginekologiya kafedrasının professoru…), 5 Yanvar.
   RULE: Dərdə Dərman posters have NO topic headline (topics aren't given) and the guest's FULL title is always
-  written out in full, never shortened (user: "Vəzifəni tam altda yaz").
+  written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
+  under the presenter's name (same font/size/colour) — not as a separate big block.
   Photo placement params in poster2.html: {k:scale, cx:target x of body centre, bx:body centre in photo, y}.
 - **vMix (17 Dec 2026):** `derde-derman/vmix/` + `Derde_Derman_vMix.zip`, modelled on the Biznes Mərkəzi on-air
   layout (two camera frames, bottom bar: Araz cell | "Mövzu:" + contacts row | separate light box where the

@@ -34,7 +34,7 @@ function person(p,cx,base,s,face,fill,spot,rim=.3){const g=el('g',{transform:`tr
  if(rim)el('path',{d:BODY.replace(' Z',''),fill:'none',stroke:'#FFFFFF','stroke-opacity':rim,'stroke-width':4},g);return g}
 // yuxarıda: proqram loqosu solda, Araz Radio sağda
 function logos(y=150){place(DD(S,'yan','tund'),M+170,y,340);araz(S,W-M-105,y,210)}
-function roleT(x,y,c,a,s=30){const L=[].concat(D.role);const ss=L.length>1?27:s;L.forEach((l,i)=>T(S,l,x,y+i*ss*1.3,{f:'Inter',w:500,s:ss,c,a}))}
+function roleT(x,y,c,a,s=30){const L=[].concat(D.role);const ss=s;L.forEach((l,i)=>T(S,l,x,y+i*ss*1.3,{f:'Inter',w:500,s:ss,c,a}))}
 function names(y,c1,c2){T(S,D.guest,M,y,{w:800,s:38,c:c1});roleT(M,y+46,c2,'start');
  T(S,HOST,W-M,y,{w:800,s:38,c:c1,a:'end'});T(S,'Aparıcı',W-M,y+48,{f:'Inter',w:500,s:30,c:c2,a:'end'})}
 function headline(x,y,c1,c2,s=92,a='start'){if(!D.h)return;D.h.forEach((l,i)=>T(S,l,x,y+i*s*1.12,{w:800,s,c:i===D.h.length-1?c2:c1,a,ls:-1}))}
@@ -76,16 +76,16 @@ if(V==='C'){ // Kardioqram: açıq fon, ortadan kardioqram xətti
 }
 if(V==='D'){ // Kapsul çərçivələr: loqodakı D-lər kimi iki kapsul
  el('rect',{width:W,height:H,fill:'url(#bgD)'},S);
- const fw=430,fh=760;
+ const fw=REAL?470:430,fh=REAL?860:760,GX=REAL?290:300,GT=REAL?500:470,HX=REAL?790:780,HT=REAL?340:330;
  async function frame(cx,top,stroke,fill,face){const id='f'+cx;const cp=el('clipPath',{id},S);el('rect',{x:cx-fw/2,y:top,width:fw,height:fh,rx:fw/2},cp);
   el('rect',{x:cx-fw/2,y:top,width:fw,height:fh,rx:fw/2,fill},S);
-  const g=el('g',{'clip-path':`url(#${id})`},S);if(REAL){el('ellipse',{cx,cy:top+260,rx:300,ry:300,fill:'url(#spot)'},g);await photo(g,face>0?'q':'a',cx,top+120,face>0?0.9:0.8)}else person(g,cx,top+fh+80,1.0,face,'url(#pL)','url(#spot)',.2);
+  const g=el('g',{'clip-path':`url(#${id})`},S);if(REAL){el('ellipse',{cx,cy:top+260,rx:300,ry:300,fill:'url(#spot)'},g);await photo(g,face>0?'q':'a',cx,top+125,face>0?0.98:0.88)}else person(g,cx,top+fh+80,1.0,face,'url(#pL)','url(#spot)',.2);
   el('rect',{x:cx-fw/2-8,y:top-8,width:fw+16,height:fh+16,rx:fw/2+8,fill:'none',stroke,'stroke-width':10},S)}
- await frame(300,470,'#FFFFFF','#1D5236',1);await frame(780,330,C.sgL,'#2C6447',-1);
+ await frame(GX,GT,'#FFFFFF','#1D5236',1);await frame(HX,HT,C.sgL,'#2C6447',-1);
  logos();
- T(S,D.guest,300,470+fh+75,{w:800,s:36,c:'#fff',a:'middle'});if(!REAL)roleT(300,470+fh+118,C.sgL,'middle',29);
- T(S,HOST,780,330+fh+75,{w:800,s:36,c:'#fff',a:'middle'});T(S,'Aparıcı',780,330+fh+120,{f:'Inter',w:500,s:29,c:C.sgL,a:'middle'});
- if(REAL)D.role.forEach((l,i)=>T(S,l,M,1470+i*62,{w:600,s:44,c:i===3?C.sgL:'#FFFFFF'}));else headline(M,1530,'#FFFFFF',C.sgL,86);footer(H-100,'#FFFFFF',C.sgL,C.sgL);
+ T(S,D.guest,GX,GT+fh+75,{w:800,s:36,c:'#fff',a:'middle'});roleT(GX,GT+fh+118,C.sgL,'middle',29);
+ T(S,HOST,HX,HT+fh+75,{w:800,s:36,c:'#fff',a:'middle'});T(S,'Aparıcı',HX,HT+fh+118,{f:'Inter',w:500,s:29,c:C.sgL,a:'middle'});
+ if(!REAL)headline(M,1530,'#FFFFFF',C.sgL,86);footer(H-100,'#FFFFFF',C.sgL,C.sgL);
 }
 window.done=true})();
 </script></body></html>
