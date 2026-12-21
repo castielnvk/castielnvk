@@ -7,7 +7,16 @@
 **Profil şəkli:** `../visglobal-logo/final/VISGLOBAL-loqo/Sosial-media/visglobal-avatar-1080.png`
 **Kateqoriya:** təxminən "Visa Service" / "Travel Service" / "Consulting Agency" (siyahıda olan ən yaxını)
 
-### Bio (150 simvola qədər)
+### Bio — SEÇİLDİ (variant 2 + variant 1-in emojiləri, 147 simvol)
+```
+Vizaya gedən yolda yanınızdayıq
+🇺🇸 ABŞ · 🇬🇧 UK · 🌍 Şengen
+✈️ Səyahət · Təhsil · Biznes
+📍 Çinar Park Biznes Mərkəzi
+👇 Konsultasiya üçün yazın
+```
+
+### Bio variantları (arxiv)
 Variant 1 — məlumatlı:
 ```
 🇺🇸 ABŞ · 🇬🇧 UK · 🌍 Şengen viza dəstəyi
