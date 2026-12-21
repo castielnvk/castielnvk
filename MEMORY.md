@@ -186,6 +186,9 @@ _(notes pending)_
   name cards (caps name + long title; presenter card higher), glass date|time bar with calendar/clock icons,
   ECG line + glass crosses. Template: `poster-ve-lockup/menbe/poster2.html` (node rp2.js); real photos go in
   `menbe/img/qonaq.png` and `img/aparici.png` (background-removed PNG), else silhouettes are drawn.
+  Presenter photo supplied 21 Dec (black suit, curly hair) → `menbe/img/aparici.png`, reuse it every time.
+  First real poster: guest Natəvan Axundova (ATU I Mamalıq-Ginekologiya kafedrasının professoru…), 5 Yanvar.
+  Photo placement params in poster2.html: {k:scale, cx:target x of body centre, bx:body centre in photo, y}.
 - **vMix (17 Dec 2026):** `derde-derman/vmix/` + `Derde_Derman_vMix.zip`, modelled on the Biznes Mərkəzi on-air
   layout (two camera frames, bottom bar: Araz cell | "Mövzu:" + contacts row | separate light box where the
   sponsor (OBA) sits → user wants DD logo INSIDE the same bar, right cell, white like Araz — no separate box). Ad-break screen like theirs (Araz top, logo, "HƏFTƏ İÇİ HƏR GÜN",
