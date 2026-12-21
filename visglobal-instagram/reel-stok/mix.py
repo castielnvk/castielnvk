@@ -54,12 +54,12 @@ p2 = part2.copy(); p2[:nx] *= np.sin(ramp * np.pi / 2)
 music[n1:n1 + len(p2)] += p2[:len(music) - n1]
 t = np.arange(len(music)) / SR
 music *= (np.minimum(t / .4, 1) * np.clip((DUR - t) / 1.0, 0, 1))[:, None]
-out += music * .8
+out += music * .42
 
 # ---- sound effects (Pixabay) ----
 stamp = fade(load('stamp.mp3', .50, .9, peak=.9), .002, .2)          # hit at .06 s into the slice
 for hit in (3.395, 4.185, 4.974):
-    add(stamp, hit - .06, 1.0)
+    add(stamp, hit - .06, 1.80)
 shutter = fade(load('shutter.mp3', 0, .34, peak=.7))
 air = fade(load('swoosh-air.mp3', 0, 1.6, peak=.6), .01, .4)            # peak at .9 s
 fast = fade(load('swoosh-fast.mp3', 0, 1.0, peak=.5), .005, .2)          # peak at .15 s
@@ -67,21 +67,21 @@ simple = fade(load('whoosh-simple.mp3', 0, .57, peak=.5), .005, .1)      # peak 
 cine = fade(load('whoosh-cinematic.mp3', 0, 2.1, peak=.6), .01, .4)      # peak at .9 s
 click = fade(load('click.mp3', 0, .3, peak=.55), .002, .08)              # hit at .06 s
 
-add(air, 6.0 - .9, .55)
+add(air, 6.0 - .9, 0.99)
 for cut in (6.0, 7.5, 9.0):
-    add(shutter, cut - .03, .9)
+    add(shutter, cut - .03, 2.8)
 for cut in (7.5, 9.0):
-    add(fast, cut - .15, .4)
-add(simple, 10.5 - .15, .6)
+    add(fast, cut - .15, 1.0)
+add(simple, 10.5 - .15, 1.08)
 for i in range(4):
     st = 10.85 + i * .5
-    add(fast, st, .22)
-    add(click, st + .4 - .06, .8)
-add(simple, 14.0 - .15, .6)
-add(click, 14.62 - .06, .8)
-add(cine, 16.0 - .9, .6)
+    add(fast, st, 0.40)
+    add(click, st + .4 - .06, 2.4)
+add(simple, 14.0 - .15, 1.08)
+add(click, 14.62 - .06, 2.4)
+add(cine, 16.0 - .9, 1.08)
 plane = fade(load('airplane.mp3', 3.0, 4.6, peak=.7), .6, 1.4)           # fly-by peak (4.6 s) lands at 17.6 s
-add(plane, 16.0, .55)
+add(plane, 16.0, 0.99)
 
 out /= max(1.0, np.max(np.abs(out)) / .95)
 with wave.open(os.path.join(HERE, 'mix.wav'), 'wb') as w:
