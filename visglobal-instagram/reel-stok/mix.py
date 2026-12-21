@@ -54,37 +54,45 @@ p2 = part2.copy(); p2[:nx] *= np.sin(ramp * np.pi / 2)
 music[n1:n1 + len(p2)] += p2[:len(music) - n1]
 t = np.arange(len(music)) / SR
 music *= (np.minimum(t / .4, 1) * np.clip((DUR - t) / 1.0, 0, 1))[:, None]
-out += music * .42
+out += music * .30
 
-# ---- sound effects (Pixabay) ----
-stamp = fade(load('stamp.mp3', .50, .9, peak=.9), .002, .2)          # hit at .06 s into the slice
-for hit in (3.395, 4.185, 4.974):
-    add(stamp, hit - .06, 1.80)
-shutter = fade(load('shutter.mp3', 0, .34, peak=.7))
-air = fade(load('swoosh-air.mp3', 0, 1.6, peak=.6), .01, .4)            # peak at .9 s
-fast = fade(load('swoosh-fast.mp3', 0, 1.0, peak=.5), .005, .2)          # peak at .15 s
-simple = fade(load('whoosh-simple.mp3', 0, .57, peak=.5), .005, .1)      # peak at .15 s
-cine = fade(load('whoosh-cinematic.mp3', 0, 2.1, peak=.6), .01, .4)      # peak at .9 s
-click = fade(load('click.mp3', 0, .3, peak=.55), .002, .08)              # hit at .06 s
+# ---- sound effects (Envato Elements, see README) ----
+# each effect is levelled by the RMS of its loudest 50 ms, so the gains below are in dB against the music
+def lev(y, db):
+    h = int(.05 * SR); m = max(np.sqrt(np.mean(y[k:k + h] ** 2)) for k in range(0, max(1, len(y) - h), h // 2))
+    return y / (m + 1e-9) * 10 ** (db / 20)
 
-add(air, 6.0 - .9, 0.99)
+
+MUS = 20 * np.log10(np.sqrt(np.mean(music[int(5 * SR):int(16 * SR)] ** 2)) * .30 + 1e-9)  # music RMS in the mix
+S = lambda name, start, length, db, a=.002, b=.08: fade(lev(load(name, start, length), MUS + db), a, b)
+
+stamp = S('stamp.wav', .20, .9, 8, b=.25)           # hit .06 s into each slice
+stamp2 = S('stamp2.wav', .97, .5, 5, b=.2)
+for hit, y in zip((3.395, 4.185, 4.974), (stamp, stamp2, stamp)):
+    add(y, hit - .06)
+shutter = S('shutter.wav', 0, .5, 6, b=.15)          # click at .03 s
+whoosh_in = S('whoosh-in.wav', 0, 1.8, 5, .01, .4)    # peak .95 s
+fast = S('whoosh-fast.wav', 0, 1.0, 2, .005, .3)      # peak .35 s
+short = S('whoosh-short.wav', 0, 1.0, 3, .005, .3)    # peak .35 s
+big = S('whoosh-big.wav', 0, 2.6, 12, .01, .6)         # peak 1.45 s
+click = S('click.wav', 0, .25, 8, .001, .06)          # click at .03 s
+
+add(whoosh_in, 6.0 - .95)
 for cut in (6.0, 7.5, 9.0):
-    add(shutter, cut - .03, 2.8)
+    add(shutter, cut - .03)
 for cut in (7.5, 9.0):
-    add(fast, cut - .15, 1.0)
-add(simple, 10.5 - .15, 1.08)
+    add(fast, cut - .35, .7)
+add(short, 10.5 - .35)
 for i in range(4):
     st = 10.85 + i * .5
-    add(fast, st, 0.40)
-    add(click, st + .4 - .06, 2.4)
-add(simple, 14.0 - .15, 1.08)
-add(click, 14.62 - .06, 2.4)
-add(cine, 16.0 - .9, 1.08)
-plane = fade(load('airplane.mp3', 3.0, 4.6, peak=.7), .6, 1.4)           # fly-by peak (4.6 s) lands at 17.6 s
-add(plane, 16.0, 0.99)
+    add(fast, st - .2, .35)
+    add(click, st + .4 - .03)
+add(short, 14.0 - .35)
+add(click, 14.62 - .03)
+add(big, 16.0 - 1.45)
+plane = fade(lev(load('airplane.wav', 4.3, 4.8), MUS + 12), .6, 1.4)  # fly-by peak (5.9 s) lands at 17.6 s
+add(plane, 16.0)
 
-out /= max(1.0, np.max(np.abs(out)) / .95)
-with wave.open(os.path.join(HERE, 'mix.wav'), 'wb') as w:
-    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-    w.writeframes((np.clip(out, -1, 1) * 32767).astype('<i2').tobytes())
+import soundfile as sf  # float WAV: no clipping here, the final ffmpeg step limits peaks
+sf.write(os.path.join(HERE, 'mix.wav'), out, SR, subtype='FLOAT')
 print('ok')

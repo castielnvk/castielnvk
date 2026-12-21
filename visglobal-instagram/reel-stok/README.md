@@ -19,9 +19,7 @@ Nəticə: `../posts/01-tanitim-reels-stok.mp4` (1080×1920, 30 fps, 22 s, H.264 
 python3 mix.py            # mix.wav: musiqi + səs effektləri (audio/ qovluğu, aşağıdakı siyahı)
 node render.js --stills   # yoxlama kadrları
 node render.js            # video-silent.mp4
-ffmpeg -i video-silent.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy \
-  -af "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.82:level=false" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart \
-  ../posts/01-tanitim-reels-stok.mp4
+./master.sh              # səs + video -> ../posts/01-tanitim-reels-stok.mp4
 ```
 
 Montaj (klip, başlanğıc, uzunluq) `edl.json`-dadır.
@@ -43,7 +41,7 @@ Lisenziya: https://www.pexels.com/license/ — videoları olduğu kimi satmaq v�
 məhsulu təsdiqləyən kimi göstərmək olmaz; reklam montajında istifadə sərbəstdir.
 Şrift: Inter (SIL OFL).
 
-## Musiqi və səs effektləri — Pixabay (Pixabay Content License: kommersiya istifadəsi pulsuz, müəllif göstərmək tələb olunmur)
+## Musiqi — Pixabay (Pixabay Content License: kommersiya istifadəsi pulsuz, müəllif göstərmək tələb olunmur)
 
 Musiqi **Content ID qeydiyyatı olmayan** trekdən seçilib (Instagram-da müəllif hüququ şikayəti riski olmasın).
 Musiqi montajı: video 3.0 s = trekin 26.69 s-dəki zərbəsi; 16.62 s-də 20 vuruş irəli (40.31 → 48.205 s)
@@ -52,13 +50,22 @@ keçilir ki, trekin öz sonluğu loqo kartının altında bitsin. Möhürlər ri
 | audio/ faylı | Pixabay səhifəsi |
 |---|---|
 | music.mp3 | https://pixabay.com/music/future-bass-background-upbeat-version-4-happy-upbeat-599525/ (BombinSound) |
-| stamp.mp3 | https://pixabay.com/sound-effects/film-special-effects-traditional-stamp-44189/ |
-| shutter.mp3 | https://pixabay.com/sound-effects/technology-camera-shutter-6305/ |
-| swoosh-air.mp3 | https://pixabay.com/sound-effects/film-special-effects-air-swoosh-352049/ |
-| swoosh-fast.mp3 | https://pixabay.com/sound-effects/film-special-effects-fast-swoosh-383967/ |
-| whoosh-simple.mp3 | https://pixabay.com/sound-effects/film-special-effects-simple-whoosh-382724/ |
-| whoosh-cinematic.mp3 | https://pixabay.com/sound-effects/film-special-effects-whoosh-cinematic-376875/ |
-| click.mp3 | https://pixabay.com/sound-effects/film-special-effects-pop-click-312649/ |
-| airplane.mp3 | https://pixabay.com/sound-effects/city-airplane-fly-by-26222/ |
+
+Səs effektləri: **Envato Elements** (müştərinin abunəsi ilə yüklənib, lisenziya Envato hesabında qeydiyyatdadır).
+`audio/` qovluğu git-ə düşmür (lisenziya faylı ayrıca paylamağa icazə vermir); orijinal zip adları:
+
+| audio/ faylı | Envato zip / fayl |
+|---|---|
+| stamp.wav | rubber-stamp → Rubber Stamp.wav |
+| stamp2.wav | stamps-from-small-rubber-stamp → StampRubber_DIGIF5-73-04.wav (1.0 s-dəki zərbə) |
+| shutter.wav | camera-shutter (5 variantlı) → Camera Shutter 2.wav |
+| whoosh-in.wav | whoosh (7 variantlı) → Whoosh 01.wav |
+| whoosh-fast.wav, whoosh-short.wav | whoosh (4 variantlı) → Whoosh 01.wav, Whoosh 04.wav |
+| whoosh-big.wav | whoosh (3 variantlı) → Whoosh 2.wav |
+| click.wav | ui-click → UI Click.wav |
+| airplane.wav | airplane-flyby-low-altitude → AirplanePassingByOverhead01.wav |
+
+Səsləri balanslamaq: `mix.py`-da hər effekt musiqiyə nisbətən dB ilə verilir (S(..., db)); son mastering `./master.sh`
+(sabit gain -14 LUFS-a + limiter, effektlərin zərbəsini əzmir).
 
 Alternativ (Content ID yoxdur): https://pixabay.com/music/corporate-corporate-corporate-music-651744/ (ViacheslavStarostin, korporativ).
