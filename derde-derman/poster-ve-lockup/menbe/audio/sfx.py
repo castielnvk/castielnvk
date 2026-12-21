@@ -1,0 +1,29 @@
+# Soft SFX for the 15 s animated poster, timed to anim.js
+import sys, numpy as np, wave
+sys.path.insert(0, '/workspace/castielnvk/sozumun-cani/shared')
+import audiolib as A
+A.N = int(A.SR * 15); A.DUR = 15
+from audiolib import *
+b = Bus()
+def silk(d, g): return lpf(bpf(noise(d), 600, 2600), 2200) * np.sin(np.linspace(0, np.pi, int(d*SR)))**2 * g
+def tick(g): return lpf(click(0.04, 1, 1800), 2500) * g
+def heart(t, g=1.0):
+    b.put(t, lpf(thump(52, 0.5), 300), 0.55*g); b.put(t+0.22, lpf(thump(46, 0.45), 300), 0.40*g)
+heart(0.12); heart(0.95, 0.8)
+b.put(1.05, lpf(bell(880, 1.6), 2200), 0.10)           # soft ECG peak tone (bell, not a beep)
+b.put(0.85, whoosh(0.5, 300, 1200), 0.10, -0.2)          # logos drop
+b.put(1.45, whoosh(0.6, 250, 1400), 0.16, -0.6)          # guest from left
+b.put(1.85, whoosh(0.6, 250, 1400), 0.16, 0.6)           # presenter from right
+b.put(3.05, lpf(drop(700), 1800), 0.16, 0.3)              # presenter card
+b.put(3.85, lpf(drop(600), 1800), 0.16, -0.3)             # guest card
+b.put(4.85, whoosh(0.55, 200, 900), 0.14)                 # date bar
+for k in range(5):                                         # clock ticks while hand rotates
+    b.put(5.25 + k*0.22, tick(0.10 - k*0.012), 1.0, 0.4)
+b.put(6.85, silk(0.9, 0.10), 1.0, -0.3)                   # glass sheen
+heart(9.0, 0.7); b.put(9.15, lpf(bell(880, 1.6), 2200), 0.07)
+b.put(10.85, silk(0.9, 0.09), 1.0, 0.3)
+L, R = reverb(b.L, b.R, 2.0, 0.22, 2400)
+m = max(np.abs(L).max(), np.abs(R).max()); L, R = L/m*0.7, R/m*0.7
+x = (np.stack([L, R], 1) * 32767).astype(np.int16)
+with wave.open(sys.argv[1], 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())
