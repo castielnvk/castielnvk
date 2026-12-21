@@ -57,7 +57,7 @@ async function loadFrame(url) {
   cache.clear(); cache.set(url, img); return img;
 }
 function shakeAt(t) {
-  let sh = 0; for (const h of [3.5, 4.0, 4.5]) { const d = t - h; if (d > 0 && d < .28) sh += (1 - d / .28) * 16; }
+  let sh = 0; for (const h of [3.395, 4.185, 4.974]) { const d = t - h; if (d > 0 && d < .28) sh += (1 - d / .28) * 16; }
   return [Math.sin(t * 90) * sh, Math.cos(t * 77) * sh];
 }
 function drawFootage(t, seg, blur = 0) {
@@ -152,9 +152,9 @@ function scene2(t) { // globe + luggage: visa types as stamps
   const k = easeOut(prog(t, 3.05, 3.4)), out = 1 - prog(t, 5.8, 6.0);
   ctx.save(); ctx.globalAlpha = out;
   text('Hansı viza?', 540, 330 + 30 * (1 - k), { size: 64, weight: 700, color: INK, alpha: k, shadow: false });
-  stamp('SƏYAHƏT', 520, 510, rad(-7), prog(t, 3.4, 3.9), BLUE, 7);
-  stamp('TƏHSİL', 590, 710, rad(5), prog(t, 3.9, 4.4), GREEN, 11);
-  stamp('BİZNES', 510, 910, rad(-4), prog(t, 4.4, 4.9), BLUE, 19);
+  stamp('SƏYAHƏT', 520, 510, rad(-7), prog(t, 3.22, 3.72), BLUE, 7);
+  stamp('TƏHSİL', 590, 710, rad(5), prog(t, 4.01, 4.51), GREEN, 11);
+  stamp('BİZNES', 510, 910, rad(-4), prog(t, 4.80, 5.30), BLUE, 19);
   ctx.restore();
 }
 const COUNTRIES = [[6.0, '🇺🇸', 'ABŞ'], [7.5, '🇬🇧', 'UK'], [9.0, '🇪🇺', 'Şengen']];
