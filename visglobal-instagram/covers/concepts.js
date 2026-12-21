@@ -23,8 +23,8 @@ const ring = (id, r) => `<path id="${id}" d="M0 ${r}a${r} ${r} 0 1 1 0.01 0" fil
 const stamps = {
   abs: c => `<g fill="none" stroke="${c}"><circle r="150" stroke-width="10"/><circle r="128" stroke-width="3"/><circle r="86" stroke-width="3"/></g>
     <defs>${ring('ra', 106)}</defs>
-    <text font-family="Inter Display" font-weight="800" font-size="27" letter-spacing="5" fill="${c}"><textPath href="#ra" startOffset="0">VİZA DƏSTƏYİ ★ VISGLOBAL ★ BAKI ★</textPath></text>
-    <text y="30" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="84" fill="${c}">ABŞ</text>`,
+    <text font-family="Inter Display" font-weight="800" font-size="27" letter-spacing="5" fill="${c}"><textPath href="#ra" startOffset="0">VİZA DƏSTƏYİ ★ VISGLOBAL ★ BAKI ★ </textPath></text>
+    <text y="24" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="72" fill="${c}">ABŞ</text>`,
   uk: c => `<g fill="none" stroke="${c}"><rect x="-200" y="-112" width="400" height="224" rx="26" stroke-width="10"/><rect x="-182" y="-94" width="364" height="188" rx="14" stroke-width="3"/></g>
     <text y="-44" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="26" letter-spacing="6" fill="${c}">ARRIVAL · GƏLİŞ</text>
     <text y="46" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="104" fill="${c}">UK</text>
@@ -75,7 +75,7 @@ C['B-pasport-sehifesi'] = page(`
     ${stamp('abs', 300, 900, -12, 1.1, BLUE, 1)}${stamp('uk', 770, 1010, 9, 1.0, GREEN, 2)}${stamp('sen', 430, 1290, -4, 1.08, '#8A2432', 3)}</svg>
   <div class="abs" style="left:70px;top:1440px;display:flex;align-items:center;gap:24px">${logo('visglobal-ufuqi-reng', 270)}</div>
   <div class="abs" style="left:70px;right:70px;top:1532px;border-top:2px solid ${BLUE}33"></div>
-  <div class="abs m" style="left:70px;top:1556px;color:${INK};font-size:31px;font-weight:700;letter-spacing:.06em;line-height:1.5;opacity:.85">V&lt;AZEVISGLOBAL&lt;&lt;ABS&lt;UK&lt;SENGEN&lt;&lt;&lt;&lt;<br>SEYAHET&lt;TEHSIL&lt;BIZNES&lt;&lt;BAKU&lt;&lt;&lt;&lt;&lt;</div>`);
+  <div class="abs m" style="left:70px;top:1556px;color:${INK};font-size:31px;font-weight:700;letter-spacing:.06em;line-height:1.5;opacity:.85">V&lt;AZEVISGLOBAL&lt;&lt;ABS&lt;UK&lt;SENGEN&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>SEYAHET&lt;TEHSIL&lt;BIZNES&lt;&lt;BAKU&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>`);
 
 // C — three cities, one question
 const band = (k, y, name, pos) => `<div class="abs" style="left:0;top:${y}px;width:1080px;height:480px;overflow:hidden">
