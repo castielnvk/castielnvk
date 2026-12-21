@@ -3,7 +3,7 @@
 ## Profil
 
 **Ad sahəsi** (axtarışda tapılır): `VISGLOBAL | Viza dəstəyi`
-**İstifadəçi adı** (təkliflər, boş olanı yoxlanmalıdır): `visglobal.az`, `visglobal_az`, `visglobal.visa`
+**İstifadəçi adı:** `@visglobal.azerbaijan` (təsdiqlənib)
 **Profil şəkli:** `../visglobal-logo/final/VISGLOBAL-loqo/Sosial-media/visglobal-avatar-1080.png`
 **Kateqoriya:** təxminən "Visa Service" / "Travel Service" / "Consulting Agency" (siyahıda olan ən yaxını)
 

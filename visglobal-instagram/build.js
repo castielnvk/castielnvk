@@ -94,7 +94,7 @@ posts['02-xidmetler-2'] = `<div class="post" style="background:${PAPER};color:${
       ${card('Səyahət', 'turizm, qonaq', GREEN)}${card('Təhsil', 'tələbə vizası', GREEN)}${card('Biznes', 'iş səfərləri', GREEN)}
     </div>
   </div>
-  <div class="foot" style="color:${BLUE}">${dots(4, 1)}<span style="font-size:24px;color:#8A93A3;font-weight:600">VISGLOBAL</span></div>
+  <div class="foot" style="color:${BLUE}">${dots(4, 1)}<span style="font-size:24px;color:#8A93A3;font-weight:600">@visglobal.azerbaijan</span></div>
 </div>`;
 
 const svc = [['check', 'Konsultasiya', 'və uyğunluğun yoxlanılması'], ['form', 'Müraciət forması', 'düzgün və diqqətlə doldurulur'],
@@ -110,7 +110,7 @@ posts['02-xidmetler-3'] = `<div class="post" style="background:${PAPER};color:${
       <div style="flex:1"><div class="d" style="font-size:44px;font-weight:700">${t}</div><div style="font-size:28px;color:#5B6678;margin-top:6px">${s}</div></div>
       <div class="d" style="font-size:40px;font-weight:700;color:#C3CBD7">0${k + 1}</div></div>`).join('')}
   </div>
-  <div class="foot" style="color:${BLUE}">${dots(4, 2)}<span style="font-size:24px;color:#8A93A3;font-weight:600">VISGLOBAL</span></div>
+  <div class="foot" style="color:${BLUE}">${dots(4, 2)}<span style="font-size:24px;color:#8A93A3;font-weight:600">@visglobal.azerbaijan</span></div>
 </div>`;
 
 posts['02-xidmetler-4'] = `<div class="post" style="background:${DARK_BG};color:#fff">
@@ -142,7 +142,7 @@ posts['03-31-dekabr'] = `<div class="post" style="background:radial-gradient(90%
     <div class="d" style="font-size:58px;font-weight:700;line-height:1.2;margin-top:50px;width:900px">Dünya Azərbaycanlılarının<br>Həmrəyliyi Günü və<br>Yeni iliniz mübarək!</div>
     <div style="font-size:34px;line-height:1.5;color:#DCE6F5;margin-top:40px;width:820px">Yeni ildə arzuladığınız bütün səfərlər və yeni başlanğıclar reallığa çevrilsin.</div>
   </div>
-  <div class="foot" style="justify-content:center;color:#DCE6F5;font-size:26px;letter-spacing:.2em;font-weight:600">VISGLOBAL KOMANDASI</div>
+  <div class="foot" style="justify-content:center;flex-direction:column;gap:10px;color:#DCE6F5"><span style="font-size:26px;letter-spacing:.2em;font-weight:600">VISGLOBAL KOMANDASI</span><span style="font-size:24px;opacity:.7">@visglobal.azerbaijan</span></div>
 </div>`;
 
 const html = `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>${css}</style></head><body>${Object.entries(posts).map(([k, v]) => `<section id="p-${k}">${v}</section>`).join('')}</body></html>`;

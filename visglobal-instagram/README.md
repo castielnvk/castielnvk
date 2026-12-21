@@ -24,4 +24,6 @@ Brend: `../visglobal-logo/final/` (V monoqram, Royal Blue #123C8C, Teal Green #1
 
 ## Gözlənilən məlumat
 - Qiymətlər (müştəri göndərəcək), kampaniyalar.
-- Telefon/WhatsApp, Instagram adı.
+- Telefon/WhatsApp, iş saatları.
+
+Instagram: @visglobal.azerbaijan
