@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="dd.js"></script><script src="common.js"></script></head><body>
+<!-- Dərdə Dərman — qonaq posteri, müştərinin İKİNCİ (sadə) referansı üzrə (21 Dek). TƏSDİQLƏNƏN ÜSLUB:
+     tünd yaşıl fon, künclərdə böyük yumşaq formalar + incə kontur xətləri, düz adaçayı rəngli kapsullar
+     tək incə çərçivə ilə, "Aparıcı" konturlu nişanda, tarix — xətt — saat. Üstəlik mövzu (istifadəçinin istəyi).
+     Tekstura, yarpaq, kardioqram, "CANLI YAYIM", işıq parıltısı YOXDUR.
+     ?a=1 → 15 s animasiya (window.setT), hər şey ~2 s-də açılır. -->
+<svg id="S" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const W=1080,H=1920,M=70;
+const EP={guest:'Natəvan Axundova',
+ role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],
+ host:'Aytən Səfərova',topic:['Hormonlar və','qadın sağlamlığı'],date:'5 YANVAR',time:'16:00 – 17:00'};
+const PH={q:{src:'img/qonaq.png',bx:470,ty:5},a:{src:'img/aparici.png',bx:400,ty:1}};
+function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
+ return new Promise(r=>{im.onload=()=>{el('image',{href:f.src,x:cx-f.bx*k,y:top-f.ty*k,width:im.width*k,height:im.height*k},p);r()}})}
+const BG='#0F3323',SH='#1A4631',SG='#8DB098',LN='#7FA48A',MI='#B9D3C0';
+(async()=>{await fontsReady();const R=document.getElementById('S');let S=R;const L=id=>(S=el('g',{id},R));
+// ---------- FON ----------
+L('bg');el('rect',{width:W,height:H,fill:BG},S);
+// yuxarı-sol künc: dolu forma + kontur
+L('shTL');el('path',{d:'M0,0 H520 V380 Q520,550 350,550 H0 Z',fill:SH},S);
+el('path',{d:'M0,555 H350 Q525,555 525,380 V0',fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);
+// yuxarı-sağ: iri kapsul konturu (referansdakı qövs)
+L('shTR');el('rect',{x:478,y:-620,width:760,height:1240,rx:380,fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);
+// aşağı-sağ künc: dolu forma + kontur
+L('shBR');el('path',{d:'M1080,1920 H620 V1700 Q620,1430 890,1430 H1080 Z',fill:SH},S);
+el('path',{d:'M545,1920 V1700 Q545,1380 870,1380 H1080',fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);
+// ---------- LOQOLAR ----------
+L('lg');place(DD(S,'yan','tund'),M+170,150,345);araz(S,W-M-105,150,215);
+// ---------- KAPSULLAR (düz adaçayı + tək incə çərçivə) ----------
+async function capsule(id,cx,top,w,h,who,k){L(id);
+ const cp=el('clipPath',{id:'c'+id},S);el('rect',{x:cx-w/2,y:top,width:w,height:h,rx:w/2},cp);
+ const g=el('g',{class:'in','clip-path':`url(#c${id})`},S);
+ el('rect',{x:cx-w/2,y:top,width:w,height:h,fill:SG},g);
+ await photo(g,who,cx,top+95,k);
+ const o=11;el('rect',{class:'ol',x:cx-w/2-o,y:top-o,width:w+2*o,height:h+2*o,rx:w/2+o,fill:'none',stroke:LN,'stroke-width':2.5},S)}
+const HX=790,HT=300,HW=470,HH=830,GX=292,GT=420,GW=460,GH=800;
+await capsule('cA',HX,HT,HW,HH,'a',0.98);
+await capsule('cQ',GX,GT,GW,GH,'q',1.08);
+// aparıcı: ad + konturlu "Aparıcı" nişanı
+L('hTx');T(S,EP.host,HX,HT+HH+82,{w:700,s:42,c:'#fff',a:'middle'});
+{const y=HT+HH+108,t=T(S,'Aparıcı',HX,y+33,{f:'Inter',w:500,s:28,c:MI,a:'middle'});const bw=t.getComputedTextLength()+54;
+ const pill=el('rect',{x:HX-bw/2,y,width:bw,height:46,rx:23,fill:'none',stroke:LN,'stroke-width':2.5},S);S.insertBefore(pill,t)}
+// qonaq: ad + tam vəzifə
+L('gTx');{const y=GT+GH+82;T(S,EP.guest,GX,y,{w:700,s:42,c:'#fff',a:'middle'});
+ EP.role.forEach((l,i)=>T(S,l,GX,y+50+i*39,{f:'Inter',w:400,s:29,c:MI,a:'middle'}))}
+// ---------- MÖVZU (incə konturlu panel, ortada) ----------
+L('tp');{const cx=W/2,y0=1555;
+ el('rect',{x:M,y:y0-48,width:W-2*M,height:196,rx:98,fill:BG,stroke:LN,'stroke-width':2.5},S);
+ const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:500,s:21,c:MI,a:'middle',ls:6});
+ const tl=EP.topic.map((l,i)=>T(S,l,cx,y0+60+i*56,{w:700,s:50,c:i?SG:'#fff',a:'middle'}));
+ const k=Math.min(1,...tl.map(t=>820/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',50*k))}
+// ---------- TARİX — XƏTT — SAAT ----------
+L('ft');{const y=1815;const d=T(S,EP.date,M,y,{w:700,s:44,c:'#fff',ls:1});
+ const t=T(S,EP.time,W-M,y,{w:700,s:44,c:'#fff',a:'end'});
+ const x1=M+d.getComputedTextLength()+50,x2=W-M-t.getComputedTextLength()-50;
+ el('line',{id:'ftLine',x1,y1:y-15,x2,y2:y-15,stroke:LN,'stroke-width':2},S)}
+if(new URLSearchParams(location.search).get('a')==='1')initAnim();
+window.done=true;
+
+// ---------- ANİMASİYA ----------
+function initAnim(){document.body.style.background=BG;
+ const $=id=>document.getElementById(id);
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>clamp((t-a)/d),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ const wrap=e=>{const g=document.createElementNS(NS,'g');e.parentNode.insertBefore(g,e);g.appendChild(e);return g};
+ const A={shTL:$('shTL'),shTR:$('shTR'),shBR:$('shBR'),lg:[...$('lg').children].map(wrap),cA:$('cA'),cQ:$('cQ'),
+  h:[...$('hTx').children],g:[...$('gTx').children],tp:[...$('tp').children],ft:[...$('ft').children],fl:$('ftLine')};
+ for(const c of [A.cA,A.cQ]){c._ol=c.querySelector('.ol');c._L=c._ol.getTotalLength();c._ol.style.strokeDasharray=c._L;c._im=c.querySelector('image')}
+ for(const g of [A.shTL,A.shTR,A.shBR])[...g.children].forEach(e=>{if(e.getAttribute('fill')==='none'){e._L=e.getTotalLength();e.style.strokeDasharray=e._L}});
+ A.fl._L=A.fl.getTotalLength();A.fl.style.strokeDasharray=A.fl._L;
+ const line=(e,t,a,dy=20,d=.4)=>{const p=eo(P(t,a,d));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*dy}px)`;e.style.filter=p<1?`blur(${(1-p)*6}px)`:'none'};
+ window.setT=t=>{
+  // künc formaları içəri sürüşür, sonra çox yavaş üzür; konturlar çəkilir
+  for(const [g,a,dx,dy,ph] of [[A.shTL,0,-120,-120,0],[A.shTR,.1,120,-80,1],[A.shBR,.15,120,120,2]]){const p=eo(P(t,a,.8));
+   g.style.opacity=p;g.style.transform=`translate(${(1-p)*dx+Math.sin(t*.4+ph)*6}px,${(1-p)*dy+Math.cos(t*.35+ph)*6}px)`;
+   [...g.children].forEach(e=>{if(e._L)e.style.strokeDashoffset=e._L*(1-eio(P(t,a+.2,1.0)))})}
+  A.lg.forEach((e,i)=>{const p=eo(P(t,.1+i*.1,.5));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*-40}px)`});
+  const zq=1+0.03*eio(P(t,2,13));
+  for(const [c,a,dx] of [[A.cQ,.05,-160],[A.cA,.22,160]]){const p=P(t,a,.8),e=eo(p);
+   c.style.opacity=clamp(p*1.5);c.style.transform=`translate(${(1-e)*dx}px,${(1-e)*50}px)`;
+   c._ol.style.strokeDashoffset=c._L*(1-eio(P(t,a+.15,.9)));
+   c._im.style.transformBox='fill-box';c._im.style.transformOrigin='50% 25%';c._im.style.transform=`scale(${(1.1-.1*e)*zq})`}
+  A.h.forEach((e,i)=>line(e,t,.75+i*.12));
+  A.g.forEach((e,i)=>line(e,t,i===0?.95:1.08+(i-1)*.08,i===0?20:16));
+  A.tp.forEach((e,i)=>line(e,t,1.25+(i<2?i*.05:(i-1)*.12),i<2?14:24));
+  A.ft.forEach((e,i)=>{if(e===A.fl)e.style.strokeDashoffset=e._L*(1-eio(P(t,1.45,.6)));else line(e,t,1.35+i*.1)});
+ }}
+})();
+</script></body></html>

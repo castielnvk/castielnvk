@@ -200,6 +200,11 @@ _(notes pending)_
   capsule, heart, ECG) at ~9% + colour glows, capsule interiors gradient + fine plus pattern, logo ECG line in
   the empty space under the presenter; too much empty space → bigger capsules/photos (fw 480, fh 850); info text
   was too small → names 44 px, titles 31 px (Inter), date/time 48 px. Template: D REAL+topic branch in poster.html.
+  FINAL STYLE (21 Dec, client's 2nd reference, "sırf bu şəkildəki tərzdə et, digərini unut"): minimal —
+  dark green #0F3323, big soft corner shapes (#1A4631) + thin sage outlines, flat sage (#8DB098) capsules with a
+  single thin outline, host name + outlined "Aparıcı" pill, guest name + full title, topic in a thin-outlined
+  pill panel (user: keep the topic), footer "5 YANVAR —— 16:00 – 17:00". NO texture, leaf, ECG, "CANLI YAYIM"
+  (user: delete it), sheen. Template `menbe/poster4.html` (still: `node rp4.js`; animation `?a=1`, open by ~2 s).
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
