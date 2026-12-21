@@ -20,7 +20,7 @@ python3 mix.py            # mix.wav: musiqi + səs effektləri (audio/ qovluğu,
 node render.js --stills   # yoxlama kadrları
 node render.js            # video-silent.mp4
 ffmpeg -i video-silent.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy \
-  -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.82:level=false" -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart \
   ../posts/01-tanitim-reels-stok.mp4
 ```
 
