@@ -162,8 +162,6 @@ function overlay(t) {
     text('Ziya Bünyadov prospekti, Nərimanov', x + 215, y + 214, { size: 30, weight: 500, font: 'Inter', color: '#5B6678' });
     ctx.restore();
   }
-  const kd = easeOut(prog(t, 6.2, 6.8));
-  text('Gəlməzdən əvvəl Direct-ə yazın', 540, 1600 + 16 * (1 - kd), { size: 38, weight: 600, font: 'Inter', align: 'center', alpha: kd });
   text('© OpenStreetMap contributors · OpenFreeMap', 540, 1880, { size: 18, weight: 500, font: 'Inter', align: 'center', alpha: .45, color: '#DCE6F5' });
   const fb = 1 - prog(t, 0, .3); if (fb > 0) { ctx.fillStyle = `rgba(11,31,77,${fb})`; ctx.fillRect(0, 0, W, H); }
 }
