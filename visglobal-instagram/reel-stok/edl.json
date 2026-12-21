@@ -1,0 +1,14 @@
+{
+  "fps": 30,
+  "duration": 22.0,
+  "segments": [
+    { "clip": "window", "at": 0.0,  "len": 3.0, "src": 1.0 },
+    { "clip": "globe",  "at": 3.0,  "len": 3.0, "src": 2.0 },
+    { "clip": "ny",     "at": 6.0,  "len": 1.5, "src": 4.0 },
+    { "clip": "london", "at": 7.5,  "len": 1.5, "src": 3.0 },
+    { "clip": "paris",  "at": 9.0,  "len": 1.5, "src": 2.0 },
+    { "clip": "docs",   "at": 10.5, "len": 3.5, "src": 1.0 },
+    { "clip": "walk",   "at": 14.0, "len": 2.0, "src": 1.0 },
+    { "clip": "wing",   "at": 16.0, "len": 6.0, "src": 7.0 }
+  ]
+}
