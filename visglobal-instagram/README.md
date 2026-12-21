@@ -10,6 +10,18 @@ Brend: `../visglobal-logo/final/` (V monoqram, Royal Blue #123C8C, Teal Green #1
    edərsiniz. Kampaniyalar olarsa bildirəcəm. Sualınız olarsa telefonla, səsli/yazılı əlaqə saxlayaq.
    Paylaşımlarla bağlı özünüz necə istəyirsiniz edin, fikir mübadiləsi edək."
 
+## Xidmətlər (müştəridən, 2026-12-21)
+- Ölkələr: ABŞ, UK (Böyük Britaniya), Şengen. (Əvvəl Kanada idi — UK ilə əvəz olundu, Kanada YOXDUR.)
+- Viza növləri: Səyahət, Təhsil, Biznes.
+- Xidmətlər: konsultasiya və uyğunluğun yoxlanılması; müraciət formasının düzgün doldurulması;
+  otel və aviabilet bronları; konsulluqdan görüş gününün götürülməsi.
+- Ünvan: Çinar Park Biznes Mərkəzi.
+
+## Qaydalar
+- Qiymət, müddət, faiz UYDURMA — yalnız müştərinin verdiyi məlumat.
+- "Viza zəmanəti", "100% təsdiq" kimi vədlər YOX: şirkət dəstək verir, qərarı konsulluq verir.
+- Format: post 1080×1350, story 1080×1920. Brend rəngləri və Inter Display.
+
 ## Gözlənilən məlumat
-- Qiymətlər və xidmətlər (müştəri göndərəcək). Qiymət UYDURMA — yalnız müştərinin verdiyi məlumat.
-- Əlaqə: telefon/WhatsApp, ünvan, Instagram adı.
+- Qiymətlər (müştəri göndərəcək), kampaniyalar.
+- Telefon/WhatsApp, Instagram adı.
