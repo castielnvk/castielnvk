@@ -30,11 +30,14 @@ Mənbə: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 - Eyni şeyi hər cümlədə başqa sinonimlə adlandırma. Bir ad seç, saxla.
 - Qafiyəli, ritmik şüarlar ("Sənədlər bizdən, səyahət sizdən") yox. İstifadəçi açıq rədd edib.
 - Hər cümləni eyni uzunluqda, nöqtə-vergül ritmində yazma. Danışıq dilinə yaxın, təbii yaz.
+- Həddən artıq quru da yazma. Caption canlı, sosial media dilində olmalıdır: sual ilə açılış, emoji,
+  qısa siyahı, Direct-ə çağırış. Qaydalar klişe və boş ifadələri silmək üçündür, mətni darıxdırıcı etmək üçün yox.
 
 ## Format və durğu işarələri
 - Uzun tire (—) işlətmə. Vergül, nöqtə və ya iki nöqtə.
 - Bold, başlıqlarda Title Case, "**Başlıq:** mətn" tipli siyahılar yox (caption və postlarda).
-- Hər sətrin əvvəlinə emoji və ya ox (→, ✅) qoyma. Emoji lazımdırsa, ən çoxu bir-iki, mətnin içində.
+- Instagram caption-larında emoji və "→" ilə qısa xidmət siyahısı OLAR: istifadəçi bu üslubu daha çox bəyənib
+  (2026-12-21, "beyagki daha geshey idi"). Həddini aşma: bir neçə emoji, bir siyahı.
 - Əyri dırnaq yox, düz dırnaq.
 - Sonda "Ümumilikdə", "Nəticədə", "Qısacası" ilə xülasə yox.
 
