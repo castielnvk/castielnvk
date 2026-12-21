@@ -161,6 +161,16 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Other: Mərdəkan internatı — Yeni il bayramı Reel (21 Dec 2026)
+- **What:** a 60 s festive 9:16 event montage from six phone clips (832×464) of the New Year party at
+  the Mərdəkan boarding school: orchestra, a singer, costumed children, guests dancing. Brief: "1
+  dəqiqəlik, çox gözəl, effektli, maraqlı". Archived in `merdekan-yeni-il/` (MP4, cover, scripts).
+- **Approach:** the orchestra's own continuous take (c6) is the soundtrack; the singer's section uses
+  his own live audio so lip-sync stays genuine; cuts on the band's beat. Navy/gold/red from the hall's
+  "Yeni iliniz mübarək" backdrop, gold double frames, outline stars, Playfair Black Italic headlines,
+  star-iris/flash/push/slide transitions, freeze-photo ending. No logos (not an Araz FM programme).
+  No user feedback yet.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
