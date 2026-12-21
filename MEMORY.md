@@ -188,7 +188,14 @@ _(notes pending)_
   `menbe/img/qonaq.png` and `img/aparici.png` (background-removed PNG), else silhouettes are drawn.
   Presenter photo supplied 21 Dec (black suit, curly hair) → `menbe/img/aparici.png`, reuse it every time.
   First real poster: guest Natəvan Axundova (ATU I Mamalıq-Ginekologiya kafedrasının professoru…), 5 Yanvar.
-  RULE: Dərdə Dərman posters have NO topic headline (topics aren't given) and the guest's FULL title is always
+  UPDATE 21 Dec: the user now WANTS a topic on the capsule poster ("özündən mövzu yaz") — capsules shrunk
+  (fw 400, fh 730), topic big and CENTRED in a frosted panel above the date line ("MÖVZU" pill + 2 lines, 62 px,
+  2nd line sage) so it stands out; a small one-liner was rejected ("Fərqlənsin"). Invented topic for 5 Yanvar:
+  "Hormonlar və qadın sağlamlığı" (EP.topic in poster.html). Capsule poster = the approved style.
+  Animation (`menbe/anim2.js`, `node render_anim.js <dir> 30 all "poster.html?v=D&r=1&a=1"`): everything must be
+  open by ~2 s ("adamın səbri daralır"). Music: "Inspired" — Kevin MacLeod, CC BY 4.0 (credit in the post);
+  user said "DO NOT COMPOSE, FIND A SONG" for poster animations. SFX `menbe/audio/sfx.py <out> kapsul`.
+  (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
   Photo placement params in poster2.html: {k:scale, cx:target x of body centre, bx:body centre in photo, y}.
