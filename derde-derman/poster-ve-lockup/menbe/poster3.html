@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script src="dd.js"></script><script src="common.js"></script></head><body>
+<!-- Dərdə Dərman — qonaq posteri, müştərinin göndərdiyi referans üslubunda (21 Dek):
+     axan yumşaq formalar, nöqtəli (halftone) tekstura, yarpaq, ikiqat kapsul çərçivələr, şüşə kartlar,
+     kardioqram xətləri, mövzu paneli, pilləli tarix/saat zolağı. "CANLI YAYIM" yazılmır.
+     ?a=1 → 15 s animasiya (window.setT), hər şey ~2 s-də açılır, üstündən işıq parıltısı KEÇMİR. -->
+<svg id="S" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+const W=1080,H=1920,M=60;
+const EP={guest:'Natəvan Axundova',
+ role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],
+ host:'Aytən Səfərova',topic:['Hormonlar və','qadın sağlamlığı'],date:'5 YANVAR',time:'16:00 – 17:00'};
+const PH={q:{src:'img/qonaq.png',bx:470,ty:5},a:{src:'img/aparici.png',bx:400,ty:1}};
+function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
+ return new Promise(r=>{im.onload=()=>{el('image',{href:f.src,x:cx-f.bx*k,y:top-f.ty*k,width:im.width*k,height:im.height*k},p);r()}})}
+const ECG=(x0,x1,y,a,m)=>{m=m??(x0+x1)/2;return `M${x0},${y} H${m-90} l25,${-a*0.35} l25,${a*0.35} l20,${-a} l25,${a*1.8} l25,${-a*1.1} l18,${a*0.25} H${x1}`};
+const SG='#8FB89B',MI='#C5DCCB';
+(async()=>{await fontsReady();const R=document.getElementById('S');let S=R;const L=id=>(S=el('g',{id},R));
+R.innerHTML=`<defs>
+<linearGradient id="bg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#174F33"/><stop offset=".55" stop-color="#0F3D27"/><stop offset="1" stop-color="#0A2E1D"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3E8A5C" stop-opacity=".45"/><stop offset="1" stop-color="#3E8A5C" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5.5" cy="5.5" r="2.1" fill="${MI}"/></pattern>
+<radialGradient id="fadeR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><ellipse cx="560" cy="170" rx="330" ry="220" fill="url(#fadeR)"/></mask>
+<mask id="mk2" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><ellipse cx="120" cy="1600" rx="360" ry="260" fill="url(#fadeR)"/><ellipse cx="980" cy="1250" rx="260" ry="300" fill="url(#fadeR)"/></mask>
+<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC2A8"/><stop offset=".55" stop-color="#5D9070"/><stop offset="1" stop-color="#2F6A4A"/></linearGradient>
+<radialGradient id="spot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E3F0E6" stop-opacity=".55"/><stop offset="1" stop-color="#E3F0E6" stop-opacity="0"/></radialGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${SG}" stop-opacity=".75"/><stop offset="1" stop-color="${SG}" stop-opacity=".5"/></linearGradient>
+</defs>`;
+// ---------- FON ----------
+L('bg');el('rect',{width:W,height:H,fill:'url(#bg)'},S);
+el('ellipse',{cx:250,cy:700,rx:620,ry:700,fill:'url(#glow)'},S);
+// axan formalar (referansdakı kimi böyük, yarımşəffaf dalğalar)
+L('waves');
+const wv=[['M380,0 C420,180 600,260 760,300 C900,335 1000,420 1080,560 L1080,0 Z',.10],
+ ['M560,0 C600,140 760,200 900,215 C990,225 1050,260 1080,300 L1080,0 Z',.10],
+ ['M0,560 C120,500 170,380 300,330 C360,305 420,300 470,310',0,1],
+ ['M-40,1560 C160,1480 320,1560 470,1500 C640,1430 760,1300 1080,1330 L1080,1920 L-40,1920 Z',.08],
+ ['M300,1920 C380,1800 520,1760 660,1780 C820,1800 940,1740 1080,1640 L1080,1920 Z',.12],
+ ['M640,1920 C700,1860 820,1840 920,1850 C990,1858 1040,1830 1080,1800 L1080,1920 Z',.14]];
+for(const [d,f,line] of wv)el('path',{d,fill:line?'none':SG,'fill-opacity':f,stroke:SG,'stroke-opacity':.35,'stroke-width':line?3:2},S);
+el('path',{d:'M1080,700 C960,760 900,900 960,1040',fill:'none',stroke:SG,'stroke-opacity':.3,'stroke-width':3},S);
+// nöqtəli tekstura
+L('dots');el('rect',{width:W,height:H,fill:'url(#dots)',opacity:.32,mask:'url(#mk1)'},S);el('rect',{width:W,height:H,fill:'url(#dots)',opacity:.3,mask:'url(#mk2)'},S);
+// yarpaq budağı (yuxarıda, Araz loqosunun arxasında, solğun)
+L('leaf');{const g=el('g',{transform:'translate(700 250) rotate(-28)',fill:MI,'fill-opacity':.16,stroke:MI,'stroke-opacity':.3,'stroke-width':1.5},S);
+ el('path',{d:'M0,0 C10,-80 30,-160 70,-230',fill:'none','stroke-width':3},g);
+ [[8,-40,-1],[18,-85,1],[30,-125,-1],[44,-165,1],[58,-200,-1],[70,-232,0]].forEach(([x,y,s])=>{
+  const a=s===0?-60:s>0?-10:-120;el('path',{d:'M0,0 C14,-10 40,-12 62,0 C40,12 14,10 0,0Z',transform:`translate(${x} ${y}) rotate(${a})`},g)})}
+// kardioqram xətləri (loqodakı element)
+L('ecgs');el('path',{id:'ecg1',d:ECG(-10,470,330,90,240),fill:'none',stroke:SG,'stroke-opacity':.8,'stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'},S);
+el('path',{id:'ecg2',d:ECG(640,W+10,1352,55,900),fill:'none',stroke:SG,'stroke-opacity':.8,'stroke-width':4,'stroke-linejoin':'round','stroke-linecap':'round'},S);
+// ---------- LOQOLAR ----------
+L('lg');place(DD(S,'yan','tund'),M+175,150,350);araz(S,W-M-110,150,220);
+// ---------- KAPSULLAR ----------
+async function capsule(id,cx,top,w,h,who,k,ext){L(id);
+ // ikiqat xarici çərçivə (aparıcıda adı da içinə alır)
+ const o1=18,o2=40;
+ el('rect',{class:'ol',x:cx-w/2-o2,y:top-o2,width:w+2*o2,height:h+2*o2+ext,rx:w/2+o2,fill:'none',stroke:SG,'stroke-opacity':.4,'stroke-width':2.5},S);
+ el('rect',{class:'ol',x:cx-w/2-o1,y:top-o1,width:w+2*o1,height:h+2*o1+ext,rx:w/2+o1,fill:'#FFFFFF','fill-opacity':.04,stroke:SG,'stroke-opacity':.75,'stroke-width':3},S);
+ const cp=el('clipPath',{id:'c'+id},S);el('rect',{x:cx-w/2,y:top,width:w,height:h,rx:w/2},cp);
+ const g=el('g',{class:'in','clip-path':`url(#c${id})`},S);
+ el('rect',{x:cx-w/2,y:top,width:w,height:h,fill:'url(#cap)'},g);
+ el('rect',{x:cx-w/2,y:top,width:w,height:h,fill:'url(#dots)',opacity:.12},g);
+ el('ellipse',{cx,cy:top+260,rx:w*.7,ry:w*.7,fill:'url(#spot)'},g);
+ await photo(g,who,cx,top+95,k);
+ el('rect',{class:'rim',x:cx-w/2,y:top,width:w,height:h,rx:w/2,fill:'none',stroke:MI,'stroke-width':6},S)}
+const HX=785,HT=290,HW=470,HH=790,GX=290,GT=420,GW=460,GH=760;
+await capsule('cA',HX,HT,HW,HH,'a',0.98,150);
+await capsule('cQ',GX,GT,GW,GH,'q',1.08,0);
+// aparıcının adı — çərçivənin içində, "Aparıcı" nişan
+L('hTx');T(S,EP.host,HX,HT+HH+78,{w:800,s:42,c:'#fff',a:'middle'});
+{const y=HT+HH+105,t=T(S,'Aparıcı',HX,y+33,{f:'Inter',w:600,s:28,c:'#fff',a:'middle'});const bw=t.getComputedTextLength()+56;
+ const pill=el('rect',{x:HX-bw/2,y,width:bw,height:46,rx:23,fill:SG,'fill-opacity':.9},S);S.insertBefore(pill,t)}
+// qonağın kartı — şüşə panel, tam vəzifə adın altında
+L('gTx');{const y0=GT+GH-10;el('rect',{x:-30,y:y0,width:650,height:262,rx:30,fill:'#0E3C25','fill-opacity':.55,stroke:SG,'stroke-opacity':.55,'stroke-width':2.5},S);
+ T(S,EP.guest,GX+15,y0+62,{w:800,s:42,c:'#fff',a:'middle'});
+ EP.role.forEach((l,i)=>T(S,l,GX+15,y0+110+i*38,{f:'Inter',w:500,s:29,c:MI,a:'middle'}))}
+// ---------- MÖVZU ----------
+L('tp');{const cx=W/2,y0=1505;
+ el('rect',{x:M,y:y0-50,width:W-2*M,height:200,rx:34,fill:'#FFFFFF','fill-opacity':.09,stroke:SG,'stroke-opacity':.55,'stroke-width':2.5},S);
+ const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:600,s:21,c:MI,a:'middle',ls:6});const bw=lab.getComputedTextLength()+46;
+ el('rect',{x:cx-bw/2,y:y0-28,width:bw,height:41,rx:20.5,fill:'none',stroke:MI,'stroke-opacity':.85,'stroke-width':2},S);
+ const tl=EP.topic.map((l,i)=>T(S,l,cx,y0+64+i*58,{w:800,s:52,c:i?'#A9D1B4':'#fff',a:'middle'}));
+ const k=Math.min(1,...tl.map(t=>900/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',52*k))}
+// ---------- TARİX / SAAT ZOLAĞI ----------
+L('ft');{const y=1700,h=96;
+ el('path',{d:`M-10,${y} H1090 V${y+h} H-10Z`,fill:'#0E3C25','fill-opacity':.55,stroke:SG,'stroke-opacity':.5,'stroke-width':2},S);
+ el('path',{d:`M-10,${y} H500 L560,${y+h} H-10Z`,fill:'url(#band)'},S);
+ el('path',{d:`M-10,${y-16} H560 L600,${y+24} H1090`,fill:'none',stroke:SG,'stroke-opacity':.6,'stroke-width':2},S);
+ el('path',{d:`M-10,${y+h+16} H240 L270,${y+h+40} H640`,fill:'none',stroke:SG,'stroke-opacity':.6,'stroke-width':2},S);
+ // təqvim ikonu
+ const c=el('g',{transform:`translate(${M+4} ${y+26})`,fill:'none',stroke:'#fff','stroke-width':3.5,'stroke-linecap':'round'},S);
+ el('rect',{x:0,y:4,width:42,height:40,rx:6},c);el('path',{d:'M0,16 H42 M11,0 V9 M31,0 V9'},c);
+ for(const [x,yy] of [[10,25],[21,25],[32,25],[10,35],[21,35]])el('circle',{cx:x,cy:yy,r:2.2,fill:'#fff',stroke:'none'},c);
+ T(S,EP.date,M+66,y+66,{w:800,s:46,c:'#fff',ls:1});
+ const tt=T(S,EP.time,W-M,y+66,{w:800,s:46,c:'#fff',a:'end'});const tx=W-M-tt.getComputedTextLength()-34;
+ const k2=el('g',{transform:`translate(${tx} ${y+48})`,fill:'none',stroke:'#fff','stroke-width':3.5,'stroke-linecap':'round'},S);
+ el('circle',{r:21},k2);el('path',{d:'M0,-11 V0 L8,6'},k2)}
+if(new URLSearchParams(location.search).get('a')==='1')initAnim();
+window.done=true;
+
+// ---------- ANİMASİYA ----------
+function initAnim(){document.body.style.background='#0A2E1D';
+ const $=id=>document.getElementById(id);
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>clamp((t-a)/d),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+ const wrap=e=>{const g=document.createElementNS(NS,'g');e.parentNode.insertBefore(g,e);g.appendChild(e);return g};
+ const A={bg:$('bg'),waves:$('waves'),dots:$('dots'),leaf:$('leaf'),e1:$('ecg1'),e2:$('ecg2'),lg:[...$('lg').children].map(wrap),
+  cA:$('cA'),cQ:$('cQ'),h:[...$('hTx').children],g:[...$('gTx').children],tp:[...$('tp').children],ft:$('ft')};
+ for(const e of [A.e1,A.e2]){e._L=e.getTotalLength();e.style.strokeDasharray=e._L}
+ for(const c of [A.cA,A.cQ]){c._ol=[...c.querySelectorAll('.ol,.rim')];c._ol.forEach(r=>{r._L=r.getTotalLength();r.style.strokeDasharray=r._L});c._im=c.querySelector('image')}
+ const pulse=t=>Math.exp(-Math.pow((t-7.5)/.25,2))+Math.exp(-Math.pow((t-1.3)/.25,2))*.6;
+ const line=(e,t,a,dy=20,d=.4)=>{const p=eo(P(t,a,d));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*dy}px)`;e.style.filter=p<1?`blur(${(1-p)*6}px)`:'none'};
+ window.setT=t=>{
+  A.bg.style.opacity=eo(P(t,0,.5));
+  // dalğalar və yarpaq yavaş "nəfəs alır" (parıltı yoxdur)
+  const w=eo(P(t,0,.8));A.waves.style.opacity=w;A.waves.style.transform=`translate(${Math.sin(t*.35)*10}px,${(1-w)*40+Math.cos(t*.3)*8}px)`;
+  A.dots.style.opacity=eo(P(t,.1,.8));A.leaf.style.opacity=eo(P(t,.3,.8));A.leaf.style.transformOrigin='700px 250px';A.leaf.style.transform=`rotate(${Math.sin(t*.6)*1.5}deg)`;
+  A.e1.style.strokeDashoffset=A.e1._L*(1-eio(P(t,.15,.8)));A.e2.style.strokeDashoffset=A.e2._L*(1-eio(P(t,.95,.7)));
+  for(const e of [A.e1,A.e2])e.style.strokeWidth=4+3*pulse(t);
+  A.lg.forEach((e,i)=>{const p=eo(P(t,.1+i*.1,.5));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*-40}px)`});
+  const zq=1+0.03*eio(P(t,2,13));
+  for(const [c,a,dx] of [[A.cQ,.05,-160],[A.cA,.22,160]]){const p=P(t,a,.8),e=eo(p);
+   c.style.opacity=clamp(p*1.5);c.style.transform=`translate(${(1-e)*dx}px,${(1-e)*50}px)`;
+   c._ol.forEach((r,i)=>r.style.strokeDashoffset=r._L*(1-eio(P(t,a+.1+i*.1,.9))));
+   c._im.style.transformBox='fill-box';c._im.style.transformOrigin='50% 25%';c._im.style.transform=`scale(${(1.1-.1*e)*zq})`}
+  A.h.forEach((e,i)=>line(e,t,.75+i*.12));
+  A.g.forEach((e,i)=>line(e,t,i===0?.9:i===1?.95:1.1+(i-2)*.08,i===0?12:18));
+  A.tp.forEach((e,i)=>line(e,t,1.25+(i<3?i*.05:(i-2)*.12),i<3?14:24));
+  const f=eo(P(t,1.35,.55));A.ft.style.opacity=clamp(f*1.4);A.ft.style.transform=`translateX(${(1-f)*-220}px)`;
+ }}
+})();
+</script></body></html>
