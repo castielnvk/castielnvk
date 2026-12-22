@@ -17,7 +17,7 @@ body{margin:0}
   linear-gradient(0deg,#090D18 0%,rgba(9,13,24,.9) 22%,rgba(9,13,24,0) 52%),
   linear-gradient(180deg,rgba(9,13,24,.6) 0%,rgba(9,13,24,0) 18%)}
 .wrap{position:absolute;left:84px;bottom:120px;width:640px}
-.kick{font-size:22px;font-weight:600;letter-spacing:7px;color:rgba(232,236,243,.6);text-transform:uppercase}
+.kick{font-size:22px;font-weight:600;letter-spacing:5px;color:rgba(232,236,243,.6)}
 .day{font-family:'Inter Display',Inter;font-weight:300;font-size:168px;line-height:.95;letter-spacing:-3px;color:#fff;margin-top:26px}
 .year{font-family:'Inter Display',Inter;font-weight:300;font-size:64px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:2px}
 .line{width:84px;height:2px;background:#C8303C;margin:48px 0 40px}
@@ -32,7 +32,7 @@ body{margin:0}
   <div class="shade"></div>
   <img class="mark" src="${WORD}">
   <div class="wrap">
-    <div class="kick">Anım günü</div>
+    <div class="kick">FACİƏNİN İKİNCİ İLDÖNÜMÜ</div>
     <div class="day">25 dekabr</div>
     <div class="year">2024</div>
     <div class="line"></div>
