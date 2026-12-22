@@ -133,8 +133,11 @@ def small_star(R, color):
     return spr
 SSTAR = small_star(16, GOLD)
 
-HEADER = text_sprite("MƏRDƏKAN İNTERNATI", font("Montserrat_800ExtraBold.ttf", 40), GOLD, tracking=9, shadow=6)
-HEADER_Y = 190
+NAME_TOP = "Valideyn himayəsindən məhrum olmuş uşaqlar üçün"
+NAME_MAIN = "2 NÖMRƏLİ ÜMUMİ ORTA İNTERNAT MƏKTƏBİ"
+HEADER_TOP = text_sprite(NAME_TOP, font("Montserrat_600SemiBold.ttf", 29), (238, 232, 245), tracking=1, shadow=5, maxw=900)
+HEADER = text_sprite(NAME_MAIN, font("Montserrat_800ExtraBold.ttf", 36), GOLD, tracking=4, shadow=6, maxw=900)
+HEADER_Y = 205
 
 # ---------------------------------------------------------------- footage
 class Clip:
@@ -205,7 +208,8 @@ def build_text_blocks():
         elif k == "end":
             lines.append(("big", text_sprite(sp["big"], font(PF, 140), WHITE, shadow=12)))
             lines.append(("gold", text_sprite(sp["gold"], font(PF, 160), GOLD, shadow=12)))
-            lines.append(("small", text_sprite(sp["small"].upper(), font("Montserrat_800ExtraBold.ttf", 36), WHITE, tracking=8, shadow=6)))
+            lines.append(("small", text_sprite(NAME_TOP, font("Montserrat_600SemiBold.ttf", 31), WHITE, tracking=1, shadow=6, maxw=940)))
+            lines.append(("small2", text_sprite(NAME_MAIN, font("Montserrat_800ExtraBold.ttf", 38), GOLD, tracking=4, shadow=6, maxw=940)))
         b["lines"] = lines
     return blocks
 BLOCKS = build_text_blocks()
@@ -234,7 +238,7 @@ def draw_text(canvas, T):
                 blit(canvas, spr, WD / 2, cy + (1 - p) * 20, alpha=p * out_a)
                 y += bh + 26
                 continue
-            if role == "small": cy += 45
+            if role in ("small", "small2"): cy += 45
             sc = 1.0
             if b["spec"]["kind"] == "title": sc = 1.18 - 0.18 * p
             blit(canvas, spr, WD / 2, cy + (1 - p) * 46, alpha=p * out_a, scale=sc)
@@ -250,7 +254,7 @@ def draw_text(canvas, T):
                         reg[:] = reg * (1 - out_a) + np.array(GOLD, np.float32) * out_a
                         blit(canvas, SSTAR, x0 - 22, ly + 2, alpha=out_a * q, scale=0.6)
                         blit(canvas, SSTAR, x0 + lw + 22, ly + 2, alpha=out_a * q, scale=0.6)
-            y += h - (85 if b["spec"]["kind"] in ("title", "end") else 48)
+            y += h - (40 if role == "small" else 85 if b["spec"]["kind"] in ("title", "end") else 48)
 
 # ---------------------------------------------------------------- frame
 def shot_at(T):
@@ -343,6 +347,7 @@ def render_frame(T, frames_by_win):
     hdr_a = 1.0
     if lay == "end": hdr_a = 1 - ease_io(u / 0.4)
     if T < 0.5: hdr_a = ease_out(T / 0.5)
+    blit(canvas, HEADER_TOP, WD / 2, HEADER_Y - 46, alpha=hdr_a)
     blit(canvas, HEADER, WD / 2, HEADER_Y, alpha=hdr_a)
     if hdr_a > 0:
         hw = HEADER.shape[1] / 2 + 10

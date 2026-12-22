@@ -64,7 +64,7 @@ SHOTS = [
                W(6, 50.82 + Bo, (0, 560, 300, 330), (4.4, 557, 300, 330))],
          trans="slide"),
     dict(T=(55.14, 60.00), layout="end", wins=[W(5, 20.55, (0, 450, 232, 464), (0.5, 450, 232, 464))],
-         trans="flash", text=dict(kind="end", big="Yeni iliniz", gold="mübarək!", small="Mərdəkan internatı")),
+         trans="flash", text=dict(kind="end", big="Yeni iliniz", gold="mübarək!", small="Valideyn himayəsindən məhrum olmuş uşaqlar üçün 2 nömrəli Ümumi orta internat məktəbi")),
 ]
 
 # SFX cues (time of transition)

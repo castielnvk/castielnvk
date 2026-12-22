@@ -35,7 +35,7 @@ R.put(c, np.zeros((big, big, 3), np.float32), X0, Y0, mask=sh)
 R.put(c, rot[..., :3], X0, Y0, mask=al)
 
 PF = "PlayfairDisplay_900Black_Italic.ttf"
-R.blit(c, R.HEADER, 540, 330)
+R.blit(c, R.HEADER_TOP, 540, 284); R.blit(c, R.HEADER, 540, 330)
 hw = R.HEADER.shape[1] / 2 + 10
 R.blit(c, R.SSTAR, 540 - hw, 328, scale=0.75); R.blit(c, R.SSTAR, 540 + hw, 328, scale=0.75)
 t1 = R.text_sprite("Yeni il", R.font(PF, 165), R.WHITE, shadow=12)

@@ -169,7 +169,9 @@ _(notes pending)_
   his own live audio so lip-sync stays genuine; cuts on the band's beat. Navy/gold/red from the hall's
   "Yeni iliniz mübarək" backdrop, gold double frames, outline stars, Playfair Black Italic headlines,
   star-iris/flash/push/slide transitions, freeze-photo ending. No logos (not an Araz FM programme).
-  No user feedback yet.
+  - **User correction (22 Dec):** "Mərdəkan internatı pis çıxır" — on screen use the school's real
+    name: "Valideyn himayəsindən məhrum olmuş uşaqlar üçün 2 nömrəli Ümumi orta internat məktəbi"
+    (two-line header: small white line + gold caps "2 NÖMRƏLİ ÜMUMİ ORTA İNTERNAT MƏKTƏBİ").
 
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
