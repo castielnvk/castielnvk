@@ -53,7 +53,7 @@ def back_side(s, dark):
     """Name, title and contact rows. Card coordinates (0,0 = top-left of the trimmed card)."""
     X = lambda v: v + B
     name_c, title_c, txt_c = (WHITE, MINT, PALE) if dark else (INK, GREEN, GREY)
-    text(s, X(7), X(7), 60, 6, PERSON[0], 12, name_c, bold=True, font='Inter Display')
+    text(s, X(7), X(7), 60, 6, PERSON[0], 12, name_c, bold=True)
     text(s, X(7), X(13.2), 60, 4, PERSON[1], 7.5, title_c, bold=True)
     pic(s, LG('visglobal-ikon-tund-fon' if dark else 'visglobal-ikon-reng'), X(72), X(5), w=12)
     y = 24.5

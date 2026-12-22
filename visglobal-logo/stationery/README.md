@@ -10,8 +10,8 @@
 
 Vizit kart ölçüsü 90 × 50 mm, hər tərəfdən 3 mm bleed (slayd 96 × 56 mm). Mətn kəsik xəttindən ən azı 6 mm içəridədir.
 
-Şrift: **Inter** (pulsuz, Google Fonts). Kompüterdə quraşdırılmayıbsa, Word/PowerPoint başqa şriftlə göstərəcək.
+Şrift: **Inter**, Word və PowerPoint fayllarının içinə yerləşdirilib (`fonts.py`), quraşdırmaq lazım deyil. Ehtiyat üçün TTF faylları `out/srift/` qovluğundadır (SIL Open Font License, pulsuz).
 
 Doldurulmalı sahələr: telefon (`+994 __ ___ __ __`), e-poçt, ad soyad, vəzifə.
 
-Yenidən qurmaq: `node assets.js && node blank.js && python3 vizitka.py`
+Yenidən qurmaq: `node assets.js && node blank.js && python3 vizitka.py && python3 fonts.py`
