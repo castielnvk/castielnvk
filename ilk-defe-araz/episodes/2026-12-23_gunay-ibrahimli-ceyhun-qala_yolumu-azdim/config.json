@@ -44,7 +44,7 @@
       ],
       "cx": 0.5,
       "cy": 0.4,
-      "depth": true,
+      "depth": false,
       "trans": {
         "type": "fade",
         "dur": 0.3
@@ -146,7 +146,7 @@
       ],
       "cx": 0.5,
       "cy": 0.4,
-      "depth": true
+      "depth": false
     },
     {
       "start": 10.98,
@@ -227,7 +227,7 @@
       ],
       "cx": 0.5,
       "cy": 0.4,
-      "depth": true,
+      "depth": false,
       "trans": {
         "type": "fade",
         "dur": 0.3
@@ -297,7 +297,7 @@
       "dir": -1,
       "alpha": 0.85,
       "in": 0.25,
-      "out": 4.11
+      "out": 1.44
     },
     {
       "text": "“ARAZ”DA",
@@ -307,7 +307,7 @@
       "speed": 90,
       "dir": 1,
       "in": 0.4,
-      "out": 4.11
+      "out": 1.44
     },
     {
       "text": "DİNLƏ",
@@ -320,29 +320,52 @@
       "dir": -1,
       "alpha": 0.85,
       "in": 0.55,
+      "out": 1.44
+    },
+    {
+      "text": "İLK DƏFƏ",
+      "y": 560,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 2.75,
       "out": 4.11
     },
     {
       "text": "“ARAZ”DA",
-      "y": 330,
+      "y": 800,
+      "size": 220,
+      "color": "orange",
+      "speed": 90,
+      "dir": 1,
+      "in": 2.9,
+      "out": 4.11
+    },
+    {
+      "text": "DİNLƏ",
+      "y": 1040,
+      "size": 220,
+      "style": "outline",
+      "color": "#FFFFFF",
+      "lw": 4,
+      "speed": 70,
+      "dir": -1,
+      "alpha": 0.85,
+      "in": 3.05,
+      "out": 4.11
+    },
+    {
+      "text": "“ARAZ”DA",
+      "y": 250,
       "size": 300,
       "color": "orange",
       "speed": 140,
       "dir": -1,
       "in": 9.3,
-      "out": 10.98
-    },
-    {
-      "text": "İLK DƏFƏ",
-      "y": 630,
-      "size": 300,
-      "style": "outline",
-      "color": "#FFFFFF",
-      "lw": 5,
-      "speed": 140,
-      "dir": 1,
-      "alpha": 0.85,
-      "in": 9.4,
       "out": 10.98
     },
     {
