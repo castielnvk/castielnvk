@@ -117,3 +117,4 @@ Tələblər: `pip install playwright librosa`; Chromium `/opt/pw-browsers/chromi
 | `episodes/2026-12-08_amir-sevmeye-mecbur` | Amir — «Sevməyə məcbur» | 8 Dekabr | `Amir_Sevmeye_Mecbur_Ilk_Defe_Araz_9x16.mp4` (20.4 s, v5; sahil → gecə şəhəri, xronoloji + fade) |
 | `episodes/2026-12-18_ilqare-kazimova_indi-bilirsen` | İlqarə Kazımova — «İndi bilirsən» | 18 Dekabr | `Ilqare_Kazimova_Indi_Bilirsen_Ilk_Defe_Araz_9x16.mp4` (22.8 s, v7; gecə + studiya növbə ilə, ~2 s kəsiklər, zoom yox) |
 | `episodes/2026-12-22_camal_cek-gozunu-menden` | Camal — «Çək gözünü məndən» | 22 Dekabr | `Camal_Cek_Gozunu_Menden_Ilk_Defe_Araz_9x16.mp4` (19.2 s; 2 klip növbə ilə, ~1.2–2 s kəsiklər, fade, zoom yox) |
+| `episodes/2026-12-23_gunay-ibrahimli-ceyhun-qala_yolumu-azdim` | Günay İbrahimli & Ceyhun Qala — «Yolumu azdım» (duet) | 23 Dekabr | `Gunay_Ibrahimli_Ceyhun_Yolumu_Azdim_Ilk_Defe_Araz_9x16.mp4` (22.4 s; 4 klip + 2 slow-mo, 16 kadr ~1.3 s, fade, zoom yox) |

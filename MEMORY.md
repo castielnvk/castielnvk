@@ -224,6 +224,11 @@ _(notes pending)_
   before delivering. Full BiRefNet (SEG_MODEL=ZhengPeng7/BiRefNet) is ~2× slower, not visibly better.
 - Camal v3: user still disliked the cutout on the tiny full-body wide shot → don't use depth/intro rows on
   wide shots with a small person; open on a close-up / medium shot (here ai1 close face, 3× interpolated).
+- Episode 17: Günay İbrahimli & Ceyhun Qala (user-confirmed spelling) — duet «Yolumu azdım», 23 Dekabr,
+  22.4 s (speech to 9.22, song vocals + wipe 9.18). 4 Grok clips of ONE studio set (ai2 10 s slow push-in,
+  ai1 hair-blow, ai3, ai4 light warm→blue). 16 shots, ~1.3 s (2 beats @89 bpm), each clip chronological,
+  ai1 + ai2 tail slowed 3×. Opened on ai2's medium push-in. Depth only on the 8 shots with rows; persons
+  fill the frame, so 1024/0.55 masks were clean. Need list = depth shots only, every 2nd frame (175 → ~35 min).
 
 ### 4. Other: Victory Day vertical film — "Bir xəbər. Minlərlə xatirə." (7 Nov 2026)
 - **What:** a 35-second vertical documentary for Victory Day (8 November). It was not made for a
