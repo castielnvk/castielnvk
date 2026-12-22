@@ -1,0 +1,167 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<img id="mark" src="mark.svg" style="display:none">
+<script>
+// 25 dekabr anım Reel: uçuş tablosu. window.render(t) bir kadr çəkir; window.events() tablo kliklərinin vaxtlarını qaytarır.
+const W = 1080, H = 1920, DURATION = 14;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const AMBER = '#F5C451', ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-';
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// rows: label, text, y, cell size, start of flipping, settle window
+const CW = 64, CH = 92, GAP = 6, LEFT = 96;
+const ROWS = [
+  { label: 'TARİX', text: '25.12.2024', y: 610, start: .9, s0: 1.5, s1: 2.5 },
+  { label: 'REYS', text: 'J2-8243', y: 800, start: 1.7, s0: 2.3, s1: 3.1 },
+  { label: 'İSTİQAMƏT', text: 'BAKI-QROZNI', y: 990, start: 2.5, s0: 3.1, s1: 4.2 },
+  { label: 'STATUS', text: 'UNUTMURUQ', y: 1220, start: 4.6, s0: 5.7, s1: 7.0, amber: true },
+];
+const RATE = 13; // flips per second while spinning
+for (const r of ROWS) {
+  r.cells = [...r.text].map((ch, i) => {
+    const n = r.text.length;
+    const ts = r.s0 + (r.s1 - r.s0) * (i / Math.max(1, n - 1)) + (rnd() - .5) * .12;
+    const t0 = r.start + rnd() * .25;
+    const off = Math.floor(rnd() * ABC.length);
+    // number of flips so the last one lands on the target char
+    const flips = Math.max(1, Math.round((ts - t0) * RATE));
+    return { ch, t0, ts, off, flips };
+  });
+}
+// char shown after k flips (k = flips -> target)
+function charAt(cell, k) {
+  if (k <= 0) return ' ';
+  if (k >= cell.flips) return cell.ch;
+  return ABC[(cell.off + k * 7) % ABC.length];
+}
+function flipState(cell, t) {
+  if (t < cell.t0) return { cur: ' ', prev: ' ', p: 1 };
+  const dur = (cell.ts - cell.t0) / cell.flips;
+  const k = Math.min(cell.flips, Math.floor((t - cell.t0) / dur) + 1);
+  const p = k >= cell.flips && t >= cell.ts ? 1 : clamp(((t - cell.t0) - (k - 1) * dur) / Math.min(dur, .075));
+  return { cur: charAt(cell, k), prev: charAt(cell, k - 1), p };
+}
+window.events = () => {
+  const ev = [];
+  for (const r of ROWS) for (const cell of r.cells) {
+    const dur = (cell.ts - cell.t0) / cell.flips;
+    for (let k = 1; k <= cell.flips; k++) ev.push({ t: cell.t0 + (k - 1) * dur + .035, last: k === cell.flips, amber: !!r.amber });
+  }
+  return ev.sort((a, b) => a.t - b.t);
+};
+
+function rr(px, py, w, h, r) { x.beginPath(); x.roundRect(px, py, w, h, r); }
+
+function drawCell(px, py, w, h, st, amber, fs, lit) {
+  const bg = lit ? '#1E2534' : '#141925';
+  const col = amber ? AMBER : '#F2F4F8';
+  const half = h / 2;
+  const glyph = (ch, clipTop, sy) => {
+    if (ch === ' ') return;
+    x.save();
+    x.beginPath(); x.rect(px, clipTop ? py : py + half, w, half); x.clip();
+    x.translate(px + w / 2, py + half); x.scale(1, sy); x.translate(-(px + w / 2), -(py + half));
+    x.fillStyle = col; x.font = `700 ${fs}px "JetBrains Mono"`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(ch, px + w / 2, py + half + fs * .04);
+    x.restore();
+  };
+  // body
+  x.fillStyle = bg; rr(px, py, w, h, 6); x.fill();
+  // static halves: new top, old bottom
+  glyph(st.cur, true, 1);
+  glyph(st.p >= .5 ? st.cur : st.prev, false, 1);
+  // falling flap
+  if (st.p < 1) {
+    if (st.p < .5) {
+      const s = 1 - st.p * 2;
+      x.save(); x.fillStyle = bg; x.fillRect(px, py + half - half * s, w, half * s); x.restore();
+      glyph(st.prev, true, s);
+      x.fillStyle = `rgba(0,0,0,${.35 * (1 - s)})`; x.fillRect(px, py + half - half * s, w, half * s);
+    } else {
+      const s = (st.p - .5) * 2;
+      x.save(); x.fillStyle = bg; x.fillRect(px, py + half, w, half * s); x.restore();
+      glyph(st.cur, false, s);
+      x.fillStyle = `rgba(255,255,255,${.06 * (1 - s)})`; x.fillRect(px, py + half, w, half * s);
+    }
+  }
+  // hinge line + soft top light
+  x.fillStyle = 'rgba(0,0,0,.65)'; x.fillRect(px, py + half - 1, w, 2);
+  const g = x.createLinearGradient(0, py, 0, py + h);
+  g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.18)');
+  x.fillStyle = g; rr(px, py, w, h, 6); x.fill();
+}
+
+function text(s, px, py, font, col, ls = 0, align = 'left') {
+  x.font = font; x.fillStyle = col; x.textBaseline = 'alphabetic'; x.textAlign = align;
+  if ('letterSpacing' in x) x.letterSpacing = ls + 'px';
+  x.fillText(s, px, py);
+  if ('letterSpacing' in x) x.letterSpacing = '0px';
+}
+
+function wrap(s, maxW, font) {
+  x.font = font; const out = []; let line = '';
+  for (const w of s.split(' ')) { const tst = line ? line + ' ' + w : w; if (x.measureText(tst).width > maxW && line) { out.push(line); line = w; } else line = tst; }
+  out.push(line); return out;
+}
+
+window.render = (t) => {
+  // background
+  const bg = x.createRadialGradient(W * .5, H * .4, 0, W * .5, H * .4, H * .75);
+  bg.addColorStop(0, '#161D2D'); bg.addColorStop(.7, '#0A0E17'); bg.addColorStop(1, '#06090F');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+  // slow push-in
+  const z = 1 + .035 * ease(t / DURATION);
+  x.save(); x.translate(W / 2, H * .45); x.scale(z, z); x.translate(-W / 2, -H * .45);
+
+  const fin = ease(t / .9);
+  x.globalAlpha = fin;
+  text('FACİƏNİN İKİNCİ İLDÖNÜMÜ', LEFT, 330, '600 25px Inter', 'rgba(232,236,243,.55)', 6);
+  text('UÇUŞLAR', LEFT, 430, '600 64px "Inter Display"', '#fff', 4);
+  x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(LEFT, 480, W - LEFT * 2, 1);
+
+  for (const r of ROWS) {
+    const lit = t > r.start;
+    text(r.label, LEFT, r.y - 22, '600 21px Inter', r.amber ? 'rgba(245,196,81,.75)' : 'rgba(255,255,255,.42)', 5);
+    const big = r.amber ? 1.12 : 1;
+    const cw = CW * big, chh = CH * big, fs = 58 * big;
+    r.cells.forEach((cell, i) => {
+      const st = flipState(cell, t);
+      drawCell(LEFT + i * (cw + GAP), r.y, cw, chh, st, r.amber, fs, lit);
+    });
+    // empty trailing cells to suggest a full board
+    const n = r.text.length, total = r.amber ? 9 : 11;
+    for (let i = n; i < total; i++) drawCell(LEFT + i * (cw + GAP), r.y, cw, chh, { cur: ' ', prev: ' ', p: 1 }, false, fs, false);
+  }
+  // amber glow after status settles
+  const glow = ease((t - 7.0) / 1.2);
+  if (glow > 0) {
+    const g = x.createRadialGradient(LEFT + 330, 1270, 0, LEFT + 330, 1270, 520);
+    g.addColorStop(0, `rgba(245,196,81,${.10 * glow})`); g.addColorStop(1, 'rgba(245,196,81,0)');
+    x.fillStyle = g; x.fillRect(0, 900, W, 800);
+  }
+
+  // message
+  const m = ease((t - 7.6) / 1.1);
+  if (m > 0) {
+    x.globalAlpha = m;
+    const lines = ['Həlak olanların xatirəsini', 'ehtiramla yad edirik.'];
+    lines.forEach((l, i) => text(l, LEFT, 1440 + 20 * (1 - m) + i * 60, '400 40px Inter', 'rgba(232,236,243,.88)'));
+  }
+  x.restore();
+
+  // wordmark (outside zoom)
+  const mk = document.getElementById('mark');
+  x.globalAlpha = .38 * ease((t - 8.4) / 1);
+  if (mk.complete && x.globalAlpha > 0) { const h = 30, w = h * mk.naturalWidth / mk.naturalHeight; x.drawImage(mk, LEFT, 1600, w, h); }
+  x.globalAlpha = 1;
+
+  // fade from black
+  if (t < .5) { x.fillStyle = `rgba(0,0,0,${1 - t / .5})`; x.fillRect(0, 0, W, H); }
+};
+window.DURATION = DURATION;
+</script></body></html>
