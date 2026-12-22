@@ -6,7 +6,8 @@
   "audio_fade_out": 0.5,
   "output": "Gunay_Ibrahimli_Ceyhun_Yolumu_Azdim_Ilk_Defe_Araz_9x16.mp4",
   "clips": {
-    "v": "source/real_IMG_9859.mp4"
+    "v": "source/real_IMG_9859.mp4",
+    "p": "source/poster.mp4"
   },
   "anchors": {
     "words": 6.28,
@@ -17,45 +18,28 @@
   "shots": [
     {
       "start": 0.0,
-      "clip": "v",
-      "src": 13.38,
-      "speed": 0.9,
+      "clip": "p",
+      "src": 0.0,
+      "speed": 1.0,
       "z": [
         1.0,
         1.0
       ],
       "cx": 0.5,
-      "cy": 0.4,
+      "cy": 0.5,
       "depth": true
     },
     {
-      "start": 1.44,
-      "clip": "v",
-      "src": 14.68,
-      "speed": 0.9,
+      "start": 4.78,
+      "clip": "p",
+      "src": 0.0,
+      "speed": 1.0,
       "z": [
-        1.0,
-        1.0
+        1.45,
+        1.45
       ],
-      "cx": 0.5,
-      "cy": 0.4,
-      "depth": true,
-      "trans": {
-        "type": "fade",
-        "dur": 0.3
-      }
-    },
-    {
-      "start": 2.79,
-      "clip": "v",
-      "src": 29.36,
-      "speed": 0.79,
-      "z": [
-        1.0,
-        1.0
-      ],
-      "cx": 0.5,
-      "cy": 0.4,
+      "cx": 0.56,
+      "cy": 0.42,
       "depth": false,
       "trans": {
         "type": "fade",
@@ -63,16 +47,16 @@
       }
     },
     {
-      "start": 4.11,
-      "clip": "v",
-      "src": 30.4,
-      "speed": 0.79,
+      "start": 6.28,
+      "clip": "p",
+      "src": 0.0,
+      "speed": 1.0,
       "z": [
         1.0,
         1.0
       ],
       "cx": 0.5,
-      "cy": 0.4,
+      "cy": 0.5,
       "depth": false,
       "trans": {
         "type": "fade",
@@ -80,50 +64,16 @@
       }
     },
     {
-      "start": 5.43,
-      "clip": "v",
-      "src": 31.44,
-      "speed": 0.79,
+      "start": 7.9,
+      "clip": "p",
+      "src": 0.0,
+      "speed": 1.0,
       "z": [
-        1.0,
-        1.0
+        1.45,
+        1.45
       ],
-      "cx": 0.5,
-      "cy": 0.4,
-      "depth": false,
-      "trans": {
-        "type": "fade",
-        "dur": 0.3
-      }
-    },
-    {
-      "start": 6.71,
-      "clip": "v",
-      "src": 32.45,
-      "speed": 0.79,
-      "z": [
-        1.0,
-        1.0
-      ],
-      "cx": 0.5,
-      "cy": 0.4,
-      "depth": false,
-      "trans": {
-        "type": "fade",
-        "dur": 0.3
-      }
-    },
-    {
-      "start": 8.06,
-      "clip": "v",
-      "src": 33.48,
-      "speed": 0.78,
-      "z": [
-        1.0,
-        1.0
-      ],
-      "cx": 0.5,
-      "cy": 0.4,
+      "cx": 0.56,
+      "cy": 0.42,
       "depth": false,
       "trans": {
         "type": "fade",
@@ -292,7 +242,7 @@
       "dir": -1,
       "alpha": 0.85,
       "in": 0.25,
-      "out": 2.79
+      "out": 4.78
     },
     {
       "text": "“ARAZ”DA",
@@ -302,7 +252,7 @@
       "speed": 90,
       "dir": 1,
       "in": 0.4,
-      "out": 2.79
+      "out": 4.78
     },
     {
       "text": "DİNLƏ",
@@ -315,7 +265,7 @@
       "dir": -1,
       "alpha": 0.85,
       "in": 0.55,
-      "out": 2.79
+      "out": 4.78
     },
     {
       "text": "“ARAZ”DA",
@@ -486,5 +436,34 @@
       "gain": 0.8
     }
   ],
-  "scrim": 0.65
+  "scrim": 0.65,
+  "split": {
+    "in": 0.8,
+    "stagger": 1.66,
+    "out": 3.28,
+    "p": [
+      540
+    ],
+    "creep": 0,
+    "members": [
+      {
+        "clip": "p",
+        "src": 0.0,
+        "z": 1.75,
+        "cx": 0.446,
+        "cy": 0.44,
+        "fx": 270,
+        "fy": 820
+      },
+      {
+        "clip": "p",
+        "src": 0.0,
+        "z": 1.75,
+        "cx": 0.74,
+        "cy": 0.345,
+        "fx": 810,
+        "fy": 820
+      }
+    ]
+  }
 }

@@ -153,11 +153,11 @@ function mast(t) {                     // magazine-cover masthead behind the per
 }
 function behind(t) { mast(t); l2Behind(t); for (const r of (CFG.rows || [])) if (t >= r.in - .05 && (r.out === undefined || t <= r.out + .05)) row(t, r); }
 
-/* ---------------- member split-screen (3 diagonal slices) ---------------- */
+/* ---------------- member split-screen (N diagonal slices; p = N-1 boundaries; creep 0 = no zoom) ---------------- */
 async function split(t) {
   const S = CFG.split; if (!S || t < S.in || t > S.out + .7) return;
-  const P = [-4000, S.p[0], S.p[1], 4000];
-  for (let i = 0; i < 3; i++) {
+  const P = [-4000, ...S.p, 4000];
+  for (let i = 0; i < S.members.length; i++) {
     const m = S.members[i];
     const tin = S.in + i * S.stagger, sgn = i % 2 ? 1 : -1;
     if (t < tin) continue;
@@ -169,7 +169,7 @@ async function split(t) {
       ctx.beginPath(); ctx.moveTo(P[i] + K * -980, -20); ctx.lineTo(P[i + 1] + K * -980, -20); ctx.lineTo(P[i + 1] + K * (H + 20 - 960), H + 20); ctx.lineTo(P[i] + K * (H + 20 - 960), H + 20); ctx.closePath();
       ctx.save(); ctx.clip();
       ctx.fillStyle = '#000'; ctx.fillRect(-3000, -3000, 8000, 8000);
-      const zz = m.z * (1 + .05 * prog(tt, tin, 1.6));
+      const zz = m.z * (1 + (S.creep ?? .05) * prog(tt, tin, 1.6));
       const w = im.width * zz, h = im.height * zz;
       ctx.filter = GRADEF; ctx.drawImage(im, m.fx - m.cx * w, m.fy - m.cy * h, w, h); ctx.filter = 'none';
       ctx.restore();
