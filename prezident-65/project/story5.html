@@ -1,0 +1,32 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><title>Story 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400&family=Montserrat:wght@500..900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(900px 900px at 760px 520px,#fffaf0,transparent 70%),linear-gradient(180deg,#f6efe2,#ece2cf)}
+#s::after{content:"";position:absolute;inset:0;opacity:.25;mix-blend-mode:multiply;pointer-events:none;z-index:99;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.a{position:absolute}
+.metal{background:linear-gradient(175deg,#a8782a 0%,#f7de98 28%,#b88a35 52%,#f0d488 74%,#9c6f25 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style></head><body><div id="s">
+<svg class="a" id="lines" style="left:0;top:0;z-index:1" width="1080" height="1920"></svg>
+<!-- ghost date -->
+<div class="a" style="right:40px;top:360px;text-align:right;font:500 260px/0.86 'Cormorant Garamond';letter-spacing:-.02em;color:rgba(190,160,110,.16);z-index:1">24<br>DEKABR</div>
+<!-- real flag from the photo, softly faded behind the figure -->
+<div class="a" style="left:-20px;top:120px;width:560px;height:1550px;background:url(user/flag.jpg) 30% 0/cover;opacity:1;z-index:2;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 70%,transparent 95%);-webkit-mask-composite:source-in;mask-composite:intersect;filter:saturate(1.05)"></div>
+<img class="a" src="user/fig.png" style="left:-70px;top:650px;width:780px;z-index:4;filter:drop-shadow(18px 24px 40px rgba(90,60,20,.28))">
+<img class="a" src="araz-radio_teal.png" style="right:96px;top:250px;z-index:10">
+<div class="a" style="left:590px;right:40px;top:860px;z-index:10;text-align:left">
+ <div class="metal" style="font:800 68px/1.02 Montserrat;letter-spacing:0;filter:drop-shadow(0 4px 6px rgba(120,80,20,.18))">MÜZƏFFƏR<br>ALİ BAŞ<br>KOMANDAN</div>
+ <div style="width:90px;height:3px;margin:34px 0 30px;background:linear-gradient(90deg,#00b5e2 0 33%,#ef3340 33% 66%,#509e2f 66%)"></div>
+ <div class="metal" style="font:700 68px/1.06 'Cormorant Garamond';filter:drop-shadow(0 2px 3px rgba(120,80,20,.15))">Doğum gününüz<br>mübarək!</div>
+</div>
+</div>
+<script>
+// fine gold wave lines in the lower right
+const NS='http://www.w3.org/2000/svg',sv=document.getElementById('lines');
+for(let k=0;k<16;k++){const p=document.createElementNS(NS,'path');let d='';
+ for(let x=380;x<=1100;x+=10){const y=1380+k*30+38*Math.sin((x+k*40)/120)+22*Math.sin((x-k*25)/53);d+=(x===380?'M':'L')+x+' '+y.toFixed(1)}
+ p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#c79a45');p.setAttribute('stroke-width',1.4);p.setAttribute('opacity',(0.55-k*0.025).toFixed(2));sv.appendChild(p)}
+</script></body></html>
