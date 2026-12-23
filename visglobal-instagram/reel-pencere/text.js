@@ -23,8 +23,8 @@ body{margin:0;background:transparent;width:1080px;height:1920px;position:relativ
 const layers = {
   date: `<div class="c" style="top:300px"><div class="kick">FACİƏNİN İKİNCİ İLDÖNÜMÜ</div><div class="date">25 dekabr 2024</div></div>`,
   route: `<div class="c" style="top:520px"><div class="rule"></div><div class="route">AZAL · BAKI – QROZNI · J2-8243</div></div>`,
-  msg: `<div class="c" style="top:760px"><div class="msg">Həlak olanların<br>xatirəsini <i>ehtiramla</i><br>yad edirik.</div></div>`,
-  mark: `<img src="${WORD}" style="position:absolute;left:50%;transform:translateX(-50%);top:1130px;height:28px;opacity:.5">`,
+  msg: `<div class="c" style="top:360px"><div class="msg">Həlak olanların<br>xatirəsini <i>ehtiramla</i><br>yad edirik.</div></div>`,
+  mark: `<img src="${WORD}" style="position:absolute;left:50%;transform:translateX(-50%);top:670px;height:28px;opacity:.5">`,
 };
 
 (async () => {
