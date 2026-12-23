@@ -155,6 +155,9 @@ _(notes pending)_
 - **Check that a song is the original (23 Dec):** many SoundCloud uploads are covers. Compare with the
   iTunes preview using `kesfet-anons/naile-islamzade/project/match.py` (above 0.9 = same master).
   Fast renderer: `rend2.js` in the same folder. Fraunces and Bitter also have Ə.
+- **Araz FM is a national radio (23 Dec, "çox dəxlisizdir"):** no rap or club hits (50 Cent was
+  rejected). Default to polished, elegant, Envato-style instrumentals that suit the topic, e.g. string
+  covers by Vitamin String Quartet. It does not need to be copyright-free.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".
