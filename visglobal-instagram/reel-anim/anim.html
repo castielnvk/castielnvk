@@ -120,9 +120,10 @@ window.render = (t) => {
   });
   x.restore();
 
+  // VISGLOBAL logo: yuxarıda, mərkəzdə, bütün video boyu
   const mk = document.getElementById('mark');
-  const ma = .45 * ease((t - 11.2) / 1.2);
-  if (ma > 0) { x.globalAlpha = ma; const h = 28, w = h * mk.naturalWidth / mk.naturalHeight; x.drawImage(mk, LEFT, 1650, w, h); x.globalAlpha = 1; }
+  const ma = .92 * ease((t - .2) / 1.2);
+  if (ma > 0) { x.globalAlpha = ma; const h = 86, w = h * mk.naturalWidth / mk.naturalHeight; x.drawImage(mk, (W - w) / 2, 138, w, h); x.globalAlpha = 1; }
 };
 window.DURATION = DURATION;
 </script></body></html>

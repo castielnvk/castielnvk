@@ -7,7 +7,7 @@ const path = require('path');
 const http = require('http');
 
 const HERE = __dirname, FPS = 30;
-fs.copyFileSync(path.join(HERE, '..', '..', 'visglobal-logo', 'final', 'VISGLOBAL-loqo', 'SVG', 'visglobal-yazi-ag.svg'), path.join(HERE, 'mark.svg'));
+fs.copyFileSync(path.join(HERE, '..', '..', 'visglobal-logo', 'final', 'VISGLOBAL-loqo', 'SVG', 'visglobal-ufuqi-ag.svg'), path.join(HERE, 'mark.svg'));
 const TYPES = { '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2', '.html': 'text/html' };
 const srv = http.createServer((q, s) => {
   const f = path.join(HERE, decodeURIComponent(q.url.split('?')[0]));
