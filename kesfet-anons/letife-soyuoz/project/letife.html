@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pinyon+Script&family=Cormorant+Upright:wght@500;600;700&family=Great+Vibes&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.full{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.logo{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.shade{background:linear-gradient(180deg,rgba(14,3,6,.4) 0%,rgba(14,3,6,0) 16%,rgba(14,3,6,0) 48%,rgba(20,4,9,.74) 63%,rgba(16,3,7,.94) 80%,rgba(12,2,5,.97) 100%)}
+.shade2{background:linear-gradient(180deg,rgba(14,3,6,.4) 0%,rgba(14,3,6,0) 16%,rgba(14,3,6,0) 60%,rgba(20,4,9,.8) 73%,rgba(16,3,7,.95) 84%,rgba(12,2,5,.97) 100%)}
+#dim{background:rgba(8,1,4,.34)}
+.a{font-family:'Archivo'}
+.k{font-weight:600;font-size:25px;line-height:1;font-stretch:125%;letter-spacing:.42em;text-indent:.42em;color:#F0CF92}
+.gold{background:linear-gradient(100deg,#D9A95B 0%,#F3D59A 28%,#FFF6DD 46%,#F3D59A 62%,#CF9A48 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+#nm{top:1146px;font-family:'Great Vibes';font-size:172px;line-height:1.35;color:#FFF4E2;text-shadow:0 4px 26px rgba(20,2,8,.6)}
+#rl{top:1410px;font-weight:500;font-size:34px;line-height:1;color:rgba(255,244,226,.93)}
+#ln{left:390px;right:390px;top:1478px;height:2px;background:linear-gradient(90deg,transparent,#E9C47F,transparent)}
+.dt{top:1528px;font-weight:800;font-size:38px;line-height:1;font-stretch:112%;letter-spacing:.06em;color:#fff}
+.tm{top:1586px;font-weight:600;font-size:28px;line-height:1;font-stretch:112%;letter-spacing:.2em;text-indent:.2em;color:#F0CF92}
+#a1{top:1296px}
+#a2,#a3{font-family:'Cormorant Upright';font-weight:700;line-height:1;font-size:112px;letter-spacing:.01em;padding-bottom:.34em}
+#a2{top:1330px}
+#f1{top:1244px;font-weight:700;font-size:35px;line-height:1;font-stretch:108%;letter-spacing:.03em;color:#F0CF92}
+.q{font-family:'Cormorant Upright';font-weight:700;font-size:106px;line-height:1;color:#FFF4E2;text-shadow:0 3px 22px rgba(20,2,8,.6)}
+#f2{top:1288px}#f3{top:1378px}
+.shade4{background:radial-gradient(ellipse 62% 11% at 50% 70%,rgba(16,3,7,.9) 0%,rgba(16,3,7,.72) 55%,rgba(16,3,7,0) 100%)}
+</style></head><body><div class="stage">
+<div class="full" id="dim"></div>
+<div class="full shade" id="s1"></div><div class="full shade2" id="s2"></div><div class="full shade4" id="s4"></div>
+<div class="c a k" id="k1" style="top:1130px">QONAQ</div>
+<div class="c" id="nm">Lətifə Soyuöz</div>
+<div class="c a" id="rl">Opera və vokal ifaçısı, müğənni</div>
+<div class="c" id="ln"></div>
+<div class="c a dt" id="dt">25 DEKABR · CÜMƏ</div>
+<div class="c a tm" id="tm">11:00–12:00 · ARAZ FM</div>
+<div class="c a k" id="a1">MÖVZU · MƏŞHURLARIN</div>
+<div class="c gold" id="a2">Dəbdəbəli ad günləri</div>
+<div class="c a" id="f1">MƏŞHURLARIN DƏBDƏBƏLİ AD GÜNLƏRİ:</div>
+<div class="c q" id="f2">Səmimi bayram,</div>
+<div class="c q" id="f3">yoxsa göstəriş?</div>
+<img class="logo" src="logo.png"></div>
+<script>
+const $=i=>document.getElementById(i),C=x=>Math.min(Math.max(x,0),1),E=x=>1-Math.pow(1-C(x),3),S=x=>{x=C(x);return x*x*(3-2*x)};
+const B=10.55; // the candle goes out
+const A={s1:[0,.6,2.95,'f'],s2:[3.3,.6,99,'f'],
+ k1:[.4,.5,2.95,'u'],nm:[.6,1.0,2.95,'w'],rl:[1.4,.5,2.95,'u'],ln:[1.8,.6,2.95,'x'],dt:[2.0,.5,99,'u'],tm:[2.15,.5,99,'u'],
+ a1:[3.75,.5,9.2,'u'],a2:[4.0,.9,9.2,'w'],
+ s4:[10.95,.6,99,'f'],f1:[11.15,.5,99,'u'],f2:[11.4,.6,99,'u'],f3:[11.75,.6,99,'u']};
+window.render=t=>{
+ for(const id in A){const [a,d,o,k]=A[id],e=E((t-a)/d),x=1-S((t-o)/.35),el=$(id);
+  el.style.opacity=(k=='w'?(t>=a?1:0):e)*x;
+  if(k=='u')el.style.transform=`translateY(${(1-e)*28}px)`;
+  if(k=='x')el.style.transform=`scaleX(${e})`;
+  if(k=='w')el.style.clipPath=`inset(-20% ${(1-S((t-a)/d))*100}% -20% 0)`;}
+ // candle-light runs across the gold lettering
+ $('a2').style.backgroundPosition=`${100-((t-4)*28)%200}% 0`;
+ // the room darkens for a moment when she blows the candle out
+ $('dim').style.opacity=S((t-B)/.12)*(1-S((t-B-.35)/1.1));
+};
+render(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>
