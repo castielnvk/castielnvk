@@ -21,3 +21,9 @@ Official photos come only from president.az, and only after checking its terms o
   Press Service's permission letter. Credit: "Foto: president.az".
 - Slide 2: Eurovision 2012 hall photo (Vugar İbadov, CC BY-SA 3.0, credited on the slide).
 - Preview: `preview/foto-versiya_01.png`, `_02.png`. Source: `project/pano2.html`.
+
+## Birthday story (`story/prezident-65_story.png`, 1080×1920)
+Navy and gold design with a double gold frame and corners, the official December 2025 portrait (president.az) faded into the
+background, a gold "65", the title, the name, a flag-colour line, «Ad gününüz mübarək, cənab Prezident!» and the Araz FM logo
+(top-right, inside the story safe zone). Text sits between y≈250 and y≈1760, clear of Instagram's top and bottom controls.
+Source: `project/story.html`.
