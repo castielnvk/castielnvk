@@ -20,12 +20,16 @@ const srv = http.createServer((q, s) => {
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await pg.goto('http://localhost:8765/anim.html');
   await pg.evaluate(async () => {
-    await Promise.all(['600 56px "JetBrains Mono"', '500 23px Inter', 'italic 300 86px "Cormorant Garamond"', '400 58px "Cormorant Garamond"', 'italic 300 58px "Cormorant Garamond"'].map(f => document.fonts.load(f, 'Əə')));
+    await Promise.all(['600 56px "JetBrains Mono"', '500 23px Inter', '600 64px Inter', '400 58px "Cormorant Garamond"', 'italic 300 58px "Cormorant Garamond"'].map(f => document.fonts.load(f, 'Əə')));
     await new Promise(r => { const m = document.getElementById('mark'); m.complete ? r() : m.onload = r; });
   });
   const D = await pg.evaluate(() => window.DURATION);
+  fs.writeFileSync(path.join(HERE, 'events.json'), JSON.stringify(await pg.evaluate(() => window.events())));
   const shot = () => pg.screenshot({ omitBackground: true, type: 'png' });
-  if (process.argv.includes('--stills')) {
+  if (process.argv.includes('--cover')) {
+    await pg.evaluate(D => { window.COVER = true; window.render(D); }, D);
+    fs.writeFileSync(path.join(HERE, 'cover-layer.png'), await shot());
+  } else if (process.argv.includes('--stills')) {
     fs.mkdirSync(path.join(HERE, 'stills'), { recursive: true });
     for (const t of [1.5, 2.6, 4.0, 5.5, 6.8, 7.8, 9.0, 13.9]) {
       await pg.evaluate(t => window.render(t), t);
