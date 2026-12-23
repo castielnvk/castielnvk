@@ -1,0 +1,65 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hidden;color:#fff}
+.c{position:absolute;left:0;right:0;text-align:center;text-shadow:0 2px 30px rgba(10,8,20,.35)}
+.kick{font-family:Inter;font-size:20px;font-weight:500;color:rgba(255,255,255,.75)}
+.date{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-size:124px;line-height:1;margin-top:26px;letter-spacing:-1px}
+.rule{height:1px;background:rgba(255,255,255,.55);margin:0 auto 26px}
+.route{font-family:Inter;font-size:19px;font-weight:500;color:rgba(255,255,255,.8)}
+.msg{font-family:'Cormorant Garamond';font-weight:400;font-size:66px;line-height:1.18;color:rgba(255,255,255,.97)}
+.msg i{font-weight:300}
+.u{display:inline-block;will-change:filter,opacity,transform}
+#mark{position:absolute;left:50%;transform:translateX(-50%);top:670px;height:28px}
+</style></head><body>
+<div class="c" id="g1" style="top:300px">
+  <div class="kick" id="kick">FACİƏNİN İKİNCİ İLDÖNÜMÜ</div>
+  <div class="date" id="date"></div>
+</div>
+<div class="c" id="g2" style="top:520px"><div class="rule" id="rule"></div><div class="route" id="route">AZAL · BAKI – QROZNI · J2-8243</div></div>
+<div class="c" id="g3" style="top:360px"><div class="msg" id="msg"></div></div>
+<img id="mark" src="mark.svg">
+<script>
+// window.render(t): yazıların hərəkəti. Hərflər/sözlər bulanıqdan aydına keçir, ardıcıl açılır.
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const easeIO = x => x <= 0 ? 0 : x >= 1 ? 1 : x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const $ = id => document.getElementById(id);
+
+// split date into characters, message into words
+const dateText = '25 dekabr 2024';
+$('date').innerHTML = [...dateText].map(ch => `<span class="u">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+const msgLines = [['Həlak', 'olanların'], ['xatirəsini', '<i>ehtiramla</i>'], ['yad', 'edirik.']];
+$('msg').innerHTML = msgLines.map(l => l.map(w => `<span class="u">${w}</span>`).join(' ')).join('<br>');
+
+const T = { kick: 1.0, date: 1.5, rule: 3.1, route: 3.4, out1: 6.3, msg: 8.2, mark: 11.0 };
+
+function reveal(el, p, blur = 14, dy = 10, scale = 1) {
+  el.style.opacity = p;
+  el.style.filter = p >= 1 ? 'none' : `blur(${(1 - p) * blur}px)`;
+  el.style.transform = `translateY(${(1 - p) * dy}px) scale(${1 + (1 - p) * (scale - 1)})`;
+}
+
+window.render = (t) => {
+  const out = 1 - easeIO((t - T.out1) / 1.0);           // group 1+2 dissolve
+  // kicker: tracking closes in while fading
+  const kp = ease((t - T.kick) / 1.8);
+  $('kick').style.opacity = kp * .75 * out;
+  $('kick').style.letterSpacing = (9 + (1 - kp) * 10) + 'px';
+  // date: letters one by one
+  [...$('date').children].forEach((s, i) => reveal(s, ease((t - T.date - i * .07) / 1.1), 16, 14));
+  $('g1').style.opacity = out;
+  $('g1').style.filter = out >= 1 ? 'none' : `blur(${(1 - out) * 10}px)`;
+  // rule grows from the centre, route follows
+  $('rule').style.width = (56 * easeIO((t - T.rule) / 1.0)) + 'px';
+  const rp = ease((t - T.route) / 1.4);
+  $('route').style.opacity = rp;
+  $('route').style.letterSpacing = (7 + (1 - rp) * 6) + 'px';
+  $('g2').style.opacity = out;
+  $('g2').style.filter = out >= 1 ? 'none' : `blur(${(1 - out) * 10}px)`;
+  // message: words one by one
+  [...$('msg').querySelectorAll('.u')].forEach((s, i) => reveal(s, ease((t - T.msg - i * .32) / 1.4), 18, 0, 1.04));
+  // mark
+  $('mark').style.opacity = .5 * ease((t - T.mark) / 1.2);
+};
+window.render(0);
+</script></body></html>
