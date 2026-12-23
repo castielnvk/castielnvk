@@ -152,6 +152,9 @@ _(notes pending)_
 - **Copyright for stories (22 Dec):** the user says well-known commercial songs are fine for these
   15 s stories ("copyright falan heçnə olmayacaq, normal mahnı tap qoy"). Pick a fitting, recognisable
   song and use a vocal-free section (intro or riff), checked with Demucs. Download from SoundCloud.
+- **Check that a song is the original (23 Dec):** many SoundCloud uploads are covers. Compare with the
+  iTunes preview using `kesfet-anons/naile-islamzade/project/match.py` (above 0.9 = same master).
+  Fast renderer: `rend2.js` in the same folder. Fraunces and Bitter also have Ə.
 - Stories that aired are finished; don't go back to them unless asked (Sabir, Nadir, Fidan: done).
 - Episode 2, Gövhər Həsənzadə (Honoured Artist, composer), aired 7 Dec. Partitura template.
   - Music, as the user asked: an instrumental of the guest's work, "Elnarə Xəlilova — Pəncərəndə".

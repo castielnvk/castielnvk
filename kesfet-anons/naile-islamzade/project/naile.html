@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.full{position:absolute;inset:0}
+.abs{position:absolute;white-space:nowrap}
+.logo{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+.shade{background:linear-gradient(180deg,rgba(24,6,8,.42) 0%,rgba(24,6,8,0) 17%,rgba(24,6,8,0) 50%,rgba(28,6,10,.72) 62%,rgba(22,4,8,.93) 80%,rgba(16,3,6,.96) 100%)}
+.shade2{background:linear-gradient(180deg,rgba(24,6,8,.42) 0%,rgba(24,6,8,0) 17%,rgba(24,6,8,0) 62%,rgba(26,8,8,.82) 74%,rgba(20,5,6,.94) 100%)}
+/* old television picture: fine lines, soft vignette, rounded tube corners */
+.crt{background:repeating-linear-gradient(180deg,rgba(0,0,0,.13) 0 2px,rgba(0,0,0,0) 2px 6px),radial-gradient(ellipse 78% 74% at 50% 48%,rgba(0,0,0,0) 62%,rgba(0,0,0,.5) 100%)}
+.tube{border-radius:120px;box-shadow:0 0 0 400px #050303, inset 0 0 90px rgba(0,0,0,.55)}
+.sh{position:absolute;left:0;right:0;height:961px;background:#050303}
+.f{font-family:'Fraunces';font-variation-settings:'SOFT' 100,'WONK' 0;color:#FBF1DF;text-shadow:0 3px 22px rgba(20,3,6,.55)}
+.a{font-family:'Archivo'}
+.k{left:84px;font-weight:600;font-size:25px;line-height:1;font-stretch:125%;letter-spacing:.34em;color:#F0C878}
+#nm1,#nm2{left:78px;font-style:italic;font-weight:700;font-size:134px;line-height:1}
+#rl{left:84px;top:1436px;font-weight:500;font-size:34px;line-height:1;color:rgba(251,241,223,.92)}
+.dt{left:84px;top:1520px;font-weight:800;font-size:37px;line-height:1;font-stretch:112%;letter-spacing:.05em;color:#fff}
+.tm{left:84px;top:1576px;font-weight:600;font-size:27px;line-height:1;font-stretch:112%;letter-spacing:.2em;color:#F0C878}
+#p2{left:80px;top:1392px;font-style:italic;font-weight:700;font-size:88px;line-height:1}
+#t1,#t2{left:80px;font-weight:800;font-size:81px;line-height:1;letter-spacing:-.01em}
+#t3{left:84px;top:1424px;font-weight:800;font-size:46px;line-height:1;font-stretch:108%;color:#F0C878}
+/* on-air sign */
+.sign{left:50%;top:326px;transform:translateX(-50%);height:66px;padding:0 30px;display:flex;align-items:center;gap:16px;border-radius:12px;font-weight:800;font-size:29px;font-stretch:118%;letter-spacing:.2em;color:#fff}
+.on{background:#C4202B;box-shadow:0 0 44px rgba(230,40,50,.55)}
+.off{background:rgba(26,16,14,.78);color:rgba(255,240,220,.82);border:2px solid rgba(255,240,220,.35)}
+.dot{width:18px;height:18px;border-radius:50%;background:#fff}
+.off .dot{background:transparent;border:3px solid rgba(255,240,220,.6)}
+</style></head><body><div class="stage">
+<div class="full shade" id="s1"></div><div class="full shade2" id="s2"></div><div class="full shade" id="s4"></div>
+<div class="full crt" id="crt"></div>
+
+<div class="abs a k" id="k1" style="top:1124px">QONAQ</div>
+<div class="abs f" id="nm1" style="top:1158px">Nailə</div>
+<div class="abs f" id="nm2" style="top:1284px">İslamzadə</div>
+<div class="abs a" id="rl">Əməkdar artist, teleaparıcı</div>
+<div class="abs a dt" id="d1">24 DEKABR · CÜMƏ AXŞAMI</div>
+<div class="abs a tm" id="m1">11:00–12:00 · ARAZ FM</div>
+
+<div class="abs f" id="p2">Bayramın pərdəarxası</div>
+
+<div class="abs a k" id="k4" style="top:1130px">QONAQ · NAİLƏ İSLAMZADƏ</div>
+<div class="abs a k" id="mv" style="top:1182px;color:rgba(255,255,255,.72)">MÖVZU</div>
+<div class="abs f" id="t1" style="top:1226px">KÖHNƏ YENİ İLLƏRİN</div>
+<div class="abs f" id="t2" style="top:1318px">EFİR SİRLƏRİ:</div>
+<div class="abs a" id="t3">BAYRAMIN PƏRDƏARXASI</div>
+<div class="abs a dt" id="d4">24 DEKABR · CÜMƏ AXŞAMI</div>
+<div class="abs a tm" id="m4">11:00–12:00 · ARAZ FM</div>
+
+<div class="abs a sign on" id="on1"><span class="dot"></span>EFİR</div>
+<div class="abs a sign off" id="off"><span class="dot"></span>PƏRDƏARXASI</div>
+<div class="abs a sign on" id="on2"><span class="dot"></span>EFİR</div>
+
+<div class="full tube" id="tube"></div>
+<div class="sh" id="shT" style="top:0"></div><div class="sh" id="shB" style="bottom:0"></div>
+<img class="logo" src="logo.png"></div>
+<script>
+const $=i=>document.getElementById(i),C=x=>Math.min(Math.max(x,0),1),E=x=>1-Math.pow(1-C(x),3),S=x=>{x=C(x);return x*x*(3-2*x)};
+// id: [in, dur, out, kind]
+const A={s1:[0,.3,3.95,'f'],s2:[4.3,.6,7.35,'f'],s4:[9.35,.6,99,'f'],
+ k1:[.55,.5,3.95,'u'],nm1:[.7,.7,3.95,'w'],nm2:[.95,.7,3.95,'w'],rl:[1.6,.5,3.95,'u'],d1:[2.1,.5,7.35,'u'],m1:[2.25,.5,7.35,'u'],
+ p2:[4.75,.9,7.35,'w'],
+ k4:[9.75,.5,99,'u'],mv:[9.9,.5,99,'u'],t1:[10.05,.6,99,'u'],t2:[10.25,.6,99,'u'],t3:[10.6,.5,99,'u'],d4:[9.9,.5,99,'u'],m4:[10.05,.5,99,'u']};
+window.render=t=>{
+ for(const id in A){const [a,d,o,k]=A[id],e=E((t-a)/d),x=1-S((t-o)/.3),el=$(id);
+  el.style.opacity=(k=='w'?(t>=a?1:0):e)*x;
+  if(k=='u')el.style.transform=`translateY(${(1-e)*30}px)`;
+  if(k=='w')el.style.clipPath=`inset(-20% ${(1-e)*104-4}% -20% -4%)`;}
+ // television look: on air at the start, off behind the scenes, back when the camera light goes red
+ const tv=Math.max(1-S((t-3.95)/.6),S((t-9.3)/.6));
+ $('crt').style.opacity=tv;$('tube').style.opacity=tv;
+ const o=S(t/.42);$('shT').style.transform=`translateY(${-o*961}px)`;$('shB').style.transform=`translateY(${o*961}px)`;
+ $('on1').style.opacity=S((t-.45)/.2)*(1-S((t-4.0)/.15));
+ $('off').style.opacity=S((t-4.15)/.25)*(1-S((t-8.72)/.08));
+ $('on2').style.opacity=S((t-8.79)/.06);
+};
+render(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>
