@@ -11,13 +11,32 @@ body{width:1080px;height:1920px;overflow:hidden}
 </style></head><body><div id="s">
 <svg class="a" id="lines" style="left:0;top:0;z-index:1" width="1080" height="1920"></svg>
 <!-- date -->
-<div class="a metal" style="left:0;right:0;top:380px;text-align:center;font:700 150px/1 'Cormorant Garamond';letter-spacing:.06em;font-variant-numeric:lining-nums;z-index:6;filter:drop-shadow(0 3px 4px rgba(90,60,15,.18))">24 DEKABR</div>
-<!-- real flag from the photo, softly faded behind the figure -->
-<div class="a" style="left:-20px;top:120px;width:560px;height:1550px;background:url(user/flag.jpg) 30% 0/cover;opacity:1;z-index:2;
- -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 80%,transparent 100%),linear-gradient(180deg,transparent 0,transparent 22%,#000 36%,#000 72%,transparent 95%);-webkit-mask-composite:source-in;mask-composite:intersect;filter:saturate(1.05)"></div>
+<div class="a metal" style="left:600px;top:470px;font:700 200px/0.85 'Cormorant Garamond';font-variant-numeric:lining-nums;z-index:6;filter:drop-shadow(0 3px 4px rgba(90,60,15,.18))">24</div>
+<div class="a metal" style="left:604px;top:650px;font:700 92px/1 'Cormorant Garamond';letter-spacing:.08em;z-index:6;filter:drop-shadow(0 3px 4px rgba(90,60,15,.18))">DEKABR</div>
+<!-- drawn flag, hanging, full -->
+<svg class="a" style="left:0;top:0;z-index:2" width="1080" height="1920">
+ <defs>
+  <linearGradient id="folds" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".12" stop-color="#fff" stop-opacity=".18"/>
+   <stop offset=".24" stop-color="#000" stop-opacity=".16"/><stop offset=".38" stop-color="#fff" stop-opacity=".14"/>
+   <stop offset=".52" stop-color="#000" stop-opacity=".12"/><stop offset=".66" stop-color="#fff" stop-opacity=".16"/>
+   <stop offset=".8" stop-color="#000" stop-opacity=".18"/><stop offset=".92" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/>
+  </linearGradient>
+  <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="m"><rect x="40" y="0" width="540" height="1600" fill="url(#fadeB)"/></mask>
+ </defs>
+ <g mask="url(#m)">
+  <rect x="40" y="0" width="180" height="1600" fill="#00b5e2"/>
+  <rect x="220" y="0" width="180" height="1600" fill="#ef3340"/>
+  <rect x="400" y="0" width="180" height="1600" fill="#509e2f"/>
+  <circle cx="310" cy="470" r="62" fill="#fff"/><circle cx="326" cy="470" r="51" fill="#ef3340"/>
+  <polygon points="350.0,436.0 344.3,456.1 326.0,446.0 336.1,464.3 316.0,470.0 336.1,475.7 326.0,494.0 344.3,483.9 350.0,504.0 355.7,483.9 374.0,494.0 363.9,475.7 384.0,470.0 363.9,464.3 374.0,446.0 355.7,456.1" fill="#fff"/>
+  <rect x="40" y="0" width="540" height="1600" fill="url(#folds)"/>
+ </g>
+</svg>
 <img class="a" src="user/fig.png" style="left:-70px;top:650px;width:780px;z-index:4;filter:drop-shadow(18px 24px 40px rgba(90,60,20,.28))">
 <img class="a" src="araz-radio_teal.png" style="right:96px;top:250px;z-index:10">
-<div class="a" style="left:590px;right:40px;top:860px;z-index:10;text-align:left">
+<div class="a" style="left:600px;right:40px;top:830px;z-index:10;text-align:left">
  <div class="metal" style="font:800 68px/1.02 Montserrat;letter-spacing:0;filter:drop-shadow(0 2px 2px rgba(70,45,10,.25))">MÜZƏFFƏR<br>ALİ BAŞ<br>KOMANDAN</div>
  <div style="width:90px;height:3px;margin:34px 0 30px;background:linear-gradient(90deg,#00b5e2 0 33%,#ef3340 33% 66%,#509e2f 66%)"></div>
  <div class="metal" style="font:700 60px/1.08 'Cormorant Garamond';white-space:nowrap;filter:drop-shadow(0 2px 2px rgba(70,45,10,.22))">Doğum gününüz<br>mübarək!</div>
