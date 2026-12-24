@@ -227,3 +227,8 @@ _(notes pending)_
   (`RashidBeibutovHits` and a 1955 LP). faster-whisper "small" (pip; the model comes from Hugging Face) confirmed
   the lyrics and found the moment the title is sung, so each answer is revealed as he sings it. Pre-decode audio
   with ffmpeg, because the av version clashes. Lesson: pitch a viral *mechanic* (game, trend format), not just nicer layouts.
+
+## President's birthday Reel (2026-12-24)
+- YouTube downloads still return 403 here. **Dailymotion works** (yt-dlp, up to real 1080p); search with api.dailymotion.com/videos and `created_after`.
+- User asked for recent footage ("yenilərdən"). The 4:5 footage panel on a dark 9:16 canvas keeps 1080p sources sharp (1.25× instead of 1.8× upscale) and crops out channel logos.
+- User dislikes: visible cutout edges, blurs, drawn flags, handwriting fonts, plain layouts. Use real photos and footage.
