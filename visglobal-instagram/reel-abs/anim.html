@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// VISGLOBAL: ABŞ vizası paketi 444 ₼ (Mixkit 4K stok videoları).
+// window.render(t, frameUrl, seg) draws frame t: the footage frame (with push-in, punch and shake) plus brand overlays.
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const BLUE = '#123C8C', GREEN = '#13896F', MINT = '#6FE3C2', INK = '#0E1B3D';
+const PLANE = new Path2D('M21 0c0-1.6-1.3-2.6-3-2.6H6L-5-19h-5l5.5 16.4H-12L-16-8h-4l2.5 8-2.5 8h4l4-5.4h7L-10 19h5L6 2.6h12c1.7 0 3-1 3-2.6z');
+const DISPLAY = '"Inter Display"', BODY = 'Inter';
+
+const B = n => 2.8 + n * 0.395; // musiqinin vuruşları
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const rad = d => d * Math.PI / 180;
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function text(str, x, y, { size = 60, weight = 700, font = DISPLAY, color = '#fff', align = 'center', alpha = 1, spacing = 0, shadow = true } = {}) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  ctx.font = `${weight} ${size}px ${font}`; ctx.letterSpacing = spacing + 'px';
+  if (shadow) { ctx.shadowColor = 'rgba(5,15,40,.55)'; ctx.shadowBlur = size * .35; ctx.shadowOffsetY = size * .04; }
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function plane(x, y, ang, s, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.fillStyle = color; ctx.fill(PLANE); ctx.restore();
+}
+function shade(y0, y1, a0, a1) { // vertical darkening band for legibility
+  const g = ctx.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, `rgba(6,16,42,${a0})`); g.addColorStop(1, `rgba(6,16,42,${a1})`);
+  ctx.fillStyle = g; ctx.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0));
+}
+function globe(cx, cy, R, lon0, lat0, alpha, color = '#fff', width = 2) {
+  const proj = (lat, lon) => { const p = rad(lat), l = rad(lon - lon0), p0 = rad(lat0);
+    return [cx + R * Math.cos(p) * Math.sin(l), cy - R * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)),
+      Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l)]; };
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  const seg = pts => { let on = false; ctx.beginPath(); for (const [x, y, z] of pts) { if (z > 0) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; } ctx.stroke(); };
+  for (let lon = -180; lon < 180; lon += 20) { const pts = []; for (let lat = -90; lat <= 90; lat += 3) pts.push(proj(lat, lon)); seg(pts); }
+  for (let lat = -60; lat <= 60; lat += 20) { const pts = []; for (let lon = -180; lon <= 180; lon += 3) pts.push(proj(lat, lon)); seg(pts); }
+  ctx.restore();
+}
+
+// ---------- footage ----------
+let frame = null;
+const cache = new Map();
+async function loadFrame(url) {
+  if (cache.has(url)) return cache.get(url);
+  const img = new Image(); img.src = url; await img.decode();
+  cache.clear(); cache.set(url, img); return img;
+}
+function shakeAt(t) {
+  let sh = 0; for (const h of [B(17)]) { const d = t - h; if (d > 0 && d < .28) sh += (1 - d / .28) * 16; }
+  return [Math.sin(t * 90) * sh, Math.cos(t * 77) * sh];
+}
+function drawFootage(t, seg, blur = 0) {
+  if (!frame) return;
+  const k = prog(t, seg.at, seg.at + seg.len);
+  const punch = seg.at > 0 ? .1 * (1 - easeOut(prog(t, seg.at, seg.at + .4))) : 0;
+  const s = 1.02 + .06 * k + punch;
+  const [dx, dy] = shakeAt(t);
+  ctx.save();
+  if (blur) ctx.filter = `blur(${blur}px)`;
+  ctx.translate(W / 2 + dx, H / 2 + dy); ctx.scale(s, s);
+  ctx.drawImage(frame, -W / 2, -H / 2, W, H);
+  ctx.restore();
+}
+
+// ---------- small brand lockup (top) ----------
+const off = document.createElement('canvas'); off.width = W; off.height = H; const octx = off.getContext('2d');
+function quadPt(t) { const a = [-6, 50], c = [18, -14], b = [46, -40]; const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+function logoV(cx, cy, s, kL, kR, kG, planePos) {
+  const g = ctx.createLinearGradient(cx - 60 * s, cy - 60 * s, cx + 70 * s, cy + 60 * s);
+  g.addColorStop(0, '#fff'); g.addColorStop(1, MINT);
+  if (kG > 0) {
+    octx.clearRect(0, 0, W, H); octx.save(); octx.translate(cx, cy); octx.scale(s, s);
+    octx.strokeStyle = '#fff'; octx.globalAlpha = .3 * kG; octx.lineWidth = 3;
+    octx.beginPath(); octx.arc(0, 0, 80, 0, Math.PI * 2); octx.stroke();
+    octx.beginPath(); octx.ellipse(0, 0, 36, 80, 0, 0, Math.PI * 2); octx.stroke();
+    octx.beginPath(); octx.moveTo(-80, 0); octx.lineTo(80, 0); octx.stroke();
+    octx.globalAlpha = 1; octx.globalCompositeOperation = 'destination-out'; octx.lineCap = 'round';
+    octx.lineWidth = 34; octx.beginPath(); octx.moveTo(-50, -50); octx.lineTo(-6, 50); octx.stroke();
+    octx.lineWidth = 28; octx.beginPath(); octx.moveTo(-6, 50); octx.quadraticCurveTo(18, -14, 46, -40); octx.stroke();
+    octx.restore(); ctx.save(); ctx.globalAlpha *= 1; ctx.drawImage(off, 0, 0); ctx.restore();
+  }
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.strokeStyle = g; ctx.lineCap = 'round';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(cx, cy); ctx.scale(s, s);
+  if (kL > 0) { ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(-50, -50); ctx.lineTo(lerp(-50, -6, kL), lerp(-50, 50, kL)); ctx.stroke(); }
+  if (kR > 0) { ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-6, 50); for (let i = 1; i <= 40; i++) { const [x, y] = quadPt(kR * i / 40); ctx.lineTo(x, y); } ctx.stroke(); }
+  ctx.restore();
+  if (planePos) { const [px, py, pa] = planePos; plane(cx + px * s, cy + py * s, pa, 1.2 * s, MINT); }
+}
+function miniLockup(alpha) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.shadowColor = 'rgba(5,15,40,.5)'; ctx.shadowBlur = 16;
+  ctx.font = `700 46px ${DISPLAY}`; ctx.letterSpacing = '-1px';
+  const w1 = ctx.measureText('vis').width, w2 = ctx.measureText('global').width;
+  const total = 64 + 14 + w1 + w2, x0 = W / 2 - total / 2, y = 205 + (window.COVER ? 230 : 0);
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = alpha * .9; ctx.fillStyle = 'rgba(8,20,52,.42)';
+  roundRect(x0 - 28, y - 58, total + 56, 82, 41); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = alpha;
+  logoV(x0 + 32, y - 16, .34, 1, 1, 1, [62, -55, rad(-43)]);
+  ctx.shadowColor = 'rgba(5,15,40,.5)'; ctx.shadowBlur = 16;
+  ctx.font = `700 46px ${DISPLAY}`; ctx.letterSpacing = '-1px'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#fff'; ctx.fillText('vis', x0 + 78, y); ctx.fillStyle = MINT; ctx.fillText('global', x0 + 78 + w1, y);
+  ctx.restore();
+}
+
+// ---------- scene pieces ----------
+function wordsIn(words, x, y, t0, opts) { // headline that builds word by word
+  ctx.save(); ctx.font = `${opts.weight || 800} ${opts.size}px ${DISPLAY}`;
+  const sp = ctx.measureText(' ').width, ws = words.map(w => ctx.measureText(w).width);
+  const total = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1); ctx.restore();
+  let cx = x - total / 2;
+  words.forEach((w, i) => {
+    const k = easeOut(prog(opts.t, t0 + i * .18, t0 + i * .18 + .4));
+    text(w, cx, y + 36 * (1 - k), { ...opts, align: 'left', alpha: k * (opts.alpha ?? 1) });
+    cx += ws[i] + sp;
+  });
+}
+
+function stamp(label, x, y, rot, k, color, seed) {
+  if (k <= 0) return;
+  const s = lerp(2.4, 1, easeOut(clamp(k / .35)));
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = clamp(k / .2) * .95;
+  ctx.font = `800 104px ${DISPLAY}`; ctx.letterSpacing = '6px';
+  const w = ctx.measureText(label).width + 110, h = 170;
+  ctx.strokeStyle = color; ctx.lineWidth = 9; roundRect(-w / 2, -h / 2, w, h, 18); ctx.stroke();
+  ctx.lineWidth = 3; roundRect(-w / 2 + 16, -h / 2 + 16, w - 32, h - 32, 10); ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(label, 3, 37);
+  ctx.globalCompositeOperation = 'destination-out'; const r = rng(seed);
+  for (let i = 0; i < 260; i++) { ctx.globalAlpha = .35 + r() * .5; ctx.beginPath(); ctx.arc((r() - .5) * w, (r() - .5) * h, r() * 3.2, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+
+
+function scene1(t) { // NYC hook
+  shade(0, 900, .6, 0);
+  const out = 1 - prog(t, 2.6, 2.8);
+  const k = easeOut(prog(t, .25, .7)), s = lerp(1.25, 1, k);
+  ctx.save(); ctx.globalAlpha = out * k; ctx.translate(540, 560); ctx.scale(s, s);
+  ctx.shadowColor = 'rgba(5,15,40,.55)'; ctx.shadowBlur = 50;
+  ctx.font = `800 250px ${DISPLAY}`; ctx.letterSpacing = '-6px'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.fillText('ABŞ', 0, 0); ctx.restore();
+  wordsIn(['vizası'], 540, 700, .6, { t, size: 120, color: MINT, alpha: out });
+  const kp = back(prog(t, 1.35, 1.7));
+  if (kp > 0) {
+    ctx.save(); ctx.globalAlpha = out; ctx.translate(540, 830); ctx.scale(kp, kp);
+    ctx.font = `700 50px ${DISPLAY}`; const w = ctx.measureText('Paketə nə daxildir?').width + 80;
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; roundRect(-w / 2, -48, w, 96, 48); ctx.fill();
+    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('Paketə nə daxildir?', 0, 17); ctx.restore();
+  }
+}
+const ITEMS = [['Konsultasiya', 'uyğunluğun yoxlanılması', B(1)], ['Sənədlərin hazırlanması', '', B(4)],
+  ['DS-160 müraciət forması', 'düzgün doldurulur', B(8)], ['Konsulluq rüsumu', 'qiymətə daxildir', B(11)]];
+function scene2(t) { // map + typing: what's included
+  const kin = prog(t, 2.8, 3.1), out = 1 - prog(t, B(15) - .2, B(15));
+  ctx.fillStyle = `rgba(6,16,42,${.5 * kin * out + .08})`; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = out;
+  const kh = easeOut(prog(t, 2.85, 3.2));
+  text('ABŞ VİZASI PAKETİ', 540, 580 + 20 * (1 - kh), { size: 40, weight: 700, font: BODY, color: MINT, spacing: 6, alpha: kh });
+  ITEMS.forEach(([title, sub, st], i) => {
+    const kk = easeOut(prog(t, st, st + .4));
+    if (kk <= 0) return;
+    const y = 640 + i * 190, x = 80 + 140 * (1 - kk), w = 920, h = 160;
+    ctx.save(); ctx.globalAlpha *= kk;
+    ctx.fillStyle = 'rgba(255,255,255,.96)'; roundRect(x, y, w, h, 34); ctx.fill();
+    const g = ctx.createLinearGradient(x, y, x + 12, y + h); g.addColorStop(0, BLUE); g.addColorStop(1, GREEN);
+    ctx.fillStyle = g; roundRect(x + 28, y + 33, 94, 94, 26); ctx.fill();
+    text(String(i + 1), x + 75, y + 100, { size: 56, weight: 800, shadow: false });
+    if (sub) {
+      text(title, x + 150, y + 74, { size: 50, weight: 700, color: INK, align: 'left', shadow: false });
+      text(sub, x + 150, y + 124, { size: 34, weight: 400, font: BODY, color: '#5B6678', align: 'left', shadow: false });
+    } else text(title, x + 150, y + 98, { size: 50, weight: 700, color: INK, align: 'left', shadow: false });
+    const kc = back(prog(t, st + .3, st + .55));
+    if (kc > 0) {
+      ctx.save(); ctx.translate(x + w - 66, y + h / 2); ctx.scale(kc, kc); ctx.fillStyle = GREEN;
+      ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(-13, 1); ctx.lineTo(-3, 11); ctx.lineTo(15, -9); ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+  });
+  ctx.restore();
+}
+function scene3(t) { // flag: price reveal
+  const kin = prog(t, B(15), B(15) + .3), out = 1 - prog(t, B(23) - .25, B(23));
+  ctx.fillStyle = `rgba(6,16,42,${.45 * kin})`; ctx.fillRect(0, -400, W, H + 800);
+  ctx.save(); ctx.globalAlpha = out;
+  wordsIn(window.COVER ? ['ABŞ', 'vizası'] : ['Hamısı', 'daxil'], 540, 640, B(15.5), { t, size: window.COVER ? 130 : 104 });
+  const k = prog(t, B(17), B(17) + .35);
+  if (k > 0) {
+    const s = lerp(2.2, 1, easeOut(clamp(k / .8)));
+    ctx.save(); ctx.translate(540, 900); ctx.rotate(rad(-3)); ctx.scale(s, s); ctx.globalAlpha *= clamp(k * 4);
+    ctx.font = `800 260px ${DISPLAY}`; ctx.letterSpacing = '-6px';
+    const w = ctx.measureText('444 ₼').width + 140, h = 330;
+    const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); g.addColorStop(0, BLUE); g.addColorStop(1, GREEN);
+    ctx.shadowColor = 'rgba(5,15,40,.5)'; ctx.shadowBlur = 60; ctx.fillStyle = g; roundRect(-w / 2, -h / 2, w, h, 60); ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 4; roundRect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36, 44); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('444 ₼', 0, 92); ctx.restore();
+  }
+  const kl = easeOut(prog(t, B(19), B(19) + .4));
+  text(window.COVER ? 'konsultasiya, sənədlər, DS-160 və rüsum daxil' : 'konsultasiya + sənədlər + DS-160 + rüsum', 540, 1150 + 20 * (1 - kl), { size: 40, weight: 600, font: BODY, alpha: kl });
+  ctx.restore();
+  const f = 1 - prog(t, B(17), B(17) + .15); if (t >= B(17) && f > 0) { ctx.fillStyle = `rgba(255,255,255,${f * .6})`; ctx.fillRect(0, 0, W, H); }
+}
+function endCard(t) {
+  const t0 = B(23), kb = prog(t, t0 - .25, t0 + .2);
+  const g = ctx.createLinearGradient(0, 0, W * .5, H);
+  g.addColorStop(0, '#0B2465'); g.addColorStop(.5, BLUE); g.addColorStop(1, '#0E6559');
+  ctx.save(); ctx.globalAlpha = easeInOut(kb); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  ctx.save(); ctx.globalAlpha = prog(t, t0, t0 + .3);
+  globe(540, 1900, 700, -10 + t * 4, 10, .08);
+  const kl = back(prog(t, t0 + .05, t0 + .5)), kL = easeInOut(prog(t, t0 + .05, t0 + .4)), kR = easeInOut(prog(t, t0 + .3, t0 + .7));
+  ctx.save(); logoV(540, 640, 2.2 * lerp(.85, 1, kl), kL, kR, easeOut(prog(t, t0 + .5, t0 + .9)), kR >= 1 ? [62, -55, rad(-43)] : null); ctx.restore();
+  const kw = easeOut(prog(t, t0 + .6, t0 + 1.1));
+  if (kw > 0) {
+    ctx.save(); ctx.globalAlpha *= kw; ctx.font = `700 140px ${DISPLAY}`; ctx.letterSpacing = '-3px';
+    const w1 = ctx.measureText('vis').width, w2 = ctx.measureText('global').width, x0 = 540 - (w1 + w2) / 2, y = 1000 + 40 * (1 - kw);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText('vis', x0, y); ctx.fillStyle = MINT; ctx.fillText('global', x0 + w1, y); ctx.restore();
+  }
+  const kp = back(prog(t, t0 + 1.0, t0 + 1.4));
+  if (kp > 0) {
+    ctx.save(); ctx.translate(540, 1140); ctx.scale(kp, kp); ctx.font = `700 50px ${DISPLAY}`;
+    const s = 'ABŞ vizası · 444 ₼', w = ctx.measureText(s).width + 90;
+    ctx.fillStyle = MINT; roundRect(-w / 2, -46, w, 92, 46); ctx.fill();
+    ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(s, 0, 17); ctx.restore();
+  }
+  const kd = easeOut(prog(t, t0 + 1.4, t0 + 1.9));
+  text('@visglobal.azerbaijan', 540, 1290, { size: 42, weight: 500, font: BODY, alpha: kd * .9, color: '#DCE6F5', shadow: false });
+  text('📍 Çinar Park Biznes Mərkəzi', 540, 1360, { size: 40, weight: 500, font: BODY, alpha: kd * .9, color: '#DCE6F5', shadow: false });
+  ctx.restore();
+}
+
+window.render = async function (t, url, seg) {
+  if (url) frame = await loadFrame(url);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.setLineDash([]); ctx.filter = 'none';
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  drawFootage(t, seg, t > B(23) - .25 ? 18 * easeInOut(prog(t, B(23) - .25, B(23) + .2)) : 0);
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .75);
+  v.addColorStop(0, 'rgba(6,16,42,0)'); v.addColorStop(1, 'rgba(6,16,42,.35)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (t < 2.8) scene1(t);
+  else if (t < B(15)) scene2(t);
+  else if (t < B(23)) { ctx.save(); if (window.COVER) ctx.translate(0, 230); scene3(t); ctx.restore(); }
+  miniLockup(prog(t, .2, .6) * (1 - prog(t, B(23) - .3, B(23))));
+  if (t >= B(23) - .25) endCard(t);
+  const fb = Math.max(1 - prog(t, 0, .2), prog(t, 14.6, 15.0));
+  if (fb > 0) { ctx.fillStyle = `rgba(0,0,0,${fb})`; ctx.fillRect(0, 0, W, H); }
+};
+window.ready = Promise.all([
+  document.fonts.load(`800 100px ${DISPLAY}`), document.fonts.load(`700 100px ${DISPLAY}`),
+  document.fonts.load(`400 40px ${BODY}`), document.fonts.load(`500 40px ${BODY}`), document.fonts.load(`600 40px ${BODY}`), document.fonts.load(`700 40px ${BODY}`),
+  document.fonts.load(`40px "Noto Color Emoji"`),
+]);
+</script></body></html>
