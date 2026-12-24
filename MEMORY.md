@@ -237,3 +237,4 @@ _(notes pending)_
 - Reel v2 feedback: "speed up ele demədim, sadəcə dinamik olsun". **"Dinamik" means rhythm and cutting, never sped-up footage or compressed speech.**
 - When the user asks for new footage, use only the last year or so and say plainly if any older shot is included.
 - Reel v3 feedback: flower/wreath/umbrella shots are "sad", roads and buildings are "mənasız". **Birthday and tribute videos: mostly the person, smiling, walking, greeting people; no memorial footage or filler.** Wants smooth masked transitions (`prezident-65/video/project/comp.py` is reusable). Avoid gold noise/ink wipes: over a face they look like fire.
+- Reel v4 feedback: "kadrların quality-si o deyil", "65 ideyasını yığışdır". **Picture quality comes first: use clean full-height HD sources (AA, Euronews, agency feeds), never crop round a news banner and enlarge about 2×.** A 1080×1350 panel keeps enlargement near 1.25×. No "65" graphics for this birthday.

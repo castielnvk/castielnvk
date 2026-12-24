@@ -49,27 +49,21 @@ def trans(t,a,b,p,i,k):
     if t=="subj":
         q=out3(p/.75);z=1.28-.28*q;dy=(1-q)*620;B2=zoom(b,z,0,dy);m=zoom(mask(i,k),z,0,dy)
         g=ease((p-.38)/.5);bg=edge(zoom(a,1+.10*p),zoom(b,1.12-.12*out3(p)),(g*1.5-.25-(xx/W*.55+(1-yy/H)*.45)),.10,.55 if 0<g<1 else 0)
-        sh=cv2.GaussianBlur(cv2.resize(m,(270,375)),(0,0),9);sh=cv2.resize(sh,(W,H))*(1-g)*.45
+        sh=cv2.GaussianBlur(cv2.resize(m,(270,337)),(0,0),9);sh=cv2.resize(sh,(W,H))*(1-g)*.45
         return mix(bg*(1-sh[...,None]),B2,m)
-t65=cv2.imread('t65.png',-1).astype(np.float32)
-def depth(f,k):
-    x=(k-P-3)/14;
-    if x<=0:return f
-    e=out3(x);z=.82+.18*e+.0009*k;M=np.float32([[z,0,W/2*(1-z)],[0,z,560*(1-z)+(1-e)*260]]);t=cv2.warpAffine(t65,M,(W,H));al=t[...,3:]/255*min(1,x*2.2)
-    fa=max(0,min(1,(S[11]-S[10]+P-k+3)/9)) ;al=al*fa
-    m=mask(10,k);n_,lb,st,_=cv2.connectedComponentsWithStats((m>.55).astype(np.uint8));j=1+int(np.argmax(st[1:,4]));kp=cv2.GaussianBlur(cv2.dilate((lb==j).astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32),(0,0),2);m=(m*kp)[...,None];o=f.astype(np.float32);dk=cv2.GaussianBlur(al[...,0],(0,0),18)[...,None]*.35
-    o2=o*(1-dk);o2=o2*(1-al)+t[...,:3]*al;return o2*(1-m)+o*m
-pr=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(F),"-i","-","-c:v","libx264","-crf","11","-preset","veryfast","-threads","2","-pix_fmt","yuv420p",f"c{part}.mp4"],stdin=subprocess.PIPE)
+pr=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(F),"-i","-","-c:v","libx264","-crf","9","-preset","veryfast","-threads","2","-pix_fmt","yuv420p",f"c{part}.mp4"],stdin=subprocess.PIPE)
 clips={}
 def get(i,n):
     if i not in clips:clips[i]=Clip(i)
     k=n-S[i]+P;f=clips[i].at(k)
-    if i==10:f=np.clip(depth(f,k),0,255).astype(np.uint8)
+    fh=fade(i)
+    if fh:
+        g=np.clip((fh-6-np.arange(H,dtype=np.float32))/230,0,1);g=(g*g*(3-2*g))[:,None,None];f=(f*g+np.array([13,10,6],np.float32)*(1-g)).astype(np.uint8)
     return f,k
 for n in range(f0,f1):
     i=max(j for j in range(len(L)) if S[j]<=n);t=None
-    if i+1<len(L) and n>=S[i+1]-P:a,b,t=i,i+1,L[i+1][5]
-    elif i>0 and n<S[i]+P:a,b,t=i-1,i,L[i][5]
+    if i+1<len(L) and n>=S[i+1]-P:a,b,t=i,i+1,L[i+1][4]
+    elif i>0 and n<S[i]+P:a,b,t=i-1,i,L[i][4]
     if t:
         fa,_=get(a,n);fb,kb=get(b,n);p=(n-(S[b]-P)+.5)/N;o=trans(t,fa,fb,p,b,kb)
     else:
