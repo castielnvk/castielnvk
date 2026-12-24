@@ -2,17 +2,16 @@
 
 Nəticə: ../posts/06-abs-viza-444-reels.mp4 (1080×1920, 30 fps, 15 s, ≈ -14 LUFS), cover 06-abs-viza-444-reels-cover.png, caption 06-abs-viza-444-reels-metn.txt.
 
-| Vaxt | Kadr | Yazı |
+Versiya 2 (11 s, istifadəçi rəyindən sonra: qiymət birinci saniyədə, sürətli ritm, ilk postdan fərqli üslub).
+
+| Vuruş (0.4283 s) | Kadr | Yazı |
 |---|---|---|
-| 0–2.8 s | Nyu-York | "ABŞ vizası", "Paketə nə daxildir?" |
-| 2.8–8.7 s | ABŞ xəritəsi, noutbuk | 4 kart: konsultasiya, sənədlər, DS-160, konsulluq rüsumu |
-| 8.7–11.9 s | ABŞ bayrağı | "Hamısı daxil", 444 ₼ |
-| 11.9–15 s | brend kartı | loqo, "ABŞ vizası · 444 ₼", @visglobal.azerbaijan, ünvan |
+| 0–5 | ABŞ bayrağı | 444 ₼, ABŞ VİZASI, HAMISI DAXİL |
+| 5–13 | xəritə, sənədlər, noutbuk, Nyu-York | KONSULTASİYA, SƏNƏDLƏR, DS-160, RÜSUM (hərəsi 2 vuruş) |
+| 13–19 | brend rəngi | 4 bəndin siyahısı, 444 ₼ |
+| 19–26 | brend kartı | loqo, ABŞ vizası · 444 ₼, Direct, ünvan, @visglobal.azerbaijan |
 
-Yazılar musiqinin vuruşlarına oturur: B(n) = 2.8 + n × 0.395 s.
-
-Stok videolar (Mixkit, pulsuz lisenziya, 4K): nyc 4342, map 21621, typing 1781, flag 42112
-(https://assets.mixkit.co/videos/{id}/{id}-2160.mp4). Kəsim edl.json-da (cx: kadrın üfüqi mərkəzi).
-Musiqi və səs effektləri tanıtım Reel-indəki ilə eynidir (../reel-stok/README.md): Pixabay musiqisi, Envato effektləri.
+Musiqi: Mixkit "energetic" bölməsindən trek 706 (https://assets.mixkit.co/music/706/706.mp3, Mixkit pulsuz lisenziyası), audio/music2.mp3; video 0 s = trekin 1.788 s-i.
+Səs effektləri: Envato (../reel-stok/README.md). Stok videolar: Mixkit 4K (nyc 4342, map 21621, typing 1781, flag 42112) və ../reel-stok/clips/docs.mp4 (Pexels).
 
 Qurmaq: python3 mix.py && node render.js && ./master.sh && node cover.js
