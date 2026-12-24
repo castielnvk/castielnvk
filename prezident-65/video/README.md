@@ -9,3 +9,5 @@ Voice: Victory Day address, Khankendi, 8.11.2026 (Dailymotion xbutju6): 99.9–1
 Footage (Dailymotion): xbv2nc6 (Khankendi, Nov 2026), xc1hs9u (White House, Dec 2026), x9z2dey (Davos, early 2026), xake4uu (Baku, July 2026), xbvjo1q (airport, Nov 2026), xbutju6, xbdj2m6 (end card).
 Rights belong to the broadcasters; management should approve before posting. Erdoğan is in none of the shots.
 Music: "Heroic Age" by Kevin MacLeod (incompetech.com), CC BY 4.0. Credit is required in the post.
+
+Cover: `prezident-65_reel_cover.png` (1080×1920; everything important sits inside the central 1080×1440 so the 3:4 profile grid crop is complete). Portrait frame: xake4uu, 57.4 s. Source: `project/cover.html`.
