@@ -234,3 +234,5 @@ _(notes pending)_
 - User dislikes: visible cutout edges, blurs, drawn flags, handwriting fonts, plain layouts. Use real photos and footage.
 - Reel v1 feedback: "çox slow getdi, mahnı da o deyil". For energetic Reels, cut every 1–2 beats, open fast and use driving music ("Heroic Age", 130 BPM, lift at 54.47 s).
 - **No Erdoğan in videos of the President.** Check the first and last frame of every shot.
+- Reel v2 feedback: "speed up ele demədim, sadəcə dinamik olsun". **"Dinamik" means rhythm and cutting, never sped-up footage or compressed speech.**
+- When the user asks for new footage, use only the last year or so and say plainly if any older shot is included.
