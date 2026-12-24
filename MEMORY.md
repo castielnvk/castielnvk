@@ -236,3 +236,4 @@ _(notes pending)_
 - **No Erdoğan in videos of the President.** Check the first and last frame of every shot.
 - Reel v2 feedback: "speed up ele demədim, sadəcə dinamik olsun". **"Dinamik" means rhythm and cutting, never sped-up footage or compressed speech.**
 - When the user asks for new footage, use only the last year or so and say plainly if any older shot is included.
+- Reel v3 feedback: flower/wreath/umbrella shots are "sad", roads and buildings are "mənasız". **Birthday and tribute videos: mostly the person, smiling, walking, greeting people; no memorial footage or filler.** Wants smooth masked transitions (`prezident-65/video/project/comp.py` is reusable). Avoid gold noise/ink wipes: over a face they look like fire.
