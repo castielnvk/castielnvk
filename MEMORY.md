@@ -161,6 +161,15 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Birthday Reel — "Bir gün həyata açılan yumruq zamanla tarix yazdı" (24 Dec 2026)
+- **What:** 13.5 s 9:16 greeting for the President's birthday, from a Gemini clip (baby fist → iron
+  fist) and an ElevenLabs voice, both supplied by the user. In `ad-gunu-yumruq/` (MP4, cover, project).
+- **User asked for:** very cinematic; the spoken words rising from *behind* the fist (cut-out); Araz
+  logo top centre; a powerful *existing* track. Used "Five Armies" by Kevin MacLeod (CC BY 4.0,
+  credit required). No feedback on the result yet.
+- **Technical:** ISNet ONNX (`imgly/isnet-general-onnx`) gives clean hand mattes at ~1 s/frame on CPU;
+  BiRefNet_lite ran out of memory. Don't let the cut-out hide descenders ("yazdı" read as "vazdı").
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
