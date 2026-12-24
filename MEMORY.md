@@ -166,9 +166,10 @@ _(notes pending)_
   fist) and an ElevenLabs voice, both supplied by the user. In `ad-gunu-yumruq/` (MP4, cover, project).
 - **User asked for:** very cinematic; the spoken words rising from *behind* the fist (cut-out); Araz
   logo top centre; a powerful *existing* track. v1 used "Five Armies" (aggressive,
-  spliced, plus synth booms over the clip's piano): rejected, "Musiqi sesler o deil ele bil". v2 uses
-  one piece throughout, "Long Road Ahead" by Kevin MacLeod (CC BY 4.0, credit required), its quiet
-  opening then its major-key finale with hits on the picture. No feedback on v2 yet.
+  spliced, plus synth booms over the clip's piano): rejected, "Musiqi sesler o deil ele bil". v2 used "Long
+  Road Ahead": rejected, "It sounds chinese" (pentatonic folk tune), "Daha sert et sonlugu". v3: the
+  clip's own piano, then "Strength of the Titans" by Kevin MacLeod (CC BY 4.0, credit required) in a
+  minor key with heavy drums, a held breath and a hard last blow with a light burst. No feedback yet.
 - **Technical:** ISNet ONNX (`imgly/isnet-general-onnx`) gives clean hand mattes at ~1 s/frame on CPU;
   BiRefNet_lite ran out of memory. Don't let the cut-out hide descenders ("yazdı" read as "vazdı").
 
