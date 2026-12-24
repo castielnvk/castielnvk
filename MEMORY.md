@@ -165,8 +165,10 @@ _(notes pending)_
 - **What:** 13.5 s 9:16 greeting for the President's birthday, from a Gemini clip (baby fist → iron
   fist) and an ElevenLabs voice, both supplied by the user. In `ad-gunu-yumruq/` (MP4, cover, project).
 - **User asked for:** very cinematic; the spoken words rising from *behind* the fist (cut-out); Araz
-  logo top centre; a powerful *existing* track. Used "Five Armies" by Kevin MacLeod (CC BY 4.0,
-  credit required). No feedback on the result yet.
+  logo top centre; a powerful *existing* track. v1 used "Five Armies" (aggressive,
+  spliced, plus synth booms over the clip's piano): rejected, "Musiqi sesler o deil ele bil". v2 uses
+  one piece throughout, "Long Road Ahead" by Kevin MacLeod (CC BY 4.0, credit required), its quiet
+  opening then its major-key finale with hits on the picture. No feedback on v2 yet.
 - **Technical:** ISNet ONNX (`imgly/isnet-general-onnx`) gives clean hand mattes at ~1 s/frame on CPU;
   BiRefNet_lite ran out of memory. Don't let the cut-out hide descenders ("yazdı" read as "vazdı").
 

@@ -100,19 +100,19 @@ def audio():
         k=np.arange(int(L*SR))/SR; ir=rng.standard_normal((len(k),2))*np.exp(-k*dec)[:,None]
         ir=sosfilt(butter(2,[180,4500],"band",fs=SR,output="sos"),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
         return np.stack([fftconvolve(x[:,c],ir[:,c]) for c in(0,1)],1)
-    # tender opening = the clip's own piano; from the transformation on = "Five Armies"
-    mu=g("music_five_armies.mp3",2); 
-    def onset(a,b):      # loudest broadband attack inside a window
-        x=mu[int(a*SR):int(b*SR)].mean(1); h=240; x=np.diff(x,prepend=0); e=np.log((x[:len(x)//h*h].reshape(-1,h)**2).mean(1)+1e-9)
-        e=np.convolve(e,np.ones(4)/4,"same"); d=e[8:]-e[:-8]; return a+(int(d.argmax())+5)*h/SR
-    h1,h2=onset(135.0,135.7),onset(139.2,139.9); H2=8.25; H1=H2-(h2-h1); J=H2+1.55; print("hits",h1,h2,"->",H1,H2)
-    F=int(.05*SR); r=np.sqrt(np.linspace(0,1,F))[:,None]
-    def put(a,b,at):     # equal-power edges centred on the join
-        x=mu[int(a*SR)-F//2:int(b*SR)+F//2].copy(); x[:F]*=r; x[-F:]*=r[::-1]; i=int(at*SR)-F//2; x=x[:n-i]; bed[i:i+len(x)]+=x
-    put(h1-.02,h2+J-H2,H1-.02); put(145.9,155,J)
-    rev=mu[int((h1+.0)*SR):int((h1+1.3)*SR)][::-1]*(np.linspace(0,1,int(1.3*SR))**2.2)[:,None]
-    i=int((H1-.02)*SR); rev=rev[-i:]; bed[i-len(rev):i]+=rev[:len(rev)]*.55
-    k=np.arange(len(b))/SR; bed[:len(b)]+=b*np.clip((H1+.25-k)/.7,0,1)[:,None]*.75
+    # one piece throughout: "Long Road Ahead" - its quiet folk opening, then its major-key finale.
+    # finale hit 117.82 s lands on the iron fist (4.70 s); the next one, 121.37 s, on the greeting (8.25 s)
+    mu=g("music_long_road_ahead.mp3",2); F=int(.5*SR); r=np.sqrt(np.linspace(0,1,F))[:,None]; SH=117.82-4.70
+    def put(a,b,at,fi,fo,gain=1):
+        x=mu[int(a*SR):int(b*SR)].copy()*gain; k=np.arange(len(x))/SR
+        x*=(np.sqrt(np.clip(k/fi,0,1))*np.sqrt(np.clip((b-a-k)/fo,0,1)))[:,None]; i=int(at*SR); x=x[:n-i]; bed[i:i+len(x)]+=x
+    put(1.42,5.9,.03,.01,.7,1.35)              # intro: 0.03 - 4.5
+    put(3.9+SH,11.45+SH,3.9,.6,.12)            # finale: 3.9 - 11.45, ends on the phrase's own breath
+    x=mu[int((10.5+SH)*SR):int((11.45+SH)*SR)].copy(); k=np.arange(len(x))/SR; x*=(np.clip(k/.5,0,1)*np.clip((.95-k)/.1,0,1))[:,None]
+    wet=verb(x,1.6,3.0); q=int(.95*SR); wet*=np.sqrt((x[q//2:]**2).mean()/(wet[q-9600:q+2400]**2).mean())*.75
+    ramp=np.clip((np.arange(len(wet))/SR-.55)/.4,0,1)[:,None]; i=int(10.5*SR); w=(wet*ramp)[:n-i]; bed[i:i+len(w)]+=w
+    # keep only the heartbeat (lows) of the clip's own sound under the baby shot
+    hb=sosfilt(butter(4,110,fs=SR,output="sos"),b,axis=0); k=np.arange(len(b))/SR; bed[:len(b)]+=hb*np.clip((3.6-k)/.8,0,1)[:,None]*.6
     v=g("voiceover.mp3",1)[:,0]; cut=int(3.4*SR); vo=np.zeros(n)
     # gentle level-matching: the last two words are spoken more quietly
     for x,o,db in((v[:cut],O1,2.0),(v[cut:],3.4+O2,2.0)):
@@ -121,13 +121,13 @@ def audio():
     room=verb(np.stack([vo,vo],1),3.2,1.6)[:n]
     env=np.zeros(n)
     for a,e in((.18+O1,2.75+O1),(3.85+O2,6.2+O2)): env=np.maximum(env,np.clip((t-a+.2)/.2,0,1)*np.clip((e+.5-t)/.5,0,1))
-    env+=.45*np.clip((t-5.9)/.2,0,1)*np.clip((7.5-t)/.4,0,1)   # extra room for "tarix yazdı"
+    env+=.25*np.clip((t-5.9)/.2,0,1)*np.clip((7.5-t)/.4,0,1)   # extra room for "tarix yazdı"
     # low cinematic booms: gold word and final hit
     boom=np.zeros(n)
-    for at,lv in((H1,.30),(5.18+O2-.03,.14),(H2,.38),(J,.2)):
+    for at,lv in((4.70,.10),(8.25,.13)):
         k=t-at; k=np.where(k<0,0,k); ph=2*np.pi*(38*k+28*.12*(1-np.exp(-k/.12)))
         boom+=(t>=at)*lv*np.sin(ph)*np.exp(-k*2.6)*np.clip(k/.006,0,1)
-    mix=(vo*1.3+boom)[:,None]+room*.16+bed*(10**(-9.0*env/20))[:,None]*.85
+    mix=(vo*1.3+boom)[:,None]+room*.16+bed*(10**(-np.where(t<4,4.5,7.5)*env/20))[:,None]*1.15
     mix*=np.clip((DUR-t)/.9,0,1)[:,None]; mix.astype(np.float32).tofile(T+"/mix.f32")
 cmd=sys.argv[1]
 if cmd=="prep": prep()
