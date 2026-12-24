@@ -232,3 +232,5 @@ _(notes pending)_
 - YouTube downloads still return 403 here. **Dailymotion works** (yt-dlp, up to real 1080p); search with api.dailymotion.com/videos and `created_after`.
 - User asked for recent footage ("yenilərdən"). The 4:5 footage panel on a dark 9:16 canvas keeps 1080p sources sharp (1.25× instead of 1.8× upscale) and crops out channel logos.
 - User dislikes: visible cutout edges, blurs, drawn flags, handwriting fonts, plain layouts. Use real photos and footage.
+- Reel v1 feedback: "çox slow getdi, mahnı da o deyil". For energetic Reels, cut every 1–2 beats, open fast and use driving music ("Heroic Age", 130 BPM, lift at 54.47 s).
+- **No Erdoğan in videos of the President.** Check the first and last frame of every shot.

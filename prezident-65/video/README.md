@@ -1,8 +1,8 @@
-# Birthday Reel, 24.12.2026 (37.4 s, 1080×1920, H.264 + AAC)
-Voice: Ilham Aliyev's Victory Day address, Khankendi, 8.11.2026 (Dailymotion xbutju6, Haber Global): 99.9–114.3 s, 786.0–792.2 s, 995.5–997.5 s.
-The three excerpts are in their original order; the words inside each are uncut. He is shown speaking only where picture and sound are in sync.
-Footage (Dailymotion): xbvdyxi (Ensonhaber/president.az, Nov 2026), xbutju6 (Haber Global, Nov 2026), xbv4ony (Ensonhaber, Nov 2026),
-x8ouyur (AA/TRT Haber, flag raising in Khankendi, Oct 2023), x7xdpsb and x7xdh2x (AA, Baku, 10.11.2020), x7xoicn (AZTV/AA, flag only, Nov 2020).
-Broadcaster logos fall outside the crop. Rights belong to the broadcasters; management should approve before posting.
-Music: "Five Armies" by Kevin MacLeod (incompetech.com), CC BY 4.0. Credit is required in the post.
-Order of tools: `cut2.sh` with `shots2.txt` (shot 19 was re-made by hand: 997.96 s, 2.13 s, slowed to 3.8 s), `ov.js`, `aud.py`, `fin.py`.
+# Birthday Reel v2, 24.12.2026 (32 s, 1080×1920, 30 fps, H.264 + AAC)
+Feedback on v1: too slow, wrong music. While v2 was being made: "Videoda Ərdoğan olmasın". v2 has 31 shots cut to a 130 BPM beat grid, zoom punches,
+word-by-word captions and shortened pauses in the speech. Every shot was checked: Erdoğan is in none of them.
+Voice: Ilham Aliyev's Victory Day address, Khankendi, 8.11.2026 (Dailymotion xbutju6). Excerpts in original order, words uncut, pauses shortened.
+Footage (Dailymotion): xbvdyxi, xbutju6, xbv4ony, xbvolfe (Nov 2026); x8ouyur (Oct 2023); x7xdpsb, x7xdh2x, x7xoicn (Nov 2020).
+Rights belong to the broadcasters; management should approve before posting.
+Music: "Heroic Age" by Kevin MacLeod (incompetech.com), CC BY 4.0. Credit is required in the post.
+Rebuild: `dyn.py` (shots) → `ovd.js` + `ovd.html` (caption frames) → `aud2.py` (audio) → concat and overlay with ffmpeg.
