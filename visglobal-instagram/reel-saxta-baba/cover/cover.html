@@ -1,7 +1,7 @@
 <!doctype html><html lang="az"><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;position:relative;background:radial-gradient(circle at 50% 42%,#d9303b 0,#b5141f 45%,#7d0b14 100%)}
 .rays{position:absolute;inset:-300px;background:repeating-conic-gradient(from 0deg at 50% 44%,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg)}
-.pass{position:absolute;left:70px;top:352px;width:940px;height:960px;transform:rotate(-4deg);background:#f6efdf;border-radius:34px;box-shadow:0 40px 90px rgba(40,0,5,.55),0 0 0 14px #123C8C,0 0 0 18px #0c2a63}
+.pass{position:absolute;left:42px;top:322px;width:940px;height:960px;transform-origin:50% 0;transform:rotate(-4deg) scale(.92);background:#f6efdf;border-radius:34px;box-shadow:0 40px 90px rgba(40,0,5,.55),0 0 0 14px #123C8C,0 0 0 18px #0c2a63}
 .gu{position:absolute;inset:0;border-radius:34px;opacity:.5;background:repeating-radial-gradient(circle at 82% 30%,transparent 0 9px,rgba(19,137,111,.28) 9px 11px),repeating-radial-gradient(circle at 10% 95%,transparent 0 11px,rgba(18,60,140,.2) 11px 13px)}
 .hd{position:absolute;left:600px;top:58px;font-weight:900;font-size:48px;letter-spacing:5px;color:#123C8C}
 .f{position:absolute;left:600px;color:#1b2a4a}.f small{display:block;font-size:25px;font-weight:600;color:#6d7a92;margin-bottom:2px}.f b{font-size:42px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
@@ -19,12 +19,12 @@ canvas{position:absolute;left:0;top:0}
 <div class="ph"></div>
 <div class="mrz">P&lt;SAXTA&lt;&lt;BABA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>VIZA&lt;YOXDUR&lt;&lt;31122026&lt;&lt;HOHOHO&lt;&lt;&lt;&lt;</div>
 <canvas id="c" width="1080" height="1200" style="left:0;top:-200px"></canvas>
-<div class="st" style="left:596px;top:520px;transform:rotate(-7deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">LONDON ✕</div>
-<div class="st" style="left:706px;top:606px;transform:rotate(6deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">PARİS ✕</div>
-<div class="st" style="left:592px;top:690px;transform:rotate(-4deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">NYU-YORK ✕</div>
+<div class="st" style="left:596px;top:508px;transform:rotate(-7deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">LONDON ✕</div>
+<div class="st" style="left:706px;top:600px;transform:rotate(6deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">PARİS ✕</div>
+<div class="st" style="left:592px;top:694px;transform:rotate(-4deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">NYU-YORK ✕</div>
 </div>
-<div class="t" style="top:1322px"><span style="background:#fff;color:#123C8C;font-size:136px;letter-spacing:-4px;transform:rotate(-2deg)">Vizasız qalıb!</span></div>
-<img src="../logo-ag.svg" style="position:absolute;left:340px;top:1522px;width:400px;height:auto">
+<div class="t" style="top:1312px"><span style="background:#fff;color:#123C8C;font-size:136px;letter-spacing:-4px;transform:rotate(-2deg)">Vizasız qalıb!</span></div>
+<img src="../logo-ag.svg" style="position:absolute;left:340px;top:1528px;width:400px;height:auto">
 <canvas id="s" width="1080" height="1920"></canvas>
 <script>
 window.ready=(async()=>{await Promise.all(['900','800','600'].map(w=>document.fonts.load(w+' 60px Inter','Şəİıüğ')));const i=new Image();i.src='santa.png';await i.decode();
