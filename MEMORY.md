@@ -187,7 +187,7 @@ _(notes pending)_
   ECG line + glass crosses. Template: `poster-ve-lockup/menbe/poster2.html` (node rp2.js); real photos go in
   `menbe/img/qonaq.png` and `img/aparici.png` (background-removed PNG), else silhouettes are drawn.
   Presenter photo supplied 21 Dec (black suit, curly hair) → `menbe/img/aparici.png`, reuse it every time.
-  First real poster: guest Natəvan Axundova (ATU I Mamalıq-Ginekologiya kafedrasının professoru…), 5 Yanvar.
+  First real poster: guest Natəvan Axundova (ATU I Mamalıq-Ginekologiya kafedrasının professoru…) — date moved to 7 Yanvar on 25 Dec (Kərimov is 5 Yanvar).
   UPDATE 21 Dec: the user now WANTS a topic on the capsule poster ("özündən mövzu yaz") — capsules shrunk
   (fw 400, fh 730), topic big and CENTRED in a frosted panel above the date line ("MÖVZU" pill + 2 lines, 62 px,
   2nd line sage) so it stands out; a small one-liner was rejected ("Fərqlənsin"). Invented topic for 5 Yanvar:
