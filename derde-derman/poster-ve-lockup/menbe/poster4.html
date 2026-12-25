@@ -7,10 +7,17 @@
 <svg id="S" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 <script>
 const W=1080,H=1920,M=70;
-const EP={guest:'Natəvan Axundova',
- role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],
- host:'Aytən Səfərova',topic:['Hormonlar və','qadın sağlamlığı'],date:'5 YANVAR',time:'16:00 – 17:00'};
-const PH={q:{src:'img/qonaq.png',bx:470,ty:5},a:{src:'img/aparici.png',bx:400,ty:1}};
+// Efirlər: ?ep=<açar>. Yeni qonaq üçün bura bir sətir əlavə et (foto: fonu silinmiş PNG img/ qovluğunda;
+// bx = fotoda bədənin mərkəzi x, ty = başın təpəsi y, k = kapsulda miqyas). partner = tərəfdaş loqosu (ağ kartda).
+const EPS={
+ axundova:{guest:'Natəvan Axundova',
+  role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],
+  topic:['Hormonlar və','qadın sağlamlığı'],date:'5 YANVAR',photo:{src:'img/qonaq.png',bx:470,ty:5,k:1.08}},
+ kerimov:{guest:'Məhəmməd Kərimov',role:['Tibb elmləri doktoru, professor','Damar cərrahı, fleboloq'],
+  topic:null,date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
+  partner:{src:new URLSearchParams(location.search).get('pw')?'img/baki-saglamliq_ag.png':'img/baki-saglamliq.png',w:255,h:89}}};
+const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
+const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
  return new Promise(r=>{im.onload=()=>{el('image',{href:f.src,x:cx-f.bx*k,y:top-f.ty*k,width:im.width*k,height:im.height*k},p);r()}})}
 const BG='#0F3323',SH='#1A4631',SG='#8DB098',LN='#7FA48A',MI='#B9D3C0';
@@ -36,7 +43,7 @@ async function capsule(id,cx,top,w,h,who,k){L(id);
  const o=11;el('rect',{class:'ol',x:cx-w/2-o,y:top-o,width:w+2*o,height:h+2*o,rx:w/2+o,fill:'none',stroke:LN,'stroke-width':2.5},S)}
 const HX=790,HT=300,HW=470,HH=830,GX=292,GT=420,GW=460,GH=800;
 await capsule('cA',HX,HT,HW,HH,'a',0.98);
-await capsule('cQ',GX,GT,GW,GH,'q',1.08);
+await capsule('cQ',GX,GT,GW,GH,'q',EP.photo.k);
 // aparıcı: ad + konturlu "Aparıcı" nişanı
 L('hTx');T(S,EP.host,HX,HT+HH+82,{w:700,s:42,c:'#fff',a:'middle'});
 {const y=HT+HH+108,t=T(S,'Aparıcı',HX,y+33,{f:'Inter',w:500,s:28,c:MI,a:'middle'});const bw=t.getComputedTextLength()+54;
@@ -45,13 +52,17 @@ L('hTx');T(S,EP.host,HX,HT+HH+82,{w:700,s:42,c:'#fff',a:'middle'});
 L('gTx');{const y=GT+GH+82;T(S,EP.guest,GX,y,{w:700,s:42,c:'#fff',a:'middle'});
  EP.role.forEach((l,i)=>T(S,l,GX,y+50+i*39,{f:'Inter',w:400,s:29,c:MI,a:'middle'}))}
 // ---------- MÖVZU (incə konturlu panel, ortada) ----------
-L('tp');{const cx=W/2,y0=1555;
+const rolesEnd=GT+GH+82+50+(EP.role.length-1)*39,FY=EP.partner&&EP.topic?1845:1815;
+if(EP.topic){L('tp');const cx=W/2,y0=EP.partner?Math.min(1555,rolesEnd+80):1555;
  el('rect',{x:M,y:y0-48,width:W-2*M,height:196,rx:98,fill:BG,stroke:LN,'stroke-width':2.5},S);
  const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:500,s:21,c:MI,a:'middle',ls:6});
  const tl=EP.topic.map((l,i)=>T(S,l,cx,y0+60+i*56,{w:700,s:50,c:i?SG:'#fff',a:'middle'}));
  const k=Math.min(1,...tl.map(t=>820/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',50*k))}
 // ---------- TARİX — XƏTT — SAAT ----------
-L('ft');{const y=1815;const d=T(S,EP.date,M,y,{w:700,s:44,c:'#fff',ls:1});
+// tərəfdaş loqosu — verilmiş şəffaf PNG olduğu kimi, kartsız (istifadəçi: "logo png olsun")
+if(EP.partner){L('pt');const p=EP.partner,w=EP.topic?220:320,h=w*p.h/p.w,cy=EP.topic?1712:1600;
+ el('image',{href:p.src,x:W/2-w/2,y:cy-h/2,width:w,height:h},S)}
+L('ft');{const y=FY;const d=T(S,EP.date,M,y,{w:700,s:44,c:'#fff',ls:1});
  const t=T(S,EP.time,W-M,y,{w:700,s:44,c:'#fff',a:'end'});
  const x1=M+d.getComputedTextLength()+50,x2=W-M-t.getComputedTextLength()-50;
  el('line',{id:'ftLine',x1,y1:y-15,x2,y2:y-15,stroke:LN,'stroke-width':2},S)}
@@ -63,8 +74,8 @@ function initAnim(){document.body.style.background=BG;
  const $=id=>document.getElementById(id);
  const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),P=(t,a,d)=>clamp((t-a)/d),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  const wrap=e=>{const g=document.createElementNS(NS,'g');e.parentNode.insertBefore(g,e);g.appendChild(e);return g};
- const A={shTL:$('shTL'),shTR:$('shTR'),shBR:$('shBR'),lg:[...$('lg').children].map(wrap),cA:$('cA'),cQ:$('cQ'),
-  h:[...$('hTx').children],g:[...$('gTx').children],tp:[...$('tp').children],ft:[...$('ft').children],fl:$('ftLine')};
+ const A={shTL:$('shTL'),shTR:$('shTR'),shBR:$('shBR'),lg:[...$('lg').children].map(wrap),cA:$('cA'),cQ:$('cQ'),pt:$('pt'),
+  h:[...$('hTx').children],g:[...$('gTx').children],tp:$('tp')?[...$('tp').children]:[],ft:[...$('ft').children],fl:$('ftLine')};
  for(const c of [A.cA,A.cQ]){c._ol=c.querySelector('.ol');c._L=c._ol.getTotalLength();c._ol.style.strokeDasharray=c._L;c._im=c.querySelector('image')}
  for(const g of [A.shTL,A.shTR,A.shBR])[...g.children].forEach(e=>{if(e.getAttribute('fill')==='none'){e._L=e.getTotalLength();e.style.strokeDasharray=e._L}});
  A.fl._L=A.fl.getTotalLength();A.fl.style.strokeDasharray=A.fl._L;
@@ -83,6 +94,7 @@ function initAnim(){document.body.style.background=BG;
   A.h.forEach((e,i)=>line(e,t,.75+i*.12));
   A.g.forEach((e,i)=>line(e,t,i===0?.95:1.08+(i-1)*.08,i===0?20:16));
   A.tp.forEach((e,i)=>line(e,t,1.25+(i<2?i*.05:(i-1)*.12),i<2?14:24));
+  if(A.pt){const p=eo(P(t,1.45,.5));A.pt.style.opacity=p;A.pt.style.transform=`translateY(${(1-p)*24}px)`}
   A.ft.forEach((e,i)=>{if(e===A.fl)e.style.strokeDashoffset=e._L*(1-eio(P(t,1.45,.6)));else line(e,t,1.35+i*.1)});
  }}
 })();
