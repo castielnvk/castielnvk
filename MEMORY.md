@@ -205,6 +205,11 @@ _(notes pending)_
   single thin outline, host name + outlined "Aparıcı" pill, guest name + full title, topic in a thin-outlined
   pill panel (user: keep the topic), footer "5 YANVAR —— 16:00 – 17:00". NO texture, leaf, ECG, "CANLI YAYIM"
   (user: delete it), sheen. Template `menbe/poster4.html` (still: `node rp4.js`; animation `?a=1`, open by ~2 s).
+  poster4.html takes ?ep=<key> (EPS table: guest, role lines, topic or null, date, photo {src,bx,ty,k}, partner).
+  2nd guest (25 Dec): Prof. Məhəmməd Kərimov, "Tibb elmləri doktoru, professor / Damar cərrahı, fleboloq", 5 Yanvar,
+  NO topic ("mövzusuzdur" — only add a topic when the user asks), partner logo Bakı Sağlamlıq Mərkəzi. User wanted
+  the partner logo as a plain PNG (no white card); navy text vanished on dark green → user chose a WHITE monochrome
+  version (img/baki-saglamliq_ag.png, made from their PNG's alpha). Photo cut out with rembg birefnet-portrait.
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.

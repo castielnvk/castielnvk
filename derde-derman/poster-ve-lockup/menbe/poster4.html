@@ -15,7 +15,7 @@ const EPS={
   topic:['Hormonlar və','qadın sağlamlığı'],date:'5 YANVAR',photo:{src:'img/qonaq.png',bx:470,ty:5,k:1.08}},
  kerimov:{guest:'Məhəmməd Kərimov',role:['Tibb elmləri doktoru, professor','Damar cərrahı, fleboloq'],
   topic:null,date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
-  partner:{src:new URLSearchParams(location.search).get('pw')?'img/baki-saglamliq_ag.png':'img/baki-saglamliq.png',w:255,h:89}}};
+  partner:{src:'img/baki-saglamliq_ag.png',w:255,h:89}}};
 const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
 const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
