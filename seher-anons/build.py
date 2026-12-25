@@ -25,10 +25,10 @@ t0=g[i0]-.015
 if cfg.get('music_t0') is not None: t0=cfg['music_t0']
 print('beat',round(B,4),'bpm',round(60/B,1),'music start',round(t0,3),'accents',np.round(acc[i0:i0+12],1))
 beat=lambda t:round(t/B)*B
-tg={'m':.55,'tag':1.1,'c1':2.45,'c2':3.0,'c3':3.55,'ft':4.15,'w1':6.0,'w2':10.9,'bd':12.5,'end':13.1}; ev={}; last=0
+tg={'m':.45,'tag':.75,'c1':.95,'c2':1.35,'c3':1.8,'ft':2.4,'w1':6.0,'w2':10.9,'bd':12.5,'end':13.1}; ev={}; last=0
 for k,v in tg.items():
     b=beat(v)
-    if k in('m','tag','c1','c2','c3','ft','end') and b<=last+.2: b=last+B*max(1,round(.45/B))
+    if k in('m','tag','c1','c2','c3','ft','end') and b<=last+.15: b=last+B*max(1,round(.35/B))
     ev[k]=float(b); last=b if k not in('w1','w2') else last
 if cfg.get('gap') and cfg['gap'][1] is None: cfg['gap'][1]=ev['bd']-.3
 cfg.update(B=float(B),ev=ev,n=n); json.dump(cfg,open('cfg_run.json','w'),ensure_ascii=False); print(ev)

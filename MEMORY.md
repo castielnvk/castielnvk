@@ -242,6 +242,19 @@ programmes, 4) everything else.
     layout + `shift 200`; stickers İLK PUL! / CİNG! / TOYUQ! / İFLAS!; Mixkit coins, hens, egg
     cracks, game-over sting, kids laughing; music "Kool Kats" with a tape stop at the crash.
     incompetech sometimes resets the connection — retry after a pause. Feedback pending.
+  - **User correction (25 Dec, during 28 Dec): "Birdəki mövzu tez yazılsın, çox gec gəlir ekrana."**
+    The question must appear right after the title. build.py now times them at title 0.45 s, date
+    tag 0.75 s, question lines 0.95 / 1.35 / 1.8 s (beat-snapped; full question on screen by ~2.2 s,
+    was ~3.7 s). The user said NOT to re-render older announcements — only this one and later ones.
+  - **Music (user, 25 Dec): for these stories they accept non-copyright-free instrumentals (no
+    vocals), believing 15 s won't get a strike.** I can't fetch commercial tracks here: YouTube
+    rips are against its terms and were blocked, and no store is reachable. So I keep using
+    incompetech (Kevin MacLeod, CC BY) and say so; if they want a specific song they can send the
+    MP3 or add it with Instagram's music sticker.
+  - 28 Dec ("Nəyə görə sizə paxıllıq ediblər?"): two men freeze on the way to work; retired grandpa
+    lounges with tea, waves from the window. Music gag: cold opening with wind + snow steps only,
+    cosy "Bossa Antigua" for grandpa, muffled (low-pass) "through the window" when we're back
+    outside. Compact layout + `shift 80`; stickers BUZ KİMİ! / RAHATLIQ... / SALAM! / PAXILLIQ!.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
