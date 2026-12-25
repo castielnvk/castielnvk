@@ -217,7 +217,7 @@ _(notes pending)_
 - **vMix (17 Dec 2026):** `derde-derman/vmix/` + `Derde_Derman_vMix.zip`, modelled on the Biznes Mərkəzi on-air
   layout (two camera frames, bottom bar: Araz cell | "Mövzu:" + contacts row | separate light box where the
   sponsor (OBA) sits → user wants DD logo INSIDE the same bar, right cell, white like Araz — no separate box). Ad-break screen like theirs (Araz top, logo, "HƏFTƏ İÇİ HƏR GÜN",
-  white pill 16:00–17:00, www.arazfm.az). Topic is an XAML text layer over the PNG bar (untested in vMix).
+  white pill 16:00–17:00, www.arazfm.az). 25 Dec edit: title bar top row EMPTY — no "Mövzu:" label, no topic, XAML removed.
   Montserrat TTFs from fontsource have broken names ("Montserrat Thin") — rename the name table before shipping.
   The old DD-kapsul package, intro/outro, PDF, ZIP and `loqo-yasil` were deleted from the repo (git history only).
 - **9:16 video overlays (17 Dec 2026):** `logos/overlays/derde-derman_overlay*.png` (normal / all-white / with top

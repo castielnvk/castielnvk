@@ -37,10 +37,8 @@ function titleBar(text){
  // Araz xanası
  const ax=BAR.x+115;araz(S,ax,BAR.y+BAR.h/2,170);
  el('line',{x1:BAR.x+230,y1:BAR.y+18,x2:BAR.x+230,y2:BAR.y+BAR.h-18,stroke:'#8FB89B','stroke-opacity':.5,'stroke-width':2},S);
- // Mövzu sətri
- const tx=BAR.x+258,ty=BAR.y+60;
- const lab=T(S,'Mövzu:',tx,ty,{w:700,s:34,c:'#8FB89B'});const lw=lab.getBBox().width;window.TOPIC_X=tx+lw+14;window.TOPIC_Y=ty;
- if(text)T(S,text,tx+lw+14,ty,{w:600,s:34,c:'#FFFFFF'});
+ // yuxarı sətir BOŞ qalır — "Mövzu" və mövzu yazılmır (müştəri rəyi, 25 Dek)
+ const tx=BAR.x+258;
  el('line',{x1:tx,y1:ROW+4,x2:BAR.x+BAR.w-RC-24,y2:ROW+4,stroke:'#8FB89B','stroke-opacity':.35,'stroke-width':1.5},S);
  // əlaqə sətri
  const items=[['tel','(099) 301 10 33'],['wa','(099) 800 10 33'],['ig','arazfm.az'],['tt','arazfm.az'],['fb','Araz Fm']];
@@ -62,10 +60,9 @@ function fasile(){background(true);
 if(V==='fon')background(true);
 if(V==='fon-cerciveli'){background(true);frames()}
 if(V==='titr')titleBar(null);
-if(V==='titr-numune')titleBar(TOPIC);
 if(V==='fasile')fasile();
 if(V==='numune'){background(true);frames();
  for(const [x,y,w,h] of CAM)T(S,'KAMERA',x+w/2,y+h/2+14,{w:700,s:40,c:'#CFE3D5',a:'middle',op:.45,ls:6});
- titleBar(TOPIC)}
+ titleBar(null)}
 window.done=true})();
 </script></body></html>
