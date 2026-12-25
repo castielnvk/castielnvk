@@ -12,6 +12,7 @@
 canvas{position:absolute;left:0;top:0}
 </style>
 <div class="rays"></div>
+<div style="position:absolute;inset:0;transform-origin:540px 912px;transform:translateY(48px) scale(.9)">
 <div class="pass"><div class="gu"></div><div class="hd">PASPORT</div>
 <div class="f" style="top:160px"><small>Ad</small><b>Şaxta Baba</b></div>
 <div class="f" style="top:272px"><small>Doğulduğu yer</small><b>Şimal qütbü</b></div>
@@ -25,10 +26,11 @@ canvas{position:absolute;left:0;top:0}
 </div>
 <div class="t" style="top:1312px"><span style="background:#fff;color:#123C8C;font-size:136px;letter-spacing:-4px;transform:rotate(-2deg)">Vizasız qalıb!</span></div>
 <img src="../logo-ag.svg" style="position:absolute;left:340px;top:1528px;width:400px;height:auto">
+</div>
 <canvas id="s" width="1080" height="1920"></canvas>
 <script>
 window.ready=(async()=>{await Promise.all(['900','800','600'].map(w=>document.fonts.load(w+' 60px Inter','Şəİıüğ')));const i=new Image();i.src='santa.png';await i.decode();
 // foto çərçivəsi: içəri = x54..554, y160..750 (pass), kanvas y-ofset 140. Şaxta Babanın papağı yuxarıdan çıxır.
 const x=c.getContext('2d'),X=54,R=554,B=750+200,sc=.66,w=1080*sc,h=1920*sc,px=R-w+70,py=20;x.save();x.beginPath();x.rect(X,360,R-X,B-360);x.rect(0,0,760,360);x.clip();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=20;x.drawImage(i,px,py,w,h);x.restore();
-const g=s.getContext('2d');for(let k=0;k<260;k++){const r=2+(k*13%11)/1.7;g.globalAlpha=.35+(k%6)*.1;g.fillStyle='#fff';g.beginPath();g.arc(k*397%1080,k*631%1920,r,0,7);if((k*631%1920)<330&&!(k*397%1080>150&&k*397%1080<640&&k*631%1920>200)||(k*631%1920)>1690)g.fill()}})();
+const g=s.getContext('2d');for(let k=0;k<260;k++){const r=2+(k*13%11)/1.7;g.globalAlpha=.35+(k%6)*.1;g.fillStyle='#fff';g.beginPath();g.arc(k*397%1080,k*631%1920,r,0,7);if((k*631%1920)<330&&!(k*397%1080>150&&k*397%1080<640&&k*631%1920>200)||(k*631%1920)>1700)g.fill()}})();
 </script></html>
