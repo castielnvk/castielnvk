@@ -2,14 +2,16 @@
 
 Nəticə: ../posts/07-hemreylik-yeni-il-reels.mp4 (1080×1920, 17 s), cover 07-hemreylik-yeni-il-reels-cover.png, caption 07-hemreylik-yeni-il-reels-metn.txt.
 
-| Vaxt | Səhnə |
-|---|---|
-| 0–5.5 s | gecə qlobusu, Bakıdan dünyanın şəhərlərinə xətlər (ritmə), "Dünyanın hər yerində / azərbaycanlılar var" |
-| 5.5–8.9 s | kamera Azərbaycana yaxınlaşır, ölkə bayraq rənglərində, "31 dekabr, Dünya Azərbaycanlılarının Həmrəylik Günü mübarək!" |
-| 8.9–10.9 s | "2026 bitir", 3-2-1 |
-| 10.9–14.2 s | musiqinin zərbəsində fişənglər, 2027, "Yeni iliniz mübarək!" |
-| 14.2–17 s | loqo, @visglobal.azerbaijan |
+Versiya 2 (istifadəçi v1-i uşaq kimi tapdı): real görüntülər, zərif yazılar, real fişəng səsləri. v1 (canvas qlobus) v1/ qovluğundadır.
 
-Hər şey canvas-da çəkilir (anim.html); qlobus nöqtələri Natural Earth xəritəsindən (world-atlas paketi, dots.js -> dots.json).
-Musiqi: Mixkit "Christmas Gifts" (https://assets.mixkit.co/music/862/862.mp3), girişi uzadılıb (mix.py). Fişəng səsləri Mixkit (2989, 2990, 2993, 2994, 3105), klik/whoosh Envato (../reel-stok).
-Qurmaq: npm i && node dots.js && python3 mix.py && node render.js && ./master.sh
+| Vaxt | Görüntü (Mixkit) | Yazı |
+|---|---|---|
+| 0–3.5 s | qızılı fişəng qığılcımları (681) | 31 DEKABR, Dünya Azərbaycanlılarının Həmrəylik Günü mübarək! |
+| 3.5–6.5 s | qığılcımlı bayram (51541, 4K) | (davamı) |
+| 6.5–9.5 s | qızılı fişənglər (4064) | 2027 |
+| 9.5–12.5 s | sahildə fişəng (4157) | Yeni iliniz mübarək! |
+| 12.5–15 s | fişəng (4151) | loqo, @visglobal.azerbaijan |
+
+Musiqi: istifadəçinin faylı audio/abba.* (ABBA "Happy New Year" instrumental), python3 mix.py <başlanğıc saniyəsi>.
+Səslər: Mixkit fişəng yazıları (1689, 2989, 2990, 3103, 3105, 3106).
+Qurmaq: ./footage.sh && node render.js && python3 mix.py && ./master.sh

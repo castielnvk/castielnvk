@@ -1,6 +1,9 @@
 node_modules/
 audio/
+clips/
 stills/
 video-silent.mp4
 mix.wav
 logo.svg
+base.mp4
+text.mov
