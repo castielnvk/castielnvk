@@ -255,6 +255,11 @@ programmes, 4) everything else.
     lounges with tea, waves from the window. Music gag: cold opening with wind + snow steps only,
     cosy "Bossa Antigua" for grandpa, muffled (low-pass) "through the window" when we're back
     outside. Compact layout + `shift 80`; stickers BUZ KİMİ! / RAHATLIQ... / SALAM! / PAXILLIQ!.
+  - 29 Dec ("Dostlarınız sizə ən çox hansı iş üçün zəng edirlər?"): car breaks down in the snow, the
+    guys call grandpa, he pushes while they ride and grin. Compact layout + `shift 100`, earlier
+    question timing; stickers QALDIQ! / YENƏ MƏN? / İTƏLƏ! / SAĞ OL, BABA!; Mixkit wind, cranking,
+    ringtone, fire, slurp, effort breathing, snow steps, engine, laugh; music "Hillbilly Swing".
+    Feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
