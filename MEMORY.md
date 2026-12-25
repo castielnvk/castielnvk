@@ -257,9 +257,11 @@ programmes, 4) everything else.
     outside. Compact layout + `shift 80`; stickers BUZ KİMİ! / RAHATLIQ... / SALAM! / PAXILLIQ!.
   - 29 Dec ("Dostlarınız sizə ən çox hansı iş üçün zəng edirlər?"): car breaks down in the snow, the
     guys call grandpa, he pushes while they ride and grin. Compact layout + `shift 100`, earlier
-    question timing; stickers QALDIQ! / YENƏ MƏN? / İTƏLƏ! / SAĞ OL, BABA!; Mixkit wind, cranking,
+    question timing; stickers QALDIQ! / YENƏ MƏN? / İTƏLƏ! / SAĞ OL, MEZO!; Mixkit wind, cranking,
     ringtone, fire, slurp, effort breathing, snow steps, engine, laugh; music "Hillbilly Swing".
     Feedback pending.
+  - **The grandpa character is called "Mezo"** (user, 29 Dec: "Sağ ol baba yox, sağ ol Mezo yaz").
+    Use his name, not "baba", when a sticker or caption addresses him.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
