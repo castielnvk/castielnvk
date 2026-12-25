@@ -16,8 +16,12 @@ window.render=async(t,u)=>{
   im.src=u;await im.decode();
   let sh=0,z=1;for(const [a] of STAMP){const d=t-a;if(d>=.08&&d<.4){sh=(1-(d-.08)/.32)*16;z=1.03}}
   x.save();x.translate(W/2+Math.sin(t*97)*sh,H/2+Math.cos(t*83)*sh);x.scale(z,z);x.drawImage(im,-W/2,-H/2,W,H);x.restore();
+  // loqo: video boyu yuxarıda, ortada
+  {const o=1-pr(t,E0,E0+.3);if(o>0){const w=330,g=w*LG.naturalHeight/LG.naturalWidth,y=124;x.save();x.globalAlpha=o;
+    const s=x.createLinearGradient(0,0,0,420),d=t<4.73?.5:t>8.2&&t<9.65?.42:.26;s.addColorStop(0,`rgba(9,24,58,${d})`);s.addColorStop(.45,`rgba(9,24,58,${d*.62})`);s.addColorStop(1,'rgba(9,24,58,0)');x.fillStyle=s;x.fillRect(0,0,W,420);
+    x.shadowColor='rgba(6,18,46,.45)';x.shadowBlur=26;x.shadowOffsetY=2;x.drawImage(LG,540-w/2,y-g/2,w,g);x.restore()}}
   // ölkə etiketi
-  for(const [a,b,c,n] of PILL){const k=es(pr(t,a,a+.3))*(1-pr(t,b-.12,b));if(k<=0)continue;x.save();x.globalAlpha=k;x.translate(0,-30*(1-k));
+  for(const [a,b,c,n] of PILL){const k=es(pr(t,a,a+.3))*(1-pr(t,b-.12,b));if(k<=0)continue;x.save();x.globalAlpha=k;x.translate(540,228-20*(1-k));x.scale(.84,.84);x.translate(-540,-194);
     x.font='800 44px Inter';x.letterSpacing='2px';const w1=x.measureText(c).width;x.font='600 40px Inter';x.letterSpacing='0px';const w2=x.measureText(n).width,w=w1+w2+112,l=540-w/2;
     x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=24;x.shadowOffsetY=6;x.fillStyle=NAVY;rr(l,150,w,88,44);x.fill();x.shadowColor='transparent';x.fillStyle='#6FE3C2';rr(l+w1+56,150,w2+56,88,[0,44,44,0]);x.fill();
     x.textBaseline='middle';x.fillStyle='#fff';x.font='800 44px Inter';x.letterSpacing='2px';x.fillText(c,l+32,196);x.fillStyle=NAVY;x.font='600 40px Inter';x.letterSpacing='0px';x.fillText(n,l+w1+82,196);x.restore()}
@@ -33,7 +37,7 @@ window.render=async(t,u)=>{
 };
 window.cover=async u=>{im.src=u;await im.decode();x.drawImage(im,0,0,W,H);const g=x.createLinearGradient(0,900,0,1750);g.addColorStop(0,'rgba(9,28,70,0)');g.addColorStop(1,'rgba(9,28,70,.75)');x.fillStyle=g;x.fillRect(0,900,W,1020);
   x.textAlign='center';x.textBaseline='middle';x.font='900 124px Inter';[['Şaxta Baba',1240],['vizasız qalıb',1396]].forEach(([s,y],i)=>{const w=x.measureText(s).width+80;x.fillStyle=i?'#fff':RED;rr(540-w/2,y-78,w,156,24);x.fill();x.fillStyle=i?NAVY:'#fff';x.fillText(s,540,y+4)})};
-window.ready=Promise.all(['900 92px Inter','800 44px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'Şəİıüğ?'))).then(async()=>{mkStamp(ST,'VİZA YOXDUR',RED);mkStamp(OK,'SƏNƏDLƏR HAZIRDIR','#13896F');LG.src='/logo-ag.svg';await LG.decode()});
+window.ready=Promise.all(['900 92px Inter','800 44px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'Şəİıüğ?'))).then(async()=>{mkStamp(ST,'VİZA YOXDUR',RED);mkStamp(OK,'SƏNƏDLƏR HAZIRDIR','#13896F');LG.src='/logo-ag.svg';await LG.decode();});
 // son lövhə: son kadr bulanır, qar yağır
 const LG=new Image(),E0=28.76;
 function fin(t){if(t<E0)return;const k=es(pr(t,E0,E0+.45)),z=1.02+.05*(t-E0);x.save();x.translate(W/2,H/2);x.scale(z,z);x.filter=`blur(${22*k}px)`;x.drawImage(im,-W/2-40,-H/2-70,W+80,H+140);x.restore();
