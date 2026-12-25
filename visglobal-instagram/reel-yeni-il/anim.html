@@ -1,0 +1,218 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<img id="logo" src="logo.svg" style="display:none">
+<script>
+// 31 dekabr Həmrəylik Günü + Yeni il Reel. window.render(t) bir kadr çəkir.
+const W = 1080, H = 1920, DURATION = 17;
+const c = document.getElementById('c'), x = c.getContext('2d');
+const MINT = '#6FE3C2', AZB = '#00B5E2', AZR = '#EF3340', AZG = '#509E2F', GOLD = '#F5D27A';
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => 1 - Math.pow(1 - k, 3);
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { const s = 1.7; return k <= 0 ? 0 : 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+const rad = d => d * Math.PI / 180;
+const bt = k => 0.859 + k * 0.5455;          // musiqinin vuruşları
+const DROP = 10.865;                          // zərbə: 2027
+let DOTS = null;
+
+function rnd(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+const r0 = rnd(3), STARS = Array.from({ length: 260 }, () => [r0() * W, r0() * H, r0() * 1.6 + .3, r0() * 6]);
+
+// ---- globe ----
+let G = { lon: 47, lat: 32, R: 430, cx: 540, cy: 760 };
+function proj(lon, lat) {
+  const p = rad(lat), l = rad(lon - G.lon), p0 = rad(G.lat);
+  const z = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
+  return [G.cx + G.R * Math.cos(p) * Math.sin(l), G.cy - G.R * (Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l)), z];
+}
+function vec(lon, lat) { const p = rad(lat), l = rad(lon); return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; }
+function unvec([a, b, cc]) { return [Math.atan2(b, a) * 180 / Math.PI, Math.asin(clamp(cc, -1, 1)) * 180 / Math.PI]; }
+function slerp(A, B, k) {
+  const a = vec(...A), b = vec(...B), d = Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1));
+  if (d < 1e-6) return A; const s1 = Math.sin((1 - k) * d) / Math.sin(d), s2 = Math.sin(k * d) / Math.sin(d);
+  return unvec([a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2]);
+}
+function drawGlobe(alpha, azGlow) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha;
+  const g = x.createRadialGradient(G.cx - G.R * .3, G.cy - G.R * .3, G.R * .1, G.cx, G.cy, G.R);
+  g.addColorStop(0, '#173A7A'); g.addColorStop(1, '#0A1B44');
+  const zf2 = 1 - clamp((G.R - 700) / 1300);
+  x.globalAlpha = alpha * zf2; x.fillStyle = g; x.beginPath(); x.arc(G.cx, G.cy, G.R, 0, Math.PI * 2); x.fill(); x.globalAlpha = alpha;
+  const halo = x.createRadialGradient(G.cx, G.cy, G.R * .95, G.cx, G.cy, G.R * 1.18);
+  halo.addColorStop(0, `rgba(111,227,194,${.22 * zf2})`); halo.addColorStop(1, 'rgba(111,227,194,0)');
+  x.fillStyle = halo; x.beginPath(); x.arc(G.cx, G.cy, G.R * 1.18, 0, Math.PI * 2); x.fill();
+  const ds = Math.min(2.6, Math.max(1.6, G.R * .0055)), zf = 1 - .75 * clamp((G.R - 600) / 1400);
+  for (const [lo, la] of DOTS.land) {
+    const [px, py, z] = proj(lo, la); if (z <= 0 || px < -20 || px > W + 20 || py < -20 || py > H + 20) continue;
+    x.fillStyle = `rgba(160,200,235,${(.25 + .55 * z) * zf})`; x.beginPath(); x.arc(px, py, ds * (.6 + .4 * z), 0, Math.PI * 2); x.fill();
+  }
+  if (azGlow > 0) {
+    const az = DOTS.az, s = clamp(G.R / 5200) * 10 + 1.5;
+    for (const [lo, la] of az) {
+      const [px, py, z] = proj(lo, la); if (z <= 0) continue;
+      const col = la > 40.9 ? AZB : la > 39.6 ? AZR : AZG;
+      x.globalAlpha = alpha * azGlow; x.fillStyle = col; x.shadowColor = col; x.shadowBlur = 12;
+      x.beginPath(); x.arc(px, py, s, 0, Math.PI * 2); x.fill();
+    }
+    x.shadowBlur = 0;
+  }
+  x.restore();
+}
+
+const BAKU = [49.87, 40.41];
+const CITIES = [['Tbilisi', 44.79, 41.72], ['İstanbul', 28.98, 41.01], ['Moskva', 37.62, 55.75], ['Dubay', 55.27, 25.2],
+  ['Berlin', 13.4, 52.52], ['London', -0.13, 51.5], ['Nyu-York', -74.0, 40.7], ['Toronto', -79.4, 43.65]];
+function arcs(t, alpha) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha;
+  CITIES.forEach(([name, lo, la], i) => {
+    const t0 = bt(i + 1) - .35, k = ease(prog(t, t0, t0 + .55));
+    if (k <= 0) return;
+    const N = 40, pts = [];
+    for (let j = 0; j <= N * k; j++) {
+      const u = j / N, [l2, a2] = slerp(BAKU, [lo, la], u), [px, py, z] = proj(l2, a2);
+      const lift = 1 + .12 * Math.sin(Math.PI * u) * Math.min(1, Math.abs(lo - BAKU[0]) / 40 + .3);
+      pts.push([G.cx + (px - G.cx) * lift, G.cy + (py - G.cy) * lift, z]);
+    }
+    x.strokeStyle = MINT; x.lineWidth = 3.2; x.lineCap = 'round'; x.shadowColor = MINT; x.shadowBlur = 10;
+    x.beginPath(); pts.forEach(([px, py, z], j) => { if (z <= -.05) return; j ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+    x.shadowBlur = 0;
+    const [ex, ey, ez] = proj(lo, la);
+    if (k >= 1 && ez > 0) {
+      const kp = back(prog(t, t0 + .55, t0 + .8)), pulse = (t - t0 - .55) % 1.2;
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(ex, ey, 7 * kp, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = `rgba(111,227,194,${1 - pulse / 1.2})`; x.lineWidth = 2; x.beginPath(); x.arc(ex, ey, 7 + pulse * 28, 0, Math.PI * 2); x.stroke();
+      x.font = '600 34px Inter'; x.fillStyle = '#fff'; x.globalAlpha = alpha * clamp(kp);
+      const left = lo < BAKU[0] - 3; x.textAlign = left ? 'right' : 'left';
+      x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 8; x.fillText(name, ex + (left ? -16 : 16), ey + (name === 'Berlin' ? -12 : 10)); x.shadowBlur = 0; x.globalAlpha = alpha;
+    }
+  });
+  const [bx, by, bz] = proj(...BAKU);
+  if (bz > 0) {
+    const p = (t % 1.1) / 1.1;
+    x.fillStyle = GOLD; x.shadowColor = GOLD; x.shadowBlur = 20; x.beginPath(); x.arc(bx, by, 10, 0, Math.PI * 2); x.fill(); x.shadowBlur = 0;
+    x.strokeStyle = `rgba(245,210,122,${1 - p})`; x.lineWidth = 3; x.beginPath(); x.arc(bx, by, 10 + p * 40, 0, Math.PI * 2); x.stroke();
+    x.font = '700 32px Inter'; x.fillStyle = GOLD; x.textAlign = 'left'; x.fillText('Bakı', bx + 18, by - 14);
+  }
+  x.restore();
+}
+
+// ---- text helpers ----
+function txt(s, px, py, font, col, { a = 1, ls = 0, align = 'center', blur = 0, glow = 0 } = {}) {
+  if (a <= 0) return; x.save(); x.globalAlpha *= a; x.font = font; x.fillStyle = col; x.textAlign = align; x.letterSpacing = ls + 'px';
+  if (blur > .1) x.filter = `blur(${blur}px)`; x.shadowColor = glow ? col : 'rgba(0,0,0,.5)'; x.shadowBlur = glow || 18;
+  x.fillText(s, px, py); x.restore();
+}
+function reveal(s, px, py, font, col, t0, t, opt = {}) { // blur -> sharp, slight rise
+  const k = ease(prog(t, t0, t0 + .6)); txt(s, px, py + 18 * (1 - k), font, col, { ...opt, a: k * (opt.a ?? 1), blur: (1 - k) * 10 });
+}
+
+// ---- fireworks ----
+const COLS = [AZB, AZR, AZG, MINT, GOLD, '#fff'];
+const BURSTS = [];
+{ const r = rnd(17); const times = [DROP, DROP + .1, DROP + .27, bt(19), bt(19.5), bt(20), bt(20.5), bt(21), bt(21.5), bt(22), bt(22.5), bt(23), bt(23.5), bt(24), bt(24.5), bt(25), bt(26), bt(27)];
+  times.forEach((t0, i) => BURSTS.push({ t0, x: 140 + r() * 800, y: 300 + r() * 700, col: COLS[i % COLS.length], col2: COLS[(i + 2) % COLS.length], n: 120 + Math.floor(r() * 60), sp: 560 + r() * 300, seed: 100 + i })); }
+function fireworks(t, alpha) {
+  if (alpha <= 0) return;
+  x.save(); x.globalCompositeOperation = 'lighter';
+  for (const b of BURSTS) {
+    const d = t - b.t0; if (d < -.35 || d > 2.4) continue;
+    if (d < 0) { // rising trail
+      const k = 1 + d / .35, yy = lerp(H + 50, b.y, ease(k));
+      x.globalAlpha = alpha * .8; x.fillStyle = '#fff'; x.beginPath(); x.arc(b.x, yy, 3, 0, Math.PI * 2); x.fill(); continue;
+    }
+    const r = rnd(b.seed), fade = Math.pow(1 - d / 2.4, 1.6);
+    if (d < .12) { x.globalAlpha = alpha * (1 - d / .12) * .7; const g = x.createRadialGradient(b.x, b.y, 0, b.x, b.y, 220); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(b.x - 220, b.y - 220, 440, 440); }
+    for (let i = 0; i < b.n; i++) {
+      const a = (i / b.n) * Math.PI * 2 + r() * .1, v = b.sp * (.55 + r() * .45);
+      const s = (1 - Math.exp(-d * 2.6)) / 2.6;
+      const px = b.x + Math.cos(a) * v * s, py = b.y + Math.sin(a) * v * s + 70 * d * d;
+      const tw = .6 + .4 * Math.sin(d * 30 + i);
+      x.globalAlpha = alpha * fade * tw; x.fillStyle = i % 3 ? b.col : b.col2;
+      x.beginPath(); x.arc(px, py, 5.2 * (1 - d / 3), 0, Math.PI * 2); x.fill();
+      const s2 = (1 - Math.exp(-(d - .06) * 2.6)) / 2.6;
+      if (d > .06) { x.globalAlpha *= .35; x.beginPath(); x.arc(b.x + Math.cos(a) * v * s2, b.y + Math.sin(a) * v * s2 + 70 * (d - .06) ** 2, 3.4, 0, Math.PI * 2); x.fill(); }
+    }
+  }
+  x.restore();
+}
+
+window.render = (t) => {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.globalCompositeOperation = 'source-over';
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#050B22'); bg.addColorStop(.6, '#0A1640'); bg.addColorStop(1, '#0B2A4A');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  for (const [sx, sy, sr, ph] of STARS) { x.globalAlpha = .35 + .35 * Math.sin(t * 2 + ph); x.fillStyle = '#fff'; x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill(); }
+  x.globalAlpha = 1;
+
+  // globe camera: centred on Baku -> swings west as the lines reach out -> back to Baku and zoom in
+  const kw = eio(prog(t, 1.0, 5.0)), kg = eio(prog(t, 5.2, 6.4)), kz = eio(prog(t, 5.9, 7.3));
+  G.lon = lerp(lerp(47, -14, kw), 47.6, kg); G.lat = lerp(lerp(32, 38, kw), 40.25, kg);
+  G.R = lerp(480, 5200, kz); G.cy = lerp(820, 780, kz);
+  const gIn = ease(prog(t, 0, 1.0)), gOut = 1 - prog(t, 8.5, 9.1);
+  G.R *= lerp(.85, 1, gIn);
+  drawGlobe(gIn * gOut, ease(prog(t, 6.1, 7.0)));
+  arcs(t, gIn * (1 - prog(t, 5.6, 6.3)));
+
+  // part 1 copy
+  const o1 = 1 - prog(t, 5.3, 5.7);
+  reveal('Dünyanın hər yerində', 540, 280, 'italic 400 74px "Cormorant Garamond"', '#fff', .6, t, { a: o1 });
+  reveal('azərbaycanlılar var', 540, 1420, 'italic 400 74px "Cormorant Garamond"', '#fff', bt(8) - .2, t, { a: o1 });
+
+  // part 2: Həmrəylik
+  { const a = ease(prog(t, 6.6, 7.4)) * (1 - prog(t, 8.5, 9.1)); if (a > 0) { const g = x.createLinearGradient(0, 1150, 0, 1800); g.addColorStop(0, 'rgba(5,11,34,0)'); g.addColorStop(.35, `rgba(5,11,34,${.8 * a})`); g.addColorStop(1, `rgba(5,11,34,${.85 * a})`); x.fillStyle = g; x.fillRect(0, 1150, W, 770); } }
+  const o2 = 1 - prog(t, 8.5, 8.9);
+  reveal('31 DEKABR', 540, 1330, '600 34px Inter', GOLD, 6.9, t, { a: o2, ls: 12 });
+  reveal('Dünya Azərbaycanlılarının', 540, 1440, 'italic 400 72px "Cormorant Garamond"', '#fff', 7.15, t, { a: o2 });
+  reveal('Həmrəylik Günü', 540, 1560, '500 104px "Cormorant Garamond"', '#fff', 7.45, t, { a: o2 });
+  reveal('mübarək!', 540, 1660, 'italic 400 72px "Cormorant Garamond"', MINT, 7.8, t, { a: o2 });
+  const ks = ease(prog(t, 7.3, 8.0)) * o2;
+  if (ks > 0) { const w = 300 * ks; [AZB, AZR, AZG].forEach((col, i) => { x.fillStyle = col; x.fillRect(540 - w / 2 + i * w / 3, 1365, w / 3, 5); }); }
+
+  // part 3: countdown on the beats
+  [[bt(15.5), '3'], [bt(16.5), '2'], [bt(17.5), '1']].forEach(([t0, n]) => {
+    const d = t - t0; if (d < 0 || d > .54) return;
+    const k = ease(clamp(d / .2)), s = lerp(1.8, 1, k);
+    x.save(); x.translate(540, 1000); x.scale(s, s); x.globalAlpha = k * (1 - prog(d, .4, .54));
+    x.font = '800 420px "Inter Display"'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = MINT; x.shadowBlur = 60;
+    x.fillText(n, 0, 150); x.restore();
+  });
+  const kc = prog(t, 8.9, 9.25) * (1 - prog(t, DROP - .1, DROP));
+  txt('2026 bitir', 540, 640, '600 40px Inter', 'rgba(255,255,255,.75)', { a: kc, ls: 6 });
+
+  // part 4: 2027
+  fireworks(t, 1 - prog(t, 16.4, 17));
+  const k27 = prog(t, DROP, DROP + .35), o4 = 1 - prog(t, 14.0, 14.4);
+  if (k27 > 0) {
+    const s = lerp(1.6, 1, ease(k27));
+    x.save(); x.translate(540, 1150); x.scale(s, s); x.globalAlpha = clamp(k27 * 3) * o4;
+    x.font = '800 300px "Inter Display"'; x.letterSpacing = '-10px'; x.textAlign = 'center';
+    const g = x.createLinearGradient(-330, -220, 330, 40); g.addColorStop(0, '#fff'); g.addColorStop(1, GOLD);
+    x.fillStyle = g; x.shadowColor = 'rgba(245,210,122,.6)'; x.shadowBlur = 70; x.fillText('2027', 0, 0); x.restore();
+  }
+  if (t >= DROP && t < DROP + .15) { x.fillStyle = `rgba(255,255,255,${.7 * (1 - (t - DROP) / .15)})`; x.fillRect(0, 0, W, H); }
+  reveal('Yeni iliniz mübarək!', 540, 1330, 'italic 500 88px "Cormorant Garamond"', '#fff', bt(19), t, { a: o4 });
+  reveal('Yeni ildə yeni səfərlər arzulayırıq', 540, 1420, '500 38px Inter', 'rgba(255,255,255,.8)', bt(20.5), t, { a: o4 });
+
+  // end card
+  const ke = ease(prog(t, 14.2, 14.8));
+  if (ke > 0) {
+    const lg = document.getElementById('logo'), h = 150 * lerp(.9, 1, ke), w = h * lg.naturalWidth / lg.naturalHeight;
+    x.globalAlpha = ke; x.drawImage(lg, 540 - w / 2, 900 - h / 2 + 20 * (1 - ke), w, h);
+    txt('@visglobal.azerbaijan', 540, 1090, '500 40px Inter', 'rgba(220,230,245,.85)', { a: ease(prog(t, 14.6, 15.2)) });
+    x.globalAlpha = 1;
+  }
+  const fb = Math.max(1 - prog(t, 0, .4), prog(t, 16.5, 17));
+  if (fb > 0) { x.fillStyle = `rgba(0,0,0,${fb})`; x.fillRect(0, 0, W, H); }
+};
+window.DURATION = DURATION;
+window.ready = (async () => {
+  DOTS = await (await fetch('dots.json')).json();
+  await Promise.all(['italic 400 74px "Cormorant Garamond"', '500 104px "Cormorant Garamond"', 'italic 500 88px "Cormorant Garamond"', '800 300px "Inter Display"', '600 34px Inter', '700 32px Inter', '500 38px Inter'].map(f => document.fonts.load(f, 'Əəİış')));
+  const lg = document.getElementById('logo'); if (!lg.complete) await new Promise(r => lg.onload = r);
+})();
+</script></body></html>
