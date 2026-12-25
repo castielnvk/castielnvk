@@ -8,11 +8,11 @@ of, _ = librosa.load('audio/officer.mp3', sr=SR); OF = []
 def onset(y, thr=.12):
     e = np.sqrt(np.convolve(y**2, np.ones(480)/480, 'same')); i = int(np.argmax(e > thr*e.max())); j = len(e)-int(np.argmax(e[::-1] > thr*e.max())); return i/SR, j/SR
 rng = np.random.default_rng(3)
-for (s, e), (vs, ve), wet, rt in [((2.12, 2.68), (2.66, 3.24), .05, .15), ((7.2, 7.72), (5.04, 5.72), .16, .7), ((16.2, 16.78), (7.78, 8.34), .05, .2)]:
+for (s, e), (vs, ve), wet, rt, vol in [((2.12, 2.68), (2.66, 3.24), .05, .15, .27), ((7.2, 7.72), (5.04, 5.72), .16, .7, .32), ((16.2, 16.78), (7.78, 8.34), .05, .2, .40)]:
     i, j = int(s*SR), int(e*SR); on, off = onset(o[i:j].mean(1)); lvl = np.sqrt(np.mean(o[i+int(on*SR):i+int(off*SR)]**2))
     bed = o[i-int(.05*SR):i]; o[i:j] = np.tile(bed, (int(np.ceil((j-i)/len(bed))), 1))[:j-i]*0      # tam susma
     v = of[int(vs*SR):int(ve*SR)].copy(); f = int(.015*SR); v[:f] *= np.linspace(0, 1, f); v[-f:] *= np.linspace(1, 0, f); von, voff = onset(v)
-    v *= lvl/np.sqrt(np.mean(v[int(von*SR):int(voff*SR)]**2))*1.15
+    v *= lvl/np.sqrt(np.mean(v[int(von*SR):int(voff*SR)]**2))*vol
     n = int(rt*SR); ir = rng.standard_normal((n, 2))*np.exp(-6*np.arange(n)/n)[:, None]; ir /= np.sqrt((ir**2).sum(0))
     w = np.stack([np.convolve(v, ir[:, c]) for c in (0, 1)], 1)*wet*2; y = w; y[:len(v)] += v[:, None]
     OF.append((s+on-von, y)); print(f'köhnə {s+on:.2f}-{s+off:.2f}  yeni {s+on:.2f}-{s+on+voff-von:.2f}  səviyyə {20*np.log10(lvl):.0f}')
