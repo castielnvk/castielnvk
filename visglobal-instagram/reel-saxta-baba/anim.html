@@ -3,14 +3,14 @@
 // Şaxta Baba vizasız qalıb: render(t, kadrUrl). Vaxtlar yekun videonun saniyəsidir.
 const W=1080,H=1920,x=document.getElementById('c').getContext('2d');
 const NAVY='#123C8C',RED='#C8202B',cl=v=>Math.max(0,Math.min(1,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),es=k=>1-Math.pow(1-k,3),bk=k=>1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);
-const PILL=[[.15,4.72,'LONDON','1-ci cəhd'],[4.78,9.62,'PARİS','2-ci cəhd'],[9.72,20.4,'NYU-YORK','3-cü cəhd']];
-const SAY=[[2.17,2.79,290,350,1,-1],[7.06,7.5,300,370,1.12,-1],[15.03,16.4,770,365,1.3,1]];
-const STAMP=[[3.12,3.8],[7.55,8.21],[17.1,99]];
+const PILL=[[.15,4.72,'LONDON','1-ci cəhd'],[4.78,9.62,'PARİS','2-ci cəhd'],[9.72,18.22,'NYU-YORK','3-cü cəhd'],[18.35,25.7,'BAKI','4-cü cəhd']];
+const SAY=[[2.17,2.79,290,350,1,-1],[7.06,7.5,300,370,1.12,-1],[15.03,16.4,770,365,1.3,1],[22.42,23.2,610,470,1.05,1,'Viza hanı?']];
+const STAMP=[[3.12,3.8],[7.55,8.21],[17.1,18.24],[24.4,25.75,1]];
 function rr(a,b,w,h,r){x.beginPath();x.roundRect(a,b,w,h,r)}
 // köhnə möhür fakturası
 const N=document.createElement('canvas');N.width=760;N.height=300;{const n=N.getContext('2d');let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;n.fillStyle='#000';for(let i=0;i<1500;i++){n.globalAlpha=.25+R()*.75;n.beginPath();n.arc(R()*760,R()*300,R()*2.6,0,7);n.fill()}}
-const ST=document.createElement('canvas');ST.width=760;ST.height=300;
-function mkStamp(){const s=ST.getContext('2d');s.fillStyle='rgba(255,248,236,.93)';s.beginPath();s.roundRect(8,8,744,284,30);s.fill();s.strokeStyle=s.fillStyle=RED;s.lineWidth=16;s.beginPath();s.roundRect(16,16,728,268,26);s.stroke();s.lineWidth=5;s.beginPath();s.roundRect(36,36,688,228,14);s.stroke();s.font='900 104px Inter';s.textAlign='center';s.textBaseline='middle';s.letterSpacing='1px';s.fillText('VİZA YOXDUR',380,158,650);s.globalCompositeOperation='source-atop';s.globalAlpha=.55;const q=document.createElement('canvas');q.width=760;q.height=300;const g=q.getContext('2d');g.drawImage(N,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff8ec';g.fillRect(0,0,760,300);s.drawImage(q,0,0)}
+const mk=()=>Object.assign(document.createElement('canvas'),{width:760,height:300}),ST=mk(),OK=mk();
+function mkStamp(ST,txt,RED){const s=ST.getContext('2d');s.fillStyle='rgba(255,248,236,.93)';s.beginPath();s.roundRect(8,8,744,284,30);s.fill();s.strokeStyle=s.fillStyle=RED;s.lineWidth=16;s.beginPath();s.roundRect(16,16,728,268,26);s.stroke();s.lineWidth=5;s.beginPath();s.roundRect(36,36,688,228,14);s.stroke();s.font='900 104px Inter';s.textAlign='center';s.textBaseline='middle';s.letterSpacing='1px';s.font=`900 ${Math.min(104,104*650/s.measureText(txt).width)}px Inter`;s.fillText(txt,380,158);s.globalCompositeOperation='source-atop';s.globalAlpha=.55;const q=document.createElement('canvas');q.width=760;q.height=300;const g=q.getContext('2d');g.drawImage(N,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff8ec';g.fillRect(0,0,760,300);s.drawImage(q,0,0)}
 const im=new Image();
 window.render=async(t,u)=>{
   im.src=u;await im.decode();
@@ -25,10 +25,23 @@ window.render=async(t,u)=>{
   {const k=bk(pr(t,.1,.45)),o=1-pr(t,2.0,2.15);if(t>.1&&o>0){x.save();x.globalAlpha=o;x.translate(540,1440);x.scale(k,k);x.textAlign='center';x.textBaseline='middle';x.font='900 92px Inter';
     [['Şaxta Baba',-58],['vizasız qalıb',58]].forEach(([s,y])=>{const w=x.measureText(s).width+64;x.fillStyle=y<0?RED:'#fff';rr(-w/2,y-58,w,116,18);x.fill();x.fillStyle=y<0?'#fff':NAVY;x.fillText(s,0,y+3)});x.restore()}}
   // Viza?
-  for(const [a,b,px,py,s,dir] of SAY){const k=bk(pr(t,a,a+.2)),o=1-pr(t,b-.08,b);if(t<a||o<=0)continue;x.save();x.globalAlpha=o;x.translate(px,py);x.scale(k*s,k*s);x.rotate(-.05);
-    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=22;x.fillStyle='#fff';x.beginPath();x.roundRect(-150,-72,300,144,46);x.fill();x.shadowColor='transparent';x.beginPath();x.moveTo(-20,60);x.lineTo(30,122);x.lineTo(46,60);x.fill();x.shadowColor='transparent';x.fillStyle=RED;x.font='900 92px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText('Viza?',0,5);x.restore()}
+  for(const [a,b,px,py,s,dir,txt='Viza?'] of SAY){const k=bk(pr(t,a,a+.2)),o=1-pr(t,b-.08,b);if(t<a||o<=0)continue;x.save();x.globalAlpha=o;x.translate(px,py);x.scale(k*s,k*s);x.rotate(-.05);
+    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=22;x.fillStyle='#fff';x.font='900 92px Inter';const bw=Math.max(300,x.measureText(txt).width+76);x.beginPath();x.roundRect(-bw/2,-72,bw,144,46);x.fill();x.shadowColor='transparent';if(txt!='Viza?')x.translate(130,0);x.beginPath();x.moveTo(-20,60);x.lineTo(30,122);x.lineTo(46,60);x.fill();x.shadowColor='transparent';x.fillStyle=RED;x.font='900 92px Inter';x.textAlign='center';x.textBaseline='middle';if(txt!='Viza?')x.translate(-130,0);x.fillText(txt,0,5);x.restore()}
   // möhür
-  for(const [a,b] of STAMP){if(t<a||t>=b)continue;const k=pr(t,a,a+.1);x.save();x.translate(540,1330);x.rotate(-.2);const s=2.4-1.25*k*k;x.scale(s,s);x.globalAlpha=.3+.7*k;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;x.drawImage(ST,-380,-150);x.restore()}
+  for(const [a,b,ok] of STAMP){if(t<a||t>=b)continue;const k=pr(t,a,a+.1);x.save();x.translate(540,ok?1590:1330);x.rotate(ok?-.07:-.2);const s=2.4-(ok?1.3:1.25)*k*k;x.scale(s,s);x.globalAlpha=.3+.7*k;x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=30;x.drawImage(ok?OK:ST,-380,-150);x.restore()}
+  fin(t);
 };
-window.ready=Promise.all(['900 92px Inter','800 44px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'Şəİıüğ?'))).then(mkStamp);
+window.cover=async u=>{im.src=u;await im.decode();x.drawImage(im,0,0,W,H);const g=x.createLinearGradient(0,900,0,1750);g.addColorStop(0,'rgba(9,28,70,0)');g.addColorStop(1,'rgba(9,28,70,.75)');x.fillStyle=g;x.fillRect(0,900,W,1020);
+  x.textAlign='center';x.textBaseline='middle';x.font='900 124px Inter';[['Şaxta Baba',1240],['vizasız qalıb',1396]].forEach(([s,y],i)=>{const w=x.measureText(s).width+80;x.fillStyle=i?'#fff':RED;rr(540-w/2,y-78,w,156,24);x.fill();x.fillStyle=i?NAVY:'#fff';x.fillText(s,540,y+4)})};
+window.ready=Promise.all(['900 92px Inter','800 44px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'Şəİıüğ?'))).then(async()=>{mkStamp(ST,'VİZA YOXDUR',RED);mkStamp(OK,'SƏNƏDLƏR HAZIRDIR','#13896F');LG.src='/logo-ag.svg';await LG.decode()});
+// son lövhə: son kadr bulanır, qar yağır
+const LG=new Image(),E0=28.76;
+function fin(t){if(t<E0)return;const k=es(pr(t,E0,E0+.45)),z=1.02+.05*(t-E0);x.save();x.translate(W/2,H/2);x.scale(z,z);x.filter=`blur(${22*k}px)`;x.drawImage(im,-W/2-40,-H/2-70,W+80,H+140);x.restore();
+  x.fillStyle=`rgba(9,28,70,${.5*k})`;x.fillRect(0,0,W,H);
+  for(let i=0;i<90;i++){const r=1.5+(i*7%10)/2.2,px=(i*367%1080)+Math.sin(t*1.1+i)*22,py=((i*521%1980)+(t-E0)*(70+r*34))%1980-30;x.globalAlpha=k*(.35+(i%5)*.12);x.fillStyle='#fff';x.beginPath();x.arc(px,py,r,0,7);x.fill()}x.globalAlpha=1;
+  const up=(a,f)=>{const q=es(pr(t,E0+a,E0+a+.45));if(q<=0)return;x.save();x.globalAlpha=q;x.translate(540,46*(1-q));x.textAlign='center';x.textBaseline='middle';f();x.restore()};
+  up(.1,()=>{const w=560,h=w*LG.naturalHeight/LG.naturalWidth;x.drawImage(LG,-w/2,500-h/2,w,h)});
+  up(.25,()=>{x.fillStyle='#fff';x.font='900 116px Inter';x.letterSpacing='-2px';['Həmrəylik','Gününüz və','yeni iliniz'].forEach((s,i)=>x.fillText(s,0,730+i*132));x.fillStyle='#6FE3C2';x.fillText('mübarək!',0,730+3*132)});
+  up(.55,()=>{x.font='700 44px Inter';const s='@visglobal.azerbaijan',w=x.measureText(s).width+88;x.fillStyle='#fff';rr(-w/2,1310,w,96,48);x.fill();x.fillStyle=NAVY;x.fillText(s,0,1359)})}
+
 </script></html>
