@@ -1,46 +1,51 @@
-<!doctype html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<!doctype html><html lang="az"><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="fonts/fonts.css">
 <style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas><img id="logo" src="logo.svg" style="display:none">
 <script>
-// Həmrəylik + Yeni il (v2): şəffaf yazı qatı, real görüntülərin üstünə qoyulur. window.render(t)
-const W = 1080, H = 1920, D = 15, x = document.getElementById('c').getContext('2d');
-const GOLD = '#EBCB8B', AZB = '#00B5E2', AZR = '#EF3340', AZG = '#509E2F';
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), prog = (t, a, b) => clamp((t - a) / (b - a));
-const ease = k => 1 - Math.pow(1 - k, 3);
-function line(s, y, font, col, t0, t, out, { ls = 0, grad = false } = {}) {
-  const k = ease(prog(t, t0, t0 + .9)) * (1 - prog(t, out, out + .5)); if (k <= 0) return;
-  x.save(); x.globalAlpha = k; x.font = font; x.letterSpacing = ls + 'px'; x.textAlign = 'center';
-  x.filter = `blur(${(1 - ease(prog(t, t0, t0 + .9))) * 12}px)`;
-  if (grad) { const g = x.createLinearGradient(0, y - 260, 0, y); g.addColorStop(0, '#FFF6DF'); g.addColorStop(1, GOLD); x.fillStyle = g; } else x.fillStyle = col;
-  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 30; x.fillText(s, 540, y + 14 * (1 - ease(prog(t, t0, t0 + .9)))); x.restore();
+// v3: səsə (ElevenLabs) sinxron yazılar, şəffaf qat. V = səsin videodakı başlanğıcı
+const W = 1080, H = 1920, V = .75, x = document.getElementById('c').getContext('2d');
+const GOLD = '#F3D79B', SER = '"Cormorant Garamond"';
+const cl = v => Math.max(0, Math.min(1, v)), pr = (t, a, b) => cl((t - a) / (b - a)), es = k => 1 - Math.pow(1 - k, 3);
+// sətir: sözlər ayrı-ayrı, deyildikləri anda görünür
+function line(t, y, size, words, out, { it = false, col = '#fff', w = 500 } = {}) {
+  x.save(); x.font = `${it ? 'italic 400' : w} ${size}px ${SER}`; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const sp = x.measureText(' ').width, ws = words.map(a => x.measureText(a[0]).width);
+  let px = 540 - (ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1)) / 2;
+  words.forEach(([s, at], i) => {
+    const k = es(pr(t, at + V - .08, at + V + .32)) * (1 - pr(t, out + V - .18, out + V));
+    if (k > 0) { x.globalAlpha = k; x.filter = k < .99 ? `blur(${(1 - k) * 8}px)` : 'none'; x.fillStyle = col; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 26; x.shadowOffsetY = 2; x.fillText(s, px, y + 18 * (1 - k)); x.shadowBlur = 6; x.fillText(s, px, y + 18 * (1 - k)); }
+    px += ws[i] + sp;
+  }); x.restore();
 }
-function shade(a, y0, y1) { if (a <= 0) return; const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, `rgba(0,0,0,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, y0, W, y1 - y0); }
+function shade(a, y0) { const g = x.createLinearGradient(0, y0, 0, y0 + 420); g.addColorStop(0, 'rgba(8,10,20,0)'); g.addColorStop(1, `rgba(8,10,20,${a})`); x.fillStyle = g; x.fillRect(0, y0, W, 420); x.fillStyle = `rgba(8,10,20,${a})`; x.fillRect(0, y0 + 420, W, H); }
 window.render = t => {
   x.clearRect(0, 0, W, H);
-  // 1. Həmrəylik
-  shade(.6 * ease(prog(t, .3, 1.2)) * (1 - prog(t, 5.6, 6.2)), 1050, 1750);
-  line('31 DEKABR', 1220, '500 32px Inter', GOLD, .5, t, 5.6, { ls: 14 });
-  const kr = ease(prog(t, 1.0, 1.9)) * (1 - prog(t, 5.6, 6.1));
-  if (kr > 0) { const w = 240 * kr; [AZB, AZR, AZG].forEach((c, i) => { x.globalAlpha = kr; x.fillStyle = c; x.fillRect(540 - w / 2 + i * w / 3, 1258, w / 3, 4); }); x.globalAlpha = 1; }
-  line('Dünya Azərbaycanlılarının', 1365, 'italic 400 70px "Cormorant Garamond"', '#fff', .9, t, 5.6);
-  line('Həmrəylik Günü', 1490, '500 112px "Cormorant Garamond"', '#fff', 1.3, t, 5.6);
-  line('mübarək!', 1582, 'italic 400 70px "Cormorant Garamond"', GOLD, 1.8, t, 5.6);
-  // 2. 2027
-  shade(.45 * ease(prog(t, 6.8, 7.6)) * (1 - prog(t, 12.2, 12.7)), 700, 1450);
-  line('2027', 1080, '200 300px Inter', GOLD, 7.0, t, 12.2, { grad: true, ls: -4 });
-  line('Yeni iliniz mübarək!', 1220, 'italic 400 84px "Cormorant Garamond"', '#fff', 9.7, t, 12.2);
-  // 3. end
-  const ke = ease(prog(t, 12.8, 13.8));
-  if (ke > 0) {
-    x.fillStyle = `rgba(0,0,0,${.55 * ke})`; x.fillRect(0, 0, W, H);
-    const lg = document.getElementById('logo'), h = 130, w = h * lg.naturalWidth / lg.naturalHeight;
-    x.globalAlpha = ke; x.filter = `blur(${(1 - ke) * 8}px)`; x.drawImage(lg, 540 - w / 2, 880 + 12 * (1 - ke), w, h); x.filter = 'none';
-    x.globalAlpha = ease(prog(t, 13.3, 14.2)); x.font = '500 38px Inter'; x.fillStyle = 'rgba(235,240,250,.85)'; x.textAlign = 'center'; x.letterSpacing = '1px'; x.fillText('@visglobal.azerbaijan', 540, 1090);
-    x.globalAlpha = 1;
-  }
+  if (t < 13.15) shade(.55, 950);
+  line(t, 1330, 92, [['Harada', 0], ['yaşamağımızdan', .52]], 2.78);
+  line(t, 1430, 92, [['asılı', 1.42], ['olmayaraq,', 1.74]], 2.78);
+  line(t, 1400, 170, [['biz', 2.8], ['birik.', 2.96]], 3.86, { col: GOLD });
+  const kr = es(pr(t, V + 3.9, V + 4.8)) * (1 - pr(t, V + 7.35, V + 7.5));
+  if (kr > 0) { x.save(); x.globalAlpha = kr; x.font = '600 34px Inter'; x.letterSpacing = '12px'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16; x.fillText('31 DEKABR', 546, 1215); x.restore(); }
+  line(t, 1320, 80, [['Dünya', 3.9], ['Azərbaycanlılarının', 4.2]], 7.6, { it: true });
+  line(t, 1450, 142, [['Həmrəylik', 5.62], ['Günü', 6.24]], 7.6);
+  line(t, 1545, 80, [['mübarək!', 6.52]], 7.6, { it: true, col: GOLD });
+  line(t, 1400, 124, [['Yeni', 7.68], ['il', 7.88], ['evinizə', 8.04]], 8.64);
+  line(t, 1400, 160, [['sağlamlıq,', 8.68]], 9.72, { col: GOLD });
+  line(t, 1400, 160, [['sevinc', 9.84]], 10.36, { col: GOLD });
+  line(t, 1340, 124, [['və', 10.3], ['yeni', 10.62], ['səfərlər', 10.88]], 12.34);
+  line(t, 1450, 124, [['gətirsin.', 11.46]], 12.34);
+  // gecə
+  if (t >= 13.15) shade(.45 * pr(t, 13.3, 14), 1040);
+  line(t, 1240, 118, [['Yeni', 12.48], ['iliniz', 12.64], ['mübarək!', 13.08]], 99);
+  const k = es(pr(t, 14.0, 14.9));
+  if (k > 0) { x.save(); x.globalAlpha = k; x.filter = k < .99 ? `blur(${(1 - k) * 14}px)` : 'none'; x.font = '200 210px Inter'; x.letterSpacing = '-2px'; x.textAlign = 'center';
+    const g = x.createLinearGradient(0, 1290, 0, 1455); g.addColorStop(0, '#FFF6DF'); g.addColorStop(1, '#EBC47A'); x.fillStyle = g; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 24; x.fillText('2027', 540, 1450); x.restore(); }
+  const e = es(pr(t, 15.2, 16.0));
+  if (e > 0) { const lg = document.getElementById('logo'), h = 92, w = h * lg.naturalWidth / lg.naturalHeight; x.save(); x.globalAlpha = e; x.drawImage(lg, 540 - w / 2, 1515 + 10 * (1 - e), w, h);
+    x.font = '500 34px Inter'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 14; x.fillText('@visglobal.azerbaijan', 540, 1665); x.restore(); }
 };
 window.ready = (async () => {
-  await Promise.all(['italic 400 70px "Cormorant Garamond"', '500 112px "Cormorant Garamond"', '500 32px Inter', '200 300px Inter'].map(f => document.fonts.load(f, 'Əəİış2027')));
+  await Promise.all(['italic 400 70px ' + SER, '500 112px ' + SER, '600 32px Inter', '200 200px Inter'].map(f => document.fonts.load(f, 'Əəİışğ2027')));
   const lg = document.getElementById('logo'); if (!lg.complete) await new Promise(r => lg.onload = r);
 })();
 </script></body></html>

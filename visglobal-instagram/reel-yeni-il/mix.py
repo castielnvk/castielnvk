@@ -1,45 +1,31 @@
-"""Həmrəylik + Yeni il Reel (v2): musiqi audio/abba.* (istifadəçinin faylı, olarsa) + real fişəng səsləri (Mixkit) -> mix.wav
-python3 mix.py [musiqinin başlanğıc saniyəsi]"""
-import os, sys, glob
-import numpy as np, librosa, soundfile as sf
-SR, DUR = 48000, 15.0
-HERE = os.path.dirname(os.path.abspath(__file__))
-out = np.zeros((int(SR * DUR), 2)); rng = np.random.default_rng(4)
-def load(name, start=0.0, length=None):
-    y, _ = librosa.load(name if os.path.isabs(name) else os.path.join(HERE, 'audio', name), sr=SR, mono=False, offset=start, duration=length)
-    y = np.atleast_2d(y)
-    if y.shape[0] == 1: y = np.vstack([y, y])
-    return y.T
-def fade(y, a=.005, c=.05):
-    n = len(y); t = np.arange(n) / SR
-    return y * np.clip(np.minimum(t / a, 1) * np.minimum((n / SR - t) / c, 1), 0, 1)[:, None]
-def add(y, at, gain=1.0, pan=0.0):
-    i = int(round(at * SR)); j = max(0, -i); i = max(0, i); y = y[j: j + len(out) - i]
-    out[i:i + len(y), 0] += y[:, 0] * gain * (1 - pan); out[i:i + len(y), 1] += y[:, 1] * gain * (1 + pan)
+"""v3 səs: ElevenLabs səsi (audio/voice.mp3) + fortepiano (Mixkit 599, qalxma 24.87 s = videoda 13.15 s) + real fişəng səsləri -> mix.wav"""
+import os, numpy as np, librosa, soundfile as sf
+from scipy.signal import butter, sosfilt
+SR, DUR, V, CUT = 48000, 18.3, .75, 13.15
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio'))
+N = int(SR*DUR); T = np.arange(N)/SR; rng = np.random.default_rng(4)
+def load(n, s=0., d=None):
+    y, _ = librosa.load(n, sr=SR, mono=False, offset=s, duration=d); y = np.atleast_2d(y); return (np.vstack([y, y]) if len(y) == 1 else y).T
+def put(o, y, at, g=1., pan=0.):
+    i = int(at*SR); y = y[:max(0, N-i)]; o[i:i+len(y), 0] += y[:, 0]*g*(1-pan); o[i:i+len(y), 1] += y[:, 1]*g*(1+pan)
 def lev(y, db):
-    h = int(.05 * SR); m = max(np.sqrt(np.mean(y[k:k + h] ** 2)) for k in range(0, max(1, len(y) - h), h // 2))
-    return y / (m + 1e-9) * 10 ** (db / 20)
-
-ab = sorted(glob.glob(os.path.join(HERE, 'audio', 'abba.*')))
-REF = -24.0                                                   # music level reference (dBFS RMS)
-if ab:
-    st = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
-    m = load(ab[0], st, DUR); t = np.arange(len(m)) / SR
-    m *= (np.minimum(t / .8, 1) * np.clip((DUR - t) / 1.5, 0, 1))[:, None]
-    m = m / (np.sqrt(np.mean(m ** 2)) + 1e-9) * 10 ** (REF / 20)
-    out[:len(m)] += m
-
-S = lambda name, start, length, db, a=.003, c=.3: fade(lev(load(name, start, length), REF + db), a, c)
-# sparklers 0-6.5 s: soft crackle
-add(S('f3106.mp3', 1.0, 6.5, -14, .8, 1.2), 0.0, 1, -.2)
-add(S('f3105.mp3', .6, 5.5, -16, .8, 1.0), 1.2, 1, .25)
-# fireworks over the footage: booms where bursts appear (gold 6.5, beach 9.5, burst 12.5)
-booms = [('f1689.mp3', 6.62, -2), ('f3103.mp3', 7.35, -5), ('f2990.mp3', 8.2, -6), ('f1689.mp3', 9.62, -1),
-         ('f2989.mp3', 10.3, -5), ('f3103.mp3', 11.1, -4), ('f2990.mp3', 12.65, -6), ('f2989.mp3', 13.7, -8)]
-for name, at, db in booms:
-    y = load(name); k = int(np.argmax(np.abs(y[:, 0]) > .3 * np.abs(y[:, 0]).max()))
-    add(fade(lev(y[max(0, k - 200):], REF + db), .002, .6), at, 1, float(rng.uniform(-.35, .35)))
-add(S('f3106.mp3', 1.0, 7.0, -12, .5, 2.0), 7.0, 1, .1)        # crackle bed under the fireworks
-t = np.arange(len(out)) / SR; out *= np.clip((DUR - t) / 1.2, 0, 1)[:, None]
-sf.write(os.path.join(HERE, 'mix.wav'), out, SR, subtype='FLOAT')
-print('ok', 'music:' + (ab[0] if ab else 'none'))
+    h = int(.05*SR); return y/(max(np.sqrt(np.mean(y[k:k+h]**2)) for k in range(0, max(1, len(y)-h), h//2))+1e-9)*10**(db/20)
+def fd(y, a, c):
+    t = np.arange(len(y))/SR; return y*np.clip(np.minimum(t/a, (len(y)/SR-t)/c), 0, 1)[:, None]
+db = lambda v: 10**(v/20)
+voice = np.zeros((N, 2)); v = load('voice.mp3'); v = sosfilt(butter(2, 75, 'hp', fs=SR, output='sos'), v, axis=0)
+v = fd(v, .01, .1); v = v/np.sqrt(np.mean(v**2))*db(-20); put(voice, v, V)
+# musiqi: sakit yerləri yüngül qaldır, səs danışanda azalt, fişəngdə aç
+m = load('m599.mp3', 24.87-CUT, DUR); mm = np.zeros((N, 2)); mm[:len(m)] = m[:N]
+r = np.sqrt(np.convolve((mm**2).mean(1), np.ones(SR)/SR, 'same'))+1e-5; ride = np.clip((.07/r)**.55, .3, 3.2)
+env = np.interp(T, [0, .25, .7, 1.0, 12.9, 13.15, 14.7, 15.3, 17, 18.25], [0, 1, 1, .62, .62, .85, .85, 1.1, 1.1, 0]); mm *= (ride*env)[:, None]*db(-3.5)
+# real səslər
+fx = np.zeros((N, 2)); R = -25.
+put(fx, fd(lev(load('f3106.mp3', 1., 1.0), R-6), .1, .4), 10.98-.35)            # süfrədə qığılcım
+for n, at, g in [('f1689.mp3', 13.15, 6), ('f3103.mp3', 13.9, 1), ('f2990.mp3', 14.75, 2), ('f2989.mp3', 15.5, 2), ('f1689.mp3', 16.25, 3), ('f3103.mp3', 17.0, 0)]:
+    y = load(n); k = int(np.argmax(np.abs(y[:, 0]) > .3*np.abs(y[:, 0]).max())); put(fx, fd(lev(y[max(0, k-200):], R+g), .002, .6), at, 1, float(rng.uniform(-.35, .35)))
+put(fx, fd(lev(load('f3106.mp3', 1., 5.), R-5), .4, 1.5), 13.3)
+o = voice + mm + fx; o *= np.clip((DUR-T)/.9, 0, 1)[:, None]
+sf.write('../mix.wav', o, SR, subtype='FLOAT')
+R_ = lambda a, s, e: 20*np.log10(np.sqrt(np.mean(a[int(s*SR):int(e*SR)]**2))+1e-9)
+for s, e in [(.8, 4.4), (4.6, 8.1), (8.4, 12.8), (13.2, 14.6), (15, 17.5)]: print(f'{s}-{e}: səs {R_(voice,s,e):.0f} musiqi {R_(mm,s,e):.0f} fişəng {R_(fx,s,e):.0f}')
