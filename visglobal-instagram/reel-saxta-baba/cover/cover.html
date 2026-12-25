@@ -1,0 +1,34 @@
+<!doctype html><html lang="az"><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;position:relative;background:radial-gradient(circle at 50% 42%,#d9303b 0,#b5141f 45%,#7d0b14 100%)}
+.rays{position:absolute;inset:-300px;background:repeating-conic-gradient(from 0deg at 50% 44%,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg)}
+.pass{position:absolute;left:70px;top:352px;width:940px;height:960px;transform:rotate(-4deg);background:#f6efdf;border-radius:34px;box-shadow:0 40px 90px rgba(40,0,5,.55),0 0 0 14px #123C8C,0 0 0 18px #0c2a63}
+.gu{position:absolute;inset:0;border-radius:34px;opacity:.5;background:repeating-radial-gradient(circle at 82% 30%,transparent 0 9px,rgba(19,137,111,.28) 9px 11px),repeating-radial-gradient(circle at 10% 95%,transparent 0 11px,rgba(18,60,140,.2) 11px 13px)}
+.hd{position:absolute;left:600px;top:58px;font-weight:900;font-size:48px;letter-spacing:5px;color:#123C8C}
+.f{position:absolute;left:600px;color:#1b2a4a}.f small{display:block;font-size:25px;font-weight:600;color:#6d7a92;margin-bottom:2px}.f b{font-size:42px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.ph{position:absolute;left:44px;top:150px;width:520px;height:610px;background:linear-gradient(#cfe3ee,#9fc3d8);border:10px solid #fff;box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.mrz{position:absolute;left:44px;right:30px;bottom:40px;font:700 39px/1.45 'DejaVu Sans Mono',monospace;color:#26324a;white-space:nowrap;overflow:hidden;letter-spacing:1px}
+.st{position:absolute;border:9px solid #C8202B;border-radius:20px;color:#C8202B;font-weight:900;text-align:center;white-space:nowrap;mix-blend-mode:multiply}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900}.t span{display:inline-block;border-radius:24px;padding:8px 38px 16px;line-height:1.12;box-shadow:0 14px 34px rgba(50,0,5,.4)}
+canvas{position:absolute;left:0;top:0}
+</style>
+<div class="rays"></div>
+<div class="pass"><div class="gu"></div><div class="hd">PASPORT</div>
+<div class="f" style="top:160px"><small>Ad</small><b>Şaxta Baba</b></div>
+<div class="f" style="top:272px"><small>Doğulduğu yer</small><b>Şimal qütbü</b></div>
+<div class="f" style="top:384px"><small>Peşəsi</small><b>Hədiyyəçi</b></div>
+<div class="ph"></div>
+<div class="mrz">P&lt;SAXTA&lt;&lt;BABA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>VIZA&lt;YOXDUR&lt;&lt;31122026&lt;&lt;HOHOHO&lt;&lt;&lt;&lt;</div>
+<canvas id="c" width="1080" height="1200" style="left:0;top:-200px"></canvas>
+<div class="st" style="left:596px;top:520px;transform:rotate(-7deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">LONDON ✕</div>
+<div class="st" style="left:706px;top:606px;transform:rotate(6deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">PARİS ✕</div>
+<div class="st" style="left:592px;top:690px;transform:rotate(-4deg);font-size:34px;padding:8px 20px;border-width:6px;opacity:.85">NYU-YORK ✕</div>
+</div>
+<div class="t" style="top:1322px"><span style="background:#fff;color:#123C8C;font-size:136px;letter-spacing:-4px;transform:rotate(-2deg)">Vizasız qalıb!</span></div>
+<img src="../logo-ag.svg" style="position:absolute;left:340px;top:1522px;width:400px;height:auto">
+<canvas id="s" width="1080" height="1920"></canvas>
+<script>
+window.ready=(async()=>{await Promise.all(['900','800','600'].map(w=>document.fonts.load(w+' 60px Inter','Şəİıüğ')));const i=new Image();i.src='santa.png';await i.decode();
+// foto çərçivəsi: içəri = x54..554, y160..750 (pass), kanvas y-ofset 140. Şaxta Babanın papağı yuxarıdan çıxır.
+const x=c.getContext('2d'),X=54,R=554,B=750+200,sc=.66,w=1080*sc,h=1920*sc,px=R-w+70,py=20;x.save();x.beginPath();x.rect(X,360,R-X,B-360);x.rect(0,0,760,360);x.clip();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=20;x.drawImage(i,px,py,w,h);x.restore();
+const g=s.getContext('2d');for(let k=0;k<260;k++){const r=2+(k*13%11)/1.7;g.globalAlpha=.35+(k%6)*.1;g.fillStyle='#fff';g.beginPath();g.arc(k*397%1080,k*631%1920,r,0,7);if((k*631%1920)<330&&!(k*397%1080>150&&k*397%1080<640&&k*631%1920>200)||(k*631%1920)>1690)g.fill()}})();
+</script></html>

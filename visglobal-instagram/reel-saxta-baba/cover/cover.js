@@ -1,0 +1,3 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');
+const T={'.html':'text/html','.svg':'image/svg+xml','.png':'image/png'};const s=http.createServer((q,r)=>{const f=path.join(R,q.url.split('?')[0]);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':T[path.extname(f)]||''});fs.createReadStream(f).pipe(r)}).listen(8769);
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('http://localhost:8769/cover/cover.html');await p.evaluate(()=>window.ready);await p.screenshot({path:R+'/../posts/08-saxta-baba-reels-cover.png'});await b.close();s.close()})();
