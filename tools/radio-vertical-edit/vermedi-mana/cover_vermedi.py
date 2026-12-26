@@ -143,32 +143,33 @@ def n1():
     ht = halftone(W, H, (255, 160, 0), (235, 110, 0), step=28, rmax=8, cy=0.6)
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).ellipse([-300, 1000, 1380, 2400], fill=170); im.paste(ht, (0, 0), m.filter(ImageFilter.GaussianBlur(60)))
     speedlines(im, 540, 1150, col=WHT, a=110)
-    plogos(im, 345)
-    paste_c(im, comic_text('İSTƏDİM QIZINI,', 125, WHT, stroke=13, shadow=13, rot=4), 540, 500)
-    paste_c(im, comic_text('VERMƏDİ MANA!', 152, RED, stroke=14, shadow=14, rot=4), 560, 665)
+    plogos(im, 362)
+    paste_c(im, comic_text('İSTƏDİM QIZINI,', 118, WHT, stroke=13, shadow=13, rot=4), 540, 508)
+    paste_c(im, comic_text('VERMƏDİ MANA!', 146, RED, stroke=14, shadow=14, rot=4), 555, 662)
     # three people standing on the ribbon: Rüfət left, Məzahir centre (front), Elgün right
     def stand(src, w, x_left=None, x_right=None, foot=1640, outline=12):
         st = sticker(src, w, outline=outline); pad = outline+5+30
         x = (x_left-pad) if x_left is not None else (x_right-st.size[0]+pad+14)
         im.alpha_composite(st, (int(x), int(foot-st.size[1]+pad)))
-    stM = sticker(R, 850, outline=14); padM = 14+5+30
-    im.alpha_composite(stM, (int(500-stM.size[0]/2), int(1775-stM.size[1]+padM)))     # Məzahir: big, centre, behind
-    stand(L, 540, x_left=-14, foot=1640)                                                # Rüfət: front-left
-    stand(EG, 560, x_right=W+14, foot=1640)                                             # Elgün: front-right
-    paste_c(im, bubble(['DE, BUNDAN ARTIQ', 'NAĞAYRIM ONA?'], 40, 350, tail=(0.3, 1.0), tip=(-75, 90)), 872, 900)
-    paste_c(im, esticker('1f494', 125, -10), 115, 860)
-    paste_c(im, burst('HA-HA!', 42, fill=CY, txtcol=BLK, rot=-14, w=190), 125, 1035)
+    stM = sticker(R, 760, outline=14); padM = 14+5+30
+    im.alpha_composite(stM, (int(505-stM.size[0]/2), int(1665-stM.size[1]+padM)))     # Məzahir: big, centre, behind
+    stand(L, 500, x_left=-14, foot=1530)                                                # Rüfət: front-left
+    stand(EG, 510, x_right=W+14, foot=1530)                                             # Elgün: front-right
+    paste_c(im, bubble(['DE, BUNDAN ARTIQ', 'NAĞAYRIM ONA?'], 40, 350, tail=(0.3, 1.0), tip=(-75, 90)), 868, 878)
+    paste_c(im, esticker('1f494', 120, -10), 115, 850)
+    paste_c(im, burst('HA-HA!', 42, fill=CY, txtcol=BLK, rot=-14, w=185), 975, 1035)
     # ground ribbon: both cut-outs stand on it, crop edges hidden; top part shows in the 3:4 grid
     rib = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(rib)
-    poly = [(0, 1575), (W, 1545), (W, H), (0, H)]
+    poly = [(0, 1470), (W, 1440), (W, H), (0, H)]
     d.polygon([(x, y+12) for x, y in poly], fill=BLK+(255,))
-    ht = halftone(W, 400, RED, (200, 20, 45), step=24, rmax=7, cy=0.0)
+    ht = halftone(W, 500, RED, (200, 20, 45), step=24, rmax=7, cy=0.0)
     m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
-    rib.paste(ht, (0, 1530), m.crop((0, 1530, W, 1930)))
-    d = ImageDraw.Draw(rib); d.line([(0, 1575), (W, 1545)], fill=BLK+(255,), width=12); d.line([(0, 1590), (W, 1560)], fill=YEL+(255,), width=8)
+    rib.paste(ht, (0, 1430), m.crop((0, 1430, W, 1930)))
+    d = ImageDraw.Draw(rib); d.line([(0, 1470), (W, 1440)], fill=BLK+(255,), width=12); d.line([(0, 1485), (W, 1455)], fill=YEL+(255,), width=8)
     im.alpha_composite(rib)
-    paste_c(im, comic_text('MƏZAHİR DAYININ ŞEİRİ', 78, WHT, stroke=8, shadow=7, rot=1.6), 540, 1632)
-    paste_c(im, comic_text('HƏFTƏ İÇİ 08:00–10:30 · ARAZ FM 103.3', 46, YEL, stroke=6, shadow=5, rot=1.6), 540, 1760)
+    paste_c(im, comic_text('MƏZAHİR DAYININ ŞEİRİ', 78, WHT, stroke=8, shadow=7, rot=1.6), 540, 1524)
+    paste_c(im, comic_text('HƏFTƏ İÇİ 08:00–10:30 · ARAZ FM 103.3', 46, YEL, stroke=6, shadow=5, rot=1.6), 540, 1612)
+    for _c, _x, _r in (('1f69c', 220, -8), ('1f697', 430, 6), ('1f9fa', 650, -6), ('1f494', 860, 8)): paste_c(im, esticker(_c, 110, _r), _x, 1785)
     border(im)
     return im
 # 2 — 4-panel comic page, every panel busy
