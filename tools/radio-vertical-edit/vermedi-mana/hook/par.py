@@ -1,7 +1,7 @@
 import sys; i=int(sys.argv[1]); n=1; sys.argv=['x']
 import cv2; cv2.setNumThreads(1)
 import subprocess,os
-import glass_render, compose as C
+import glass_render, compose as C, rec
 from engine import *
 NF=C.NF
 if False:
