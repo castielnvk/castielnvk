@@ -14,3 +14,7 @@
   - It fades out before the vocal enters at 0:15.5 (Demucs).
 - SFX: soft steps from Heels #3 while someone walks out (1–3.4 s), and a small click (Cassette
   Play/Pause) when the comments lock. Both are BigSoundBank, CC0.
+
+## New date (user, 26 Dec)
+`videos/Perviz_Huseyn_Kesf_Et_story_28dekabr.mp4` reads «28 DEKABR · BAZAR ERTƏSİ». Everything else,
+including the sound, is unchanged from the 23 December version.
