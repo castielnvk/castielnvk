@@ -8,7 +8,7 @@ _C = [
     ('i1', dict(a=0, b=12.0, lay='stack', hide='L')), ('r1', dict(a=12.0, b=13.95, lay='stack')), ('i2', dict(a=13.95, b=27.4, lay='stack', hide='L')),
     ('r2', dict(a=27.4, b=29.95, lay='spot')), ('i3', dict(a=29.95, b=41.0, lay='stack', hide='L')), ('r3', dict(a=41.0, b=43.35, lay='stack')),
     ('i4', dict(a=43.35, b=56.7, lay='stack', hide='L')), ('i5', dict(a=57.8333, b=69.1, lay='stack', hide='L')), ('r4', dict(a=69.1, b=72.95, lay='spot')),
-    ('i6', dict(a=72.95, b=84.5, lay='stack', hide='L')), ('t1', dict(a=84.5, b=93.3667, lay='stack')), ('m1', dict(a=93.3667, b=98.45, lay='spot')),
+    ('i6', dict(a=72.95, b=84.5, lay='stack', hide='L')), ('t1', dict(a=84.5, b=89.2, lay='stack')), ('m0', dict(a=89.2, b=93.3667, lay='spot')), ('m1', dict(a=93.3667, b=98.45, lay='spot')),
     ('m2', dict(a=98.45, b=100.7667, lay='stack')), ('t2', dict(a=100.7667, b=102.2, lay='stack')), ('t3', dict(a=102.2, b=107.05, lay='stack', hide='L')),
 ]
 CLIPS = [c for _, c in _C]
@@ -46,6 +46,14 @@ CAPTIONS = [
     ('R', 93.6, 96.52, 'Səni verənə min şükür!', {'hi': ['şükür!']}),
     ('R', 96.55, 98.67, 'Min, min, min şükür!', {'hi': ['şükür!']}),
     ('R', 98.7, 101.05, 'Səni verənə min şükür!', {'hi': ['şükür!']}),
+    ('R', 73.7, 75.79, 'Ey, sən ardın gətir,', {'hi': []}),
+    ('R', 75.82, 77.92, "bax, Gilavar'da bir dənə məclis qur.", {'hi': ["Gilavar'da"]}),
+    ('R', 77.95, 80.42, "Qəşəng, Gilavar'la da bir sına və", {'hi': ["Gilavar'la"]}),
+    ('R', 80.45, 83.4, "Legato'dan kişiyə bir yaxşı pencək götür.", {'hi': ["Legato'dan", 'pencək']}),
+    ('L', 83.64, 85.43, 'Bəh-bəh, O to go var.', {'hi': ['O', 'to', 'go']}),
+    ('R', 85.46, 89.25, "Kişini apar, O to go'da bir kofe içsinlər, bir söhbət...", {'hi': ['O', 'to', "go'da"]}),
+    ('R', 89.9, 93.6, 'Sonra bax gör, hə, nə qalır orda.', {'hi': []}),
+    ('R', 100.79, 103.5, 'Aləmi qatdın bir-birinə, Məzahir dayı!', {'hi': ['Məzahir', 'dayı!']}),
 ]
 
 LAUGHS = []
@@ -100,6 +108,8 @@ def GAGS(s2o):
     lab('GİLAVAR', o(76.0), o(79.6), 540, 1720, 42, emoji='1f37d')
     em('1f9e5', o(80.45), o(83.4), 880, 420, 170)
     lab('LEGATO', o(80.45), o(83.4), 540, 1720, 42, emoji='1f9e5')
+    em('2615', o(84.75), o(88.8), 880, 420, 160)
+    lab('O TO GO', o(84.75), o(88.8), 540, 1720, 42, emoji='2615')
     burst('2764', 93.6, None, n=8, dur=2.0)
     lab('MƏZAHİR DAYI · 100% SƏHƏR ŞOUSU', o(104.9), o(107.0), 540, 1740, 40, emoji='1f44f')
     G.extend(GAG_EXTRA)

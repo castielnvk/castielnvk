@@ -67,12 +67,13 @@ def load_tracks():
     return t, tr
 TT, TRK = load_tracks()
 # Məzahir (R): fixed framing per HeyGen shot; no pan across the cut to/from Elgün
-for _a, _b, _cx in ((0, 74.85, 600), (93.3, 100.7, 490)):
-    _m = (TT >= _a) & (TT <= _b); TRK['R'][0][_m] = _cx; TRK['R'][1][_m] = 370
-for _a, _b in ((74.9, 93.3), (100.75, 200)):
-    _i = np.where((TT >= _a) & (TT <= _b))[0]; _k = _i[3]; TRK['R'][:, _i[:3]] = TRK['R'][:, _k:_k+1]; TRK['R'][:, _i[-2:]] = TRK['R'][:, _i[-3]:_i[-3]+1]
+_KT = [0, 70, 71.2, 72, 73, 74.5, 76, 77.5, 79, 83.5, 86.5, 88, 89.5, 91, 94, 95.5, 97, 98.5, 100.72]
+_KX = [600, 600, 780, 740, 480, 400, 490, 545, 560, 555, 575, 595, 590, 460, 450, 495, 480, 480, 520]
+_m = TT <= 100.7; TRK['R'][0][_m] = np.interp(TT[_m], _KT, _KX); TRK['R'][1][_m] = 370
+_i = np.where(TT > 100.7)[0]; TRK['R'][:, _i[:4]] = TRK['R'][:, _i[4]:_i[4]+1]; TRK['R'][:, _i[0]-1] = TRK['R'][:, _i[0]-1]
 def focus(k, st):
     i = np.interp(st, TT, np.arange(len(TT)))
+    if k == 'R' and st >= 100.76: i = max(i, 202.0)   # no interpolation across the Məzahir -> Elgün cut
     a = TRK[k]; i0 = int(i); i1 = min(i0+1, a.shape[1]-1); f = i-i0
     return a[:, i0]*(1-f)+a[:, i1]*f
 
@@ -175,7 +176,7 @@ def render_view(dst, panel, k, st, rect, zoom=1.0, headroom=0.42, bright=1.0, bo
     # centre: face at 'headroom' fraction of crop height
     ccx = cx; ccy = cy - (headroom-0.5)*ch
     ccx = min(max(ccx, cw/2), PW-cw/2); ccy = min(max(ccy, ch/2), PH-ch/2)
-    if w > 600 and h < w: ccy = ch/2+(170 if k == 'R' and (74.9 < st < 93.36 or st > 100.76) else 25)          # stacked panels: keep the top, heads are never cut
+    if w > 600 and h < w: ccy = ch/2+(170 if k == 'R' and st > 100.76 else 25)          # stacked panels: keep the top, heads are never cut
     s = w/cw
     M = np.array([[s, 0, -(ccx-cw/2)*s+shake[0]], [0, s, -(ccy-ch/2)*s+shake[1]]], np.float32)
     img = cv2.warpAffine(panel, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
