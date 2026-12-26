@@ -26,7 +26,7 @@ def lufs(f):
     r=sp.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
     return float([l for l in r.splitlines() if l.strip().startswith('I:')][-1].split()[1])
 sf.write('aud/bm.wav',m,SR); m*=10**((-17-lufs('aud/bm.wav'))/20)
-x=m+out*1.15; k=int(.22*SR); x[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('aud/bx.wav',x,SR,subtype='FLOAT')
+x=m+out*.85; k=int(.22*SR); x[-k:]*=np.linspace(1,0,k)[:,None]; sf.write('aud/bx.wav',x,SR,subtype='FLOAT')
 for i in range(3):
     g=(-14-lufs('aud/bx.wav' if i==0 else 'aud/bayram.wav')) if i==0 else g+(-14-lufs('aud/bayram.wav'))
     sp.run(f"ffmpeg -v error -y -i aud/bx.wav -af volume={g:.2f}dB,alimiter=limit=0.8:level=false:attack=2:release=60 -ar 48000 aud/bayram.wav",shell=True,check=True)

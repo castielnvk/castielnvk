@@ -274,7 +274,11 @@ programmes, 4) everything else.
     vibe et" and "şriftlər eyni olsun mövzuda, hərəsi fərqli olmasın". Lessons: no thin script or
     dark-gold text; the question must be huge, bright and thickly outlined, and all its lines in
     ONE font, size and colour. v2: Lobster everywhere, white letters with a thick red + yellow
-    outline, red/green ribbons, candy-cane border, Santa hat. Feedback on v2 pending.
+    outline, red/green ribbons, candy-cane border, Santa hat — also rejected ("dəhşət extra oldu").
+    Then: "Yazını normal comic book vibe et, amma festive." v3 = the regular caption-box look
+    (cream boxes, last one red, small Anton title) with snow on the boxes, a slim light string and
+    one HO-HO-HO! burst. For special days: keep the regular comic style and dress it up lightly;
+    don't invent a new look. Leave room under Q/Ş and above İ when boxes stack. v3 feedback pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
