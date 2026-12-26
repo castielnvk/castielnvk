@@ -11,3 +11,4 @@ deliverables/mezahir-dayi-seir.mp4 filter=lfs diff=lfs merge=lfs -text
 deliverables/mezahir-sponsor-seir.mp4 filter=lfs diff=lfs merge=lfs -text
 deliverables/qonsu-sefeq-xanim.mp4 filter=lfs diff=lfs merge=lfs -text
 deliverables/legato-mezahir-dayi.mp4 filter=lfs diff=lfs merge=lfs -text
+deliverables/mezahir-vermedi-mana.mp4 filter=lfs diff=lfs merge=lfs -text
