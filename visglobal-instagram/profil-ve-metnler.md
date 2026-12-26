@@ -7,7 +7,18 @@
 **Profil şəkli:** `../visglobal-logo/final/VISGLOBAL-loqo/Sosial-media/visglobal-avatar-1080.png`
 **Kateqoriya:** təxminən "Visa Service" / "Travel Service" / "Consulting Agency" (siyahıda olan ən yaxını)
 
-### Bio — SEÇİLDİ (variant 2 + variant 1-in emojiləri, 147 simvol)
+### Bio (yeni, nömrə və WhatsApp ilə)
+```
+🇺🇸 ABŞ · 🇬🇧 UK · 🇪🇺 Şengen viza dəstəyi
+📋 Konsultasiya, sənədlər, görüş günü
+📍 Çinar Park Biznes Mərkəzi
+📞 010 123 2027
+👇 WhatsApp-a yazın
+```
+Link (hazır mesajla): https://wa.me/994101232027?text=Salam%21%20Viza%20il%C9%99%20ba%C4%9Fl%C4%B1%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m.
+Linkin adı: WhatsApp-a yazın
+
+### Köhnə bio (variant 2 + variant 1-in emojiləri, 147 simvol)
 ```
 Vizaya gedən yolda yanınızdayıq
 🇺🇸 ABŞ · 🇬🇧 UK · 🌍 Şengen
