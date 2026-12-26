@@ -5,8 +5,7 @@ HEADER = ''
 OBA_Y = (255, 205, 0); GOLD2 = (255, 211, 110); SKY = (140, 200, 255); PINK = (255, 140, 180)
 def caller_name(st): return ''
 _C = [
-    ('i1', dict(a=0, b=12.0, lay='stack', hide='L')), ('r1', dict(a=12.0, b=13.95, lay='stack')), ('i2', dict(a=13.95, b=27.4, lay='stack', hide='L')),
-    ('r2', dict(a=27.4, b=29.95, lay='stack')), ('i3', dict(a=29.95, b=41.0, lay='stack', hide='L')), ('r3', dict(a=41.0, b=43.35, lay='stack')),
+    ('i1', dict(a=0, b=12.0, lay='stack', hide='L')), ('r1', dict(a=12.0, b=13.95, lay='stack')), ('i2', dict(a=13.95, b=41.0, lay='stack', hide='L')), ('r3', dict(a=41.0, b=43.35, lay='stack')),
     ('i4', dict(a=43.35, b=56.7, lay='stack', hide='L')), ('i5', dict(a=57.8333, b=69.1, lay='stack', hide='L')), ('r4', dict(a=69.1, b=72.95, lay='spot')),
     ('i6', dict(a=72.95, b=84.5, lay='stack', hide='L')), ('t1', dict(a=84.5, b=89.2, lay='stack')), ('m0', dict(a=89.2, b=93.3667, lay='spot')), ('m1', dict(a=93.3667, b=98.45, lay='spot')),
     ('m2', dict(a=98.45, b=100.7667, lay='stack')), ('t2', dict(a=100.7667, b=102.2, lay='stack')), ('t3', dict(a=102.2, b=107.05, lay='stack', hide='L')),
