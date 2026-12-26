@@ -69,6 +69,7 @@ function drawFootage(t, seg, blur = 0) {
   const [dx, dy] = shakeAt(t);
   ctx.save();
   if (blur) ctx.filter = `blur(${blur}px)`;
+  else if (window.COVER) ctx.filter = 'saturate(1.55) contrast(1.22) brightness(.92)';
   ctx.translate(W / 2 + dx, H / 2 + dy); ctx.scale(s, s);
   ctx.drawImage(frame, -W / 2, -H / 2, W, H);
   ctx.restore();
@@ -183,7 +184,8 @@ function wipe(t, t0, col) { // diagonal colour panel that sweeps across on a cut
 }
 
 function hook(t) { // 0 .. b(5): price first
-  shade(0, H, .35, .55);
+  if (window.COVER) { const g = ctx.createRadialGradient(540, 960, 150, 540, 960, 1050); g.addColorStop(0, 'rgba(8,20,62,.5)'); g.addColorStop(.55, 'rgba(8,20,62,.3)'); g.addColorStop(1, 'rgba(6,14,44,.5)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  else shade(0, H, .35, .55);
   const k = prog(t, 0, .2);
   price(515, 860, lerp(1.35, 1, easeOut(k)), k);
   slab('ABŞ', 1090, 200, b(1), t, { align: 'center', from: 1 });
