@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Cormorant+Garamond:ital,wght@0,500..700;1,500..700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.full{position:absolute;inset:0}
+.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.logo{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
+.shade{background:linear-gradient(180deg,rgba(14,3,4,.42) 0%,rgba(14,3,4,0) 16%,rgba(14,3,4,0) 52%,rgba(20,4,6,.66) 65%,rgba(16,3,5,.92) 80%,rgba(12,2,4,.96) 100%)}
+.shade2{background:linear-gradient(180deg,rgba(14,3,4,0) 60%,rgba(20,4,6,.62) 70%,rgba(16,3,5,.3) 84%,rgba(12,2,4,0) 100%)}
+#black{background:#060202}
+.a{font-family:'Archivo'}
+.k{font-weight:600;font-size:25px;line-height:1;font-stretch:125%;letter-spacing:.42em;text-indent:.42em;color:#F0CF92}
+.g{font-family:'Cormorant Garamond';font-weight:700;line-height:1;color:#FFF3DF;text-shadow:0 3px 24px rgba(20,2,4,.7)}
+.gold{background:linear-gradient(100deg,#CF9A48 0%,#F0CF8C 26%,#FFF7E0 44%,#F0CF8C 60%,#C78F3E 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;padding-bottom:.32em;filter:drop-shadow(0 3px 14px rgba(20,2,4,.65))}
+#nm{top:1160px;font-style:italic;font-size:168px}
+#or{top:1352px;height:46px}
+#rl{top:1420px;font-weight:500;font-size:36px;line-height:1;color:rgba(255,243,223,.94)}
+.dt{top:1532px;font-weight:800;font-size:38px;line-height:1;font-stretch:112%;letter-spacing:.06em;color:#fff}
+.tm{top:1590px;font-weight:600;font-size:28px;line-height:1;font-stretch:112%;letter-spacing:.2em;text-indent:.2em;color:#F0CF92}
+#q0{top:1262px}
+#q1{top:1300px;font-style:italic;font-size:84px}
+#q2,#q2s{top:1384px;font-size:122px;letter-spacing:.02em}
+#q2s{color:#A30E1E;text-shadow:none}
+#r1{top:1290px;font-size:78px;font-style:italic}
+#r2{top:1366px;font-size:124px;letter-spacing:.01em}
+#f0{top:1196px}
+#f1{top:1236px;font-style:italic;font-size:92px}
+#f2{top:1322px;font-style:italic;font-size:92px}
+#f3{top:1438px;font-weight:800;font-size:43px;line-height:1;font-stretch:112%;letter-spacing:.03em;color:#F0CF92}
+</style></head><body><div class="stage">
+<div class="full shade" id="s1"></div><div class="full shade2" id="s2"></div>
+<div class="c a k" id="k1" style="top:1126px">QONAQ</div>
+<div class="c g gold" id="nm">Arzu Əliyeva</div>
+<div class="c" id="or"><svg width="620" height="46" viewBox="0 0 620 46" fill="none" stroke="#EBC47E" stroke-width="2">
+ <path d="M20 23H258M362 23H600"/><path d="M272 23l8-6 8 6-8 6zM332 23l8-6 8 6-8 6z" fill="#EBC47E"/>
+ <path d="M318 9c-14-3-26 8-22 20 3 9 15 12 22 4 5-6 2-14-5-14-5 0-7 6-3 8" /><circle cx="20" cy="23" r="3" fill="#EBC47E"/><circle cx="600" cy="23" r="3" fill="#EBC47E"/></svg></div>
+<div class="c a" id="rl">Əməkdar artist, xanəndə</div>
+<div class="c a k" id="q0">MÖVZU</div>
+<div class="c g" id="q1">Gənc Leylilərin qarşısında</div>
+<div class="c g" id="q2s">KİM DAYANIR?</div><div class="c g" id="q2">KİM DAYANIR?</div>
+<div class="c g" id="r1">Teatrda</div>
+<div class="c g gold" id="r2">gizli rəqabət!</div>
+<div class="c a k" id="f0">MÖVZU</div>
+<div class="c g" id="f1">Gənc Leylilərin</div><div class="c g" id="f2">qarşısında kim dayanır?</div>
+<div class="c a" id="f3">TEATRDA GİZLİ RƏQABƏT!</div>
+<div class="c a dt" id="dt">29 DEKABR · ÇƏRŞƏNBƏ AXŞAMI</div>
+<div class="c a tm" id="tm">11:00–12:00 · ARAZ FM</div>
+<div class="full" id="black"></div>
+<img class="logo" id="lg" src="logo.png"></div>
+<script>
+const $=i=>document.getElementById(i),C=x=>Math.min(Math.max(x,0),1),E=x=>1-Math.pow(1-C(x),3),S=x=>{x=C(x);return x*x*(3-2*x)};
+// shot changes: 4.00, 5.96, 8.00 (the dark figure), 9.96 (curtain opens), 13.00, 16.13; song's last chord from 18.6
+const A={s1:[0,.6,99,'f'],
+ k1:[.6,.5,5.7,'u'],nm:[.8,1.1,5.7,'w'],or:[1.5,.8,5.7,'c'],rl:[1.7,.5,5.7,'u'],dt:[2.2,.5,99,'u'],tm:[2.4,.5,99,'u'],
+ q0:[6.05,.5,9.75,'u'],q1:[6.2,.8,9.75,'w'],q2:[8.05,.5,9.75,'u'],
+ r1:[10.5,1.0,12.75,'c'],r2:[10.9,1.6,12.75,'c'],
+ f0:[13.2,.5,99,'u'],f1:[13.35,.6,99,'u'],f2:[13.6,.6,99,'u'],f3:[14.1,.5,99,'u']};
+window.render=t=>{
+ for(const id in A){const [a,d,o,k]=A[id],e=E((t-a)/d),w=S((t-a)/d),x=1-S((t-o)/.28),el=$(id);
+  el.style.opacity=(k=='w'||k=='c'?(t>=a?1:0):e)*x;
+  if(k=='u')el.style.transform=`translateY(${(1-e)*28}px)`;
+  if(k=='w')el.style.clipPath=`inset(-20% ${(1-w)*100}% -20% 0)`;
+  if(k=='c')el.style.clipPath=`inset(-20% ${(1-w)*50}% -20% ${(1-w)*50}%)`;} // opens from the middle, like the curtain
+ for(const i of ['nm','r2'])$(i).style.backgroundPosition=`${100-((t*24)%200)}% 0`;
+ // a red double slides out from behind the question: the hidden rival
+ const g=E((t-8.35)/1.2),q=S((t-8.3)/.25)*(1-S((t-9.75)/.28));$('q2s').style.opacity=.6*q;$('q2s').style.transform=`translate(${16*g}px,${9*g}px)`;
+ $('s2').style.opacity=S((t-13.1)/.5);
+ // the house lights go down with the last chord
+ $('black').style.opacity=S((t-20.35)/1.0);
+ $('lg').style.opacity=1-S((t-20.75)/.6);
+};
+render(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>
