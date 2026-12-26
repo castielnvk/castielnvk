@@ -4,7 +4,7 @@ from engine import YEL, MAG, CYA, INK, WHITE, PURP, WDIR
 HEADER = ''
 OBA_Y = (255, 205, 0); GOLD2 = (255, 211, 110); SKY = (140, 200, 255); PINK = (255, 140, 180)
 def caller_name(st): return ''
-_C = [('h', dict(a=21.8333, b=27.9, lay='stack', hide='L'))]
+_C = [('h', dict(a=34.7, b=41.2333, lay='stack', hide='L'))]
 CLIPS = [c for _, c in _C]
 IDX = {n: i for i, (n, _) in enumerate(_C)}
 def ci(name): return IDX[name]
@@ -16,8 +16,8 @@ def speaker_at(st):
     return None
 
 CAPTIONS = [
-    ('R', 21.92, 22.70, 'De,', {'big': True, 'hi': []}), ('R', 22.74, 24.6, 'bundan artıq nağayrım ona?', {'big': True, 'hi': ['nağayrım']}),
-    ('R', 24.66, 26.45, 'İstədim dədəndən,', {'big': True, 'hi': ['dədəndən,']}), ('R', 26.48, 27.6, 'vermədi mana!', {'big': True, 'hi': ['vermədi', 'mana!']}),
+    ('R', 34.82, 35.68, 'De,', {'big': True, 'hi': []}), ('R', 35.72, 37.6, 'bundan artıq nağayrım ona?', {'big': True, 'hi': ['nağayrım']}),
+    ('R', 38.1, 39.47, 'İstədim dədəndən,', {'big': True, 'hi': ['dədəndən,']}), ('R', 39.5, 41.1, 'vermədi mana!', {'big': True, 'hi': ['vermədi', 'mana!']}),
 ]
 
 LAUGHS = []
@@ -53,9 +53,9 @@ def GAGS(s2o):
             x0 = 540+side*r.uniform(440, 500); y0 = 1650+r.uniform(-20, 60)
             G.append(dict(kind='float', code=code, t0=t0+i*0.12, t1=t0+i*0.12+dur, xy=(x0, y0),
                           to=(x0+side*r.uniform(-10, 20), y0-r.uniform(900, 1300)), size=int(size*0.85*r.uniform(0.8, 1.2)), rot=r.uniform(-20, 20)))
-    lab('MƏZAHİR DAYI', o(21.9), o(27.85), 540, 1720, 46, emoji='1f3a4')
-    em('1f494', o(26.48), o(27.85), 880, 420, 190)
-    burst('1f494', 26.5, None, n=8, dur=1.3)
+    lab('MƏZAHİR DAYI', o(34.8), o(41.15), 540, 1720, 46, emoji='1f3a4')
+    em('1f494', o(39.5), o(41.15), 880, 420, 190)
+    burst('1f494', 39.55, None, n=8, dur=1.5)
     G.extend(GAG_EXTRA)
     return G
 
