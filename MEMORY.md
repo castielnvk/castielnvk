@@ -270,6 +270,11 @@ programmes, 4) everything else.
     Music finale aligned so beats hit all three cuts. Feedback pending. Go back to the regular
     comic template for ordinary days in January unless told otherwise.
   - Rendering in 3 parallel `node` processes (every k-th frame) is far faster than one process.
+  - **User rejected 30 Dec v1's lettering:** "Yazıları bəyənmədim, görünmür demək olar. Daha festive
+    vibe et" and "şriftlər eyni olsun mövzuda, hərəsi fərqli olmasın". Lessons: no thin script or
+    dark-gold text; the question must be huge, bright and thickly outlined, and all its lines in
+    ONE font, size and colour. v2: Lobster everywhere, white letters with a thick red + yellow
+    outline, red/green ribbons, candy-cane border, Santa hat. Feedback on v2 pending.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
