@@ -13,18 +13,18 @@ const base = `body{margin:0}*{box-sizing:border-box}.s{width:1080px;height:1920p
 const story = `<!doctype html><html lang="az"><head><meta charset="utf-8"><style>${base}
 .bg{position:absolute;inset:0;background:url(${FLAG}) center/cover}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,42,.55) 0%,rgba(6,16,42,.45) 30%,rgba(8,22,60,.88) 52%,rgba(8,22,60,.96) 100%)}
-.logo{position:absolute;top:250px;left:50%;transform:translateX(-50%);height:80px}
-.top{position:absolute;top:390px;width:100%;text-align:center}
+.logo{position:absolute;top:230px;left:50%;transform:translateX(-50%);height:80px}
+.top{position:absolute;top:350px;width:100%;text-align:center}
 .price{font-family:'Inter Display';font-weight:800;font-size:300px;letter-spacing:-12px;line-height:1;text-shadow:0 20px 70px rgba(5,15,40,.6)}
 .price span{color:${MINT};font-size:220px;letter-spacing:0;margin-left:18px}
 .t1{font-family:'Inter Display';font-weight:800;font-size:120px;letter-spacing:-3px;line-height:1;margin-top:10px}
 .t1 b{color:${MINT}}
-.list{position:absolute;top:960px;left:110px;right:110px}
+.list{position:absolute;top:900px;left:110px;right:110px}
 .it{display:flex;align-items:center;gap:30px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .it div{font-family:'Inter Display';font-weight:700;font-size:56px}
 .it small{display:block;font-family:Inter;font-weight:500;font-size:32px;color:rgba(255,255,255,.65);margin-top:4px}
-.pill{position:absolute;top:1585px;left:50%;transform:translateX(-50%);background:${MINT};color:${INK};font-family:'Inter Display';font-weight:800;font-size:44px;padding:20px 46px;border-radius:60px;white-space:nowrap}
-.addr{position:absolute;top:1705px;width:100%;text-align:center;font-size:36px;font-weight:500;color:rgba(220,230,245,.85)}
+.pill{position:absolute;top:1535px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;background:${MINT};color:${INK};font-family:'Inter Display';font-weight:800;font-size:80px;letter-spacing:-1px;line-height:1;padding:24px 52px 24px 44px;border-radius:80px;white-space:nowrap}
+.addr{position:absolute;top:1690px;line-height:1.4;width:100%;text-align:center;font-size:36px;font-weight:500;color:rgba(220,230,245,.85)}
 </style></head><body><div class="s"><div class="bg"></div><div class="dim"></div>
 <img class="logo" src="${LOGO}">
 <div class="top"><div class="price">444<span>₼</span></div><div class="t1">ABŞ <b>VİZASI</b></div></div>
@@ -32,8 +32,8 @@ const story = `<!doctype html><html lang="az"><head><meta charset="utf-8"><style
 ${[['Konsultasiya', 'uyğunluğun yoxlanılması'], ['Sənədlərin hazırlanması', ''], ['DS-160 müraciət forması', 'düzgün doldurulur'], ['Konsulluq rüsumu', 'qiymətə daxildir']]
   .map(([a, s]) => `<div class="it">${CHECK}<div>${a}${s ? `<small>${s}</small>` : ''}</div></div>`).join('')}
 </div>
-<div class="pill">Müraciət üçün Direct-ə yazın</div>
-<div class="addr">📍 Çinar Park Biznes Mərkəzi</div>
+<div class="pill"><svg width="76" height="76" viewBox="0 0 24 24"><path fill="${INK}" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>010 123 2027</div>
+<div class="addr">Zəng edin və ya Direct-ə yazın<br>📍 Çinar Park Biznes Mərkəzi</div>
 </div></body></html>`;
 
 // highlight: same system as highlight-unvan (navy, white shape, gradient circle, mint mark)

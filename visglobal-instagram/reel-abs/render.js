@@ -41,7 +41,7 @@ function at(t) {
 
   if (stills) {
     fs.mkdirSync(path.join(HERE, 'stills'), { recursive: true });
-    for (const t of [0.3, 1.0, 1.7, 2.6, 3.4, 4.3, 5.2, 5.9, 6.8, 7.6, 8.7, 10.4]) {
+    for (const t of [0.3, 1.0, 1.7, 2.6, 3.4, 4.3, 5.2, 5.9, 6.8, 7.6, 8.9, 10.4]) {
       await draw(t);
       await canvas.screenshot({ path: path.join(HERE, 'stills', `t${t.toFixed(1)}.jpg`), type: 'jpeg', quality: 85 });
     }

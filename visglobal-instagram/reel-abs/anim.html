@@ -163,6 +163,18 @@ function price(cx, cy, s, k) { // "444 ₼" block
   ctx.shadowBlur = 0; ctx.fillStyle = MINT; ctx.font = `800 220px ${DISPLAY}`; ctx.letterSpacing = '0px'; ctx.fillText('₼', 330, 0);
   ctx.restore();
 }
+const TEL = '010 123 2027';
+function phone(cx, cy, s, t0, t) { // telefon nömrəsi: böyük nanə rəngli düymə
+  const k = back(prog(t, t0, t0 + .28)); if (k <= 0) return;
+  const ring = t > t0 + .35 ? Math.sin((t - t0) * 38) * .16 * Math.max(0, Math.sin((t - t0) * 5)) : 0;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k * s, k * s); ctx.font = `800 96px ${DISPLAY}`; ctx.letterSpacing = '-1px';
+  const w = ctx.measureText(TEL).width, full = w + 84 + 28 + 100, x0 = -full / 2;
+  ctx.shadowColor = 'rgba(4,14,40,.45)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12; ctx.fillStyle = MINT; roundRect(x0, -78, full, 156, 78); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(TEL, x0 + 50 + 84 + 28, 34);
+  ctx.translate(x0 + 50 + 42, 0); ctx.rotate(ring); ctx.scale(3.5, 3.5); ctx.translate(-12, -12);
+  ctx.fill(new Path2D('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'));
+  ctx.restore();
+}
 function wipe(t, t0, col) { // diagonal colour panel that sweeps across on a cut
   const k = prog(t, t0 - .12, t0 + .16); if (k <= 0 || k >= 1) return;
   ctx.save(); ctx.fillStyle = col; const x = lerp(-1500, 1500, easeInOut(k));
@@ -172,7 +184,7 @@ function wipe(t, t0, col) { // diagonal colour panel that sweeps across on a cut
 function hook(t) { // 0 .. b(5): price first
   shade(0, H, .35, .55);
   const k = prog(t, 0, .2);
-  price(560, 860, lerp(1.35, 1, easeOut(k)), k);
+  price(515, 860, lerp(1.35, 1, easeOut(k)), k);
   slab('ABŞ', 1090, 200, b(1), t, { align: 'center', from: 1 });
   slab('VİZASI', 1260, 150, b(2), t, { align: 'center', from: -1, color: MINT });
   tag('HAMISI DAXİL', 540, 1420, b(3), t);
@@ -207,12 +219,13 @@ function recap(t) { // b(13) .. b(19)
   names.forEach((n, i) => {
     const st = b(13) + i * P * .5, k = easeOut(prog(t, st, st + .2));
     if (k <= 0) return;
-    ctx.save(); ctx.globalAlpha = k; check(170, 470 + i * 118, 36, 1);
-    ctx.font = `700 64px ${DISPLAY}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(n, 235 + 60 * (1 - k), 492 + i * 118); ctx.restore();
+    ctx.save(); ctx.globalAlpha = k; check(170, 430 + i * 118, 36, 1);
+    ctx.font = `700 64px ${DISPLAY}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(n, 235 + 60 * (1 - k), 452 + i * 118); ctx.restore();
   });
   const k = prog(t, b(15), b(15) + .2);
-  price(560, 1180, lerp(1.5, 1, easeOut(k)), k);
-  tag('ABŞ VİZASI PAKETİ', 540, 1330, b(16), t);
+  price(515, 1175, lerp(1.5, 1, easeOut(k)), k);
+  tag('ABŞ VİZASI PAKETİ', 540, 1305, b(16), t, 'rgba(255,255,255,.16)', '#fff');
+  phone(540, 1450, 1, b(17) - .1, t);
   const f = 1 - prog(t, b(15), b(15) + .14); if (t >= b(15) && f > 0) { ctx.fillStyle = `rgba(255,255,255,${f * .6})`; ctx.fillRect(0, 0, W, H); }
 }
 function endCard(t) { // b(19) .. end
@@ -221,18 +234,19 @@ function endCard(t) { // b(19) .. end
   globe(540, 1900, 700, -10 + t * 6, 10, .1); ctx.restore();
   if (t < t0) return;
   const kl = back(prog(t, t0, t0 + .35));
-  ctx.save(); ctx.globalAlpha = clamp(kl); logoV(540, 620, 2.0 * lerp(.7, 1, clamp(kl)), 1, 1, 1, [62, -55, rad(-43)]); ctx.restore();
+  ctx.save(); ctx.globalAlpha = clamp(kl); logoV(540, 560, 1.8 * lerp(.7, 1, clamp(kl)), 1, 1, 1, [62, -55, rad(-43)]); ctx.restore();
   const kw = easeOut(prog(t, t0 + .2, t0 + .5));
   if (kw > 0) {
     ctx.save(); ctx.globalAlpha = kw; ctx.font = `700 140px ${DISPLAY}`; ctx.letterSpacing = '-3px';
-    const w1 = ctx.measureText('vis').width, w2 = ctx.measureText('global').width, x0 = 540 - (w1 + w2) / 2, y = 960 + 30 * (1 - kw);
+    const w1 = ctx.measureText('vis').width, w2 = ctx.measureText('global').width, x0 = 540 - (w1 + w2) / 2, y = 860 + 30 * (1 - kw);
     ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText('vis', x0, y); ctx.fillStyle = MINT; ctx.fillText('global', x0 + w1, y); ctx.restore();
   }
-  tag('ABŞ vizası · 444 ₼', 540, 1100, t0 + P, t);
-  const kd = easeOut(prog(t, t0 + 2 * P, t0 + 2 * P + .3));
-  text('Müraciət üçün Direct-ə yazın', 540, 1260, { size: 46, weight: 600, font: BODY, alpha: kd, shadow: false });
-  text('📍 Çinar Park Biznes Mərkəzi', 540, 1340, { size: 40, weight: 500, font: BODY, alpha: kd * .85, color: '#DCE6F5', shadow: false });
-  text('@visglobal.azerbaijan', 540, 1405, { size: 40, weight: 500, font: BODY, alpha: kd * .85, color: '#DCE6F5', shadow: false });
+  text('ABŞ vizası · 444 ₼', 540, 985, { size: 62, weight: 700, alpha: easeOut(prog(t, t0 + .35, t0 + .6)), shadow: false });
+  phone(540, 1135, 1.08, t0 + P, t);
+  const kd = easeOut(prog(t, t0 + 1.6 * P, t0 + 1.6 * P + .3));
+  text('Zəng edin və ya Direct-ə yazın', 540, 1310, { size: 46, weight: 600, font: BODY, alpha: kd, shadow: false });
+  text('📍 Çinar Park Biznes Mərkəzi', 540, 1392, { size: 40, weight: 500, font: BODY, alpha: kd * .85, color: '#DCE6F5', shadow: false });
+  text('@visglobal.azerbaijan', 540, 1456, { size: 40, weight: 500, font: BODY, alpha: kd * .85, color: '#DCE6F5', shadow: false });
 }
 
 window.render = async function (t, url, seg) {

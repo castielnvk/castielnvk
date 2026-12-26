@@ -40,7 +40,7 @@ Konsultasiyadan randevuya qədər hər addımda 🤝
 📍 Çinar Park Biznes Mərkəzi
 👇 Yazın, birlikdə planlayaq
 ```
-Link: WhatsApp linki (`wa.me/994XXXXXXXXX`) — nömrə gələndən sonra.
+Link: WhatsApp linki (`wa.me/994XXXXXXXXX`) — nömrə: 010 123 2027 (WhatsApp olub-olmadığı təsdiqlənməyib).
 Düymələr: Zəng, WhatsApp, Ünvan (Çinar Park Biznes Mərkəzi).
 
 ### Highlights (sıra ilə)
