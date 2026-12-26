@@ -262,6 +262,14 @@ programmes, 4) everything else.
     Feedback pending.
   - **The grandpa character is called "Mezo"** (user, 29 Dec: "Sağ ol baba yox, sağ ol Mezo yaz").
     Use his name, not "baba", when a sticker or caption addresses him.
+  - 30 Dec ("Yeni ili kiminlə qarşılamaq istəyərdiniz?"): the LAST announcement before the show's
+    holiday break (until 5 January). The user asked for it to differ from all others and be very
+    beautiful, so it has its own design in `seher-anons/yeni_il_30_dekabr/`: gold Great Vibes
+    script + Playfair, ornate gold frame, string lights blinking on the beat, snow, comet-written
+    text, fireworks, greeting "Yeni iliniz mübarək!" at the end; no comic stickers. Full 15 s.
+    Music finale aligned so beats hit all three cuts. Feedback pending. Go back to the regular
+    comic template for ordinary days in January unless told otherwise.
+  - Rendering in 3 parallel `node` processes (every k-th frame) is far faster than one process.
   - The station's old announcement audio is music only (no voice-over), so it can be replaced.
   - `apt-get update` is needed before `apt-get install fluidsynth fluid-soundfont-gm`.
 
