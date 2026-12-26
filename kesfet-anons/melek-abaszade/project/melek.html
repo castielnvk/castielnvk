@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.full{position:absolute;inset:0}
+.abs{position:absolute;left:84px;white-space:nowrap}
+.logo{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.shade{background:linear-gradient(180deg,rgba(12,5,5,.42) 0%,rgba(12,5,5,0) 16%,rgba(12,5,5,0) 50%,rgba(18,7,8,.7) 63%,rgba(14,5,6,.93) 79%,rgba(10,4,5,.97) 100%)}
+.shade3{background:linear-gradient(180deg,rgba(8,7,8,.5) 0%,rgba(8,7,8,0) 17%,rgba(8,7,8,0) 48%,rgba(12,10,11,.78) 61%,rgba(10,8,9,.95) 76%,rgba(8,7,8,.97) 100%)}
+.a{font-family:'Archivo'}.b{font-family:'Libre Bodoni'}
+.k{font-weight:600;font-size:25px;line-height:1;font-stretch:125%;letter-spacing:.38em;color:#EFC98A}
+.gold{background:linear-gradient(100deg,#D2A054 0%,#F1D293 28%,#FFF6DF 46%,#F1D293 62%,#C99444 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 14px rgba(10,2,3,.6))}
+#n1,#n2{left:78px;font-style:italic;font-weight:600;line-height:1.1;font-size:122px;color:#FFF5E6;text-shadow:0 3px 24px rgba(10,2,3,.6)}
+#n1{top:1132px}#n2{top:1246px}
+.r{font-weight:500;font-size:33px;line-height:1;color:rgba(255,245,230,.94)}
+.dt{top:1532px;font-weight:800;font-size:38px;line-height:1;font-stretch:112%;letter-spacing:.05em;color:#fff}
+.tm{top:1590px;font-weight:600;font-size:28px;line-height:1;font-stretch:112%;letter-spacing:.2em;color:#EFC98A}
+#q1{left:74px;top:1262px;font-weight:700;font-size:226px;line-height:1.05;letter-spacing:.01em}
+#y1{top:1306px;font-weight:500;font-size:46px;line-height:1;color:#fff}
+#y2{left:80px;top:1370px;font-weight:900;font-size:115px;line-height:1;font-stretch:108%;letter-spacing:-.005em;color:#fff}
+#f1{left:80px;top:1178px;font-size:74px;line-height:1.1;color:#fff}
+#f1 .b{font-weight:700;font-size:82px}
+#f2{left:80px;top:1262px;font-weight:900;font-size:86px;line-height:1;font-stretch:108%;color:#fff}
+#f3,#f4{font-weight:600;font-size:44px;line-height:1;color:#FFE9C6}
+#f3{top:1376px}#f4{top:1432px}
+/* viewfinder: the TV half */
+#vf i{position:absolute;width:74px;height:74px;border:0 solid rgba(255,255,255,.9)}
+#vf .tl{left:62px;top:330px;border-width:4px 0 0 4px}#vf .tr{right:62px;top:330px;border-width:4px 4px 0 0}
+#vf .bl{left:62px;top:1130px;border-width:0 0 4px 4px}#vf .br{right:62px;top:1130px;border-width:0 4px 4px 0}
+#rec{position:absolute;left:92px;top:362px;display:flex;align-items:center;gap:14px;font-family:'Archivo';font-weight:700;font-size:30px;font-stretch:112%;letter-spacing:.12em;color:#fff;background:rgba(10,8,8,.62);padding:9px 16px;border-radius:8px;margin:-9px 0 0 -10px}
+#rec b{width:22px;height:22px;border-radius:50%;background:#E8262F}
+#black{background:#060404}
+</style></head><body><div class="stage">
+<div class="full shade" id="s1"></div><div class="full shade3" id="s3"></div>
+<div class="full" id="vf"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div id="rec"><b id="rd"></b>REC</div></div>
+<div class="abs a k" id="k1" style="top:1092px">QONAQ</div>
+<div class="abs b" id="n1">Mələk</div><div class="abs b" id="n2">Abaszadə</div>
+<div class="abs a r" id="r1" style="top:1402px">Səməd Vurğun adına Rus Dram Teatrının</div>
+<div class="abs a r" id="r2" style="top:1446px">aktrisası, Əməkdar artist</div>
+<div class="abs a k" id="k2" style="top:1226px">MÖVZU</div>
+<div class="abs b gold" id="q1">Teatr,</div>
+<div class="abs a" id="y1">yoxsa</div><div class="abs a" id="y2">TELESERİAL?</div>
+<div class="abs a k" id="k3" style="top:1128px">MÖVZU</div>
+<div class="abs" id="f1"><span class="b">TEATR,</span> <span class="a" style="font-weight:500;font-size:60px">YOXSA</span></div>
+<div class="abs a" id="f2">TELESERİAL:</div>
+<div class="abs a" id="f3">Bu gün əsl sənət və tanınma</div><div class="abs a" id="f4">harada qazanılır?</div>
+<div class="abs a dt" id="dt">5 YANVAR · ÇƏRŞƏNBƏ AXŞAMI</div>
+<div class="abs a tm" id="tm">11:00–12:00 · ARAZ FM</div>
+<div class="full" id="black"></div>
+<img class="logo" src="logo.png"></div>
+<script>
+const $=i=>document.getElementById(i),C=x=>Math.min(Math.max(x,0),1),E=x=>1-Math.pow(1-C(x),3),S=x=>{x=C(x);return x*x*(3-2*x)};
+// theatre 0–8.96, the picture flies into the monitor 8.96–10.21, set to 11.54, flat 11.54–14.54, smile to the end
+const A={s1:[0,.6,8.75,'f'],s3:[10.5,.4,99,'f'],
+ k1:[.5,.5,5.6,'u'],n1:[.7,.8,5.6,'w'],n2:[.95,.8,5.6,'w'],r1:[1.6,.5,5.6,'u'],r2:[1.7,.5,5.6,'u'],dt:[2.1,.5,99,'u'],tm:[2.25,.5,99,'u'],
+ k2:[6.05,.5,8.75,'u'],q1:[6.15,.9,8.75,'w'],
+ y1:[10.55,.35,12.3,'u'],y2:[10.64,.3,12.3,'s'],
+ k3:[12.45,.5,99,'u'],f1:[12.55,.5,99,'u'],f2:[12.7,.5,99,'u'],f3:[13.05,.5,99,'u'],f4:[13.2,.5,99,'u']};
+window.render=t=>{
+ for(const id in A){const [a,d,o,k]=A[id],e=E((t-a)/d),x=1-S((t-o)/.25),el=$(id);
+  el.style.opacity=(k=='w'?(t>=a?1:0):e)*x;
+  if(k=='u')el.style.transform=`translateY(${(1-e)*28}px)`;
+  if(k=='s'){el.style.transformOrigin='left center';el.style.transform=`scale(${1.16-.16*e})`;}
+  if(k=='w')el.style.clipPath=`inset(-20% ${(1-S((t-a)/d))*100}% -20% -2%)`;}
+ $('q1').style.backgroundPosition=`${100-((t-6)*40)%200}% 0`;
+ // the date steps aside while the picture flies
+ const h=1-S((t-8.75)/.25)*(1-S((t-10.6)/.3));$('dt').style.opacity*=h;$('tm').style.opacity*=h;
+ const up=-150*S((t-11.6)/.7);for(const c of ['.bl','.br'])document.querySelector('#vf '+c).style.transform=`translateY(${up}px)`;
+ const v=S((t-10.21)/.12)*(1-S((t-16.6)/.5)),z=(1-E((t-10.21)/.45))*46;$('vf').style.opacity=v;
+ $('vf').style.transform=`scale(${1+z/900})`;$('rd').style.opacity=(t*1.25%1)<.62?1:.12;
+ $('black').style.opacity=S((t-17.75)/.55);
+};
+render(+(new URLSearchParams(location.search).get('t')||0));
+</script></body></html>
