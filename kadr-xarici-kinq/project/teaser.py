@@ -1,18 +1,21 @@
 """10 s teaser: beat-cut (130 BPM), big words on the voice, no ending revealed. teaser.py OUT START END | teaser.py still OUT t1,t2"""
 from render import *
-B = 60 / 130.; TD = 22 * B                                  # 10.15 s
+B = 60 / 130.; TD = 23.5 * B                                  # 10.15 s
 VO2 = 3.22 - 2.90                                           # second sentence is moved up by this much
 b = lambda n: n * B
 # start beat, clip, source, zoom, centre, look
-C = [(0, 5, .55, 1.0, (.5, .6), 'e'), (2, 10, 3.35, 1.05, (.42, .41), 'e'), (3, 12, 1.4, 1.05, (.5, .45), 'e'), (4, 6, 1.0, 1.15, (.6, .4), 'e'), (5, 4, 2.6, 1.05, (.45, .45), 'e'),
-     (6, 9, 2.3, 1.3, (.37, .34), 'e'), (7, 9, 2.75, 1.9, (.37, .30), 'bw'), (8, 9, .95, 1.5, (.37, .33), 'bw'), (9, 1, 1.0, 1.1, (.45, .45), 'e'), (10, 7, 5.0, 1.5, (.5, .58), 'e'),
-     (11, 8, .6, 1.35, (.4, .4), 'e'), (12, 8, 2.9, 2.0, (.36, .32), 'e'), (13, 8, 6.4, 2.6, (.34, .36), 'e'),
-     (14, 11, 2.7, 1.8, (.65, .62), 'e'), (14.5, 6, 2.0, 1.5, (.64, .32), 'e'), (15, 10, 6.6, 1.5, (.40, .38), 'bw'), (15.5, 2, .4, 1.4, (.7, .4), 'e'), (16, 9, 2.35, 1.5, None, 'half'),
-     (16.5, 3, 2.0, 3.4, (.9, .14), 'lamp'), (16.75, 8, 3.2, 2.3, (.38, .29), 'bw'), (17, 10, 7.0, 2.6, (.38, .365), 'red'), (17.25, 12, 2.6, 1.5, (.62, .4), 'e'), (17.5, 10, 7.3, 3.6, (.47, .345), 'bw'), (17.75, 10, 7.5, 4.6, (.47, .345), 'red')]
+e, w, r = 'e', 'bw', 'red'
+C = [(0, 5, .55, 1.0, (.5, .6), e), (1, 5, 1.1, 1.9, (.48, .68), e), (1.5, 10, 3.35, 1.05, (.42, .41), e), (2, 12, 1.4, 1.05, (.5, .45), e), (2.5, 1, .8, 1.3, (.35, .45), e), (3, 6, .9, 1.15, (.6, .4), e), (3.5, 6, 1.9, 2.0, (.66, .33), e),
+     (4, 4, 2.6, 1.05, (.45, .45), e), (4.5, 7, .6, 1.7, (.5, .6), e), (5, 3, 3.0, 1.25, (.35, .3), e), (5.5, 11, 1.0, 1.4, (.6, .6), e),
+     (6, 9, 2.3, 1.3, (.37, .34), e), (6.5, 9, 2.7, 2.1, (.37, .30), e), (7, 9, .8, 1.5, (.37, .33), w), (7.5, 9, .95, 2.6, (.45, .28), r), (8, 9, 1.05, 1.8, (.37, .33), w), (8.5, 1, 2.8, 1.5, (.3, .45), e), (9, 2, .6, 1.5, (.7, .4), e),
+     (9.5, 7, 5.0, 1.5, (.5, .58), e), (10, 7, 3.0, 2.3, (.47, .6), e), (10.5, 5, 4.6, 1.5, (.5, .64), e), (11, 8, .6, 1.35, (.4, .4), e), (11.5, 8, 1.4, 2.1, (.36, .4), e), (12, 8, 2.9, 1.9, (.36, .32), e), (12.5, 8, 3.2, 3.0, (.40, .30), w),
+     (13, 8, 6.4, 2.3, (.34, .36), e), (13.5, 9, 2.35, 1.5, None, 'half'),
+     (14, 11, 2.7, 1.8, (.65, .62), e), (14.25, 6, 2.0, 1.5, (.64, .32), e), (14.5, 10, 6.6, 1.5, (.40, .38), w), (14.75, 2, .4, 1.5, (.7, .4), e), (15, 12, 3.0, 1.7, (.62, .4), e), (15.25, 4, 6.4, 1.7, (.45, .5), e), (15.5, 8, 3.2, 2.5, (.38, .29), w), (15.75, 5, 5.5, 1.7, (.5, .64), e),
+     (16, 3, 4.2, 1.6, (.32, .3), e), (16.25, 3, 2.0, 3.4, (.9, .14), 'lamp'), (16.5, 9, 4.8, 1.9, (.38, .32), w), (16.75, 6, 5.2, 2.0, (.66, .42), e), (17, 10, 7.0, 2.4, (.38, .365), r), (17.25, 10, 7.1, 3.2, (.44, .35), w), (17.5, 10, 7.3, 4.2, (.47, .345), w), (17.75, 10, 7.5, 5.6, (.47, .345), w)]
 OFFB_ = b(18); BLOOD = (232, 56, 46)
 WORDS = [('BAKIDA', .10, 0), ('BİR AİLƏ', .52, 0), ('EVİNDƏ', 1.30, 0), ('ŞİR', 1.70, 1), ('SAXLAYIRDI', 1.98, 0),
          ('ŞİRİ', 2.95, 1), ('ÖLDÜRDÜLƏR', 3.20, 2), ('SONRA İSƏ', 3.82, 0), ('ONUN YERİNƏ', 4.50, 0), ('BAŞQASINI', 5.18, 1), ('GƏTİRDİLƏR', 5.72, 0)]
-WORDS[5] = ('ŞİR', 2.95, 1); WORDS[6] = ('ÖLDÜRÜLDÜKDƏN', 3.20, 2)
+WORDS[5] = ('ŞİR', 2.95, 1); WORDS[6] = ('ÖLDÜRÜLDÜKDƏN', 3.20, 0)
 WT = []
 for i, (w, t0, k) in enumerate(WORDS):
     s = 190
@@ -21,10 +24,12 @@ for i, (w, t0, k) in enumerate(WORDS):
         if ti['w'] <= 940: break
         s -= 6
     WT.append((ti, t0, WORDS[i + 1][1] if i + 1 < len(WORDS) and i != 4 else (2.75 if i == 4 else 6.42)))
-Q1 = text_img('Bu ailəyə', F_PLAYI, 116, IVORY, shadow=0); Q2 = text_img('NƏ OLDU?', F_PLAYB, 186, GOLD, shadow=0); SOON = text_img('TEZLİKLƏ', F_INTB, 40, IVORY, 22, shadow=0); LG = logo_img(420)
+Q1 = text_img('Bu ailəyə', F_PLAYI, 116, IVORY, shadow=0); Q2 = text_img('NƏ OLDU?', F_PLAYB, 186, GOLD, shadow=0); DAY = text_img('28.12.2026', F_PLAYB, 150, IVORY, shadow=0); HR = text_img('21:00', F_PLAYB, 250, GOLD, shadow=0); LG = logo_img(400)
+def soft(x, s):                                        # frosted-glass blur: silhouettes only, nothing given away
+    q = cv2.GaussianBlur(cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), s / 4.); return cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC)
 def pic(c, t, dt, n):
     _, cl, src, z, ct, m = c
-    z = z * (1 + .16 * math.exp(-dt * 13) + .05 * dt / B)                                       # punch-in, then creep
+    z = z * (1.07 + (.30 if n % 3 else -.06) * math.exp(-dt * 15) + .10 * dt / B)                                       # punch-in, then creep
     if m == 'half':
         a = eerie(view(raw(9, 2.35), z, .347, .345), .35); k = sst(np.arange(W, dtype=np.float32), W / 2 - 12, W / 2 + 12)[None, :, None]
         return a * (1 - k) + mono(view(raw(10, 6.0), z * 1.08, .372, .405), .9) * k
@@ -37,9 +42,11 @@ def tr(t, gi=0):
     if t < OFFB_ + .22:
         tt = min(t, OFFB_ - 1e-3); i = max(j for j, c in enumerate(C) if b(c[0]) <= tt + 1e-6); c = C[i]; dt = tt - b(c[0])
         fr = pic(c, tt, dt, i)
-        if dt < .07 and i:                                                                    # two-frame whip: motion blur into the new picture
-            k = 90 if i % 2 else 60; ker = np.ones((1, k) if i % 2 else (k, 1), np.float32) / k; fr = cv2.filter2D(fr, -1, ker, borderType=cv2.BORDER_REFLECT)
-            fr = fr + (1 - fr) * (.34 if dt < .035 else .14)
+        fr = soft(fr, 15 + 22 * math.exp(-dt * 16))
+        k = math.exp(-dt * 17); an = (3.6 if i % 2 else -3.6) * k * (i > 0); M = cv2.getRotationMatrix2D((W / 2, H / 2), an, 1 + .02 * k)      # the kick on every cut
+        M[0, 2] += (70, -70, 0, 0)[i % 4] * k; M[1, 2] += (0, 0, 90, -90)[i % 4] * k
+        fr = cv2.warpAffine(fr.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if dt < .034 and i and c[0] % 1 == 0: fr = fr + (1 - fr) * .16
         fr = fr * (1 - .42 * VIG)[..., None]
         if t < 6.45: fr = fr * (1 - .72 * np.exp(-((YY - 1300) / 170) ** 2))[..., None]
         fr = np.ascontiguousarray(np.clip(fr + DITHER, 0, 1), np.float32)
@@ -51,15 +58,20 @@ def tr(t, gi=0):
             return np.clip(ln + cv2.resize(cv2.GaussianBlur(cv2.resize(ln, (W // 4, H // 4)), (0, 0), 7), (W, H)) * .8, 0, 1)
         for ti, a, z in WT:
             if a <= t < z:
-                s = 1 + .22 * math.exp(-(t - a) * 22); q = ti
+                s = 1 + .45 * math.exp(-(t - a) * 20); q = ti
                 if s > 1.01: q = dict(ti, a=cv2.resize(ti['a'], None, fx=s, fy=s), sh=cv2.resize(ti['sh'], None, fx=s, fy=s), w=int(ti['w'] * s), h=int(ti['h'] * s), pad=int(ti['pad'] * s))
                 blit(fr, q, (W - q['w']) / 2, 1300 - q['h'] / 2, min((t - a) / .05 + .4, 1))
         blit(fr, LOGO_S, (W - LOGO_S['w']) / 2, 148, .92)
         return np.clip(fr, 0, 1)
     fr = np.zeros((H, W, 3), np.float32)
     o = 1 - ease((t - (TD - .22)) / .2)
-    for ti, a, y in ((Q1, b(18.6), 690), (Q2, b(19), 806)): blit(fr, ti, (W - ti['w']) / 2, y, eout((t - a) / .25) * o)
-    a = eout((t - b(20)) / .35) * o; blit(fr, LG, (W - LG['w']) / 2, 1110, a); blit(fr, SOON, (W - SOON['w']) / 2, 1256, a)
+    q = 1 - ease((t - b(20.35)) / .12)
+    def slam(ti, a, y, o):
+        if t < a or o <= 0: return
+        s = 1 + .8 * math.exp(-(t - a) * 19); x = ti if s < 1.01 else dict(ti, a=cv2.resize(ti['a'], None, fx=s, fy=s), sh=cv2.resize(ti['sh'], None, fx=s, fy=s), w=int(ti['w'] * s), h=int(ti['h'] * s), pad=int(ti['pad'] * s))
+        blit(fr, x, (W - x['w']) / 2, y + ti['h'] / 2 - x['h'] / 2, min((t - a) / .05 + .3, 1) * o)
+    slam(Q1, b(18.5), 740, q); slam(Q2, b(19), 856, q)
+    slam(DAY, b(20.5), 640, o); slam(HR, b(21), 800, o); blit(fr, LG, (W - LG['w']) / 2, 1190, eout((t - b(21.5)) / .3) * o)
     return np.clip(fr, 0, 1)
 if __name__ == '__main__':
     if sys.argv[1] == 'still':
