@@ -75,6 +75,9 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
 - **Content ID** (28 Dec 2026): the Kinq film was blocked worldwide on YouTube although its Envato licence was valid.
   When suggesting Envato terms, say: avoid tracks marked as registered with Content ID, download the licence certificate
   at once, and upload to YouTube as Private first and wait for the copyright check before publishing anywhere.
+- **Original score** is the Content-ID-proof option (user asked for it, 28 Dec 2026: "Ama robotic səslənməsin"): recorded instrument notes
+  only (npm `tonejs-instrument-cello-wav`, `-violin-mp3`, `-contrabass-mp3`, `@audio-samples/piano-mp3-velocity4`; CC0 music box), human timing,
+  bow changes, round robin; run `tune.py` first (several samples are out of tune). Start from `../kadr-xarici-kinq/project/score.py`.
 - Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.

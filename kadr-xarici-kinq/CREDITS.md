@@ -2,11 +2,13 @@
 
 Final: `Kinq_Kadr_Xarici_9x16.mp4` — 1080×1920, 24 fps (native clip rate), H.264 + AAC, 94.5 s. SRT and thumbnail alongside.
 
-## Music
-- **"The Dark, Mysterious Music Box" — AllenGrey (Alain Byloos, SOCAN)**, supplied by the user. File tags say "© All
-  Rights Reserved"; the user said they would source it from Envato. Keep the Envato licence certificate: it clears a
-  copyright claim. Used 0:00–0:53 with a reverb tail (film 0–54 s), the opening theme again,
-  quiet (film 55–66 s), then 2:36–3:04 entering on the "1980" hit, beat-aligned (film 66 s to the end).
+## Music (current version, 28 Dec 2026)
+- **Original score written for this film** (`project/score.py`; F minor lullaby in 6/8). No third-party composition or recording
+  of a song. Recorded instrument notes: music box (BigSoundBank, CC0); cello, violin, contrabass (tonejs-instruments, CC BY
+  3.0); Salamander Grand Piano (Alexander Holm, CC BY 3.0). Caption credit line:
+  `Instrument samples: Salamander Grand Piano (Alexander Holm), tonejs-instruments — CC BY 3.0`
+- Earlier version used AllenGrey, "The Dark & Mysterious Music Box" (Envato Elements licence held by the user): blocked worldwide by YouTube
+  Content ID, claim disputed by the user. That version is in git history.
 
 ## Sound effects — BigSoundBank.com (Joseph Sardin), CC0
 Ids: 2135 room tone, 3552 drone, 1881 cat growl (slowed 2.6× as the lion's growl), 0370 children, 3537 small dog, 0068 35 mm
