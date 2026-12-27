@@ -176,6 +176,12 @@ _(notes pending)_
   (phrase-break ending + reverb tail, video extended to 57.4 s), closing sentence written on black in an epic
   serif (Cormorant Garamond Bold) before the logo. Normalised to −14.0 LUFS.
 
+### 9. Kadr Xarici — Berberovlar və şir Kinq (27 Dec 2026)
+- 94.5 s, 12 clips (1080×1920) and voice-over from a public Google Drive folder, music supplied by the user
+  (AllenGrey, "The Dark, Mysterious Music Box"). In `kadr-xarici-kinq/`. New rules: no grain in any video, logo
+  top centre, Baku in the first frame. User wanted "eerie vibe", "ilk saniyədən baxmalıdır", "viral".
+- 12 Dec 2026: a Heydər Əliyev memorial Reel was started and stopped by the user (usage cost); nothing was made.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.

@@ -87,7 +87,7 @@ def glow(x, amt):
     s = cv2.resize(s, (W, H), interpolation=cv2.INTER_LINEAR)
     return np.clip(x + s * np.array([1.0, .82, .55], np.float32) * 1.25 * amt, 0, 1)
 
-def S(t0, t1, clip, src, k=(1, 1), z=(1.0, 1.05), c=(.5, .5, .5, .5), speed=1.0, tr=('cut', 0), vig=.36, grain=.026, dim=0.0):
+def S(t0, t1, clip, src, k=(1, 1), z=(1.0, 1.05), c=(.5, .5, .5, .5), speed=1.0, tr=('cut', 0), vig=.36, grain=0.0, dim=0.0):
     return dict(t0=t0, t1=t1, clip=clip, src=src, k=k, speed=speed, z=z, c=c, tr=tr, vig=vig, grain=grain, dim=dim)
 P, N = (0, 0), (1, 1)
 SHOTS = [

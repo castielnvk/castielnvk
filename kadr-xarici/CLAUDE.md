@@ -64,6 +64,12 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
 - If the user asks for an AI disclosure ("Arxiv fotoları süni intellektlə rəngləndirilib və
   canlandırılıb"), show it small and unobtrusive (top right, 22–24 px, ~70 % opacity); otherwise never add
   an AI label (see above).
+- **No film grain, ever** (27 Dec 2026: "Graini yığışdır bütün videolardan. Quality-ni salır aşağı"). Only an
+  invisible 1/255 dither against banding. This overrides any older grain value in this file or old scripts.
+- **Watermark logo: top centre** ("Kadr xarici logosunu center-dən qoy", 27 Dec 2026), 264 px at y=148.
+- **If the story is in Baku, the first frame must show Baku** ("İlk kadrı … qoy. Çünki Bakıdır", 27 Dec 2026).
+- The user can get music from **Envato**: suggest 3–5 search terms as soon as the voice-over is known.
+- Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.
 
@@ -86,15 +92,15 @@ None of these has been explicitly approved or rejected yet, apart from the rules
 - **Editorial titles** (distinct from subtitles), top third, timed to the spoken word: small tracked
   gold label (e.g. "SOVET DÖVRÜ", "MƏNBƏLƏRƏ GÖRƏ") + big Playfair year or word (130–250 px) +
   italic gold or ivory line. Never reveal a fact before it is spoken.
-- **Logo:** the supplied white PNG, unaltered, cropped to the artwork. Watermark 236 px wide at
-  (54, 150), opacity 0.9, from frame 0; it fades as the ending starts. End card: 700 px centred on
+- **Logo:** the supplied white PNG, unaltered, cropped to the artwork. Watermark 264 px wide, top centre
+  (y 148), opacity 0.9, from frame 0; it fades as the ending starts. End card: 700 px centred on
   black, a gold hairline grows under it, and a soft synthesised low impact plays.
 - **Ending (signature):** the last shot shrinks into a tilted photographic print with an ivory border
   and slides out of frame; on black, "kadr xaricində qaldı." appears word by word in Playfair Italic
   104 px, synced to the whisper, then the logo. The voice gets +1.5 dB on the whisper. Total outro
   ≤ 4 s after the last word.
-- **Grade:** unify all generators. Historical: sepia/silver tone map with highlight roll-off, grain
-  0.025, vignette 0.34. Modern: desaturated, cool, cinematic. Light 3–6 % push-ins, never aggressive.
+- **Grade:** unify all generators. Historical: sepia/silver tone map with highlight roll-off, no grain,
+  vignette 0.34. Modern: desaturated, cool, cinematic. Light 3–6 % push-ins, never aggressive.
   Gentle projector flicker only on early-cinema scenes.
 - **Sound:** voice chain = highpass 70, −1.5 dB @220, +1.2 dB @3.5 k, deesser, 2:1 compression, RMS
   about −19 dBFS. Music is 10–14 dB under the voice, with 6.5 dB side-chain ducking and swells in
@@ -123,6 +129,11 @@ None of these has been explicitly approved or rejected yet, apart from the rules
 | **No-voice mode**: text cards are the narrator (Inter 60 px at y≈1478, one idea per card, words brighten at 0.17 s/word; hero numbers/dates in Playfair at the top) — exact-length film, music chosen so its natural ending lands on the final frame | Şamaxı 1902 | Unreviewed |
 | Clock tick (12:49 → 12:50) and number counter (0 → 125) as event markers with a sub impact and a light exposure flash | Şamaxı 1902 | Unreviewed |
 | "Kadr xarici" reveal: show only part of a photo early, pull back at the end to reveal the person who was outside the frame | Şamaxı 1902 | Unreviewed |
+| **Eerie selective grade**: hue-masked lion/skin stay gold, everything else goes cold teal with crushed blacks and red halation; strength rises with the story | Kinq | Unreviewed |
+| **Two half-faces** joined on a gold line (first / second lion), also the thumbnail | Kinq | Unreviewed |
+| Death shown without people: a lamp goes out; a picture freezes and loses colour, then 1.5 s of silence | Kinq | Unreviewed |
+| Dark TV set in a clip switches on with the happy footage composited in its screen, push in to full-screen CRT, then the set is switched off (line → dot) as the ending in place of the photo slide | Kinq | Unreviewed |
+| Music cut so the track's own last note closes the film, the splice hidden in the story's silence | Kinq | Unreviewed |
 
 New ideas are welcome. Keep the identity in §3, explain the idea in one line in the final message,
 and record it in this table with its status.
@@ -142,7 +153,7 @@ and record it in this table with its status.
    warm→cold, transition), `TITLES`, optional split screen and overlays, and the `END_*` times.
    Check with `python3 tools/stills.py qc/a.jpg=t1,t2,...` and look at every sheet before the full
    render.
-5. **Full render** in the background: `nohup python3 render.py video.mp4 &`. It takes about 20 min
+5. **Full render** in the background (Kinq's `render.py OUT START_FRAME END_FRAME` renders 4 segments in parallel; clips are decoded on demand, so 1080×1920 sources fit in memory): `nohup python3 render.py video.mp4 &`. It takes about 20 min
    for 90 s on 4 CPUs. Never start a second process writing the same file.
 6. **Audio:** write `mix.py` (music research → `dl/music`; CC0 SFX from bigsoundbank:
    `https://bigsoundbank.com/UPLOAD/flac/<id>.flac` or `/UPLOAD/bwf-en/<id>.wav`; Wikimedia Commons
@@ -153,6 +164,10 @@ and record it in this table with its status.
    the sheet and close-up strips of the hook and the ending.
 9. Package, write the credits, commit and push, update `README.md` and `../MEMORY.md`, and send the
    files.
+
+**Reel cover** (user calls it so; "Digər coverlər kimi olmalıdır, Insta gridimə uyğun", 27 Dec 2026): always this same system,
+all text inside both the 3:4 (y 240–1680) and square (y 420–1500) grid crops; use the user's exact title when given. Latest
+script: `../kadr-xarici-kinq/project/thumb.py`.
 
 **Thumbnail recipe** (`thumb.py`): past frame on top (0–1000 px), present below, a dark band at
 y≈1010, logo 360 px above the title. Stack: gold tracked label (y≈706) + gold hairline, a huge

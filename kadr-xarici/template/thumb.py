@@ -23,7 +23,7 @@ fr *= 1 - .82 * np.exp(-((yy - 1010) / 310) ** 2)[:, None, None]
 fr *= (1 - .45 * VIG)[..., None]
 fr *= 1 - (np.clip((300 - yy) / 300, 0, 1) * .45)[:, None, None]
 fr *= 1 - .6 * np.exp(-((yy[:, None, None] - 495) / 95) ** 2 - ((xx - 540) / 330) ** 2)
-fr += GR[0] * .022; fr = np.clip(fr, 0, 1)
+fr = np.clip(fr, 0, 1)
 def ctext(txt, font, size, col, y, track=0):
     ti = text_img(txt, font, size, col, track, shadow=.85, blur=14); blit(fr, ti, (W - ti['w']) / 2, y)
 ctext('BAKININ MƏRKƏZİNDƏ', F_INTB, 36, GOLD, 706, track=18)
