@@ -5,7 +5,8 @@ Final: `Kinq_Kadr_Xarici_9x16.mp4` — 1080×1920, 24 fps (native clip rate), H.
 ## Music
 - **"The Dark, Mysterious Music Box" — AllenGrey (Alain Byloos, SOCAN)**, supplied by the user. File tags say "© All
   Rights Reserved"; the user said they would source it from Envato. Keep the Envato licence certificate: it clears a
-  copyright claim. Used 0:00–0:53 (film 0–53 s) and 2:25.5–3:04 (film 55.4 s to the end).
+  copyright claim. Used 0:00–0:53 with a reverb tail (film 0–54 s), the opening theme again,
+  quiet (film 55–66 s), then 2:36–3:04 entering on the "1980" hit, beat-aligned (film 66 s to the end).
 
 ## Sound effects — BigSoundBank.com (Joseph Sardin), CC0
 Ids: 2135 room tone, 3552 drone, 1881 cat growl (slowed 2.6× as the lion's growl), 0370 children, 3537 small dog, 0068 35 mm

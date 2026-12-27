@@ -66,6 +66,9 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
   an AI label (see above).
 - **No film grain, ever** (27 Dec 2026: "Graini yığışdır bütün videolardan. Quality-ni salır aşağı"). Only an
   invisible 1/255 dither against banding. This overrides any older grain value in this file or old scripts.
+- **After a silence, music must return for a reason and without a jump** (Kinq, 27 Dec 2026: "sakitlikdən sonra musiqi
+  mənasız başlayır, skaçoka oxşayır"): let it ring out into the silence, bring the same theme back quietly, change to
+  an intense passage only on a story hit and beat-aligned; slow, shallow ducking (≤5 dB); measure 0.5 s levels.
 - **Watermark logo: top centre** ("Kadr xarici logosunu center-dən qoy", 27 Dec 2026), 264 px at y=148.
 - **If the story is in Baku, the first frame must show Baku** ("İlk kadrı … qoy. Çünki Bakıdır", 27 Dec 2026).
 - The user can get music from **Envato**: suggest 3–5 search terms as soon as the voice-over is known.

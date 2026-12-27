@@ -20,11 +20,21 @@ ve = sg.sosfiltfilt(sg.butter(1, 4, 'low', fs=SR, output='sos'), np.abs(voice).m
 duck = np.clip(sg.sosfiltfilt(sg.butter(1, 1.5, 'low', fs=SR, output='sos'), np.clip(ve / .03, 0, 1)), 0, 1)
 # ---- music: quiet opening of the track until Kinq dies; silence; its climax-to-ending from 55.4 s, so the track's own last note closes the film
 m = load_audio('dl/music/box.mp3').astype(np.float64)
-A, B = 53.06, 55.45; OFFB = 184.0 - 93.9
-music = np.zeros((N, 2)); a = cut(m, 0, A + .5); a /= rms(a[SR * 2:SR * 50]); k = int(.5 * SR); a[-k:] *= np.linspace(1, 0, k)[:, None] ** 2; music[:len(a)] += a
-b = cut(m, B + OFFB, DUR - B); b /= rms(b[:SR * 25]); k = int(.9 * SR); b[:k] *= np.linspace(0, 1, k)[:, None]; j = int(B * SR); b = b[:N - j]; music[j:j + len(b)] += b
-P = [(0, -23), (3.2, -23), (3.4, -24), (13, -25), (44, -24), (47.8, -22), (53, -21), (55.4, -24), (61.4, -23), (65.9, -20), (71.2, -19), (71.75, -30), (76.9, -28), (78, -24), (83.4, -24), (86.4, -23), (86.5, -34), (88.6, -30), (90, -21), (DUR, -20)]
-music *= (db(np.interp(t, [p[0] for p in P], [p[1] for p in P])) * db(-9 * duck + 2))[:, None]
+K1, H = 53.06, 65.96                       # Kinq dies / "1980"
+S2 = 55.7 - .91; OFFB = 184.0 - 93.9        # the same music-box theme starts again (beat-aligned with the later passage)
+music = np.zeros((N, 2)); ref = rms(cut(m, 2, 48))
+def lay(a, t0, fi, fo, g=1.0):
+    n = len(a); e = np.ones(n); k = int(fi * SR); e[:k] = np.sin(np.linspace(0, np.pi / 2, k)); k = int(fo * SR); e[-k:] *= np.cos(np.linspace(0, np.pi / 2, k))
+    i = int(t0 * SR); a = (a * g * e[:, None])[:N - i]; music[i:i + len(a)] += a
+a = cut(m, 0, K1 + .9) / ref; lay(a, 0, .01, .9)
+ir = np.random.default_rng(11).normal(0, 1, (int(3 * SR), 2)) * np.exp(-np.arange(int(3 * SR)) / SR * 2.0)[:, None]; ir = lp(ir, 2600); ir /= np.sqrt((ir ** 2).sum(0))
+tail = a[int((K1 - 1.6) * SR):int((K1 + .1) * SR)]; tail = tail * np.linspace(0, 1, len(tail))[:, None]
+wet = np.stack([sg.fftconvolve(tail[:, c], ir[:, c]) for c in (0, 1)], 1) * .6; i0 = int((K1 - 1.6) * SR); music[i0:i0 + len(wet)] += wet       # it rings out instead of stopping
+intro = cut(m, .02, H - (S2 + .02) + .35); lay(intro / rms(intro) , S2 + .02, .05, .7, .62)
+b = cut(m, H - .35 + OFFB, DUR - H + .35); lay(b / rms(b[:SR * 20]), H - .35, .45, .02)
+P = [(0, -24), (3.2, -24), (13, -26), (44, -25), (53, -24), (55, -25), (61, -24.5), (65.5, -23), (66.1, -22.5), (71.2, -21), (73.6, -24), (77, -25), (83.4, -24), (86.4, -24), (88.6, -24), (90.6, -20), (DUR, -20)]
+slow = sg.sosfiltfilt(sg.butter(1, .35, 'low', fs=SR, output='sos'), np.clip(ve / .03, 0, 1))                                          # gentle, slow ducking: no pumping in the pauses
+music *= (db(np.interp(t, [p[0] for p in P], [p[1] for p in P])) * db(-4.5 * np.clip(slow, 0, 1)))[:, None]
 fx = np.zeros((N, 2))
 def thump(d=2.6, f0=62, f1=32):
     n = int(d * SR); tt = np.arange(n) / SR; f = f1 + (f0 - f1) * np.exp(-tt * 9)
@@ -32,8 +42,8 @@ def thump(d=2.6, f0=62, f1=32):
     return np.stack([a, a], 1)
 for tt, l in [(0, -10), (3.2, -17), (18.96 + OFF, -20), (47.89, -13), (53.06, -10), (59.7, -17), (61.5, -19), (65.96, -14), (70.66, -11), (73.5, -16), (90.75, -18)]: place(fx, thump(3.0), tt, l, fi=.002, fo=.8, norm=False)
 # a big animal breathing: a horse breath slowed to half speed is far too close, so it sits low; room tone + drones under the cold scenes
-room = lp(X(2135), 900); place(fx, cut(room, 3, 55), 0, -42, fi=.05, fo=1); place(fx, cut(room, 10, 31), 55.4, -40, fi=1, fo=.1)
-d1 = lp(X(3552), 700); place(fx, cut(d1, 2, 11), 0, -37, fi=.3, fo=2); place(fx, cut(d1, 14, 6.2), 47.2, -36, fi=2.5, fo=.1); place(fx, cut(d1, 22, 16), 55.6, -34, fi=3, fo=.4)
+room = lp(X(2135), 900); place(fx, cut(room, 3, 55), 0, -42, fi=.05, fo=1); place(fx, cut(room, 10, 33.4), 53.0, -40, fi=.5, fo=.1)
+d1 = lp(X(3552), 700); place(fx, cut(d1, 2, 11), 0, -37, fi=.3, fo=2); place(fx, cut(d1, 14, 6.2), 47.2, -36, fi=2.5, fo=.1); place(fx, cut(d1, 22, 18.3), 53.3, -36, fi=2.5, fo=.4)
 def clip(n, s, d, f=5000): a = load_audio(f'src/c{n:02d}.mp4').astype(np.float64); return lp(hp(a, 60), f)[int(s * SR):int((s + d) * SR)]
 gr = lp(sg.resample(X(1881), int(len(X(1881)) * 2.6)), 1400)                # cat growl slowed 2.6x -> a low, large growl
 for tt, l in [(1.75, -28), (41.3, -31), (59.6, -29), (69.1, -26)]: place(fx, gr, tt, l, fi=.1, fo=.8)
@@ -47,7 +57,6 @@ tv = hp(lp(X(1037), 6500), 500); place(fx, cut(tv, 5, .5), 77.0, -30, fi=.001, f
 place(fx, hp(lp(kids, 2600), 500)[int(12 * SR):int(21 * SR)], 77.4, -43, fi=1, fo=.03)                    # happy voices through a TV speaker
 place(fx, X(1783), 86.42, -14, fi=.001, fo=.03); w = np.arange(int(.5 * SR)) / SR; wh = np.sin(2 * np.pi * (9500 * w - 9000 * w ** 2)) * np.exp(-w * 9); place(fx, np.stack([wh, wh], 1), 86.42, -40, fi=.002, fo=.2, norm=False)
 place(fx, thump(1.6, 90, 40), 86.42, -12, fi=.002, fo=.5, norm=False)
-nt = X(1868); place(fx, lp(nt, 6000), 54.35, -31, fi=.002, fo=.5)                                         # one lonely music-box note in the silence
 wsh = lp(sg.resample(X(1795), int(len(X(1795)) * 1.8)), 1800)
 for tt in (2.7, 47.2, 65.2, 79.4): place(fx, wsh, tt, -31, fi=.05, fo=.3)
 fx *= db(-2.5 * duck)[:, None]
