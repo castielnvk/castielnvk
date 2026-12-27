@@ -25,3 +25,6 @@ Page: `https://bigsoundbank.com/search?q=<name>`. Low impacts are synthesised in
 | 65.8–77 | 10, 8, lamp in 3, TV in 4 | 24 November 1980 |
 | 77–86.5 | 11, 1, 3, 12 on the TV | the happy pictures; the set is switched off |
 | 87–94.5 | — | kadr xaricində qaldı; logo |
+
+## Teaser
+`Kinq_Kadr_Xarici_teaser_10s.mp4` — 10.2 s, 30 fps, same music (climax, 1:54–2:03) and voice; extra CC0 shutters 2394, 2395, 2544, 3022.

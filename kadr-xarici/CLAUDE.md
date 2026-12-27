@@ -137,6 +137,7 @@ None of these has been explicitly approved or rejected yet, apart from the rules
 | Death shown without people: a lamp goes out; a picture freezes and loses colour, then 1.5 s of silence | Kinq | Unreviewed |
 | Dark TV set in a clip switches on with the happy footage composited in its screen, push in to full-screen CRT, then the set is switched off (line → dot) as the ending in place of the photo slide | Kinq | Unreviewed |
 | Music cut so the track's own last note closes the film, the splice hidden in the story's silence | Kinq | Unreviewed |
+| **10 s Insta teaser** (user, 27 Dec 2026: "çox dynamic olsun, şak şak şak"): cuts on the music's beat grid, faster and faster (1 → 1/2 → 1/4 beat), punch-in + two-frame whip per cut, a camera shutter and sub hit on every cut, one big Playfair word at a time on the voice, ends on the unanswered question + logo + TEZLİKLƏ; never shows the outcome. `../kadr-xarici-kinq/project/teaser.py`, `tmix.py`. Whip/flash allowed in teasers only | Kinq | Unreviewed |
 
 New ideas are welcome. Keep the identity in §3, explain the idea in one line in the final message,
 and record it in this table with its status.
