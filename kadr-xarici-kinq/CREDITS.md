@@ -27,4 +27,4 @@ Page: `https://bigsoundbank.com/search?q=<name>`. Low impacts are synthesised in
 | 87–94.5 | — | kadr xaricində qaldı; logo |
 
 ## Teaser
-`Kinq_Kadr_Xarici_teaser_10s.mp4` — 10.2 s, 30 fps, same music (climax, 1:54–2:03) and voice; extra CC0 shutters 2394, 2395, 2544, 3022.
+`Kinq_Kadr_Xarici_teaser_10s.mp4` — 10.9 s, 30 fps, premiere card 28.12.2026 21:00, same music (climax, 1:54–2:03) and voice; extra CC0 shutters 2394, 2395, 2544, 3022.
