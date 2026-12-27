@@ -72,6 +72,9 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
 - **Watermark logo: top centre** ("Kadr xarici logosunu center-dən qoy", 27 Dec 2026), 264 px at y=148.
 - **If the story is in Baku, the first frame must show Baku** ("İlk kadrı … qoy. Çünki Bakıdır", 27 Dec 2026).
 - The user can get music from **Envato**: suggest 3–5 search terms as soon as the voice-over is known.
+- **Content ID** (28 Dec 2026): the Kinq film was blocked worldwide on YouTube although its Envato licence was valid.
+  When suggesting Envato terms, say: avoid tracks marked as registered with Content ID, download the licence certificate
+  at once, and upload to YouTube as Private first and wait for the copyright check before publishing anywhere.
 - Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.
