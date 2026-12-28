@@ -232,7 +232,12 @@ _(notes pending)_
 - User corrections: pop-art stickers, stripes and emoji are "childish"; they want it visually
   beautiful. Use many short facts, not one long story. Hard-edged cutouts look harsh: feather the
   edges, soften the shadow and let background light wrap round them.
-- Style now in use: jewel-tone soft light, Playfair Display in gold, thin gold arch/circle frames.
+- That jewel-tone version with gold frames was rejected outright ("berbad", template, ugly colours and
+  motion). Never use coloured backdrops, frames, cutouts or flying letters for this user.
+- New direction (`project2/`): full-bleed 9:16 zoomed archive footage, her face always centred
+  (YuNet tracking), hard cuts, muted film grade, light serif type (Noto Serif Display). Heavy
+  condensed type did not look premium. Never run the clean-up model on faces: it distorts them.
+- The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
