@@ -15,7 +15,9 @@ const EPS={
   topic:['Hormonlar və','qadın sağlamlığı'],date:'7 YANVAR',photo:{src:'img/qonaq.png',bx:470,ty:5,k:1.08}},
  kerimov:{guest:'Məhəmməd Kərimov',role:['Tibb elmləri doktoru, professor','Damar cərrahı, fleboloq'],
   topic:null,date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
-  partner:{src:'img/baki-saglamliq_ag.png',w:255,h:89}}};
+  partner:{src:'img/baki-saglamliq_ag.png',w:255,h:89}},
+ tagiyeva:{guest:'Elvira Tağıyeva',role:['Radioloq, USM mütəxəssisi'],topic:null,date:'6 YANVAR',
+  photo:{src:'img/qonaq_tagiyeva.png',bx:414,ty:314,k:1.22}}};
 const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
 const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
@@ -30,8 +32,9 @@ el('path',{d:'M0,555 H350 Q525,555 525,380 V0',fill:'none',stroke:LN,'stroke-opa
 // yuxarı-sağ: iri kapsul konturu (referansdakı qövs)
 L('shTR');el('rect',{x:478,y:-620,width:760,height:1240,rx:380,fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);
 // aşağı-sağ künc: dolu forma + kontur
-L('shBR');el('path',{d:'M1080,1920 H620 V1700 Q620,1430 890,1430 H1080 Z',fill:SH},S);
-el('path',{d:'M545,1920 V1700 Q545,1380 870,1380 H1080',fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);
+{const by=(!EP.topic&&!EP.partner)?90:0; // uzun kapsullu düzümdə künc forması bir az aşağı
+L('shBR');el('path',{d:`M1080,1920 H620 V${1700+by/2} Q620,${1430+by} 890,${1430+by} H1080 Z`,fill:SH},S);
+el('path',{d:`M545,1920 V${1700+by/2} Q545,${1380+by} 870,${1380+by} H1080`,fill:'none',stroke:LN,'stroke-opacity':.55,'stroke-width':2},S);}
 // ---------- LOQOLAR ----------
 L('lg');place(DD(S,'yan','tund'),M+170,150,345);araz(S,W-M-105,150,215);
 // ---------- KAPSULLAR (düz adaçayı + tək incə çərçivə) ----------
@@ -41,7 +44,8 @@ async function capsule(id,cx,top,w,h,who,k){L(id);
  el('rect',{x:cx-w/2,y:top,width:w,height:h,fill:SG},g);
  await photo(g,who,cx,top+95,k);
  const o=11;el('rect',{class:'ol',x:cx-w/2-o,y:top-o,width:w+2*o,height:h+2*o,rx:w/2+o,fill:'none',stroke:LN,'stroke-width':2.5},S)}
-const HX=790,HT=300,HW=470,HH=830,GX=292,GT=420,GW=460,GH=800;
+const BARE=!EP.topic&&!EP.partner; // mövzu da, tərəfdaş da yoxdursa kapsullar uzanır ki, aşağıda boşluq qalmasın
+const HX=790,HT=BARE?330:300,HW=470,HH=BARE?900:830,GX=292,GT=BARE?460:420,GW=460,GH=BARE?870:800;
 await capsule('cA',HX,HT,HW,HH,'a',0.98);
 await capsule('cQ',GX,GT,GW,GH,'q',EP.photo.k);
 // aparıcı: ad + konturlu "Aparıcı" nişanı

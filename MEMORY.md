@@ -210,6 +210,10 @@ _(notes pending)_
   NO topic ("mövzusuzdur" — only add a topic when the user asks), partner logo Bakı Sağlamlıq Mərkəzi. User wanted
   the partner logo as a plain PNG (no white card); navy text vanished on dark green → user chose a WHITE monochrome
   version (img/baki-saglamliq_ag.png, made from their PNG's alpha). Photo cut out with rembg birefnet-portrait.
+  3rd guest (28 Dec): Elvira Tağıyeva, "Radioloq, USM mütəxəssisi", 6 Yanvar, no topic, no partner. With neither
+  topic nor partner the capsules are taller (BARE layout) so no empty band remains. User flagged empty background
+  beside the guest's arm → photo scaled so the body fills the capsule bottom (k 1.22), interior gaps between arm
+  and body filled with nearby coat colour. ALWAYS check that the cut-out fills the capsule bottom edge to edge.
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
