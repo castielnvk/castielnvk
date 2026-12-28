@@ -181,7 +181,8 @@ points to the video. Same highlight cover for all episodes: `template/brand/High
 
 Look of these stories: the label + ivory/gold headline + centred explanation layout was rejected ("Çox boring görünür. It looks cringy. I want cinematic
 documentary vibe", 28 Dec 2026). Make each one a **film still**: one strong dark photograph, much empty black, one short sentence in Cormorant Garamond
-Medium (ivory only, no gold, no "FAKT" label), a tiny tracked caption, "1 / 3" small. A different composition per frame.
+Medium (ivory only, no gold, no "FAKT" label), a tiny "1 / 3" small. Under the sentence always 2–3 Inter lines (45 px) with **real, surprising
+information** (names, numbers, dates): a mood line alone was not enough ("gözəldir, amma burada facts yoxdu axı, heç nə info"). A different composition per frame.
 
 Still images: **never enlarge video frames** ("Qualitysi çox zəifdi", 28 Dec 2026; "videodan kadrlar götürməsən də olar, özün axtar tap"). Use full-size
 licensed photographs and draw type at 2160×3840. Source that works from this container: search the `1aurent/unsplash-lite` dataset through

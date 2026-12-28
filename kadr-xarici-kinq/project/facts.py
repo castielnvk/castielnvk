@@ -17,6 +17,9 @@ def line(d, t, f, x, y, tr=0, anchor='l', a=255):
     w = sum(f.getlength(c) + tr * S for c in t) - tr * S; X = x * S - (w / 2 if anchor == 'm' else w if anchor == 'r' else 0)
     if not tr: d.text((X, y * S), t, font=f, fill=IV + (a,), anchor='ls'); return
     for c in t: d.text((X, y * S), c, font=f, fill=IV + (a,), anchor='ls'); X += f.getlength(c) + tr * S
+def info(d, y, rows, s=45, step=62):                        # the actual facts, small, like a documentary caption
+    f = fnt(IN, s)
+    for t in rows: line(d, t, f, 540, y, 0, 'm', 225); y += step
 def finish(fr, draw, n):
     fr = np.clip(fr + (np.random.default_rng(n).random((H, W, 1), np.float32) - .5) / 255, 0, 1); im = Image.fromarray((fr * 255 + .5).astype(np.uint8))
     lay = Image.new('RGBA', (W, H), IV + (0,)); d = ImageDraw.Draw(lay); draw(d)
@@ -24,12 +27,14 @@ def finish(fr, draw, n):
     line(d, f'{n} / 3', fnt(IN, 24), 540, 1628, 6, 'm', 150)
     al = lay.getchannel('A'); im.paste((0, 0, 0), (0, 0), al.filter(ImageFilter.GaussianBlur(16 * S)).point(lambda q: int(q * .6))); im.paste(lay, (0, 0), al); im.save(f'Kinq_fakt_{n}_3.png')
 def one():
-    fr, b = place('lion12', 1120, -20, 130); l = (fr @ np.array([.3, .59, .11], np.float32))[..., None]; bg = l * np.array([.96, 1.0, 1.02], np.float32)
+    fr, b = place('lion12', 1120, -20, 40); l = (fr @ np.array([.3, .59, .11], np.float32))[..., None]; bg = l * np.array([.96, 1.0, 1.02], np.float32)
     e = np.zeros((H, W), np.float32)
     for ex, ey in ((.352, .347), (.618, .347)): e = np.maximum(e, np.exp(-(((XX - b[0] - ex * b[2]) / 52) ** 2 + ((YY - b[1] - ey * b[3]) / 40) ** 2)))
     fr = bg * .80 + (fr - bg * .80) * (.30 + .70 * e[..., None]); fr = np.clip((fr - .115) / .80, 0, 1) ** 1.12
-    fr *= (st(YY, 130, 420) * (1 - .97 * st(YY, 1010, 1330)) * (1 - .6 * st(np.abs(XX - 540), 330, 560)))[..., None]; fr = halation(fr, .5)
-    def draw(d): line(d, 'Bakılı şiri kinoda', fnt(CG, 92), 540, 1330, 0, 'm'); line(d, '49 milyon insan gördü.', fnt(CG, 108), 540, 1440, 0, 'm'); line(d, 'KİNQ, 1974', fnt(IN, 25), 540, 1522, 7, 'm', 200)
+    fr *= (st(YY, 40, 380) * (1 - .97 * st(YY, 930, 1200)) * (1 - .6 * st(np.abs(XX - 540), 330, 560)))[..., None]; fr = halation(fr, .5)
+    def draw(d):
+        line(d, 'Dövlət ona hər gün', fnt(CG, 100), 540, 1232, 0, 'm'); line(d, 'pulsuz ət göndərirdi.', fnt(CG, 100), 540, 1336, 0, 'm')
+        info(d, 1424, ['Kinq Bakıda 100 m² mənzildə yaşayırdı.', 'Kinoya çəkildi, filmə ilk ildə', '49 milyon insan baxdı.'])
     finish(fr, draw, 1)
 def two():
     fr, b = place('lion1', 1330, -150, 40); fr = np.clip((fr - .07) / .90, 0, 1); hx, hy = b[0] + .42 * b[2], b[1] + .44 * b[3]
@@ -37,12 +42,16 @@ def two():
     for c, x in (('L', 205), ('E', 535), ('V', 868)): d.text((x * S, 648 * S), c, font=f, fill=255, anchor='ms')
     m = np.asarray(t, np.float32) / 255.; mane = 1 - st(np.sqrt(((XX - 440) / 205) ** 2 + ((YY - 890) / 305) ** 2) + .05 * np.sin(XX / 9.) * np.sin(YY / 13. + XX / 21.), .90, 1.06); lum = fr.max(2)       # the word stands behind the animal
     al = m * (1 - mane); fr = fr * (1 - al[..., None] * .92) + al[..., None] * .92 * np.array([.90, .86, .80], np.float32) * (.80 + .20 * st(YY, 380, 700))[..., None]
-    fr = halation(fr, .3) * st(YY, 40, 300)[..., None] * (1 - .93 * st(YY, 1130, 1420))[..., None]
-    def draw(d): line(d, 'Evində şir saxlayan atanın adı.', fnt(CG, 74), 540, 1390, 0, 'm'); line(d, 'Rusca mənası: şir.', fnt(CG, 74), 540, 1478, 0, 'm'); line(d, 'LEV BERBEROV, BAKI', fnt(IN, 25), 540, 1555, 7, 'm', 200)
+    fr = halation(fr, .3) * st(YY, 40, 300)[..., None] * (1 - .93 * st(YY, 1080, 1340))[..., None]
+    def draw(d):
+        line(d, 'Atanın adı rusca «şir» demək idi.', fnt(CG, 73), 540, 1322, 0, 'm')
+        info(d, 1412, ['Memar Lev Berberovun evində', 'şirdən əlavə canavar, puma, yenot', 'və ilanlar da yaşamışdı.'])
     finish(fr, draw, 2)
 def three():
     fr, b = place('lion4', 1290, -170, 0); fr = np.clip((fr - .05) / .95, 0, 1) ** 1.18; fr *= (1 - .50 * np.clip(((XX - 540) / 760) ** 2 + ((YY - 900) / 1150) ** 2, 0, 1) - .30 * st(YY, 1450, 1900))[..., None]
-    def draw(d): line(d, '1978', fnt(CG, 66), 540, 520, 10, 'm', 220); line(d, 'Ata öldü.', fnt(CG, 150), 540, 690, 0, 'm'); line(d, 'Şir evdə qaldı.', fnt(CG, 150), 540, 850, 0, 'm')
+    def draw(d):
+        line(d, 'Şirin ən yaxın dostu', fnt(CG, 112), 540, 440, 0, 'm'); line(d, 'balaca bir it idi.', fnt(CG, 112), 540, 558, 0, 'm')
+        info(d, 662, ['Adı Çapa idi, bir yerdə yatırdılar.', '1973-cü ildə Kinqi güllələdilər.', 'Ertəsi gün Çapa da öldü.'], 46, 64)
     finish(halation(fr, .3), draw, 3)
 def run(f): globals()[f]()
 if __name__ == '__main__':

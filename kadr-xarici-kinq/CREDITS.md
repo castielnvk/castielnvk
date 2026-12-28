@@ -38,3 +38,5 @@ Film role, architect's Baku flat, July 1973: sport24.ru, cyclowiki.org, en.wikip
 Photographs in the fact stories (Unsplash Licence, free commercial use, credit not required; illustrative, not the real King):
 1/3 Matthew Kerslake unsplash.com/photos/BpH--upRlCs · 2/3 Keyur Nandaniya unsplash.com/photos/B0VdY1ydF-Q · 3/3 Keyur Nandaniya unsplash.com/photos/ywPqgpKsXls
 "49 million" = first-year Soviet cinema audience of the film (49.2 m: kinopoisk.ru, starhit.ru; other sources say 45-50 m).
+Text sources: 100 sq. m flat, free meat brought almost daily by truck on party instructions, wolf/puma/raccoons/snakes, architect, slept with the dog Chap:
+rbth.com/history/333629. Free meat every morning, dog Chapa died the day after King: sport24.ru (single source for the dog's death).
