@@ -246,6 +246,9 @@ _(notes pending)_
 - The dense collage was "too mixed up"; torn paper was "super"; square video tiles looked bad. Now in
   `previews/p5.py` (`ideya-2_ciriq-vereq.mp4`): per scene one torn-edge video, one b/w print, one
   phrase on torn paper, and torn sheets sliding over as transitions. Never rip across the face.
+- Colours: Araz teal from the logo (9,93,106) with pale teal and cream, requested by the user.
+  Current look: `previews/p7.py` (`ideya-2_araz-kollaj.mp4`), torn video in the centre plus four torn
+  prints per scene ("make more pictures"). Awaiting approval and the new narration.
 - The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
