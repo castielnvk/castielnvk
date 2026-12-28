@@ -237,6 +237,10 @@ _(notes pending)_
 - New direction (`project2/`): full-bleed 9:16 zoomed archive footage, her face always centred
   (YuNet tracking), hard cuts, muted film grade, light serif type (Noto Serif Display). Heavy
   condensed type did not look premium. Never run the clean-up model on faces: it distorts them.
+- Full-bleed frames were still judged ugly: the archive is too low-resolution to fill 9:16. No new
+  filming is possible. Black/dark looks "depressive" for a birthday. The vintage-television idea was
+  rejected outright; don't bring it back. `previews/` holds two light options awaiting a choice:
+  words + voice (peach) and photo magazine (cream paper).
 - The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
