@@ -151,7 +151,7 @@ def s3(t):
 def s4(t):
     u=t-FS[3]; f=bg("amber",t); glow(f,540,470,520,(255,232,160),.75); v=u-(W_(3,58.28)-FS[3])
     if v<0: win(f,"kaftan2",u*.8,540,1055,900,800,"r",1.02+.03*u,.5,.4,ease((u+.15)/.4))
-    else: win(f,"bloom",.3+v,540,1055,900,800,"r",1.05+.04*v,.5,.4,sc=pop(v))
+    else: win(f,"kaftan",.2+v,540,1055,900,800,"r",1.05+.04*v,.5,.4,sc=pop(v))
     if u<1.72: title(f,"Yəmən","P",270,540,440,u+.1)
     else: d=int(20+30*ease((u-1.72)/.6)); title(f,f"{d}°","P",440,560,440,9,op=ease((u-1.72)/.25),c=CR)
     y=np.arange(H,dtype=np.float32); dx=5*np.sin(y/40+t*6)*np.clip((640-y)/300,0,1)
