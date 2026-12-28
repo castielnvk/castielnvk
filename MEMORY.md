@@ -269,6 +269,8 @@ _(notes pending)_
   top; "let it be known it is the 90th jubilee" -> large "90 il" (their wording; on the cover ONLY, never in the video) and, instead of the jubilee line, «Doğum gününüz mübarək!».
 - The torn-wall cover was finally rejected ("beyənmədim"); four other directions sent as 3:4 previews
   (`final/covers.html`, `covers.js`, `previews/cover/`): classic arch portrait, giant 90, vinyl record, stamp. Choice pending.
+- Then: "it must match the video". Three covers in the film's own collage language: `final/covers3.py`,
+  `previews/cover/kollaj-1..3.png` (1 = giant paper 90 with portraits inside). Choice pending. A cover always shares the look of its video.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
