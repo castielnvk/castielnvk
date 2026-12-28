@@ -28,7 +28,7 @@ def wd(s,z): b=FT(z).getbbox(s); return b[2]-b[0]
 z=400
 while wd("Xanlarova",z)>930: z-=2
 CREAM=np.float32([250,241,226]); f=f.astype(np.float32); z=158; text("Zeynəb",z,1460,CREAM,586); text("Xanlarova",z,1584,CREAM); f=f.astype(np.float32)
-a,al=p4.sheet("Yubileyiniz mübarək!","C",760,104,77); lay(f,a,al,540,1638,-1.,.42)
+a,al=p4.sheet("Doğum gününüz mübarək!","C",760,104,77); lay(f,a,al,540,1638,-1.,.42)
 from p4 import torn
 a,b=torn(330,268,31,"tblr"); b=b[...,None]; lay(f,np.float32([246,236,219])*b+WHITE*(1-b),a,900,590,0,.5)
 def flat(t,z,y,x): global f; F=FT(z); m=Image.new("L",(W,H)); q=F.getbbox(t); ImageDraw.Draw(m).text((x-(q[2]+q[0])/2,y-F.getbbox("x")[3]),t,font=F,fill=255); q=np.asarray(m,np.float32)[...,None]/255; f=(f*(1-q)+TEAL*q).astype(np.float32)
