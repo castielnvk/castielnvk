@@ -254,6 +254,10 @@ _(notes pending)_
   The bed is her own songs with vocals removed (Demucs), and it drops for the January-martyrs line.
 - First final: "the narrator can't be heard" (music only ~9 dB under the voice). Keep the bed about 20 dB
   under the narration, with the speech range cut out of the bed.
+- Then: "the narrator is now too far in front and too raw", "use the songs from the episodes I sent, different ones,
+  in between", "transitions are very bad". Version 3 (94 s, feedback pending): bed 14 dB under a warmer narrator with a
+  little room; six sung phrases from the ARAZVARI MP3s in the narration's pauses (`final/tl.py`), each song's own
+  music carrying on underneath; the camera glides between collages across a torn seam (no sheet covering the last).
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
