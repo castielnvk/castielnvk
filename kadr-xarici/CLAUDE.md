@@ -179,6 +179,10 @@ and record it in this table with its status.
 facts that are **not in the film**, checked against sources; one idea each, no unnamed person's face under a named person's fact, the last one
 points to the video. Same highlight cover for all episodes: `template/brand/Highlight_FAKTLAR_icon.png`. `../kadr-xarici-kinq/project/facts.py`.
 
+Look of these stories: the label + ivory/gold headline + centred explanation layout was rejected ("Çox boring görünür. It looks cringy. I want cinematic
+documentary vibe", 28 Dec 2026). Make each one a **film still**: one strong dark photograph, much empty black, one short sentence in Cormorant Garamond
+Medium (ivory only, no gold, no "FAKT" label), a tiny tracked caption, "1 / 3" small. A different composition per frame.
+
 Still images: **never enlarge video frames** ("Qualitysi çox zəifdi", 28 Dec 2026; "videodan kadrlar götürməsən də olar, özün axtar tap"). Use full-size
 licensed photographs and draw type at 2160×3840. Source that works from this container: search the `1aurent/unsplash-lite` dataset through
 `datasets-server.huggingface.co/search`, then download from `images.unsplash.com`. Never word a stock photo as if it were the real subject.
