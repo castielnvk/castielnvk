@@ -241,6 +241,8 @@ _(notes pending)_
   filming is possible. Black/dark looks "depressive" for a birthday. The vintage-television idea was
   rejected outright; don't bring it back. `previews/` holds two light options awaiting a choice:
   words + voice (peach) and photo magazine (cream paper).
+- User chose words + voice, but dense: no empty space, every phrase on a full collage of prints and
+  moving clips, upright (never italic/cursive) type. See `previews/p4.py`, `ideya-2_kollaj.mp4`.
 - The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
