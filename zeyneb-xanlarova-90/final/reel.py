@@ -24,7 +24,7 @@ RAW=[(-OV,None,"turban","h0",.38,[("Zeynəb",-9,230)]),
 (48.76,"b","opera","w08",.38,[("Türkün qolu|bükülməz,",49.10,120),("türkün beli|əyilməz,",50.64,120)]),
 (51.8,"l","leyli","y17",0,[("bir kərə qalxan|bayraq",52.14,120),("bir daha enməz",53.78,130)]),
 (54.68,"b","crown","z25",.38,[("Zeynəb Xanlarovanın|əlavəsidir",56.16,112)]),
-(57.84,"r","teal","w21",.38,[("«Bəs nə deyim»",58.20,112),("«Yaman könlümə|düşmüsən»",59.22,104),("«Unuda bilmirəm»",60.98,108)]),
+(57.84,"r","teal","w21",.27,[("«Bəs nə deyim»",58.20,112),("«Yaman könlümə|düşmüsən»",59.22,104),("«Unuda bilmirəm»",60.98,108)]),
 (63.42,"b","turban","z20",.36,[("Həm səsi,",63.84,130),("həm də bəstələri ilə",64.72,100),("dünyanı gəzən",65.96,120)]),
 (66.94,"l","crown","z19",.38,[("Doğum gününüz|mübarək!",67.32,150)])]
 # prints laid around the moving picture; stills of the portraits and of other performances
@@ -67,7 +67,7 @@ def still(n,k,w,h,fh=.44): im=first(n); x,y,cw,ch=box(im,w,h,fh); return p4.tone
 def movie(n,w,h,fh):
     if n in p4.PIC: return still(n,"b",w,h,fh)[None]
     if n[0]=="y": return frames(f"work/c9/{n}.mp4",0,110 if n=="y17" else 56,f"scale={w}:{h}")
-    x,y,cw,ch=box(first(n),w,h,fh); return frames(f"work/c9/{n}.mp4",0,200,f"scale=1080:1920,crop={cw}:{ch}:{x+10}:{y+14},scale={w}:{h}:flags=lanczos".replace("scale=1080:1920,","",1))
+    x,y,cw,ch=(0,0,1060,1276) if n=="w21" else box(first(n),w,h,fh); return frames(f"work/c9/{n}.mp4",0,200,f"scale=1080:1920,crop={cw}:{ch}:{x+10}:{y+14},scale={w}:{h}:flags=lanczos".replace("scale=1080:1920,","",1))
 p7.ground.cache_clear()
 @lru_cache(None)
 def ground(n,k): p4.pic.cache_clear(); return p7.ground.__wrapped__(n,k)

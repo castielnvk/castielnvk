@@ -249,7 +249,9 @@ _(notes pending)_
 - Colours: Araz teal from the logo (9,93,106) with pale teal and cream, requested by the user.
   Current look: `previews/p7.py` (`ideya-2_araz-kollaj.mp4`), torn video in the centre plus four torn
   prints per scene ("make more pictures"). Awaiting approval and the new narration.
-- The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
+- Final (28 Dec 2026, 73 s, sent, feedback pending): `final/reel.py`, `final/mix.py`, `final/cover.py`; narration
+  `final/diktor.mp3`, word times `final/words.json`. The new text avoids stating the age, so no "90".
+  The bed is her own songs with vocals removed (Demucs), and it drops for the January-martyrs line.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
