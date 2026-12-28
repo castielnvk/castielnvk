@@ -32,7 +32,7 @@ a,al=p4.sheet("Yubileyiniz mübarək!","C",760,104,77); lay(f,a,al,540,1638,-1.,
 from p4 import torn
 a,b=torn(330,268,31,"tblr"); b=b[...,None]; lay(f,np.float32([246,236,219])*b+WHITE*(1-b),a,900,590,0,.5)
 def flat(t,z,y,x): global f; F=FT(z); m=Image.new("L",(W,H)); q=F.getbbox(t); ImageDraw.Draw(m).text((x-(q[2]+q[0])/2,y-F.getbbox("x")[3]),t,font=F,fill=255); q=np.asarray(m,np.float32)[...,None]/255; f=(f*(1-q)+TEAL*q).astype(np.float32)
-flat("90",192,630,902); flat("illik",70,700,902)
+flat("90",182,612,902); flat("il",76,690,902)
 # the white logo in the middle of the wall (exact PNG, only ever scaled down)
 l=Image.open("../../logos/individual/araz-radio_white.png").convert("RGBA"); lw=240; l=l.resize((lw,round(l.height*lw/l.width)),Image.LANCZOS); l=np.asarray(l,np.float32); x0,y0=540-lw//2,316-l.shape[0]//2
 q=f[y0:y0+l.shape[0],x0:x0+lw]; q+=(l[...,:3]-q)*l[...,3:]/255
