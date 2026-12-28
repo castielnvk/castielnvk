@@ -228,7 +228,7 @@ _(notes pending)_
 
 ## Zeynəb Xanlarova 90th birthday (28 Dec 2026, Araz FM) — in progress
 - `zeyneb-xanlarova-90/`: eight short facts in the ARAZVARI narrator's voice only (Demucs vocals, no
-  jingle), archive clips and her own songs. Audio check sent; the video itself is not delivered yet.
+  jingle), archive clips and her own songs. First full version (62 s) and cover sent for review; feedback pending.
 - User corrections: pop-art stickers, stripes and emoji are "childish"; they want it visually
   beautiful. Use many short facts, not one long story. Hard-edged cutouts look harsh: feather the
   edges, soften the shadow and let background light wrap round them.
