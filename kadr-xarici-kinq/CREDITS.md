@@ -30,3 +30,7 @@ Page: `https://bigsoundbank.com/search?q=<name>`. Low impacts are synthesised in
 
 ## Teaser
 `Kinq_Kadr_Xarici_teaser_10s.mp4` — 10.9 s, 30 fps, premiere card 28.12.2026 21:00, same music (climax, 1:54–2:03) and voice; extra CC0 shutters 2394, 2395, 2544, 3022.
+
+## Fact stories: sources
+Film role, architect's Baku flat, July 1973: sport24.ru, cyclowiki.org, en.wikipedia.org ("Unbelievable Adventures of Italians in Russia"). Lev Berberov's death in
+1978 and 24 November 1980: Wikipedia "Lev Berberov". Sources say the film's lion scenes were already finished when King was shot.

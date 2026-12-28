@@ -175,6 +175,10 @@ and record it in this table with its status.
 9. Package, write the credits, commit and push, update `README.md` and `../MEMORY.md`, and send the
    files.
 
+**Fact stories + FAKTLAR highlight** (asked 28 Dec 2026, "bundan sonra paylaşaq"): for every episode offer three 1080×1920 stories 1/3–3/3 with
+facts that are **not in the film**, checked against sources; one idea each, no unnamed person's face under a named person's fact, the last one
+points to the video. Same highlight cover for all episodes: `template/brand/Highlight_FAKTLAR_icon.png`. `../kadr-xarici-kinq/project/facts.py`.
+
 **Story background** (asked 28 Dec 2026, for sharing the post to a story): 1080×1920 PNG, one version with "YENİ VİDEO / PAYLAŞILDI" at
 y 1478–1650 and one plain; strongest image above y 440, y 450–1470 dark and soft for the post itself. `../kadr-xarici-kinq/project/story.py`.
 
