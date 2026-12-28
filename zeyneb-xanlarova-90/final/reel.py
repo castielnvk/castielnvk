@@ -2,8 +2,8 @@
 import p7,p4,json; from p7 import *; from tl import *
 N=round(TOTAL*25)
 # start (narration time), side the sheet comes from, ground, moving picture, face height, phrases (text, time, size)
-RAW=[(-OV,None,"turban","h0",.38,[("Zeynəb",-9,230)]),
-(-.28,"r","teal","z01",.36,[("28 dekabr",.36,200),("sənət yaşının|tarixi olmayan",1.66,112)]),
+RAW=[(-OV,None,"turban","h0",.38,[("Zeynəb|Xanlarova",-9,190)]),
+(-.12,"r","teal","z01",.36,[("Bu gün|28 dekabr",.12,170),("sənət yaşının|tarixi olmayan",1.66,112)]),
 (3.0,"b","stage","z02",.38,[("Zeynəb|Xanlarova",3.40,150),("doğum günüdür",4.66,118)]),
 (5.72,"l","goldp","z03",.34,[("Azərbaycan səhnəsinə",6.68,110),("naz və|hərəkətlilik",7.92,160)]),
 (9.42,"b","asli","z05",.38,[("«Çahargah»",9.76,180),("bütöv oxuyan|ilk qadın",10.54,124)]),
@@ -48,7 +48,7 @@ def build():
         d=None if k==0 else D[k%len(D)]
         s=k%2; y=1160 if song else 1130; bx=[]
         for j,(tx,ts,z) in enumerate(ph):
-            w,h=fit(tx,z); left=(j+s)%2==0; hug=j==0; x0=(-12 if hug else 34) if left else (1090 if hug else 1040)-w; bx.append((tx,"RC"[(j+k+1)%2],ts,(x0,y,x0+w,y+h),(1.1 if left else -1.)*(1 if hug else .8))); y+=h-22
+            w,h=fit(tx,z); left=(j+s)%2==0; hug=j==0; x0=(-12 if hug else 34) if left else (1090 if hug else 1040)-w; x0=(1080-w)//2 if k==0 else x0; bx.append((tx,"RC"[(j+k+1)%2],ts,(x0,y,x0+w,y+h),(1.1 if left else -1.)*(1 if hug else .8))); y+=h-22
         if y>1690: bx=[(a,b_,c_,(q[0],q[1]-(y-1690),q[2],q[3]-(y-1690)),r) for a,b_,c_,q,r in bx]
         bot=lambda a,b_: max([q[3] for *_,q,r in bx if q[0]<b_-120 and q[2]>a+120]+[1330]); yl,yr=[int(np.clip(bot(*e)-95,1400,1640)) for e in((0,520),(560,1080))]
         pr=[]; used=[SAME.get(hero,"")]
@@ -105,7 +105,7 @@ def comp(i):
         m1=np.clip(l-a[:,None]+18,0,1).astype(np.float32); m2=np.clip(l-b[:,None]+18,0,1).astype(np.float32); m1,m2=[(q if d in "rl" else q.T)[...,None] for q in (m1,m2)]
         f=A_*(1-m1)+(B_*m2+np.float32([253,249,241])*(1-m2))*m1; f=f.astype(np.float32); scene(f,k-1,i,*D(p)); scene(f,k,i,*D(o))
         n=int(sp*.55)|1
-        if n>3: f=cv2.blur(f,(n,1) if d in "rl" else (1,n),borderType=cv2.BORDER_REPLICATE)
+        if n>1: q=np.hanning(2*(n//2)+5)[1:-1].astype(np.float32); q/=q.sum(); o1=np.ones(1,np.float32); f=cv2.sepFilter2D(f,-1,*((q,o1) if d in "rl" else (o1,q)),borderType=cv2.BORDER_REPLICATE)      # soft shutter: letters smear, never double
     else: f=gr_(k).copy(); scene(f,k,i)
     lay(f,*p4.tag(),540,176,0,.3); f+=GR[...,None]; return f.clip(0,255).astype(np.uint8)
 if __name__=="__main__": main(comp,N,"reel" if sys.argv[1]=="seg" else "R"+sys.argv[2])

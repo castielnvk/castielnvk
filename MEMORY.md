@@ -258,6 +258,9 @@ _(notes pending)_
   in between", "transitions are very bad". Version 3 (94 s, feedback pending): bed 14 dB under a warmer narrator with a
   little room; six sung phrases from the ARAZVARI MP3s in the narration's pauses (`final/tl.py`), each song's own
   music carrying on underneath; the camera glides between collages across a torn seam (no sheet covering the last).
+- Then: "the narrator's voice echoes" (never add room or reverb to a narrator), "BU GÜN isn't heard in the first
+  second" (the sung opening must end before the first word), "the Zeynəb title at the start looks bad" (now the full
+  name, centred).
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
