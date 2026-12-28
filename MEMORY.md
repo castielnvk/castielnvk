@@ -252,6 +252,8 @@ _(notes pending)_
 - Final (28 Dec 2026, 73 s, sent, feedback pending): `final/reel.py`, `final/mix.py`, `final/cover.py`; narration
   `final/diktor.mp3`, word times `final/words.json`. The new text avoids stating the age, so no "90".
   The bed is her own songs with vocals removed (Demucs), and it drops for the January-martyrs line.
+- First final: "the narrator can't be heard" (music only ~9 dB under the voice). Keep the bed about 20 dB
+  under the narration, with the speech range cut out of the bed.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
