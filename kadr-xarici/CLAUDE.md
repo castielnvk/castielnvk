@@ -175,6 +175,9 @@ and record it in this table with its status.
 9. Package, write the credits, commit and push, update `README.md` and `../MEMORY.md`, and send the
    files.
 
+**Story background** (asked 28 Dec 2026, for sharing the post to a story): 1080×1920 PNG, one version with "YENİ VİDEO / PAYLAŞILDI" at
+y 1478–1650 and one plain; strongest image above y 440, y 450–1470 dark and soft for the post itself. `../kadr-xarici-kinq/project/story.py`.
+
 **Reel cover** (user calls it so; "Digər coverlər kimi olmalıdır, Insta gridimə uyğun", 27 Dec 2026): always this same system,
 all text inside both the 3:4 (y 240–1680) and square (y 420–1500) grid crops; use the user's exact title when given. Latest
 script: `../kadr-xarici-kinq/project/thumb.py`.
