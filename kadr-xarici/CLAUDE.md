@@ -179,6 +179,10 @@ and record it in this table with its status.
 facts that are **not in the film**, checked against sources; one idea each, no unnamed person's face under a named person's fact, the last one
 points to the video. Same highlight cover for all episodes: `template/brand/Highlight_FAKTLAR_icon.png`. `../kadr-xarici-kinq/project/facts.py`.
 
+Still images: **never enlarge video frames** ("Qualitysi çox zəifdi", 28 Dec 2026; "videodan kadrlar götürməsən də olar, özün axtar tap"). Use full-size
+licensed photographs and draw type at 2160×3840. Source that works from this container: search the `1aurent/unsplash-lite` dataset through
+`datasets-server.huggingface.co/search`, then download from `images.unsplash.com`. Never word a stock photo as if it were the real subject.
+
 **Story background** (asked 28 Dec 2026, for sharing the post to a story): 1080×1920 PNG, one version with "YENİ VİDEO / PAYLAŞILDI" at
 y 1478–1650 and one plain; strongest image above y 440, y 450–1470 dark and soft for the post itself. `../kadr-xarici-kinq/project/story.py`.
 

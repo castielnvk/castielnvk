@@ -1,44 +1,47 @@
-"""Three fact stories (1/3-3/3) and the reusable highlight cover. Story-safe text zone y 250-1600."""
-import numpy as np, cv2, sys
-from PIL import Image, ImageDraw
-from render import *
-F_IM = F_INT
-def out(fr, p): im = Image.fromarray((np.clip(fr, 0, 1) * 255 + .5).astype(np.uint8)); im.save(p); return im
-def fact(n, base, head, body, cta=None):
-    fr = base * (1 - .40 * VIG)[..., None]; fr = fr * (1 - .965 * sst(YY, 700, 1120))[..., None]; fr = fr * (1 - .55 * np.clip((420 - YY) / 420, 0, 1))[..., None]
-    fr = np.ascontiguousarray(np.clip(fr + DITHER, 0, 1), np.float32)
-    def put(t, f, s, col, y, tr=0, x=None, mx=930):
-        ti = text_img(t, f, s, col, tr, shadow=.85, blur=12)
-        while ti['w'] > mx: s -= 2; ti = text_img(t, f, s, col, tr, shadow=.85, blur=12)
-        blit(fr, ti, (W - ti['w']) / 2 if x is None else x, y); return ti
-    blit(fr, LOGO_S, (W - LOGO_S['w']) / 2, 262, .95)
-    y = 930; a = text_img('FAKT', F_INTB, 36, GOLD, 18, shadow=.8); b = text_img(f'{n}/3', F_PLAYB, 92, GOLD, shadow=.8); tw = a['w'] + 34 + b['w']; blit(fr, a, (W - tw) / 2, y + 44); blit(fr, b, (W - tw) / 2 + a['w'] + 34, y)
-    fr[1062:1065, 440:640] = GOLDF
-    y = 1088
-    for t, c, s in head: ti = put(t, F_PLAYB, s, c, y); y += int(s * 1.16)
-    y += 34
-    for t in body: put(t, F_IM, 46, IVORY, y); y += 62
-    if cta: put(cta, F_INTB, 32, GOLD, y + 34, 12)
-    return out(fr, f'Kinq_fakt_{n}_3.png')
-A = fact(1, mono(view(raw(12, 7.0), 1.0, .5, .5), 1.05), [('Bu şiri', IVORY, 104), ('KİNODA GÖRMÜSÜNÜZ', GOLD, 104)], ['Bakılı Kinq 1974-cü ilin məşhur filmində', 'çəkilib: «İtalyanların Rusiyada', 'inanılmaz sərgüzəştləri».'])
-B_ = fact(2, eerie(view(raw(9, 2.35), 1.62, .31, .425), .6), [('Atanın adı', IVORY, 104), ('LEV İDİ', GOLD, 150)], ['Rusca «lev» — şir deməkdir.', 'Evində şir saxlayan adamın öz adı', 'da «Şir» idi: Lev Berberov.'])
-lamp = eerie(view(raw(3, 2.0), 3.4, .9, .19), .8) * .85
-C_ = fact(3, lamp, [('Ailə', IVORY, 104), ('ATASIZ QALDI', GOLD, 118)], ['1978-ci ildə Lev Berberov vəfat etdi.', 'Ailə şirlə tək qaldı.', 'Faciəyə iki il qalırdı.'], 'TAM VİDEO SƏHİFƏDƏ')
-def cover():
-    S = 2; fr = np.zeros((H, W, 3), np.float32) + np.array([.020, .030, .036], np.float32)
-    g = np.exp(-(((XX - 540) / 520) ** 2 + ((YY - 960) / 520) ** 2))[..., None]; fr += g * np.array([.075, .085, .085], np.float32); fr = np.ascontiguousarray(fr + DITHER, np.float32)
-    m = Image.new('L', (W * S, H * S), 0); d = ImageDraw.Draw(m); cx, cy, r, L, w = 540 * S, 960 * S, 268 * S, 128 * S, 24 * S          # viewfinder corners: "kadr"
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            x, y = cx + sx * r, cy + sy * r
-            d.rounded_rectangle(sorted_box(x, y, x - sx * L, y + (-sy) * w), w // 2, fill=255); d.rounded_rectangle(sorted_box(x, y, x - sx * w, y - sy * L), w // 2, fill=255)
-    a = np.asarray(m.resize((W, H), Image.LANCZOS), np.float32)[..., None] / 255.; fr = fr * (1 - a) + a * GOLDF
-    ti = text_img('?', F_PLAYB, 430, IVORY, shadow=0); ys, xs = np.where(ti['a'] > .5); blit(fr, ti, 540 - (xs.min() + xs.max()) / 2 + ti['pad'], 960 - (ys.min() + ys.max()) / 2 + ti['pad'])
-    return out(fr, 'Highlight_FAKTLAR_icon.png')
-def sorted_box(x0, y0, x1, y1): return [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
-I = cover(); sq = I.crop((0, 420, 1080, 1500))
-sh = Image.new('RGB', (1960, 850), (245, 245, 245))
-for i, im in enumerate((A, B_, C_)): sh.paste(im.resize((478, 850), Image.LANCZOS), (i * 490, 0))
-for s, y in ((420, 20), (150, 500)):
-    c = sq.resize((s, s), Image.LANCZOS); k = Image.new('L', (s * 4, s * 4), 0); ImageDraw.Draw(k).ellipse((0, 0, s * 4, s * 4), fill=255); sh.paste(c, (1490, y), k.resize((s, s), Image.LANCZOS))
-sh.save('qc/facts.jpg', quality=93)
+"""Three fact stories (1/3-3/3) from full-size licensed photographs, 2160x3840, type drawn at native size. Text zone y 250-1600 (at 1080 scale)."""
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from concurrent.futures import ProcessPoolExecutor
+S = 2; W, H = 1080 * S, 1920 * S
+PF = 'fonts/package/700Bold/PlayfairDisplay_700Bold.ttf'; IN = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'; IB = '/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+IV, GO = (244, 238, 226), (236, 200, 132)
+YY = np.arange(H, dtype=np.float32)[:, None] / S; XX = np.arange(W, dtype=np.float32)[None] / S
+def st(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def width(t, f, tr): return sum(f.getlength(c) + tr for c in t) - tr if tr else f.getlength(t)
+def line(d, t, f, col, y, tr=0, x=None):
+    x = (W - width(t, f, tr)) / 2 if x is None else x
+    if not tr: d.text((x, y), t, font=f, fill=col, anchor='ls'); return
+    for c in t: d.text((x, y), c, font=f, fill=col, anchor='ls'); x += f.getlength(c) + tr
+def fact(a):
+    n, src, scale, fx, fy, grade, head, body, cta = a
+    im = Image.open(f'ph/full_{src}.jpg').convert('RGB'); cw = im.width / scale; ch = cw * 16 / 9
+    x0 = np.clip(fx * im.width - cw / 2, 0, im.width - cw); y0 = np.clip(fy * im.height, 0, max(0, im.height - ch))
+    fr = np.asarray(im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, min(im.height, y0 + ch))), np.float32) / 255.
+    l = (fr @ np.array([.3, .59, .11], np.float32))[..., None]
+    if grade == 'bw': fr = l ** 1.05 * np.array([1.0, .985, .955], np.float32) * 1.08
+    elif grade == 'gold': fr = np.clip(l + (fr - l) * 1.05, 0, 1) ** .92 * np.array([1.10, 1.02, .90], np.float32)
+    else: fr = np.clip(l + (fr - l) * .55, 0, 1) ** 1.75 * np.array([.80, .84, .86], np.float32) * .80           # evening, muted
+    v = np.clip(((XX - 540) / 900) ** 2 + ((YY - 800) / 1250) ** 2, 0, 1)
+    fr *= ((1 - .45 * v) * (1 - .97 * st(YY, 760, 1130)) * (1 - .5 * np.clip((300 - YY) / 300, 0, 1)))[..., None]
+    fr += (np.random.default_rng(n).random((H, W, 1), np.float32) - .5) / 255
+    im = Image.fromarray((np.clip(fr, 0, 1) * 255 + .5).astype(np.uint8)); lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    lg = Image.open('src/logo.png').convert('RGBA'); lg = lg.crop(lg.getchannel('A').getbbox()); lg = lg.resize((290 * S, round(290 * S * lg.height / lg.width)), Image.LANCZOS); lay.alpha_composite(lg, ((W - lg.width) // 2, 215 * S))
+    fa, fb = ImageFont.truetype(IB, 36 * S), ImageFont.truetype(PF, 92 * S); wa, wb = width('FAKT', fa, 18 * S), fb.getlength(f'{n}/3'); x = (W - wa - wb - 34 * S) / 2
+    line(d, 'FAKT', fa, GO, 1046 * S, 18 * S, x); line(d, f'{n}/3', fb, GO, 1052 * S, 0, x + wa + 34 * S); d.rectangle((440 * S, 1084 * S, 640 * S, 1087 * S), fill=GO)
+    y = 1096
+    for t, c, s in head:
+        f = ImageFont.truetype(PF, s * S)
+        while f.getlength(t) > 940 * S: s -= 2; f = ImageFont.truetype(PF, s * S)
+        y += int(s * 1.08); line(d, t, f, c, y * S)
+    y += 88; f = ImageFont.truetype(IN, 48 * S)
+    for t in body: line(d, t, f, IV, y * S); y += 65
+    if cta: line(d, cta, ImageFont.truetype(IB, 33 * S), GO, (y + 34) * S, 11 * S)
+    al = lay.getchannel('A'); sh = al.filter(ImageFilter.GaussianBlur(11 * S)).point(lambda q: int(q * .8)); im.paste((0, 0, 0), (0, 0), sh); im.paste(lay, (0, 0), al); im.save(f'Kinq_fakt_{n}_3.png'); return n
+F = [(1, 'lion2', 1.0, .5, .0, 'bw', [('Bakılı şir', IV, 104), ('KİNO ULDUZU İDİ', GO, 118)], ['Kinq 1974-cü ilin məşhur filmində', 'çəkilib: «İtalyanların Rusiyada', 'inanılmaz sərgüzəştləri».'], None),
+     (2, 'lion11', 1.12, .5, .02, 'gold', [('Atanın adı', IV, 104), ('LEV İDİ', GO, 150)], ['Rusca «lev» — şir deməkdir.', 'Evində şir saxlayan adamın öz adı', 'da «Şir» idi: Lev Berberov.'], None),
+     (3, 'chair9', 1.12, .53, .17, 'dusk', [('Ailə', IV, 104), ('ATASIZ QALDI', GO, 122)], ['1978-ci ildə Lev Berberov vəfat etdi.', 'Ailə şirlə tək qaldı.', 'Faciəyə iki il qalırdı.'], 'TAM VİDEO SƏHİFƏDƏ')]
+if __name__ == '__main__':
+    with ProcessPoolExecutor(3) as ex: list(ex.map(fact, F))
+    s = Image.new('RGB', (1840, 1080), 'white')
+    for i in range(3): s.paste(Image.open(f'Kinq_fakt_{i+1}_3.png').resize((607, 1080), Image.LANCZOS), (i * 616, 0))
+    s.save('qc/facts.jpg', quality=94)

@@ -34,3 +34,6 @@ Page: `https://bigsoundbank.com/search?q=<name>`. Low impacts are synthesised in
 ## Fact stories: sources
 Film role, architect's Baku flat, July 1973: sport24.ru, cyclowiki.org, en.wikipedia.org ("Unbelievable Adventures of Italians in Russia"). Lev Berberov's death in
 1978 and 24 November 1980: Wikipedia "Lev Berberov". Sources say the film's lion scenes were already finished when King was shot.
+
+Photographs in the fact stories (Unsplash Licence, free commercial use, credit not required; illustrative, not the real King):
+1/3 Eric Combeau unsplash.com/photos/Tw0eeOOzCVs · 2/3 Andy Holmes unsplash.com/photos/f-E5jielqNM · 3/3 Elena Kloppenburg unsplash.com/photos/V9pks_2Fqws
