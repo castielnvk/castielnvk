@@ -21,7 +21,7 @@ def fact(n, base, head, body, cta=None):
     if cta: put(cta, F_INTB, 32, GOLD, y + 34, 12)
     return out(fr, f'Kinq_fakt_{n}_3.png')
 A = fact(1, mono(view(raw(12, 7.0), 1.0, .5, .5), 1.05), [('Bu şiri', IVORY, 104), ('KİNODA GÖRMÜSÜNÜZ', GOLD, 104)], ['Bakılı Kinq 1974-cü ilin məşhur filmində', 'çəkilib: «İtalyanların Rusiyada', 'inanılmaz sərgüzəştləri».'])
-B_ = fact(2, eerie(view(raw(9, 2.35), 1.36, .352, .47), .6), [('Atanın adı', IVORY, 104), ('LEV İDİ', GOLD, 150)], ['Rusca «lev» — şir deməkdir.', 'Evində şir saxlayan adamın öz adı', 'da «Şir» idi: Lev Berberov.'])
+B_ = fact(2, eerie(view(raw(9, 2.35), 1.62, .31, .425), .6), [('Atanın adı', IVORY, 104), ('LEV İDİ', GOLD, 150)], ['Rusca «lev» — şir deməkdir.', 'Evində şir saxlayan adamın öz adı', 'da «Şir» idi: Lev Berberov.'])
 lamp = eerie(view(raw(3, 2.0), 3.4, .9, .19), .8) * .85
 C_ = fact(3, lamp, [('Ailə', IVORY, 104), ('ATASIZ QALDI', GOLD, 118)], ['1978-ci ildə Lev Berberov vəfat etdi.', 'Ailə şirlə tək qaldı.', 'Faciəyə iki il qalırdı.'], 'TAM VİDEO SƏHİFƏDƏ')
 def cover():
