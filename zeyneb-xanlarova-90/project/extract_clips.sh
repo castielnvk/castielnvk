@@ -1,0 +1,5 @@
+x(){ ffmpeg -v error -y -ss $3 -t $4 -i $2 -an -vf "${5:+crop=$5,}fps=25,scale=-2:'min(720,ih)',setsar=1" -c:v libx264 -crf 10 -preset veryfast -pix_fmt yuv420p clips/$1.mp4 </dev/null; }
+A=ok/3482830573824.mp4; B=ok/2710177237.mp4; C=ok/793877416610.mp4; D=ok/5142547017.mp4; E=ok/1223110822558.mp4; F=ok/9734928861696.mp4; G=dm/x4x43ou.mp4; H=dm/xdqp9h.mp4; I=ok/492460642724.mp4; J=ok/1973028118.mp4; K=ok/10081905871436.mp4
+x stairs $A 45.8 3.7; x mirror $A 49.95 4.2; x kaftan $B 56.6 2.5; x kaftan2 $B 107 2.6; x blue $C 170.6 3; x bluew $C 62 3; x red $D 298.5 2.2 ; x redc $D 43 3; x bloom $D 32.6 2.6; x bw $E 104.5 3; x bww $E 10 3 
+x tvc $F 106.6 3; x tvw $F 134 2.4; x green $K 8 3; x dancers $G 127 2; x smile $G 256.25 3; x smile2 $G 224 3; x hat $H 172.25 3.2; x bouq $H 138.2 2.2; x crowd1 $C 134 3; x crowd2 $H 228 3; x wide $H 163 3; x nyc $J 250 3; x crowd3 $J 211 3
+x p_leyli $I 176 4; x p_fan $I 141 5; x p_redbg $I 81 4; x p_cape $I 189 5; x p_crown $I 194 4; x p_reagan $I 91 3; x p_trio $I 97 4; x p_gold $I 147 4; x p_port dm/x2eaomr.mp4 2 1; x p_rey $I 65 5

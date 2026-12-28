@@ -225,3 +225,14 @@ _(notes pending)_
 - HDR iPhone footage: convert HLG→SDR with zscale + `tonemap=hable` (npl=100).
 - Review contact sheets of design frames and transitions before delivering. They catch empty
   frames, gaps and muddy dissolves.
+
+## Zeynəb Xanlarova 90th birthday (28 Dec 2026, Araz FM) — in progress
+- `zeyneb-xanlarova-90/`: eight short facts in the ARAZVARI narrator's voice only (Demucs vocals, no
+  jingle), archive clips and her own songs. Audio check sent; the video itself is not delivered yet.
+- User corrections: pop-art stickers, stripes and emoji are "childish"; they want it visually
+  beautiful. Use many short facts, not one long story. Hard-edged cutouts look harsh: feather the
+  edges, soften the shadow and let background light wrap round them.
+- Style now in use: jewel-tone soft light, Playfair Display in gold, thin gold arch/circle frames.
+- The narrator says she is 80; she is 90 in 2026, so that line is left out.
+- ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
+- `project/work` is a scratch link (source clips, mattes) and is not in the repository.
