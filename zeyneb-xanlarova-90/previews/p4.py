@@ -37,6 +37,7 @@ def torn(w,h,seed,edges="tb"):
 GR=cv2.GaussianBlur(np.random.default_rng(2).normal(0,1,(H,W)).astype(np.float32),(0,0),.9)*7
 def lay(f,im,al,cx,cy,rot,sh=.34):
     h,w=im.shape[:2]; m=cv2.getRotationMatrix2D((w/2,h/2),rot,1); m[:,2]+=[cx-w/2,cy-h/2]; R=int(np.hypot(w,h)/2)+30; x0,x1,y0,y1=max(0,int(cx-R)),min(W,int(cx+R)),max(0,int(cy-R)),min(H,int(cy+R)); m[:,2]-=[x0,y0]; S=(x1-x0,y1-y0)
+    if min(S)<8: return
     a=cv2.warpAffine(al,m,S,flags=cv2.INTER_LINEAR); q=cv2.warpAffine(im.astype(np.float32),m,S,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); r=f[y0:y1,x0:x1]
     s=cv2.resize(cv2.GaussianBlur(cv2.resize(a,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),(0,0),4.5),S); s=cv2.warpAffine(s,np.float32([[1,0,4],[0,1,10]]),S,borderMode=cv2.BORDER_REPLICATE)[...,None]*sh; r*=1-s; r+=(q-r)*a[...,None]
 # ---- pieces: ("p",name,tone,x0,y0,x1,y1,rot,face height) | ("t",text lines,ground,ink,x0,y0,x1,y1,rot) ; back to front

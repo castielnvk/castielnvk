@@ -243,6 +243,9 @@ _(notes pending)_
   words + voice (peach) and photo magazine (cream paper).
 - User chose words + voice, but dense: no empty space, every phrase on a full collage of prints and
   moving clips, upright (never italic/cursive) type. See `previews/p4.py`, `ideya-2_kollaj.mp4`.
+- The dense collage was "too mixed up"; torn paper was "super"; square video tiles looked bad. Now in
+  `previews/p5.py` (`ideya-2_ciriq-vereq.mp4`): per scene one torn-edge video, one b/w print, one
+  phrase on torn paper, and torn sheets sliding over as transitions. Never rip across the face.
 - The narrator will re-record the text (`diktor-metni.md`); time the cut to the new voice.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
