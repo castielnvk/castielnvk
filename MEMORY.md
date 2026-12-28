@@ -267,6 +267,8 @@ _(notes pending)_
   wall of paper torn in layers. An oval tear looked like a memorial frame; keep tears running edge to edge.
 - Cover notes: the small Araz tag "looks bad" -> the crisp white logo printed straight on the teal wall, centred at the
   top; "let it be known it is the 90th jubilee" -> large "90 il" (their wording; on the cover ONLY, never in the video) and, instead of the jubilee line, «Doğum gününüz mübarək!».
+- The torn-wall cover was finally rejected ("beyənmədim"); four other directions sent as 3:4 previews
+  (`final/covers.html`, `covers.js`, `previews/cover/`): classic arch portrait, giant 90, vinyl record, stamp. Choice pending.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.
