@@ -261,6 +261,8 @@ _(notes pending)_
 - Then: "the narrator's voice echoes" (never add room or reverb to a narrator), "BU GÜN isn't heard in the first
   second" (the sung opening must end before the first word), "the Zeynəb title at the start looks bad" (now the full
   name, centred).
+- Then: "the song at the start is cut badly". The opening is now one whole sung line («İstəsən bu canımı, al, gülən,
+  sənə qurban»), and its music carries on under the narrator. Never stop a song mid-line.
 - The narrator says she is 80; she is 90 in 2026, so that line is left out.
 - ok.ru, Dailymotion and SoundCloud downloads work here with yt-dlp; YouTube does not.
 - `project/work` is a scratch link (source clips, mattes) and is not in the repository.

@@ -19,14 +19,15 @@ for q in INS: x=fd(ld(f"work/bed/{q[2]}_x.wav",q[4]-q[3],dur(q)+.35),.05,.42); p
 P={q[1]:q for q in INS}; e=lambda k: INAT[k]+dur(P[k])
 def bed(f,s,a,b,fi=.5,fo=.5): x=ld(f"work/bed/{f}.wav",s,b-a); print(f,"needs",round(b-a,2),"has",round(len(x)/SR,2)); put(B,fd(x,fi,fo),a,.17*10**(BED/20)/act(x))
 BED=-13
-bed("sq",.25,OV+.75,INAT["xos"]+.25,1.2)      # nothing under or before her first words
+# opening: one whole sung line in sync with the first picture; its own music never stops, it only steps down under the narrator
+q=INAT["xos"]+.25; a=ld("work/bed/op_v.wav",.24,3.62); b=ld("work/bed/op_b.wav",.24,q); g=.165/act(a+b[:len(a)]); put(M,fd(a,.02,.12),0,g)
+t=np.arange(len(b))/SR; lo=.17*10**(BED/20)/act(b[4*SR:]); w=np.exp(np.interp(t,[0,3.42,3.72],[np.log(g),np.log(g),np.log(lo*.6)]))+lo*.4*np.interp(t,[4.6,6],[0,1]); put(B,fd(b*w[:,None],.02,.5),0,1); print("op",len(b)/SR,q,20*np.log10(g/lo))
 for k,nx in (("xos","sq"),("sq","rey"),("rey","yem")): q=P[k]; bed(q[2]+"_b",q[5]-q[3],e(k)-.12,INAT[nx]+.25)
 bed("v1b_b",0,e("yem")-.2,J(43.45),.5,1.1)
 bed("v8_b",P["yasa"][4]-47-(INAT["yasa"]-J(45.9)),J(45.9),INAT["yasa"]+.3,1.0,.3)       # runs straight into the sung line
 bed("bn",.3,e("yasa")-.2,INAT["bes"]+.25)
 bed("v5_b",P["bes"][5]-28,e("bes")-.12,END+.2,.4,.6)
-B-=.35*sosfiltfilt(butter(2,[900,4000],"band",fs=SR,output="sos"),B,axis=0)
-x=fd(ld(S,50.2+.12,1.88),.02,.4); put(M,x,0,.165/act(x))                                 # in sync with the opening picture
+B-=.35*np.clip((np.arange(n)/SR-3.4)/.4,0,1)[:,None]*sosfiltfilt(butter(2,[900,4000],"band",fs=SR,output="sos"),B,axis=0)
 z=99.6+(END-.15)-J(66.94)+.12; x=fd(ld(S,z,TOTAL-END+.15),.06,1.1); put(M,x,END-.15,.165/act(x))
 import json
 for k,t0 in enumerate(json.load(open("work/cuts.json"))[1:]):                                 # a soft breath of air as the camera moves to the next collage

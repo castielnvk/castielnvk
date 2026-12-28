@@ -3,7 +3,7 @@ import p7,p4,json; from p7 import *; from tl import *
 N=round(TOTAL*25)
 # start (narration time), side the sheet comes from, ground, moving picture, face height, phrases (text, time, size)
 RAW=[(-OV,None,"turban","h0",.38,[("Zeynəb|Xanlarova",-9,190)]),
-(-.12,"r","teal","z01",.36,[("Bu gün|28 dekabr",.12,170),("sənət yaşının|tarixi olmayan",1.66,112)]),
+(-.62,"r","teal","z01",.36,[("Bu gün|28 dekabr",.12,170),("sənət yaşının|tarixi olmayan",1.66,112)]),
 (3.0,"b","stage","z02",.38,[("Zeynəb|Xanlarova",3.40,150),("doğum günüdür",4.66,118)]),
 (5.72,"l","goldp","z03",.34,[("Azərbaycan səhnəsinə",6.68,110),("naz və|hərəkətlilik",7.92,160)]),
 (9.42,"b","asli","z05",.38,[("«Çahargah»",9.76,180),("bütöv oxuyan|ilk qadın",10.54,124)]),
