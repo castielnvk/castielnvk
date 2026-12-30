@@ -22,7 +22,9 @@ const EPS={
   photo:{src:'img/qonaq_ismayilova.png',bx:463,ty:111,k:0.665}},
  huseynov:{guest:'Dr. Fuad Hüseynov',role:['Uşaq cərrahiyyəsi və','urologiyası uzmanı'],
   topic:['Uşaqlarda anadangəlmə','cərrahi qüsurlar'],sub:'Hansı hallarda əməliyyat qaçılmazdır?',date:'8 YANVAR',
-  photo:{src:'img/qonaq_huseynov.png',bx:470,ty:150,k:0.62}}};
+  photo:{src:'img/qonaq_huseynov.png',bx:470,ty:150,k:0.62}},
+ mustafayeva:{guest:'Elnurə Mustafayeva',role:['Sonsuzluq üzrə mütəxəssis,','cərrah mama-ginekoloq'],topic:null,date:'11 YANVAR',
+  photo:{src:'img/qonaq_mustafayeva.png',bx:467,ty:210,k:0.65}}};
 const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
 const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;

@@ -206,6 +206,8 @@ _(notes pending)_
   pill panel (user: keep the topic), footer "5 YANVAR —— 16:00 – 17:00". NO texture, leaf, ECG, "CANLI YAYIM"
   (user: delete it), sheen. Template `menbe/poster4.html` (still: `node rp4.js`; animation `?a=1`, open by ~2 s).
   poster4.html takes ?ep=<key> (EPS table: guest, role lines, topic or null, date, photo {src,bx,ty,k}, partner).
+  6th guest (30 Dec): Elnurə Mustafayeva, "Sonsuzluq üzrə mütəxəssis, cərrah mama-ginekoloq", 11 Yanvar, no topic, no partner;
+  ready cut-out PNG supplied.
   5th guest (30 Dec): Dr. Fuad Hüseynov, "Uşaq cərrahiyyəsi və urologiyası uzmanı" (user's wording), 8 Yanvar, topic "Uşaqlarda
   anadangəlmə cərrahi qüsurlar" + sub "Hansı hallarda əməliyyat qaçılmazdır?"; ready cut-out PNG supplied.
   Kərimov topic ADDED on request (30 Dec): "Varikoz, tromboz və tromboflebit" + smaller line "Müasir müalicə üsulları,
