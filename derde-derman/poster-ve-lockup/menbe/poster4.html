@@ -14,7 +14,7 @@ const EPS={
   role:['Azərbaycan Tibb Universitetinin','I Mamalıq-Ginekologiya kafedrasının','professoru, Tibb elmləri doktoru,','Mama-ginekoloq, endokrinoloq'],
   topic:['Hormonlar və','qadın sağlamlığı'],date:'7 YANVAR',photo:{src:'img/qonaq.png',bx:470,ty:5,k:1.08}},
  kerimov:{guest:'Məhəmməd Kərimov',role:['Tibb elmləri doktoru, professor','Damar cərrahı, fleboloq'],
-  topic:null,date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
+  topic:['Varikoz, tromboz və','tromboflebit'],sub:'Müasir müalicə üsulları, risklər və fəsadlar',date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
   partner:{src:'img/baki-saglamliq_ag.png',w:255,h:89}},
  tagiyeva:{guest:'Elvira Tağıyeva',role:['Radioloq, USM mütəxəssisi'],topic:null,date:'6 YANVAR',
   photo:{src:'img/qonaq_tagiyeva.png',bx:414,ty:314,k:1.22}},
@@ -60,13 +60,14 @@ L('gTx');{const y=GT+GH+82;T(S,EP.guest,GX,y,{w:700,s:42,c:'#fff',a:'middle'});
 // ---------- MÖVZU (incə konturlu panel, ortada) ----------
 const rolesEnd=GT+GH+82+50+(EP.role.length-1)*39,FY=EP.partner&&EP.topic?1845:1815;
 if(EP.topic){L('tp');const cx=W/2,y0=EP.partner?Math.min(1555,rolesEnd+80):1555;
- el('rect',{x:M,y:y0-48,width:W-2*M,height:196,rx:98,fill:BG,stroke:LN,'stroke-width':2.5},S);
+ el('rect',{x:M,y:y0-48,width:W-2*M,height:EP.sub?250:196,rx:EP.sub?110:98,fill:BG,stroke:LN,'stroke-width':2.5},S);
  const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:500,s:21,c:MI,a:'middle',ls:6});
  const tl=EP.topic.map((l,i)=>T(S,l,cx,y0+60+i*56,{w:700,s:50,c:i?SG:'#fff',a:'middle'}));
- const k=Math.min(1,...tl.map(t=>820/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',50*k))}
+ const k=Math.min(1,...tl.map(t=>820/t.getComputedTextLength()));tl.forEach(t=>t.setAttribute('font-size',50*k));
+ if(EP.sub)T(S,EP.sub,cx,y0+168,{f:'Inter',w:500,s:32,c:MI,a:'middle'})}
 // ---------- TARİX — XƏTT — SAAT ----------
 // tərəfdaş loqosu — verilmiş şəffaf PNG olduğu kimi, kartsız (istifadəçi: "logo png olsun")
-if(EP.partner){L('pt');const p=EP.partner,w=EP.topic?220:320,h=w*p.h/p.w,cy=EP.topic?1712:1600;
+if(EP.partner){L('pt');const p=EP.partner,w=EP.topic?220:320,h=w*p.h/p.w,cy=EP.topic?(EP.sub?1738:1712):1600;
  el('image',{href:p.src,x:W/2-w/2,y:cy-h/2,width:w,height:h},S)}
 L('ft');{const y=FY;const d=T(S,EP.date,M,y,{w:700,s:44,c:'#fff',ls:1});
  const t=T(S,EP.time,W-M,y,{w:700,s:44,c:'#fff',a:'end'});
