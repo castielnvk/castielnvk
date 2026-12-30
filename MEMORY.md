@@ -216,9 +216,9 @@ _(notes pending)_
   and body filled with nearby coat colour. ALWAYS check that the cut-out fills the capsule bottom edge to edge.
   4th guest (30 Dec): Ləman İsmayılova, "Klinik psixoloq", 6 Yanvar (same date as Tağıyeva: asked the user which
   is right). Dark curly hair on a dotted wall: first cut was rejected ("cox pis kesilir":
-  jagged hair). What worked (`menbe/tools/ismayilova_sac/`): remove the wall dots from the ORIGINAL first (blackhat +
-  grid step, filled with blurred wall colour), then pymatting closed-form matting on the hair only (shirt keeps
-  the rembg alpha), then spot retouch by coordinates. Always check the hair at 2x zoom before sending. Photo lifted with gamma 0.86 to match the presenter.
+  jagged hair). My recut was still
+  worse than the ready transparent PNG the user then sent, which is what the poster uses (bx 463, ty 111, k 0.665).
+  For hair on a patterned wall, ask for a ready cut-out early; check hair at 2x zoom before sending. Photo lifted with gamma 0.86 to match the presenter.
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
