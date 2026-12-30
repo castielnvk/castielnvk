@@ -17,7 +17,9 @@ const EPS={
   topic:null,date:'5 YANVAR',photo:{src:'img/qonaq_kerimov.png',bx:437,ty:222,k:1.0},
   partner:{src:'img/baki-saglamliq_ag.png',w:255,h:89}},
  tagiyeva:{guest:'Elvira Tağıyeva',role:['Radioloq, USM mütəxəssisi'],topic:null,date:'6 YANVAR',
-  photo:{src:'img/qonaq_tagiyeva.png',bx:414,ty:314,k:1.22}}};
+  photo:{src:'img/qonaq_tagiyeva.png',bx:414,ty:314,k:1.22}},
+ ismayilova:{guest:'Ləman İsmayılova',role:['Klinik psixoloq'],topic:null,date:'6 YANVAR',
+  photo:{src:'img/qonaq_ismayilova.png',bx:874,ty:757,k:0.665}}};
 const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
 const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;

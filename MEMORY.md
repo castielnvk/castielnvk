@@ -214,6 +214,9 @@ _(notes pending)_
   topic nor partner the capsules are taller (BARE layout) so no empty band remains. User flagged empty background
   beside the guest's arm → photo scaled so the body fills the capsule bottom (k 1.22), interior gaps between arm
   and body filled with nearby coat colour. ALWAYS check that the cut-out fills the capsule bottom edge to edge.
+  4th guest (30 Dec): Ləman İsmayılova, "Klinik psixoloq", 6 Yanvar (same date as Tağıyeva: asked the user which
+  is right). Dark curly hair on a dotted wall: use `menbe/tools/cutout_hair.py`, not cutout_clean.py (leaves
+  specks and white streaks). Photo lifted with gamma 0.86 to match the presenter.
   (Older rule, now superseded for topics:) Dərdə Dərman posters had NO topic headline and the guest's FULL title is always
   written out in full, never shortened, DIRECTLY UNDER the guest's name in exactly the same style as "Aparıcı"
   under the presenter's name (same font/size/colour) — not as a separate big block.
