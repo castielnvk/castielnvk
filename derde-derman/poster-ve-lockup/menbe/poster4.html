@@ -19,7 +19,10 @@ const EPS={
  tagiyeva:{guest:'Elvira Tağıyeva',role:['Radioloq, USM mütəxəssisi'],topic:null,date:'6 YANVAR',
   photo:{src:'img/qonaq_tagiyeva.png',bx:414,ty:314,k:1.22}},
  ismayilova:{guest:'Ləman İsmayılova',role:['Klinik psixoloq'],topic:null,date:'6 YANVAR',
-  photo:{src:'img/qonaq_ismayilova.png',bx:463,ty:111,k:0.665}}};
+  photo:{src:'img/qonaq_ismayilova.png',bx:463,ty:111,k:0.665}},
+ huseynov:{guest:'Dr. Fuad Hüseynov',role:['Uşaq cərrahiyyəsi və','urologiyası uzmanı'],
+  topic:['Uşaqlarda anadangəlmə','cərrahi qüsurlar'],sub:'Hansı hallarda əməliyyat qaçılmazdır?',date:'8 YANVAR',
+  photo:{src:'img/qonaq_huseynov.png',bx:470,ty:150,k:0.62}}};
 const EP={...EPS[new URLSearchParams(location.search).get('ep')||'axundova'],host:'Aytən Səfərova',time:'16:00 – 17:00'};
 const PH={q:EP.photo,a:{src:'img/aparici.png',bx:400,ty:1}};
 function photo(p,who,cx,top,k){const f=PH[who];const im=new Image();im.src=f.src;
@@ -59,7 +62,7 @@ L('gTx');{const y=GT+GH+82;T(S,EP.guest,GX,y,{w:700,s:42,c:'#fff',a:'middle'});
  EP.role.forEach((l,i)=>T(S,l,GX,y+50+i*39,{f:'Inter',w:400,s:29,c:MI,a:'middle'}))}
 // ---------- MÖVZU (incə konturlu panel, ortada) ----------
 const rolesEnd=GT+GH+82+50+(EP.role.length-1)*39,FY=EP.partner&&EP.topic?1845:1815;
-if(EP.topic){L('tp');const cx=W/2,y0=EP.partner?Math.min(1555,rolesEnd+80):1555;
+if(EP.topic){L('tp');const cx=W/2,y0=EP.partner?Math.min(1555,rolesEnd+80):EP.sub?Math.min(1520,rolesEnd+97):1555;
  el('rect',{x:M,y:y0-48,width:W-2*M,height:EP.sub?250:196,rx:EP.sub?110:98,fill:BG,stroke:LN,'stroke-width':2.5},S);
  const lab=T(S,'MÖVZU',cx+3,y0,{f:'Inter',w:500,s:21,c:MI,a:'middle',ls:6});
  const tl=EP.topic.map((l,i)=>T(S,l,cx,y0+60+i*56,{w:700,s:50,c:i?SG:'#fff',a:'middle'}));

@@ -206,6 +206,8 @@ _(notes pending)_
   pill panel (user: keep the topic), footer "5 YANVAR —— 16:00 – 17:00". NO texture, leaf, ECG, "CANLI YAYIM"
   (user: delete it), sheen. Template `menbe/poster4.html` (still: `node rp4.js`; animation `?a=1`, open by ~2 s).
   poster4.html takes ?ep=<key> (EPS table: guest, role lines, topic or null, date, photo {src,bx,ty,k}, partner).
+  5th guest (30 Dec): Dr. Fuad Hüseynov, "Uşaq cərrahiyyəsi və urologiyası uzmanı" (user's wording), 8 Yanvar, topic "Uşaqlarda
+  anadangəlmə cərrahi qüsurlar" + sub "Hansı hallarda əməliyyat qaçılmazdır?"; ready cut-out PNG supplied.
   Kərimov topic ADDED on request (30 Dec): "Varikoz, tromboz və tromboflebit" + smaller line "Müasir müalicə üsulları,
   risklər və fəsadlar" (EPS `sub`, for long topics). This replaces the earlier no-topic version below.
   2nd guest (25 Dec): Prof. Məhəmməd Kərimov, "Tibb elmləri doktoru, professor / Damar cərrahı, fleboloq", 5 Yanvar,
