@@ -161,6 +161,16 @@ _(notes pending)_
   half-second music drop plus teaser line mid-video, 70 px subtitles, shorter logo outro.
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
+### 7. Personal vlog — Şahdağ New Year 2027 (1 Jan 2027)
+- **What:** 74 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
+  funny, Azerbaijani + English memes, cinematic. Archived in `sahdag-vlog/` (MP4, cover, scripts, `CREDITS.md`).
+- **Style delivered (no feedback yet):** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
+  fake game/film titles, error pop-ups, meme stickers; real clip timestamps used as on-screen times.
+- **Audio:** the clips had no intelligible speech (Whisper only hallucinated), so original audio was dropped;
+  Kevin MacLeod meme tracks (CC BY 4.0) + CC0 SFX. This departs from the original-music preference; user was told.
+- **Left out on purpose:** the start of `IMG_9192.MOV` shows parked military-looking vehicles.
+- **Technical:** public Drive folders list via `drive.google.com/embeddedfolderview?id=…`.
+
 ## User preferences (across all projects)
 - Use only real footage. Never fabricate archive material, reactions, voices or historical scenes,
   and never use cloned or generated voices.
