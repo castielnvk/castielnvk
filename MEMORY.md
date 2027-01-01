@@ -234,3 +234,7 @@ _(notes pending)_
 - HDR iPhone footage: convert HLG→SDR with zscale + `tonemap=hable` (npl=100).
 - Review contact sheets of design frames and transitions before delivering. They catch empty
   frames, gaps and muddy dissolves.
+
+## Kadr Xarici: Azərbaycan kosmosdan (Jan 2027, `kadr-xarici-kosmosdan/`)
+- Asked for a "bomba dynamic premium" film outside the usual format; first idea (president's New Year greetings) dropped because someone had already made it and YouTube blocks downloads here. Then: "Bakı kosmosdan", "Yeni il vibeli", "Bütöv Azərbaycanı et".
+- Satellite data works from this container without a key: Microsoft Planetary Computer STAC + `data/v1/item/bbox` PNGs (Landsat 1988-, Sentinel-2), NASA GIBS WMS (night lights). Output height is capped at 2048 px and the picture is then squashed: always resize back to the bbox ratio. Sentinel-2 before 2022 has no +1000 offset. Label each picture with its true year.

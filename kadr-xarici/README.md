@@ -30,3 +30,6 @@ must be uploaded or downloaded again to re-render.
 For the BUM-style sepia/silver grades (`sepia`, `sepia_soft`, `silver`, `soviet`, `ninety`, `today`,
 light leaks, projector flicker, km counter, route line), see `../kadr-xarici-bum/project/render.py`
 and `../kadr-xarici-tramvay/project/render.py`; their `grade()` function contains every preset.
+
+## Special: Azərbaycan kosmosdan (1 Jan 2027)
+`../kadr-xarici-kosmosdan/`: 51.5 s New Year film from real satellite imagery (38 years of Baku, 8 places then/now, Karabakh night lights 2019/2026, the Caspian retreating). Text only, original score. Delivered, not yet reviewed.
