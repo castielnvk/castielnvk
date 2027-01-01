@@ -8,7 +8,7 @@ elif sys.argv[1]=='scene':
     for f in (s.render() if isinstance(s,Meme) else eased(s)()): p.stdin.write(f.tobytes()); n+=1
     p.stdin.close(); assert p.wait()==0 and n==round(s.dur*FPS); print(s.name,n,flush=True)
 else:
-    J={'cinema':'glow','hair':'push','eternity':'zoom','mud':'push','huhcat':'zoom','mud2':'push','horror':'dis','bus':'zoom','glow':'glow','stage':'zoom','midnight':'push','dance':'zoom','batt':'dis','kitten':'dis','home':'dis'}   # others stay hard cuts on purpose
+    J={'cinema':'glow','hair':'push','eternity':'zoom','mud':'push','huhcat':'zoom','mud2':'push','horror':'dis','bus':'zoom','glow':'glow','stage':'zoom','midnight':'push','dance':'zoom','ride':'push','floor':'push','leave':'dis','night':'zoom','batt':'dis','kitten':'dis','home':'dis'}   # others stay hard cuts on purpose
     p=enc(sys.argv[2],['-i',f'{B}/mix.wav','-map','0:v','-map','1:a','-c:a','aac','-b:a','256k','-maxrate','6.5M','-bufsize','13M','-movflags','+faststart'],'20','fast'); last=None
     for s in S:
         d=subprocess.Popen(['ffmpeg','-v','error','-i',f'{O}/{s.name}.mp4','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE,bufsize=W*H*3); k=J.get(s.name); N=14 if k in('dis','glow') else 11

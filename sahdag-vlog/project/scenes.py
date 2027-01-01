@@ -9,6 +9,7 @@ def pov(t,size=54): return text(t,'inter',size,'#111',box='#FFFFFF',lh=1.25)
 def meme(t,size=92,col='white'): return text(t,'anton',size,col,stroke=7,lh=1.2)
 def stamp(t): return text(t,'mono',38,'#FFFFFF',stroke=4,tr=2)
 S=[]
+GR['low']=(lut(.12,.56),1.05)     # IMG_9216/17/19 are very dark
 EASE={'whip':('push',11),'punch':('zoom',9),None:('dis',10)}
 def eased(s):          # blend from the held last frame of the outgoing shot (durations, and so the sound sync, unchanged)
     prev=None
@@ -137,6 +138,7 @@ S.append(Scene('bus',[Shot('IMG_9192',2.25,2.9,z=(1,1.1),c=(.45,.35),g='bright',
  [spr(pov('Avtobus gəldi.\nBizimkilər, sanki təyyarə enib:'),540,300,.05,2.9)]+
   [spr(text('👏','inter',170),x,y,a,2.9,rot=r,wob=9) for x,y,a,r in [(200,1380,.5,14),(520,1470,.85,-8),(840,1370,1.2,10)]]+
  [spr(meme('EVERYTHING IS FINE',104),540,235,2.95,99,'slam',d=.15),spr(TF,540,1560,3.2,99,'up',rot=-3)]))
+S.append(Scene('ride',[Shot('IMG_9194',5.55,1.6,z=(1.04,1.1),g='nat')],[spr(pov('Ekskursiya daxildir'),540,300,.1),spr(stamp('17:06 · MƏNZƏRƏ'),540,425,.25,anim='fade')]))
 # 10 GLOW UP --------------------------------------------------------------
 PO=load('pooh.png',860,border=12)
 PD=Image.fromarray(PO); _d=ImageDraw.Draw(PD); _d.multiline_text((625,170),'16:53\npalçıqda',font=font('interx',62),fill='#111',anchor='mm',align='center'); _d.multiline_text((625,475),'19:03\nsmokinqdə',font=font('interx',62),fill='#111',anchor='mm',align='center'); PO=np.array(PD)
@@ -165,6 +167,7 @@ S.append(Scene('midnight',[Shot('IMG_9210',7.4,1.5,1,z=(1,1.12),c=(.55,.55),g='p
  CD+[flash(1.5,.35),spr(text('2027','play',300,GOLD,tr=6),540,520,1.55,3.7,'drift',d=.25),spr(text('Yeni iliniz mübarək!','playi',84,'#FFFFFF'),540,725,1.8,3.7,'fade'),
   spr(pov('00:01. Bütün nəsil eyni anda:'),540,290,3.75,6.5)]+[spr(n,540,1300+i*188,4.15+i*.42,6.5,'up',sc=.98) for i,n in enumerate(N)]+
  [spr(meme('2027-DƏ HƏR ŞEY DƏYİŞƏCƏK',88),540,300,6.55,99,'slam',d=.15),spr(text('bazar ertəsindən','inter',54,'white',stroke=5,lh=1.28),540,1560,7.0)]))
+S.append(Scene('floor',[Shot('IMG_9213',2.3,1.5,z=(1,1.07),c=(.6,.6),g='party')],[spr(stamp('00:06 · RƏQS MEYDANÇASI'),540,290,.15,99,'fade')]))
 # 13 DANCE ----------------------------------------------------------------
 def aura(fr,t):
     if not 2.6<=t<4.7: return fr
@@ -186,11 +189,13 @@ def batt():
 def fade(a,b):
     def f(fr,t): return fr if t<a else (fr*max(0,1-(t-a)/(b-a))).astype(np.uint8)
     return f
+S.append(Scene('leave',[Shot('IMG_9217',.8,1.2,.78,z=(1.03,1.08),g='low')],[spr(stamp('01:11 · GECƏ BİTDİ'),540,270,.1,99,'fade')]))
+S.append(Scene('night',[Shot('IMG_9216',2.75,2.5,1.1,z=(1,1.06),c=(.55,.6),g='low')],[spr(pov('Komandanın son vəziyyəti:'),540,300,.15)]))
 S.append(Scene('batt',[Shot('IMG_9218',.55,2.3,.85,z=(1,1.06),g='dark',tr='punch')],[spr(stamp('01:18 · GERİ YOL'),540,270,.05,99,'fade'),spr(batt(),540,1620,.5,99)]))
 S.append(Meme('kitten','tired_0',2.2,1.35,.2))
-S.append(Scene('home',[Shot('IMG_9215',.5,2.0,1,z=(1.06,1.1),g='night'),Shot('IMG_9227',.6,4.2,1,z=(1.1,1.2),c=(.5,.55),g='night')],
- [bars(230,0,.01),spr(aftertitle('Yeni il.'),540,1330,.2,1.95,'fade'),spr(aftertitle('Yeni mən.'),540,700,2.1,3.6,'fade'),spr(aftertitle('Sabahdan.'),540,700,3.7,5.9,'fade'),
-  spr(text('DIRECTED BY','mono',34,ICE,tr=8),540,1290,4.3,5.9,'fade'),spr(text('YUXUSUZLUQ','play',104,'white',tr=8),540,1390,4.4,5.9,'fade'),fade(5.65,6.15)]))
+S.append(Scene('home',[Shot('IMG_9215',.5,2.0,1,z=(1.06,1.1),g='night'),Shot('IMG_9219',3.35,1.8,z=(1.15,1.2),c=(.5,.72),g='low'),Shot('IMG_9227',.6,4.2,1,z=(1.1,1.2),c=(.5,.55),g='night')],
+ [bars(230,0,.01),spr(aftertitle('Yeni il.'),540,1330,.2,1.95,'fade'),spr(aftertitle('Yeni yol.'),540,1330,2.15,3.75,'fade'),spr(aftertitle('Yeni mən.'),540,700,3.9,5.4,'fade'),spr(aftertitle('Sabahdan.'),540,700,5.5,7.7,'fade'),
+  spr(text('DIRECTED BY','mono',34,ICE,tr=8),540,1290,6.1,7.7,'fade'),spr(text('YUXUSUZLUQ','play',104,'white',tr=8),540,1390,6.2,7.7,'fade'),fade(7.45,7.95)]))
 OFF={}; _t=0
 for s in S: OFF[s.name]=_t; _t+=s.dur
 TOTAL=_t

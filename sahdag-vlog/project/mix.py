@@ -34,7 +34,7 @@ X('whoosh5','hair',0,-14); X('eternity','eternity',.1,-9,1.9,fo=.2)
 X('whoosh5','mud',0,-14); M('Monkeys_Spinning_Monkeys','mud',0,3.4,0,-28,.01,.05); M('Monkeys_Spinning_Monkeys','mud2',0,2.1,3.4,-28,.05,.02)
 boom('mud',1.6,-5); boom('mud',1.88,-9); X('huh','huhcat',.5,-8,1.1,fo=.2); X('ding','mud2',.4,-13,1.2); X('thunder','mud2',2.2,-5,2.2,fo=.5)
 M('Darkness_is_Coming','horror',0,3.1,0,-24,.3,.01); X('wind','horror',0,-20,3.2,ss=20); X('heart','horror',1.5,-12,1.6); X('bushorn','horror',3.1,-6,.32)
-M('Fluffing_a_Duck','bus',.15,5.1,0,-25); X('clap','bus',.5,-11,2.4,fo=.15); X('whoosh5','bus',2.85,-12); boom('bus',2.95,-6); X('rimshot','bus',3.6,-13,1.4)
+M('Fluffing_a_Duck','bus',.15,6.7,0,-25); X('clap','bus',.5,-11,2.4,fo=.15); X('whoosh5','bus',2.85,-12); boom('bus',2.95,-6); X('rimshot','bus',3.6,-13,1.4)
 M('Just_Nasty','glow',0,5.8,0,-25); X('shutter','glow',0,-8); X('burst','glow',1.6,-12,1.2); X('whoosh4','glow',4.0,-13)
 boom('stage',.8,-5); X('whoosh5','stage',0,-13); 
 for i in range(3): boom('midnight',i*.5,-8)
@@ -44,9 +44,9 @@ boom('midnight',6.55,-6); X('whoosh5','midnight',3.65,-13)
 boom('dance',2.65,-8)
 X('scratch18','dance',4.68,-6); X('cricket','dance',4.9,-17,1.9); boom('dance',4.76,-9); X('pop','dance',5.2,-13,.4)
 M('Our_Story_Begins','dance',6.8,9.1,0,-18,.01,.25); boom('dance',7.3,-6); X('applause','dance',7.3,-17,1.8,fo=.5)
-M('There_is_Romance','batt',0,10.7,39,-22,.5,1.0); X('snore','home',3.8,-17,2.1,fo=.4); X('lowbat','batt',.5,-16,1.2)
+M('There_is_Romance','leave',0,16.2,39,-22,.5,1.0); X('snore','home',5.6,-17,2.1,fo=.4); X('lowbat','batt',.5,-16,1.2)
 # --- original clip audio. src: (RMS target dBFS, high-pass Hz, max gain dB)
-NAT={'IMG_9212':(-15,40,12),'IMG_8541':(-15,40,12),'IMG_9210':(-15,60,12),'IMG_9209':(-15,40,8),'IMG_9208':(-15,60,12),'IMG_9211':(-24,80,8),
+NAT={'IMG_9194':(-24,130,8),'IMG_9213':(-15,40,12),'IMG_9216':(-23,130,12),'IMG_9217':(-25,130,10),'IMG_9219':(-29,130,10),'IMG_9212':(-15,40,12),'IMG_8541':(-15,40,12),'IMG_9210':(-15,60,12),'IMG_9209':(-15,40,8),'IMG_9208':(-15,60,12),'IMG_9211':(-24,80,8),
  'IMG_9190':(-19,110,18),'IMG_9189':(-28,110,18),'IMG_9197':(-20,100,14),'IMG_9198':(-18,100,14),'IMG_9184':(-30,100,12),'IMG_9185':(-26,120,15),
  'dam_16591060BF955CEC96':(-24,100,12),'IMG_9192':(-20,130,14),'IMG_9193':(-22,130,14),'IMG_9171':(-27,130,12),'dam_1051231768C03D5F15':(-28,130,12),
  'IMG_9218':(-23,130,12),'IMG_9215':(-32,100,14),'IMG_9227':(-28,130,12)}

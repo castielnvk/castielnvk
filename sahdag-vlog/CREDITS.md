@@ -1,5 +1,5 @@
 # Şahdağ New Year vlog (31 Dec 2026 – 1 Jan 2027) — credits
-Personal vlog, not Araz FM (no station logos). Source: the user's 26 clips on Google Drive. Current cut: v5.
+Personal vlog, not Araz FM (no station logos). Source: the user's 26 clips on Google Drive. Current cut: v6.
 
 **Music: Kevin MacLeod (incompetech.com), CC BY 4.0 — credit required in the post.** Investigations,
 Strength of the Titans, Local Forecast - Elevator, Monkeys Spinning Monkeys, Darkness is Coming, Fluffing a Duck,

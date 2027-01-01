@@ -162,7 +162,7 @@ _(notes pending)_
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
 ### 7. Personal vlog — Şahdağ New Year 2027 (1 Jan 2027)
-- **What:** 80 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
+- **What:** 88 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
   funny, Azerbaijani + English memes, cinematic. Archived in `sahdag-vlog/` (MP4, cover, scripts, `CREDITS.md`).
 - **v1/v2 style:** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
   fake game/film titles, error pop-ups, meme stickers; real clip timestamps used as on-screen times.
@@ -177,6 +177,8 @@ _(notes pending)_
 - **v5 (delivered, no feedback yet):** the v1/v2 design (white caption boxes, big Anton titles, pop-ups, stat card, notifications)
   with drier texts, eased transitions and only 3 meme cutaways. **Rule:** when they like a design, keep it and change
   only what they named; a meme must answer the exact shot before it, and few are enough.
+- **v6 (88 s):** they asked whether every Drive clip was used (21 of 26 were), then "put them all in", so all 26 are now in.
+  For their vlogs, use every supplied clip, or say up front which are left out and why.
 - **Left out on purpose:** the start of `IMG_9192.MOV` shows parked military-looking vehicles.
 - **Technical:** public Drive folders list via `drive.google.com/embeddedfolderview?id=…`.
 
