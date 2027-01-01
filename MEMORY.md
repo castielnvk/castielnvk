@@ -238,3 +238,10 @@ _(notes pending)_
 ## Kadr Xarici: Azərbaycan kosmosdan (Jan 2027, `kadr-xarici-kosmosdan/`)
 - Asked for a "bomba dynamic premium" film outside the usual format; first idea (president's New Year greetings) dropped because someone had already made it and YouTube blocks downloads here. Then: "Bakı kosmosdan", "Yeni il vibeli", "Bütöv Azərbaycanı et".
 - Satellite data works from this container without a key: Microsoft Planetary Computer STAC + `data/v1/item/bbox` PNGs (Landsat 1988-, Sentinel-2), NASA GIBS WMS (night lights). Output height is capped at 2048 px and the picture is then squashed: always resize back to the bbox ratio. Sentinel-2 before 2022 has no +1000 offset. Label each picture with its true year.
+
+## Kadr Xarici: Neft Daşları (Jan 2027, `kadr-xarici-neft-daslari/`)
+- Check `kadr-xarici/README.md` "Topics already published" BEFORE suggesting a topic: Səbayel and Nargin were both suggested although already made ("Kadr xaricini araşdır da").
+- Prompts must be complete and paste-ready, each in its own block; never "add this to the end of every prompt" ("HAZIR PROMPTLARI YAZ"). Same for voice-over texts: resend the full text after each change.
+- No `[whispers]` in voice-over scripts ("Axırda whispers olmasın, cringe olur"). Write numbers as words for ElevenLabs.
+- The user does not want an opposition/political tone: no hint of neglect or blame, mention memorials and what still works.
+- Clips come from Google Omni 1.2 Flash (720x1280, 24 fps); their own sound is clean ambience and usable. The new channel voice was made with ElevenLabs Voice Design.
