@@ -166,8 +166,9 @@ _(notes pending)_
   funny, Azerbaijani + English memes, cinematic. Archived in `sahdag-vlog/` (MP4, cover, scripts, `CREDITS.md`).
 - **Style delivered (no feedback yet):** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
   fake game/film titles, error pop-ups, meme stickers; real clip timestamps used as on-screen times.
-- **Audio:** the clips had no intelligible speech (Whisper only hallucinated), so original audio was dropped;
-  Kevin MacLeod meme tracks (CC BY 4.0) + CC0 SFX. This departs from the original-music preference; user was told.
+- **Correction from the user:** v1 dropped the clips' own audio; they asked for it back ("videodan səslər də olsun").
+  For vlogs always keep the original clip sound. v2: real party audio leads hook/stage/midnight/dance with no added
+  music there; elsewhere Kevin MacLeod tracks (CC BY 4.0) and CC0 SFX sit under the clip sound.
 - **Left out on purpose:** the start of `IMG_9192.MOV` shows parked military-looking vehicles.
 - **Technical:** public Drive folders list via `drive.google.com/embeddedfolderview?id=…`.
 
