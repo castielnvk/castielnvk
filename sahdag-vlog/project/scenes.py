@@ -10,7 +10,7 @@ def meme(t,size=92,col='white'): return text(t,'anton',size,col,stroke=7,lh=1.2)
 def stamp(t): return text(t,'mono',38,'#FFFFFF',stroke=4,tr=2)
 S=[]
 GR['low']=(lut(.12,.56),1.05)     # IMG_9216/17/19 are very dark
-EASE={'whip':('push',11),'punch':('zoom',9),None:('dis',10)}
+EASE={'whip':('push',11),'punch':('zoom',9),None:('dis',10),'cut':('dis',0)}
 def eased(s):          # blend from the held last frame of the outgoing shot (durations, and so the sound sync, unchanged)
     prev=None
     def run(only=None):
@@ -84,13 +84,12 @@ def win(title,body,b1,b2,hot=False):
 w1=win('yuxu.exe','Yuxu tapılmadı.\nSon uğurlu yuxu: dünən','Yenidən','Ləğv et'); w2=win('yuxu.exe','Yuxu tapılmadı.\nSon uğurlu yuxu: dünən','Yenidən','Ləğv et',True)
 CUR=Image.new('RGBA',(90,120),(0,0,0,0)); ImageDraw.Draw(CUR).polygon([(6,4),(6,92),(28,72),(44,108),(60,100),(44,66),(74,66)],fill='white',outline='black',width=5); CUR=np.array(CUR)
 def cursor(fr,t):
-    if t<1.9: return fr
-    u=eo((t-1.9)/.55); return blit(fr,CUR,900-u*120,1740-u*195,.85 if 2.5<t<2.62 else 1)
-S.append(Scene('reality',[Shot('IMG_9184',1.0,4.5,1,z=(1.0,1.16),c=(.35,.52),g='bright')],
+    if t<.35: return fr
+    u=eo((t-.35)/.5); return blit(fr,CUR,900-u*201,1640-u*249,.85 if .88<t<1.0 else 1)
+S.append(Scene('reality',[Shot('IMG_9184',1.0,3.7,1,z=(1.0,1.13),c=(.35,.52),g='bright')],
  [spr(text('REALLIQ','anton',150,'white',stroke=7),540,300,.05,anim='slam',d=.15),spr(stamp('15:33 · OTEL OTAĞI'),540,415,.3,anim='fade'),
-  spr(w1,540,1500,1.2,2.55,d=.14,out=.01),spr(w2,540,1500,2.55,99,'none'),cursor]+
-  [spr(w1,540+(-1)**i*18+i*14-50,1230-i*130+i*6,2.75+i*.11,99,d=.1,sc=.82) for i in range(1)]+
-  [spr(w1,500+i*34,1330-i*64,2.85+i*.12,99,d=.1,sc=.8) for i in range(6)]))
+  spr(w1,480,1225,0,.93,'none',out=.001),spr(w2,480,1225,.93,99,'none'),cursor]+
+  [spr(w1,520+i*36,1395+i*62,1.15+i*.13,99,d=.1,sc=.8) for i in range(6)]))
 # 6 HAIR ------------------------------------------------------------------
 def prog(fr,t):
     if t<.5: return fr
@@ -176,10 +175,17 @@ MP=load('monkey.jpg',620,crop=(10,285,915,765),border=12)
 def gta(fr,t):
     if t<7.3: return fr
     y=cv2.cvtColor(cv2.cvtColor(fr,cv2.COLOR_RGB2GRAY),cv2.COLOR_GRAY2RGB); return cv2.addWeighted(y,.45,fr,.55,-8)
-S.append(Scene('dance',[Shot('IMG_9212',23.1,2.6,1.1,z=(1,1.08),c=(.35,.5),g='party',tr='punch'),Shot('IMG_9212',28.0,2.1,1.25,z=(1.1,1.22),c=(.45,.45),g='party',tr='punch'),Shot('IMG_9212',34.6,2.1,.95,z=(1,1.2),c=(.85,.35),g='party',tr='whip'),Shot('IMG_9211',4.4,2.3,.75,z=(1,1.1),c=(.5,.4),g='party',tr='punch')],
- [spr(pov('“Yox, mən oynamıram”'),540,290,.05,2.6),spr(meme('3 DƏQİQƏ SONRA',130),540,300,2.65,4.7,'slam',d=.15),
-  spr(meme('I DON’T KNOW THIS MAN',96),540,290,4.75,6.8,'slam',d=.15),spr(MP,400,1480,5.2,6.8,'up',rot=3),
-  gta,spr(text('SAĞ ÇIXDIQ','anton',148,'#F5B82E',stroke=9),540,1330,7.3,99,'slam',d=.2),spr(text('HAMIMIZ, TƏXMİNƏN','anton',88,'white',stroke=7),540,1490,7.6,99,'fade')]))
+# one real take, kept in sync; reframes sit on the beat of the live song (.445 s), jumps join at the same song phase
+d9=lambda ss,n,z,c,tr='cut': Shot('IMG_9212',ss,n/30,z=z,c=c,g='party',tr=tr)
+S.append(Scene('dance',[d9(17.35,67,(1,1.06),(.55,.3)),d9(23.12,80,(1,1.07),(.4,.5),'punch'),d9(25.79,80,(1.3,1.37),(.45,.45)),d9(28.457,54,(1.03,1.09),(.45,.5)),d9(30.257,53,(1.24,1.32),(.4,.35)),
+  d9(32.023,40,(1.55,1.62),(.95,.5)),d9(33.357,40,(1,1.05),(.5,.5)),d9(34.69,66,(1,1.2),(.85,.35)),d9(37.79,80,(1.06,1.14),(.45,.5),'punch'),d9(40.457,67,(1,1.04),(.5,.3)),
+  Shot('IMG_9211',4.4,2.3,.75,z=(1,1.1),c=(.5,.4),g='party',tr='punch')],
+ [spr(pov('“Yox, mən toyda oynamıram”'),540,290,.05,4.85),spr(meme('MƏN:',140),540,445,1.0,4.85,'slam',d=.15),
+  spr(meme('3 DƏQİQƏ SONRA',130),540,300,4.95,7.5,'slam',d=.15),spr(meme('HƏLƏ DƏ OYNAYIR',130),540,300,9.4,11.1,'slam',d=.15),
+  spr(pov('Şahidlər:'),540,290,11.13,13.75),
+  spr(meme('I DON’T KNOW THIS MAN',96),540,290,13.88,15.95,'slam',d=.15),spr(MP,400,1480,14.2,15.95,'up',rot=3),
+  flash(16.0,.15,peak=.6),spr(meme('DAYANMIR',160),540,300,16.05,18.6,'slam',d=.15),spr(meme('SÜBUT SİLİNİR',130),540,300,19.5,20.9,'slam',d=.15),
+  lambda fr,t: gta(fr,t-13.8),spr(text('SAĞ ÇIXDIQ','anton',148,'#F5B82E',stroke=9),540,1330,21.4,99,'slam',d=.2),spr(text('HAMIMIZ, TƏXMİNƏN','anton',88,'white',stroke=7),540,1490,21.7,99,'fade')]))
 # 14 HOME -----------------------------------------------------------------
 def batt():
     im=Image.new('RGBA',(820,370),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,819,369),54,fill=(44,44,48,238))

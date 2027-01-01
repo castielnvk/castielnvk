@@ -1,5 +1,5 @@
 # Şahdağ New Year vlog (31 Dec 2026 – 1 Jan 2027) — credits
-Personal vlog, not Araz FM (no station logos). Source: the user's 26 clips on Google Drive. Current cut: v6.
+Personal vlog, not Araz FM (no station logos). Source: the user's 26 clips on Google Drive. Current cut: v7.
 
 **Music: Kevin MacLeod (incompetech.com), CC BY 4.0 — credit required in the post.** Investigations,
 Strength of the Titans, Local Forecast - Elevator, Monkeys Spinning Monkeys, Darkness is Coming, Fluffing a Duck,
@@ -12,4 +12,4 @@ archive.org `huh-cat`), meme sounds (myinstants.com), and the live party music i
 
 Rebuild with `VLOG=<scratch>` (`sdr/ wav/ fonts/ memes/ music/ sfx/ mc/ ms/`): `project/render.py scene <name>` for each scene,
 `mix.py`, then `render.py join <out.mp4>`. `film.py`/`trend.py` only supply transitions and the meme-clip reader.
-`v1_v2/` is the first cut; older MP4s are in git history. Cover script: `v1_v2/thumb.py`.
+`v1_v2/` is the first cut; older MP4s are in git history. Cover: `cover.py` (two user photos, background removed with rembg into `cut/`).
