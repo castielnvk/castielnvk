@@ -85,6 +85,8 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
   clips), and say which. Archive film on YouTube (Net-Film, Gosteleradiofond, AP) is not free: name the owner and the claim risk.
 - **Topics that were watched most** (YouTube, 1 Jan 2027): Qəbələ radarı 531k, Qarabağ mehmanxanası 172k, ABU 153k, Nargin 71k; tram 625, BUM 1.4k. Prefer big places people
   living today remember, with a hidden story. Next episode agreed: **Sumqayıt** ("Fəhlələrə niyə pulsuz süd verirdilər?"); the island of Kumani Bank is kept for later.
+- **The first sentence and the first frame must always grab attention** (1 Jan 2027: "Ssenari mətnində həmişə ilk cümlə və kadr diqqət çəkən olmalıdır"): open with the
+  strangest true fact in under 8 words, no date, place or introduction first; the first frame shows that fact.
 - Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.
