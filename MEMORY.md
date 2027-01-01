@@ -162,13 +162,19 @@ _(notes pending)_
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
 ### 7. Personal vlog — Şahdağ New Year 2027 (1 Jan 2027)
-- **What:** 74 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
+- **What:** 85 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
   funny, Azerbaijani + English memes, cinematic. Archived in `sahdag-vlog/` (MP4, cover, scripts, `CREDITS.md`).
-- **Style delivered (no feedback yet):** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
+- **v1/v2 style:** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
   fake game/film titles, error pop-ups, meme stickers; real clip timestamps used as on-screen times.
 - **Correction from the user:** v1 dropped the clips' own audio; they asked for it back ("videodan səslər də olsun").
   For vlogs always keep the original clip sound. v2: real party audio leads hook/stage/midnight/dance with no added
   music there; elsewhere Kevin MacLeod tracks (CC BY 4.0) and CC0 SFX sit under the clip sound.
+- **Corrections on v2:** "cringe etmə", put clips in between, smooth transitions, cinematic-funny. A calm silent-film
+  rework was the wrong answer: they want it TRENDY, liked the energetic v2 editing, and only the TEXTS were cringe.
+  Wanted: packed full, real meme video clips between shots.
+- **v4 (delivered, no feedback yet):** 17 meme clips as punchlines to the shot before them, meme sounds, short
+  lowercase deadpan captions in one plain style (no emoji, POV boxes or game titles), eased push/zoom/dissolve transitions.
+  Scripts: `project/trend.py`, `trend_mix.py`. Meme MP4s come from tenor.com search pages, sounds from myinstants.com.
 - **Left out on purpose:** the start of `IMG_9192.MOV` shows parked military-looking vehicles.
 - **Technical:** public Drive folders list via `drive.google.com/embeddedfolderview?id=…`.
 
