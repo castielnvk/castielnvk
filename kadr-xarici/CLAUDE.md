@@ -78,6 +78,8 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
 - **Original score** is the Content-ID-proof option (user asked for it, 28 Dec 2026: "Ama robotic səslənməsin"): recorded instrument notes
   only (npm `tonejs-instrument-cello-wav`, `-violin-mp3`, `-contrabass-mp3`, `@audio-samples/piano-mp3-velocity4`; CC0 music box), human timing,
   bow changes, round robin; run `tune.py` first (several samples are out of tune). Start from `../kadr-xarici-kinq/project/score.py`.
+- **Captions: always engaging, short, spoiler-free** (Jan 2027: "captionu həmişə engaging et. Çox uzun yazma. Qısa. Spoilersiz"): a hook, one question for the
+  comments, few hashtags, one compact credit line. Never reveal the answer, the twist or the deaths; same for the YouTube description.
 - Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.
