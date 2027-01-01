@@ -9,3 +9,6 @@ Caption credit line (required):
 - Seven ships: Chvanov in June 1949, six more in 1951 (sfera.az 28 Dec 2026); ru.wikipedia says one plus seven.
 - 20-21 Nov 1957: 44 m/s wind, 13 m waves, 21 dead incl. Kaverochkin (casp-geo.ru, az.wikipedia); the Museum of Contemporary History of Russia says 22. The platform stood on the nearby "Palçıq Pilpiləsi" field.
 - Monument 1999, memorial 2009, 21 bouquets every 21 November (casp-geo.ru).
+## Fact stories (`Neft_Daslari_fakt_1..3_3.jpg`, project/facts.py)
+Unsplash photos, illustrative, not the real place: 1 Marek Okon (N6JjTYisKRA), 2 Jack R (4XFDhzA1118, a modern ship), 3 shawnanggg (2aPfcyAC2cc).
+Zoroaster 1878, Motala, Ludvig Nobel, Baku-Astrakhan: Wikipedia "History of the oil tanker", marineinsight.com. Ice of 1953: nkj.ru articles 1611 and 3572, az.wikipedia (wind change, evacuation). 14 m2 hut: az.wikipedia.

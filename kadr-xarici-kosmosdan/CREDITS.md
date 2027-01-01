@@ -8,3 +8,5 @@ Caption credit line (required for Copernicus and CC BY):
 - "30 ildə təxminən 2,5 metr": report.az (Azerbaijani researcher), 24.kg / timesca (Kazakh gauges -26.82 m 1996, -29.27 m 2025).
 - "27 il boş qaldı": Ağdam, July 1993 - November 2020. "38 Yeni il": changes of year between the 1988 and 2026 pictures.
 - Music: original, project/azscore.py (run in the Kinq project folder, next to score.py and its samples).
+## Fact stories (`Kosmosdan_fakt_1..3_3.jpg`, script in ../kadr-xarici-neft-daslari/project/facts.py)
+Images: NASA iss069e091732; Sentinel-2 16 Sep 2026; VIIRS night lights 2026. Facts: 16 orbits a day (NASA); Baku -28 m, lowest national capital (Wikipedia); Azerspace-1, 8 Feb 2013 Baku time (ESA, azernews.az), geostationary orbit ~35,786 km.
