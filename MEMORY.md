@@ -179,7 +179,8 @@ _(notes pending)_
   only what they named; a meme must answer the exact shot before it, and few are enough.
 - **v6 (88 s):** they asked whether every Drive clip was used (21 of 26 were), then "put them all in", so all 26 are now in.
   For their vlogs, use every supplied clip, or say up front which are left out and why.
-- **v7 (101 s):** they wanted much more dancing, a "MƏN:" after the "I don't dance at weddings" line, the hotel error pop-ups
+- **v7 (101 s):** they wanted much more dancing, a "MƏN:" after the "I don't dance at weddings" line (they meant the
+  very first shot, the hook; fixed in v8), the hotel error pop-ups
   from the first frame (their nose looks bad in that shot, so keep it covered) and a cutout cover from two photos.
   Dance is now 21 s of the real take in sync, reframed on the song's beat.
 - **Covers:** every cover must also work in Instagram's 3:4 profile grid (y 240-1680 of 1920). Keep all text within y 290-1640

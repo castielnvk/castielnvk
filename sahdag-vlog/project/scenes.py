@@ -33,7 +33,7 @@ class Meme:            # full-screen meme cutaway with the Scene interface
         for i,fr in enumerate(memeclip(s.c,0,n)): yield zoom(fr,s.z[0]+(s.z[1]-s.z[0])*i/n).copy()
 # 1 HOOK ------------------------------------------------------------------
 S.append(Scene('hook',[Shot('IMG_9212',11.9,2.4,z=(1.05,1.12),c=(.45,.5),g='party')],[
-  spr(pov('Yeni ili Şahdağda\nsakit qarşılayacaqdım'),540,330,-1)]))
+  spr(pov('“Yox, mən toyda oynamıram”'),540,290,-1),spr(meme('MƏN:',150),540,450,.75,99,'slam',d=.15)]))
 # 2 FREEZE ----------------------------------------------------------------
 def circle(fr,t):
     u=eo((t-.55)/.35)
@@ -180,7 +180,7 @@ d9=lambda ss,n,z,c,tr='cut': Shot('IMG_9212',ss,n/30,z=z,c=c,g='party',tr=tr)
 S.append(Scene('dance',[d9(17.35,67,(1,1.06),(.55,.3)),d9(23.12,80,(1,1.07),(.4,.5),'punch'),d9(25.79,80,(1.3,1.37),(.45,.45)),d9(28.457,54,(1.03,1.09),(.45,.5)),d9(30.257,53,(1.24,1.32),(.4,.35)),
   d9(32.023,40,(1.55,1.62),(.95,.5)),d9(33.357,40,(1,1.05),(.5,.5)),d9(34.69,66,(1,1.2),(.85,.35)),d9(37.79,80,(1.06,1.14),(.45,.5),'punch'),d9(40.457,67,(1,1.04),(.5,.3)),
   Shot('IMG_9211',4.4,2.3,.75,z=(1,1.1),c=(.5,.4),g='party',tr='punch')],
- [spr(pov('“Yox, mən toyda oynamıram”'),540,290,.05,4.85),spr(meme('MƏN:',140),540,445,1.0,4.85,'slam',d=.15),
+ [spr(pov('Həmin o “oynamıram” deyən adam:'),540,290,.05,4.85),
   spr(meme('3 DƏQİQƏ SONRA',130),540,300,4.95,7.5,'slam',d=.15),spr(meme('HƏLƏ DƏ OYNAYIR',130),540,300,9.4,11.1,'slam',d=.15),
   spr(pov('Şahidlər:'),540,290,11.13,13.75),
   spr(meme('I DON’T KNOW THIS MAN',96),540,290,13.88,15.95,'slam',d=.15),spr(MP,400,1480,14.2,15.95,'up',rot=3),
