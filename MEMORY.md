@@ -251,3 +251,4 @@ _(notes pending)_
 - First word and first frame name the place; the milk is revealed by a push from smoke to the glass on "süd".
 - `fps=` contact sheets are off by up to half a step: check exact frames with cv2 seek before fixing in-points.
 - Children's graves: blur face, name and dates completely; music stops, 1.5 s silence.
+- Cover: first version rejected ("Sumqayıt görünmür"): the place name was a small line over the glass. For a well-known place the name must be the largest text on the cover and readable at profile-grid size.
