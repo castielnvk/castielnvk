@@ -1,5 +1,5 @@
 # Xəzər Dəniz Canavarı (episode 8, plan, Jan 2027)
-Status: script sent to the user; waiting for the voice MP3 and one or two AI clips (wreck on the seabed; night convoy on the Volga). Everything else is real footage.
+Status: REJECTED by the user (no connection to Azerbaijan). Kept only as notes; do not produce.
 ## Facts (en.wikipedia Caspian Sea Monster; techinsider.ru 257092; baaa-acro.com node 482722; en.wikipedia Rostislav Alexeyev)
 - KM = korabl-maket. Built 1964-66 in Gorky, moved down the Volga at night under camouflage from 22 Jun 1966. First flight 16 Oct 1966, designer Alexeyev in the crew. 92 m, 544 t, ten jets, flew 5-10 m above water, up to 500 km/h; largest aircraft in the world until 1988.
 - Seen by US reconnaissance satellites in the late 1960s (KH-8 picture of 1968). Do not say who coined the name or give an exact discovery date: sources differ.
