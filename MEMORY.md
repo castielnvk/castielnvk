@@ -162,7 +162,7 @@ _(notes pending)_
   My reading: for Kadr Xarici, lead with the central *question* on screen from the first frame.
 
 ### 7. Personal vlog — Şahdağ New Year 2027 (1 Jan 2027)
-- **What:** 85 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
+- **What:** 80 s meme-filled comedy vlog Reel for the user personally (not Araz FM, no logos). The brief: very
   funny, Azerbaijani + English memes, cinematic. Archived in `sahdag-vlog/` (MP4, cover, scripts, `CREDITS.md`).
 - **v1/v2 style:** "Yep, that's me" freeze, rewind, letterboxed "expectation" vs "reality",
   fake game/film titles, error pop-ups, meme stickers; real clip timestamps used as on-screen times.
@@ -172,9 +172,11 @@ _(notes pending)_
 - **Corrections on v2:** "cringe etmə", put clips in between, smooth transitions, cinematic-funny. A calm silent-film
   rework was the wrong answer: they want it TRENDY, liked the energetic v2 editing, and only the TEXTS were cringe.
   Wanted: packed full, real meme video clips between shots.
-- **v4 (delivered, no feedback yet):** 17 meme clips as punchlines to the shot before them, meme sounds, short
-  lowercase deadpan captions in one plain style (no emoji, POV boxes or game titles), eased push/zoom/dissolve transitions.
-  Scripts: `project/trend.py`, `trend_mix.py`. Meme MP4s come from tenor.com search pages, sounds from myinstants.com.
+- **v4 rejected:** 17 full-screen meme clips in a plain lowercase-caption style: "far too many memes, out of place", and the
+  new design was disliked. "The first designs you made were great."
+- **v5 (delivered, no feedback yet):** the v1/v2 design (white caption boxes, big Anton titles, pop-ups, stat card, notifications)
+  with drier texts, eased transitions and only 3 meme cutaways. **Rule:** when they like a design, keep it and change
+  only what they named; a meme must answer the exact shot before it, and few are enough.
 - **Left out on purpose:** the start of `IMG_9192.MOV` shows parked military-looking vehicles.
 - **Technical:** public Drive folders list via `drive.google.com/embeddedfolderview?id=…`.
 
