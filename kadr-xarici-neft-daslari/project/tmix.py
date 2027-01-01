@@ -21,6 +21,6 @@ for k, n in enumerate(C):
 sea = load_audio('src/c8.mp4').astype(float); sea = lp(hp(sea, 60), 7000); sea = sea / rms(sea) * db(-25); w = sea[int(1.9 * SR):int(5.5 * SR)].copy(); w[:9000] *= np.linspace(0, 1, 9000)[:, None]; w[-1500:] *= np.linspace(1, 0, 1500)[:, None]; fx.put(w, 2.9, 1.0)
 boom(6.5, 1.3, 2); boom(8.0, 1.5, 1.8); boom(9.0, 1.2, 2); fx.put(sh[0], 8.0, .3)
 v = load_audio('vo_p.wav').astype(float); v = v / rms(v[np.abs(v).max(1) > .01]) * db(-16.5)
-for a, b, t in ((0, 2.75, .05), (41.28, 43.92, 3.0), (3.33, 4.45, 6.7)): x = v[int(a * SR):int(b * SR)].copy(); x[:400] *= np.linspace(0, 1, 400)[:, None]; x[-1500:] *= np.linspace(1, 0, 1500)[:, None]; vo.put(x, t)
+for a, b, t in ((0, 2.75, .05), (41.28, 43.92, 3.0), (3.22, 4.45, 6.59)): x = v[int(a * SR):int(b * SR)].copy(); x[:400] *= np.linspace(0, 1, 400)[:, None]; x[-1500:] *= np.linspace(1, 0, 1500)[:, None]; vo.put(x, t)
 m = vo.a + mu + fx.a; k = int(.35 * SR); m[-k:] *= np.linspace(1, 0, k)[:, None]; wf.write('tpre.wav', SR, m.astype(np.float32))
 d = lambda x: round(20 * np.log10(rms(x))); print([(i, d(vo.a[i * SR:(i + 1) * SR]), d(mu[i * SR:(i + 1) * SR]), d(fx.a[i * SR:(i + 1) * SR])) for i in range(10)])
