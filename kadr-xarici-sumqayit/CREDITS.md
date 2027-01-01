@@ -9,3 +9,6 @@
 azer.com 2.3 (1994), pureearth.org, rferl.org/a/1078699.html, TIME 2007 (ten most polluted places; the list is unranked), bakupages.com 5437. Script and footage map: PLAN.md.
 ## Teaser (`Sumqayit_Kadr_Xarici_teaser_10s.mp4`, project/teaser.py + tmix.py)
 10.5 s, 30 fps, 120 BPM. Film's footage (blurred except the 1995 sign and the milk), voice lines unaltered, original score. CC0 shutters 2394, 2395, 2544, 3022. Ends on "NİYƏ?"; the cemetery, the figures and the 2007 list are deliberately not shown.
+## Fact stories (`Sumqayit_fakt_1..3_3.jpg`, project/facts.py)
+Unsplash photos, illustrative, not the real place: 1 Mitchell Orr (aKtvwYyUXxI), 2 Priscilla Du Preez (544ZtgLDJ98), 3 Roman Khripkov (hg3iCd-rFbk).
+1 Legend of Sum and Jeyran: azer.com 6.3 (F. Akhundov, 1998); a legend, not an etymology. 2 A. Dumas, Le Caucase: "Nous arrivâmes à la nuit à la station de Soumguaid", he climbed a sand cliff to see the Caspian by starlight, then camped two versts further (archive.org lecaucasejournal00duma; trip in Nov 1858). 3 Milk: lifehacker.ru 5 June 2025 (Petrograd 1918, half a litre per shift, no proven effect against toxins).
