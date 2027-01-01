@@ -80,6 +80,11 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
   bow changes, round robin; run `tune.py` first (several samples are out of tune). Start from `../kadr-xarici-kinq/project/score.py`.
 - **Captions: always engaging, short, spoiler-free** (Jan 2027: "captionu həmişə engaging et. Çox uzun yazma. Qısa. Spoilersiz"): a hook, one question for the
   comments, few hashtags, one compact credit line. Never reveal the answer, the twist or the deaths; same for the YouTube description.
+- **Real footage first** (1 Jan 2027: "Hər şeyi niyə AI etməliyəm ki? Real kadrlar yoxdu?", "çoxlu AI kadr uğurlu olmur. Reallıq da lazımdır"): before writing any
+  AI prompt, search for real archive film, photographs, satellite images and places the user can film by phone. AI only for what cannot exist otherwise (about 2
+  clips), and say which. Archive film on YouTube (Net-Film, Gosteleradiofond, AP) is not free: name the owner and the claim risk.
+- **Topics that were watched most** (YouTube, 1 Jan 2027): Qəbələ radarı 531k, Qarabağ mehmanxanası 172k, ABU 153k, Nargin 71k; tram 625, BUM 1.4k. Prefer big places people
+  living today remember, with a hidden story. Next episode agreed: **Sumqayıt** ("Fəhlələrə niyə pulsuz süd verirdilər?"); the island of Kumani Bank is kept for later.
 - Watch token/usage cost: warn before any long source hunt ("Çox usage gedəcəksə buna stop", 12 Dec 2026).
 - Make routine creative decisions yourself and take creative ownership, but report every
   compromise honestly in the final message.
