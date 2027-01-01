@@ -245,3 +245,9 @@ _(notes pending)_
 - No `[whispers]` in voice-over scripts ("Axırda whispers olmasın, cringe olur"). Write numbers as words for ElevenLabs.
 - The user does not want an opposition/political tone: no hint of neglect or blame, mention memorials and what still works.
 - Clips come from Google Omni 1.2 Flash (720x1280, 24 fps); their own sound is clean ambience and usable. The new channel voice was made with ElevenLabs Voice Design.
+
+## Kadr Xarici: Sumqayıt (Jan 2027, `kadr-xarici-sumqayit/`)
+- Real footage first: only one AI clip (the milk). Old 360p web copies look right as a wide panel with feathered edges over their own dark blur; full screen only for smoke, texture, drone, satellite, AI.
+- First word and first frame name the place; the milk is revealed by a push from smoke to the glass on "süd".
+- `fps=` contact sheets are off by up to half a step: check exact frames with cv2 seek before fixing in-points.
+- Children's graves: blur face, name and dates completely; music stops, 1.5 s silence.

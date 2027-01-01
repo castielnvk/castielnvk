@@ -11,6 +11,7 @@ The episode folders sit at the repository root and are kept exactly as delivered
 | 4 | Şamaxı zəlzələsi, 1902 — no voice-over, text as narrator | `../kadr-xarici-samaxi-1902/` | `Samaxi_1902_Kadr_Xarici_v2_9x16.mp4` | 57.4 s (was 50 s; extended so the song is not cut) | Ending: epic closing text then logo (user's latest correction). v1 music "Dark Walk" rejected ("Mahnı uyğun deyil"); user wanted "çox intense dark" and supplied their own track (TikTok, @the_phonkface, licence unverified) → v2. Awaits feedback. |
 | 5 | Berberovlar və şir Kinq | `../kadr-xarici-kinq/` | `Kinq_Kadr_Xarici_9x16.mp4` | 94.5 s | Delivered, awaits feedback. Newest pipeline (eerie grade, no grain, parallel render): start new episodes from its `project/`. |
 | 6 | Neft Daşları: Bu şəhərin altında nə yatır? | `../kadr-xarici-neft-daslari/` | `Neft_Daslari_Kadr_Xarici_9x16.mp4` | 95.5 s | Delivered 1 Jan 2027, awaits feedback. Newest pipeline: real satellite flight opener, original score timed to measured pauses. Start new episodes from its `project/`. |
+| 7 | Sumqayıt: Fəhlələrə niyə süd verirdilər? | `../kadr-xarici-sumqayit/` | `Sumqayit_Kadr_Xarici_9x16.mp4` | 86 s | Delivered 1 Jan 2027, awaits feedback. Archive-footage pipeline: panel layout for 360p sources, scale line on satellite picture, `GAPS` for silences. |
 
 Each episode folder contains the MP4, thumbnail, SRT, `CREDITS.md` (music, SFX, licences, timeline),
 `project/` (`render.py`, `common.py`, `mix.py`, `thumb.py`, voice-over MP3) and `stems/`.

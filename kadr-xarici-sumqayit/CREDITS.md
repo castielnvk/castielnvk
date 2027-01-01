@@ -1,0 +1,9 @@
+# Sumqayıt: Fəhlələrə niyə süd verirdilər? (Jan 2027, 86 s, 24 fps)
+- Voice: user's ElevenLabs voice, unaltered speed; 1.45 s of silence opened after "qəbiristanlıq var", 0.75 s after "körpə qəbiristanlığı deyir".
+- AI: one clip only, the glass of milk (user's). Everything else is real footage or satellite imagery.
+- Archive (not licensed; user accepts claims; source marks left in place): AP 1995 (MXado22IW_M); net-film newsreels 1957 (bEVTOqajaDo), 1959 (li3L4FvzgqU), 1971 (kubFckSaRRk); rp1YLEANIHs 1972; s3SC4ZI81zs 1960s (Əsgər Vahidoğlu); Te_yUkSbH-0 1979; EQx5mO8XpZM c.1979; 6p7cmH-CJgo c.1980; drone 1l_y_QvAqw0 2022, LXsM-z1Bsxc 2019. Ids are YouTube ids; years follow the titles of the uploads.
+- Cemetery: one real headstone is shown with portrait, name and dates blurred beyond reading. Never publish it unblurred. No cause of death is claimed.
+- Satellite: contains modified Copernicus Sentinel data 2026 (16 Sep 2026), via Microsoft Planetary Computer. The 12 km / 1 km line is drawn to scale on today's picture; it does not mark an official boundary.
+- Music: original (project/score.py); Salamander Grand Piano (Alexander Holm), tonejs-instruments CC BY 3.0; music box BigSoundBank CC0. Sound: AP and milk clip ambience, shaped noise (project/mix.py).
+## Facts
+azer.com 2.3 (1994), pureearth.org, rferl.org/a/1078699.html, TIME 2007 (ten most polluted places; the list is unranked), bakupages.com 5437. Script and footage map: PLAN.md.
