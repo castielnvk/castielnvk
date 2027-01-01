@@ -17,7 +17,8 @@ class Clip:
         return s.buf.get(i, list(s.buf.values())[-1])
 D = '../sum/dl/'
 SRC = dict(ap=('MXado22IW_M', (80, 0, 560, 360)), b57=('bEVTOqajaDo', (162, 2, 1118, 718)), i57=('iz8_PPatHng', (168, 4, 1112, 716)), l59=('li3L4FvzgqU', (84, 2, 556, 358)), n66=('Im3sq8dtGb4', (84, 2, 556, 358)), n71=('kubFckSaRRk', (84, 2, 556, 358)),
- n72=('rp1YLEANIHs', (0, 0, 640, 360)), c60=('s3SC4ZI81zs', (0, 0, 426, 308)), g79=('Te_yUkSbH-0', (0, 0, 474, 360)), f79=('EQx5mO8XpZM', (0, 0, 526, 360)), f80=('6p7cmH-CJgo', (6, 2, 474, 358)), d22=('1l_y_QvAqw0', (0, 0, 640, 360)), d19=('LXsM-z1Bsxc', (0, 0, 1920, 1080)))
+ n72=('rp1YLEANIHs', (0, 0, 640, 360)), c60=('s3SC4ZI81zs', (0, 0, 426, 308)), g79=('Te_yUkSbH-0', (0, 0, 474, 360)), f79=('EQx5mO8XpZM', (0, 0, 526, 360)), f80=('6p7cmH-CJgo', (6, 2, 474, 358)), d22=('1l_y_QvAqw0', (0, 0, 640, 360)), d19=('LXsM-z1Bsxc', (0, 0, 1920, 1080)),
+ sign=('../new/hi/ybYGCrS2qzs', (228, 4, 522, 274)), walk=('../new/hi/PkUSC49jqKc', (0, 0, 1920, 738)), tree=('../new/hi/Kp47IvCdqoc', (0, 78, 1920, 822)), pier=('../new/hi/x-gNwSSCgIY', (180, 0, 1920, 1080)), sun=('../new/lo/M-KfPLz_4Gs', (0, 24, 640, 360)))
 CL = {k: Clip(D + v[0] + '.mp4') for k, v in SRC.items()}; CL['milk'] = Clip('src/milk.mp4'); SRC['milk'] = (0, None)
 def raw(c, sec):
     x = CL[c].get(int(max(sec, 0) * CL[c].fps + 1e-6)); b = SRC[c][1]
@@ -103,9 +104,10 @@ SH = [S(0, v(2.95), '2', P('ap', 6.3, 'ap', (1.0, 1.03), (.47, .42)), P('ap', 16
  S(v(47.02), v(50.0), 'P', P('f80', 36.5, 'film', (1.0, 1.10), (.55, .5)), fx='drain'),
  S(v(50.0), v(52.12), 'P', P('ap', 134.2, 'cold', (1.0, 1.05), (.5, .45)), tr=.5), S(v(52.12), v(52.15) , 'grave', P('ap', 138.9, 'cold', (1.0, 1.0))), S(v(52.15), v(55.0) - .02, 'P', P('ap', 134.6, 'dead', (1.35, 1.6), (.62, .42)), tr=.5, sp=.7),
  S(v(55.0), v(57.4), 'P', P('ap', 21.3, 'ap', (1.0, 1.05), (.55, .4))), S(v(57.4), v(60.4), 'P', P('ap', 110.3, 'sick', (1.07, 1.16), (.5, .5)), sp=.8),
- S(v(60.4), v(62.4), '2', P('ap', 7.6, 'dead', (1.0, 1.03), (.47, .42)), P('d22', 269.2, 'now', (1.0, 1.04), (.42, .45)), tr=.2, fx='wipe'),
+ S(v(60.4), v(61.3), 'P', P('ap', 7.6, 'dead', (1.0, 1.04), (.47, .42)), tr=.2), S(v(61.3), v(62.4), 'P', P('sign', 4.72, 'now', (1.0, 1.05))),
  S(v(62.4), v(65.0), 'P', P('ap', 79.3, 'cold', (1.0, 1.10), (.5, .55))), S(v(65.0), v(67.85), 'P', P('ap', 68.0, 'cold', (1.1, 1.3), (.45, .5)), sp=.8),
- S(v(67.85), v(69.65), 'F', P('d19', 36.5, 'now', (1.30, 1.24), (.34, .95)), tr=.35), S(v(69.65), v(71.5), 'P', P('d22', 33.3, 'now', (1.0, 1.06), (.6, .5))),
+ S(v(67.85), v(68.75), 'P', P('walk', 16.3, 'now', (1.0, 1.05), (.30, .5)), tr=.3), S(v(68.75), v(69.65), 'P', P('tree', 50.5, 'now', (1.0, 1.05), (.52, .5))),
+ S(v(69.65), v(70.4), 'P', P('pier', 1.0, 'now', (1.0, 1.05), (.55, .5))), S(v(70.4), v(71.5), 'F', P('sun', 428.3, 'now', (1.0, 1.05), (.66, .5))),
  S(v(71.5), v(74.4), 'P', P('g79', 42.8, 'film', (1.0, 1.06), (.5, .5))), S(v(74.4), v(75.3), 'P', P('f79', 383.2, 'bw', (1.0, 1.05), (.5, .5))), S(v(75.3), v(76.62), 'print')]
 def pr(t):                                            # a worker's smile becomes a photograph and leaves the frame
     s0 = v(75.3); k = ease((t - s0) / .5); o = ease((t - (v(76.62) - .6)) / .6); im = grade(view(raw('f79', 409.0 + (t - s0) * .45), 1.02, .46, .45, 1080, 1080), 'film'); b = 34
@@ -151,15 +153,15 @@ TT = [T('Fəhlələrə niyə', F_PLAYI, 92, IVORY, 756, -1, v(2.8), 0, .01, .2),
  T('20 km', F_PLAYB, 210, IVORY, 262, v(39.85), v(41.0), fi=.2), T('ölü zona', F_PLAYI, 190, GOLD, 276, v(41.15), v(42.55), fi=.2),
  lab('ÖLKƏ ORTASINDAN ÇOX', 268, v(43.0), v(46.95), IVORY), T('50%-dək', F_PLAYB, 200, RED, 312, v(45.2), v(46.95), fi=.2), yr('ARXİV · 1995', 42.9, 46.9), yr('ARXİV · 1980', 47.15, 49.8), yr('ARXİV · 1995', 50.3, 51.9),
  T('2007', F_PLAYB, 230, IVORY, 252, v(55.2), v(57.3), fi=.2), lab('DÜNYANIN ƏN ÇİRKLİ', 262, v(57.5), v(60.25), IVORY), T('10 yeri', F_PLAYB, 200, RED, 300, v(58.4), v(60.25), fi=.15), yr('ARXİV · 1995', 55.2, 60.2),
- T('1995', F_PLAYB, 130, IVORY, 760, v(60.55), v(62.3), fi=.2), T('2022', F_PLAYB, 130, GOLD, 1010, v(61.5), v(62.3), fi=.2), yr('ARXİV · 1995', 62.6, 67.7),
- T('100 ton', F_PLAYB, 190, IVORY, 262, v(65.9), v(67.75), fi=.2), lab('CİVƏ', 500, v(66.7), v(67.75)), yr('ARXİV · 1979', 71.7, 74.3), yr('2019', 68.0, 69.6), yr('2022', 69.75, 71.4)]
+ T('1995', F_PLAYB, 210, IVORY, 258, v(60.5), v(61.3), fi=.2, fo=.05), T('2026', F_PLAYB, 210, GOLD, 258, v(61.3), v(62.35), fi=.05, fo=.15), yr('ARXİV · 1995', 62.6, 67.7),
+ T('100 ton', F_PLAYB, 190, IVORY, 262, v(65.9), v(67.75), fi=.2), lab('CİVƏ', 500, v(66.7), v(67.75)), yr('ARXİV · 1979', 71.7, 74.3), yr('2026', 68.0, 71.4)]
 NUM = {n: text_img(f'{n} 000+' if n else '0', F_PLAYB, 190, IVORY, 0, shadow=.95, blur=16) for n in range(0, 71, 2)}
 FIN = [(text_img(w, F_PLAYI, s, c, shadow=0), V(a)) for w, s, c, a in (('çox vaxt', 84, IVORY, 76.69), ('kadr', 108, GOLD, 77.26), ('xaricində', 108, GOLD, 77.68), ('qalır.', 108, GOLD, 78.26))]
 lg = np.asarray(Image.open('src/logo.png').convert('RGBA'), np.float32)[402 - 14:558 + 14, 126 - 14:833 + 14] / 255.
 def logo_img(wd):
     r = cv2.resize(lg, (wd, int(lg.shape[0] * wd / lg.shape[1])), interpolation=cv2.INTER_AREA); a = r[..., 3]; return dict(a=np.pad(a, 40), sh=np.pad(np.clip(cv2.GaussianBlur(a, (0, 0), wd / 40.) * 1.5, 0, 1) * .55, 40), col=np.array([1, 1, 1], np.float32) * .98, w=wd, h=r.shape[0], pad=40)
 LOGO_S = logo_img(264); LOGO_B = logo_img(700); ENDT = V(76.62); LOGO_IN = V(78.74) + 1.15
-HITS = [(V(4.5), .30), (V(25.42), .12), (V(26.35), .12), (V(27.16), .12), (V(37.25), .16), (V(55.0), .2), (V(67.85), .2)]
+HITS = [(V(61.3), .25), (V(4.5), .30), (V(25.42), .12), (V(26.35), .12), (V(27.16), .12), (V(37.25), .16), (V(55.0), .2), (V(67.85), .2)]
 DARK = (V(54.86), V(55.0))
 def render(t):
     act = [s for s in SH if s['t0'] <= t < s['t1'] and s['l'] != 'grave']; cur = act[-1] if act else None

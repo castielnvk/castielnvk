@@ -80,6 +80,7 @@ mix was measured and checked frame by frame, and ask the user to confirm it by e
   bow changes, round robin; run `tune.py` first (several samples are out of tune). Start from `../kadr-xarici-kinq/project/score.py`.
 - **Captions: always engaging, short, spoiler-free** (Jan 2027: "captionu həmişə engaging et. Çox uzun yazma. Qısa. Spoilersiz"): a hook, one question for the
   comments, few hashtags, one compact credit line. Never reveal the answer, the twist or the deaths; same for the YouTube description.
+- **"Today" must look like today.** Whenever the script says a place lives, changed or exists now, search first for footage from the current or previous year and use it; older footage never stands in for the present. Do this without being asked ("Bunu sən mən demədən özün etməliydin", Jan 2027).
 - **Real footage first** (1 Jan 2027: "Hər şeyi niyə AI etməliyəm ki? Real kadrlar yoxdu?", "çoxlu AI kadr uğurlu olmur. Reallıq da lazımdır"): before writing any
   AI prompt, search for real archive film, photographs, satellite images and places the user can film by phone. AI only for what cannot exist otherwise (about 2
   clips), and say which. Archive film on YouTube (Net-Film, Gosteleradiofond, AP) is not free: name the owner and the claim risk.
