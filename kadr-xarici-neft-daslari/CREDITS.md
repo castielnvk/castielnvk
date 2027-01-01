@@ -12,3 +12,5 @@ Caption credit line (required):
 ## Fact stories (`Neft_Daslari_fakt_1..3_3.jpg`, project/facts.py)
 Unsplash photos, illustrative, not the real place: 1 Marek Okon (N6JjTYisKRA), 2 Jack R (4XFDhzA1118, a modern ship), 3 shawnanggg (2aPfcyAC2cc).
 Zoroaster 1878, Motala, Ludvig Nobel, Baku-Astrakhan: Wikipedia "History of the oil tanker", marineinsight.com. Ice of 1953: nkj.ru articles 1611 and 3572, az.wikipedia (wind change, evacuation). 14 m2 hut: az.wikipedia.
+## Teaser (`Neft_Daslari_Kadr_Xarici_teaser_10s.mp4`, project/teaser.py + tmix.py)
+10.2 s, 30 fps, 120 BPM. Same footage, satellite images and voice as the film; music is an original score made for it (project/ks.py). CC0 shutters 2394, 2395, 2544, 3022. The sunken ships and the 1957 accident are deliberately not shown.
