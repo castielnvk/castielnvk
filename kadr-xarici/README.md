@@ -33,3 +33,32 @@ and `../kadr-xarici-tramvay/project/render.py`; their `grade()` function contain
 
 ## Special: Azərbaycan kosmosdan (1 Jan 2027)
 `../kadr-xarici-kosmosdan/`: 51.5 s New Year film from real satellite imagery (38 years of Baku, 8 places then/now, Karabakh night lights 2019/2026, the Caspian retreating). Text only, original score. Delivered, not yet reviewed.
+
+## Topics already published (YouTube @kadrxarici Shorts, checked 1 Jan 2027)
+Check this list, and re-run `yt-dlp --flat-playlist --print "%(id)s | %(title)s" https://www.youtube.com/@kadrxarici/shorts`, BEFORE suggesting a topic. Instagram and TikTok lists were not readable, so they may hold more.
+
+- on96PpmRyco | Azərbaycan kosmosdan: 38 ildə nə dəyişdi? | Yeni iliniz mübarək, 2027!
+- 5VxwmJyi8CQ | Bakıda evində şir saxlayan ailənin DƏHŞƏTLİ SONU!
+- JOiv-5nLoxM | 1902-ci ildə Şamaxını dağıdan zəlzələ | Real arxiv görüntüləri
+- u6IYQ2gfFi4 | Bakının tərk edilmiş “Fantaziya” hamamı
+- Ev4yrTev3cA | Bakının tramvayları niyə yoxa çıxdı?
+- MJ6nZbafNgk | BUM binasında bir vaxtlar kinoteatr olub?
+- fMjoGCWKRcM | 100 İldən Çox Fəaliyyət Göstərmiş 1 Saylı Təcridxana: Bayıl Türməsi
+- yUit2cHJZk0 | Zülmət Qaranlığa Təslim Olan Mühəndislik Abidələri: Ovdanlar
+- MKnix1HAOyk | Tərk Edilmiş Qızıl Qum Sanatoriyası
+- 1g1_iSJnFtE | Tərk Edilmiş Gindes Sanatoriyası
+- 68r7l83KC0Y | 20 İl Əvvəl Bağlanan Hamam: Məşhur "Банный двор”
+- 6sU38CFtyxQ | Tərk Edilmiş Tibb Ocağı: 27 Saylı Poliklinika
+- dkZ-SZjoLAs | Bakı Makaron Fabriki
+- JvidBiG07Xk | Şəhərin Səssiz Sakinləri: Bakı Küçələrinin Unudulmuş Canları
+- 39JRbqmrVqg | Bakının Xəritədən Silinən Ən Məşhur Binası: Qarabağ Mehmanxanası
+- gmSWGNLwUXo | 30 İllik Sığınacaq: Tərk Edilmiş "Gənclik" Sanatoriyası
+- gsLB3Mm14cM | Nargin Adasının Qaranlıq Tarixi
+- gZ9kKeUGdNs | Xəzərin Atlantidası: Bakının Gizli Sualtı Qalası
+- L0Q97uLb4vM | Saxta Diplomlar və Orqan Alveri: ABU Niyə Bağlandı?
+- JHoaGas27RE | Dağüstü Parkın Altındakı Gizli Qəbiristanlıq
+- 05ym4lk1mfc | Qəbələdə Dünyanı İzləyən Nəhəng Tərk Edilmiş Radar (Qəbələ RLS)
+- XuddQ5qdeDk | Gizlədilən Tarix: 1918-ci il 31 Mart Soyqırımı
+- pE6vtFNcpdM | Naxçıvandakı Mistik Dağların Altında Nə Var?
+- iSx3zViefPs | İçərişəhərin Altındakı Gizli Tunellər
+- OjA2TLLdJEQ | Azərbaycanın altındakı qotik şəhər
