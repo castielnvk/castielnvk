@@ -7,3 +7,5 @@
 - Music: original (project/score.py); Salamander Grand Piano (Alexander Holm), tonejs-instruments CC BY 3.0; music box BigSoundBank CC0. Sound: AP and milk clip ambience, shaped noise (project/mix.py).
 ## Facts
 azer.com 2.3 (1994), pureearth.org, rferl.org/a/1078699.html, TIME 2007 (ten most polluted places; the list is unranked), bakupages.com 5437. Script and footage map: PLAN.md.
+## Teaser (`Sumqayit_Kadr_Xarici_teaser_10s.mp4`, project/teaser.py + tmix.py)
+10.5 s, 30 fps, 120 BPM. Film's footage (blurred except the 1995 sign and the milk), voice lines unaltered, original score. CC0 shutters 2394, 2395, 2544, 3022. Ends on "NİYƏ?"; the cemetery, the figures and the 2007 list are deliberately not shown.
