@@ -2,7 +2,7 @@
 ## Real footage (YouTube)
 - TLQQE_v07nA, lCHxFQqCmpU (the palace's own channel, "Rəsmi Qəbullar Sarayı"): interiors, entrance, family photographs in the museum room
 - 7R7OMsZn2dg (BAKILI - Film): facade
-- Ev5crEb2BQw: a registry ceremony in the palace; only the couple's backs, heads out of frame
+- Ev5crEb2BQw: a registry ceremony in the palace; the couple from behind, no full faces
 - OzfaVwjueMk (AZTV archive, uploaded as "ilk toy məclisi, 1967"): first weddings, the staircase. The channel's watermark is left in place.
 - 43n9SSF0NSU: Baku, 1920-21, Red Army (also the carts under "ARXİV KADRI")
 - kff0tPqhaPk, 7kIKFTwH8KE: Alexandre Michon, Baku oil fire and fountain, 1897-98 (public domain)
