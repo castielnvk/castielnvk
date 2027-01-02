@@ -232,3 +232,6 @@ inside the centre square (profile-grid crop).
 - The user is the only admin: write as "mən" ("təşəkkür edirəm"), never "biz".
 - Short and natural, like a page admin: polite, not robotic, not overly warm, no grand phrases. Just the reply; don't ask the commenter for photos or stories.
 - The user supports the state: nothing that reads as opposition; difficult parts belong to the Soviet period.
+
+## Who supplies what (user, 2 Jan 2027)
+- The user sends ONLY the AI clips and the narrator's voice. Everything else (real footage, archive, photos, music, sound, facts) is Claude's job: find it, don't ask for it, never suggest that the user films something.
