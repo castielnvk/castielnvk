@@ -257,3 +257,4 @@ _(notes pending)_
 - User asked for a tenser, scarier film that differs from the others, with real telegram and voice, translated. Done with: everything seen through an unsteady torch mask (`torch()` in render.py), red instead of gold, black frames before blows, telegram typed in Russian with translation, the son's original interview with Azerbaijani subtitles, no music box.
 - Script lesson: the first version (short broken sentences, many names) was "not understandable". Write full, connected sentences, one hero, cause and effect; say "soviet" rather than "the state"; always deliver ElevenLabs tags with the text.
 - faster-whisper here cannot open files itself (PyAV mismatch): pass a numpy array.
+- Feedback on v1: "Diktorun sesi biraz zeifdi". Narrator must sit clearly above the score: voice at -16 dB RMS with 3:1 compression and +2.5 dB at 3.2 kHz, music ducked 8 dB under speech. Start new mixes from these numbers.
