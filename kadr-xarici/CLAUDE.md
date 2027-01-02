@@ -242,3 +242,5 @@ inside the centre square (profile-grid crop).
 - The user sends ONLY the AI clips and the narrator's voice. Everything else (real footage, archive, photos, music, sound, facts) is Claude's job: find it, don't ask for it, never suggest that the user films something.
 - **Never use footage or pictures from the channel "Belə belə İşlər"** (user, 2 Jan 2027). Take portraits from museums, archives or the building's own channel.
 - Before delivery scan the film for stray source cuts (`jumps.py` in the Səadət sarayı project): an old film's own cut or title card can land inside a shot.
+- **AI prompts must read like real phone footage** ("çox realist olsun, sanki həqiqətən kimsə oradadır, telefonla çəkib", 3 Jan 2027): handheld eye-level phone video by a bystander, imperfect framing, shake, focus hunting,
+  available light, plain colours, ordinary faces, one simple action per clip. Leave out "cinematic", "35mm", "epic", "dramatic", drone moves and perfect lighting. No phone visible in the picture. Never label such a clip as archive.
