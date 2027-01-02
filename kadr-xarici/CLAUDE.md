@@ -227,3 +227,8 @@ inside the centre square (profile-grid crop).
   whoosh 1795, and others).
 - **Topics must be Azerbaijani.** The story itself has to happen in Azerbaijan (place, people, event); a link through the Caspian or the USSR is not enough. The user rejected the Caspian Sea Monster (tests in Dagestan) and the 1995 metro fire in Jan 2027: do not suggest them again.
 - **Comment screenshots:** when the user sends a screenshot of a comment, answer first and at once with a paste-ready reply in a code block, even in the middle of other work, then go on. Short, polite, no argument, ends with a question, no unverified claims.
+
+## Comment replies: tone (user's corrections, Jan 2027)
+- The user is the only admin: write as "mən" ("təşəkkür edirəm"), never "biz".
+- Short and natural, like a page admin: polite, not robotic, not overly warm, no grand phrases. Just the reply; don't ask the commenter for photos or stories.
+- The user supports the state: nothing that reads as opposition; difficult parts belong to the Soviet period.
