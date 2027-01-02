@@ -226,3 +226,4 @@ inside the centre square (profile-grid crop).
   bell 2115, room tone 2135, footsteps 0514, water 0913/1081/1384/1386, murmur 3542/0642, wind 1714,
   whoosh 1795, and others).
 - **Topics must be Azerbaijani.** The story itself has to happen in Azerbaijan (place, people, event); a link through the Caspian or the USSR is not enough. The user rejected the Caspian Sea Monster (tests in Dagestan) and the 1995 metro fire in Jan 2027: do not suggest them again.
+- **Comment screenshots:** when the user sends a screenshot of a comment, answer first and at once with a paste-ready reply in a code block, even in the middle of other work, then go on. Short, polite, no argument, ends with a question, no unverified claims.
