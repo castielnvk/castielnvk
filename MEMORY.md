@@ -269,3 +269,4 @@ _(notes pending)_
 - Topic chosen after "Boring" on the vanishing Caspian island. What worked: a world-famous name + Baku in the first second + real footage.
 - User wants AI clips that look like a bystander's phone video; these four were the best so far.
 - Run `scan.py` (source ranges) BEFORE the render: it found 9 stray cuts in a minute. On covers keep the face between y 250 and 450, or the 3:4 grid crop cuts it off.
+- Hadrut teaser (10.8 s, `kadr-xarici-hadrut/project/teaser.py`): premiere 4 Jan 2027, 21:00, date given by the user; ends on "Qəbirləri KİM AÇIRDI?". Awaits feedback.
