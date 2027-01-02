@@ -16,7 +16,7 @@ class Clip:
         while len(s.buf) > 4: s.buf.pop(next(iter(s.buf)))
         return s.buf.get(i, list(s.buf.values())[-1])
 D = '../had/lo/'; DH = '../had/hi/'
-SRC = dict(bk=(D + '4TVl5_4QmQM', (26, 4, 460, 240)), fog=(D + 'xq7NmADPBAY', (232, 2, 640, 358)), h26=(DH + 'NwWAKSRvfqw', (0, 0, 1920, 925)), b35=(D + 'JEpS3NODlew', (92, 18, 544, 312)),
+SRC = dict(bk=(D + '4TVl5_4QmQM', (26, 4, 460, 222)), fog=(D + 'xq7NmADPBAY', (232, 2, 640, 358)), h26=(DH + 'NwWAKSRvfqw', (0, 0, 1920, 925)), b35=(D + 'JEpS3NODlew', (92, 18, 544, 312)),
  z1=(D + 'pXG55kc0Ru8', (164, 2, 476, 358)), z2=(D + 'pXG55kc0Ru8', (0, 2, 640, 358)), ph=(D + '9bJ5SB_Qme0', (226, 66, 548, 290)), fld=(D + '9bJ5SB_Qme0', (214, 76, 556, 300)), son=(D + '9bJ5SB_Qme0', (140, 54, 470, 256)),
  a1=('src/ai1', None), a2=('src/ai2', None), a3=('src/ai3', None), a4=('src/ai4', None))
 CL = {k: Clip(v[0] + '.mp4') for k, v in SRC.items()}

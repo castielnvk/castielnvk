@@ -9,7 +9,7 @@ for cut in [g[0] for g in GAPS] + [999]:
     a = vo[int(c0 * SR):int(cut * SR)].copy(); k = 240; a[:k] *= np.linspace(0, 1, k)[:, None]; a[-k:] *= np.linspace(1, 0, k)[:, None]; i = int(round(V(c0 + 1e-6) * SR)); a = a[:N - i]; voice[i:i + len(a)] += a; c0 = cut
 SON0 = 85.95 + OFF + sum(g for a, g in GAPS[:3]); SA = SON0 + .35; SB = SA + 3.35                       # the son's own recorded words, two uncut passages
 doc = hp(load_audio('../had/lo/9bJ5SB_Qme0.mp4').astype(float), 90); son = np.zeros((N, 2))
-for s0, s1, at in ((141.80, 145.08, SA), (148.05, 155.42, SB)):
+for s0, s1, at in ((142.20, 145.08, SA), (148.05, 155.42, SB)):
     a = doc[int(s0 * SR):int(s1 * SR)].copy(); k = int(.06 * SR); a[:k] *= np.linspace(0, 1, k)[:, None]; k = int(.12 * SR); a[-k:] *= np.linspace(1, 0, k)[:, None]; i = int(at * SR); son[i:i + len(a)] += a
 son = son / rms(son[np.abs(son).max(1) > .02 * np.abs(son).max()]) * db(-19.5); speech = voice + son
 ve = sg.sosfiltfilt(sg.butter(1, 4, 'low', fs=SR, output='sos'), np.abs(speech).max(1)); duck = np.clip(sg.sosfiltfilt(sg.butter(1, .5, 'low', fs=SR, output='sos'), np.clip(ve / .03, 0, 1)), 0, 1)
