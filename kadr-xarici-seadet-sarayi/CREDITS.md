@@ -7,7 +7,8 @@
 - 43n9SSF0NSU: Baku, 1920-21, Red Army (also the carts under "ARXİV KADRI")
 - kff0tPqhaPk, 7kIKFTwH8KE: Alexandre Michon, Baku oil fire and fountain, 1897-98 (public domain)
 - rZyNe4CwTrU: Lumière, Venice, 1896 (public domain)
-- 7I_LBc6OyNo ("Belə belə İşlər"): portraits of Mukhtarov and Liza, old picture of the palace. _UL6Z77CSMM (History Corner): old Baku street with camels
+- Old photo of the palace, 1920s: Wikimedia Commons, "Səadət Sarayı (1920-ci illər).jpg", public domain
+- _UL6Z77CSMM (History Corner): old Baku street with camels
 - NOT used: letSRHE3-1c, its "historic" pictures look AI-generated.
 ## AI (user's clips): project/ai1-4.mp4 (riders on the stairs, man with a revolver, roof, basement) and their ambience
 ## Music: original, project/score.py (recorded strings and piano samples, see ks.py). Shots, heartbeat and wind are made in mix.py and score.py.

@@ -14,4 +14,4 @@ Status: delivered 2 Jan 2027, awaits feedback.
 - azer.com 6.4 (1998), 13.2 (2005): built 1911-12; Imran Gasimov fell adjusting the knight statue, his wife Rubaba took her life a week later; soldiers on horseback; Mukhtarov fired, then shot himself; Liza in the basement, left for Istanbul with a diplomat, d. mid-1950s. preslib.az: poor start, 1895 patent for the drilling system, shot one soldier. en.wikipedia: 28 Apr 1920.
 - Conflicts: soldiers shot 1 / several / 3 (give no number); horses only in azer.com ("deyilənə görə"); wife's-wish story is a legend ("deyirlər ki"); Liza's later life differs (Istanbul, Berlin, France): say only Turkey. checheninfo says she remarried.
 ## Footage candidates (YouTube)
-letSRHE3-1c, lCHxFQqCmpU (palace's own museum), 7R7OMsZn2dg, 7I_LBc6OyNo, _UL6Z77CSMM, SeQsC0hMDF8 (Mədəniyyət TV). Never ask the user to film.
+letSRHE3-1c, lCHxFQqCmpU (palace's own museum), 7R7OMsZn2dg, _UL6Z77CSMM, SeQsC0hMDF8 (Mədəniyyət TV). Never ask the user to film.

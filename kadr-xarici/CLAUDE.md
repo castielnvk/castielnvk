@@ -235,3 +235,5 @@ inside the centre square (profile-grid crop).
 
 ## Who supplies what (user, 2 Jan 2027)
 - The user sends ONLY the AI clips and the narrator's voice. Everything else (real footage, archive, photos, music, sound, facts) is Claude's job: find it, don't ask for it, never suggest that the user films something.
+- **Never use footage or pictures from the channel "Belə belə İşlər"** (user, 2 Jan 2027). Take portraits from museums, archives or the building's own channel.
+- Before delivery scan the film for stray source cuts (`jumps.py` in the Səadət sarayı project): an old film's own cut or title card can land inside a shot.
