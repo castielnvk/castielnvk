@@ -1,5 +1,5 @@
 # Səadət sarayı (episode 9)
-Status: script and 4 AI prompts sent to the user (2 Jan 2027); waiting for the voice MP3 and the clips.
+Status: delivered 2 Jan 2027, awaits feedback.
 ## Script
 [mysterious] Bakının Səadət sarayında insanlar evlənir. [serious] Amma bu sarayın sahibi elə burada özünü güllələyib.
 [calm] Onun adı Murtuza Muxtarov idi. Kasıb ailədə doğulmuşdu, uşaq vaxtı araba ilə yük daşıyırdı. Sonra neft qazmaq üçün öz dəzgahını yaratdı və Bakının ən varlı adamlarından biri oldu.

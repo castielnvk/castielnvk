@@ -258,3 +258,9 @@ _(notes pending)_
 - Script lesson: the first version (short broken sentences, many names) was "not understandable". Write full, connected sentences, one hero, cause and effect; say "soviet" rather than "the state"; always deliver ElevenLabs tags with the text.
 - faster-whisper here cannot open files itself (PyAV mismatch): pass a numpy array.
 - Feedback on v1: "Diktorun sesi biraz zeifdi". Narrator must sit clearly above the score: voice at -16 dB RMS with 3:1 compression and +2.5 dB at 3.2 kHz, music ducked 8 dB under speech. Start new mixes from these numbers.
+
+## Kadr Xarici: Səadət sarayı (Jan 2027)
+- "Shekiller ile boring olacaq": build episodes from moving real footage, photos only for portraits. "Herseyi sen axtarib tapmalisan": never ask the user to film or find anything.
+- YouTube that worked on 2 Jan 2027: `yt-dlp --js-runtimes node --extractor-args "youtube:player_client=web_embedded" -f "95/94/b[height<=720]/18" -N 4`, two at a time, up to 6 tries each (empty files and bot checks clear up on retry). mweb gave 403.
+- Check "historic" footage for AI pictures before use (a Mədəniyyət TV film was full of them).
+- Wikimedia Commons: search API works slowly; file downloads are rate-limited, one every 8 s or more.
