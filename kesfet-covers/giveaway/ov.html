@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../classic/pf_local.css"><link rel="stylesheet" href="../cover/_base.css">
+<style>html,body{background:transparent}.c{background:transparent}
+.g{inset:0;background:linear-gradient(180deg,rgba(6,50,36,.82) 0,rgba(6,50,36,.1) 22%,transparent 50%,rgba(6,45,32,.75) 80%,rgba(4,32,23,.95) 100%)}
+.rays{inset:0;background:radial-gradient(circle at 50% 50%,rgba(40,100,75,.55),rgba(3,30,21,.9) 75%),#0a3a29;overflow:hidden}
+.rays i{position:absolute;left:-800px;top:-400px;width:2680px;height:2680px;background:repeating-conic-gradient(rgba(150,200,150,.13) 0 9deg,transparent 9deg 18deg)}
+.med{left:70px;top:138px;width:160px}.lg{right:72px;top:180px;width:170px}
+.b{font-weight:900;white-space:nowrap;text-align:center}
+.b span{display:inline-block;transform:skewX(-9deg)}.b span>u{display:inline-block;text-decoration:none;transform:skewX(9deg)}
+.pink span{background:#BE375F;color:#FBF1DA}.yel span{background:#FAEF8F;color:#07402C;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tag{left:72px;top:324px}.tag span{font-size:31px;padding:10px 26px}
+.cap{left:0;right:0;top:1500px;text-align:center;font-stretch:100%;font-weight:600;font-size:54px;color:#fff;text-shadow:0 3px 12px #000a}
+.it{left:0;right:0;text-align:center;font-family:'Playfair Display';font-style:italic;font-weight:700;color:#FBF1DA}
+</style></head><body><div class="c" id="c"></div><script>
+const WIN=new URLSearchParams(location.search).get('win');
+const ease=x=>{x=Math.min(1,Math.max(0,x));return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+const pop=(t,a)=>t<a?'opacity:0':`opacity:${Math.min(1,(t-a)/.12)};transform:rotate(-3deg) scale(${.6+.4*ease((t-a)/.35)})`;
+const head=`<img class="abs med" src="../cover/logo.png"><img class="abs lg" src="araz.png"><div class="abs b pink tag"><span><u><b style="color:#FAEF8F">●</b> GIVEAWAY</u></span></div>`;
+const caps=[[0,1.6,[['Sualın',0],['cavabı',.75]]],[1.68,3.75,[['Röya',1.7],['“Yanındayam”',2.15],['mahnısıdır.',3.1]]],[3.85,5.5,[['Onu',3.9],['bu',4.1],['gitarda',4.25],['bəstələmişəm.',4.55]]]];
+window.draw=(seg,t)=>{let h='';
+if(seg=='b'){h='<div class="abs g"></div>'+head;
+const c=caps.find(c=>t>=c[0]&&t<c[1]);if(c)h+='<div class="abs cap">'+c[2].map(([w,a])=>`<span style="opacity:${t>=a?1:0};color:${t>=a&&t<a+.5?'#FAEF8F':'#fff'}">${w}</span>`).join(' ')+'</div>';
+h+=`<div class="abs b pink" style="left:0;right:0;top:1010px;${pop(t,.3)}"><span style="font-size:58px;padding:16px 40px"><u>DÜZGÜN CAVAB</u></span></div>`;
+h+=`<div class="abs b yel" style="left:0;right:0;top:1112px;${pop(t,2.1)}"><span style="font-size:102px;padding:20px 44px"><u>YANINDAYAM</u></span></div>`;
+h+=`<div class="abs it" style="top:1290px;font-size:92px;text-shadow:0 4px 24px #000b;opacity:${Math.max(0,Math.min(1,(t-1.75)/.2))}">Röya</div>`;
+}else{h=`<div class="abs rays"><i style="transform:rotate(${t*6}deg)"></i></div>`+head;
+h+=`<div class="abs" style="left:0;right:0;top:500px;text-align:center;font-size:250px;line-height:1.1;transform:rotate(${Math.sin(t*3)*5}deg) scale(${ease(t/.4)})">${WIN?'🏆':'🎸'}</div>`;
+h+=`<div class="abs it" style="top:830px;font-size:96px;opacity:${Math.min(1,t/.3)}">Gitaranın qalibi</div>`;
+h+=`<div class="abs b pink" style="left:0;right:0;top:985px;${pop(t,.35)}"><span style="font-size:62px;padding:18px 44px"><u>${WIN?'TƏBRİKLƏR!':'KİM OLDU?'}</u></span></div>`;
+h+=`<div class="abs b yel" style="left:0;right:0;top:1095px;${pop(t,.65)}"><span id="w" style="font-size:96px;padding:22px 46px"><u>${WIN||'TEZLİKLƏ'}</u></span></div>`;
+h+=`<div class="abs cap" style="top:1370px;opacity:${Math.min(1,Math.max(0,(t-1)/.3))}">@keshfetde</div>`;}
+const c=document.getElementById('c');
+if(!window.L||L!==seg){c.innerHTML=h;window.L=seg}else c.innerHTML=h;
+const w=document.getElementById('w');if(w){let f=96;while(w.offsetWidth>960&&f>34){f-=4;w.style.fontSize=f+'px'}}};
+</script></body></html>
