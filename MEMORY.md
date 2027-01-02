@@ -206,6 +206,9 @@ _(notes pending)_
   pill panel (user: keep the topic), footer "5 YANVAR —— 16:00 – 17:00". NO texture, leaf, ECG, "CANLI YAYIM"
   (user: delete it), sheen. Template `menbe/poster4.html` (still: `node rp4.js`; animation `?a=1`, open by ~2 s).
   poster4.html takes ?ep=<key> (EPS table: guest, role lines, topic or null, date, photo {src,bx,ty,k}, partner).
+  SCHEDULE (2 Jan, latest, overrides dates below): 5 Axundova (first broadcast), 6 Tağıyeva AND İsmayılova (unresolved clash),
+  7 EMPTY, 8 Hüseynov, 11 Mustafayeva, 12 Kərimov (moved from 5, his request). One command for still + animation +
+  cover + checks: `menbe/mk.sh <ep> <date_name>` (needs Inspired.mp3 and sfx_kapsul.wav in the scratchpad).
   6th guest (30 Dec): Elnurə Mustafayeva, "Sonsuzluq üzrə mütəxəssis, cərrah mama-ginekoloq", 11 Yanvar, no topic, no partner;
   ready cut-out PNG supplied.
   5th guest (30 Dec): Dr. Fuad Hüseynov, "Uşaq cərrahiyyəsi və urologiyası uzmanı" (user's wording), 8 Yanvar, topic "Uşaqlarda
