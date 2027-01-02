@@ -22,6 +22,12 @@ const c=caps.find(c=>t>=c[0]&&t<c[1]);if(c)h+='<div class="abs cap">'+c[2].map((
 h+=`<div class="abs b pink" style="left:0;right:0;top:1010px;${pop(t,.3)}"><span style="font-size:58px;padding:16px 40px"><u>DÜZGÜN CAVAB</u></span></div>`;
 h+=`<div class="abs b yel" style="left:0;right:0;top:1112px;${pop(t,2.1)}"><span style="font-size:102px;padding:20px 44px"><u>YANINDAYAM</u></span></div>`;
 h+=`<div class="abs it" style="top:1290px;font-size:92px;text-shadow:0 4px 24px #000b;opacity:${Math.max(0,Math.min(1,(t-1.75)/.2))}">Röya</div>`;
+}else if(seg=='d'){h=`<div class="abs" style="left:0;right:0;top:1715px;height:205px;background:#07402C"></div><div class="abs b pink" style="left:0;right:0;top:1665px;transform:rotate(-3deg)"><span style="font-size:60px;padding:18px 44px"><u>QALİBİ SEÇİRİK</u></span></div>`;
+}else if(seg=='e'){h=`<div class="abs rays"><i style="transform:rotate(${t*6}deg)"></i></div>`+head;
+h+=`<div class="abs it" style="top:560px;font-size:84px;opacity:${Math.min(1,t/.3)}">Düzgün cavab verib<br>dostlarını işarələyən</div>`;
+h+=`<div class="abs b yel" style="left:0;right:0;top:820px;${pop(t,.5)}"><span style="font-size:130px;padding:22px 54px"><u>3 NƏFƏR</u></span></div>`;
+h+=`<div class="abs cap" style="top:1110px;font-size:50px;line-height:1.35;opacity:${Math.min(1,Math.max(0,(t-1.7)/.3))}">1 nəfər komandamızın tanışı olduğu<br>üçün seçimdən çıxarıldı.</div>`;
+h+=`<div class="abs b pink" style="left:0;right:0;top:1310px;${pop(t,2.9)}"><span style="font-size:58px;padding:18px 42px"><u>SEÇİM: 2 NƏFƏR</u></span></div>`;
 }else{h=`<div class="abs rays"><i style="transform:rotate(${t*6}deg)"></i></div>`+head;
 h+=`<div class="abs" style="left:0;right:0;top:500px;text-align:center;font-size:250px;line-height:1.1;transform:rotate(${Math.sin(t*3)*5}deg) scale(${ease(t/.4)})">${WIN?'🏆':'🎸'}</div>`;
 h+=`<div class="abs it" style="top:830px;font-size:96px;opacity:${Math.min(1,t/.3)}">Gitaranın qalibi</div>`;
