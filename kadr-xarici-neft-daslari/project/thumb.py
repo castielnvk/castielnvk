@@ -6,6 +6,6 @@ def c(t, f, s, col, y, tr=0):
     ti = text_img(t, f, s, col, tr, shadow=.9, blur=14)
     while ti['w'] > 960: s -= 2; ti = text_img(t, f, s, col, tr, shadow=.9, blur=14)
     blit(fr, ti, (W - ti['w']) / 2, y)
-blit(fr, logo_img(360), 360, 446, .97); c('NEFT DAŞLARI', F_INTB, 36, GOLD, 690, 18); fr[752:755, 440:640] = GOLDF
+blit(fr, logo_img(360), 360, 452, .97); c('NEFT DAŞLARI', F_INTB, 36, GOLD, 690, 18); fr[752:755, 440:640] = GOLDF
 c('BU ŞƏHƏRİN', F_PLAYB, 124, IVORY, 758, 2); c('ALTINDA', F_PLAYB, 124, IVORY, 888, 2); c('NƏ YATIR?', F_PLAYB, 168, GOLD, 1010)
 im = Image.fromarray((np.clip(fr, 0, 1) * 255 + .5).astype(np.uint8)); im.save('cover.jpg', quality=95); im.resize((506, 900)).save('qc/cover.jpg')

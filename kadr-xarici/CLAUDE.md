@@ -204,6 +204,11 @@ licensed photographs and draw type at 2160×3840. Source that works from this co
 **Story background** (asked 28 Dec 2026, for sharing the post to a story): 1080×1920 PNG, one version with "YENİ VİDEO / PAYLAŞILDI" at
 y 1478–1650 and one plain; strongest image above y 440, y 450–1470 dark and soft for the post itself. `../kadr-xarici-kinq/project/story.py`.
 
+**FIXED COVER TEMPLATE, no exceptions** ("reel coverler hamısı eyni olmalıdır, çünki loqoların yerləri fərqlənir", 2 Jan 2027): make every cover with
+`template/cover.py` (`cover(top, bottom, label, line1, line2, tease, out, fonts)`). Logo always x 367, y 459, width 346; gold label, hairline, ivory line 1
+(the place name, the largest text), gold line 2 (the question), italic teaser, two pictures with the dark band between. No other layout, colour (no red) or logo
+size. Append the template folder to `sys.path`, don't put it first (its render.py shadows the episode's). Before delivery put the new cover beside the last ones and check the logo position.
+
 **Reel cover** (user calls it so; "Digər coverlər kimi olmalıdır, Insta gridimə uyğun", 27 Dec 2026): always this same system,
 all text inside both the 3:4 (y 240–1680) and square (y 420–1500) grid crops; use the user's exact title when given. Latest
 script: `../kadr-xarici-kinq/project/thumb.py`.

@@ -13,7 +13,7 @@ def c(t, f, s, col, y, tr=0, mx=960):
     ti = text_img(t, f, s, col, tr, shadow=.9, blur=14)
     while ti['w'] > mx: s -= 2; ti = text_img(t, f, s, col, tr, shadow=.9, blur=14)
     blit(fr, ti, (W - ti['w']) / 2, y); return s
-lgb = logo_img(360); blit(fr, lgb, (W - 360) / 2, 446, .97)
+lgb = logo_img(360); blit(fr, lgb, (W - 360) / 2, 452, .97)
 c('REAL HADİSƏ', F_INTB, 34, GOLD, 706, 18); fr[768:771, 440:640] = GOLDF
 print(c('BAKIDA BİR', F_PLAYB, 122, IVORY, 772, 2), c('AİLƏ EVİNDƏ', F_PLAYB, 122, IVORY, 898, 2), c('ŞİR SAXLAYIRDI!', F_PLAYB, 122, GOLD, 1032, 0))
 im = Image.fromarray((fr * 255 + .5).astype(np.uint8)); im.save('Kinq_Kadr_Xarici_thumbnail.jpg', quality=94)
