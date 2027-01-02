@@ -14,6 +14,7 @@ The episode folders sit at the repository root and are kept exactly as delivered
 | 7 | Sumqayıt: Fəhlələrə niyə süd verirdilər? | `../kadr-xarici-sumqayit/` | `Sumqayit_Kadr_Xarici_9x16.mp4` | 86 s | Delivered 1 Jan 2027, awaits feedback. Archive-footage pipeline: panel layout for 360p sources, scale line on satellite picture, `GAPS` for silences. |
 | 8 | Hadrut, 1930: Qəbirləri kim açırdı? | `../kadr-xarici-hadrut/` | `Hadrut_Kadr_Xarici_9x16.mp4` | 147.4 s | Delivered, awaits feedback. Torch-light look, red accent, real telegram text and the real voice of Zilber's son |
 | 9 | Səadət sarayı: Burada nə baş verib? | `../kadr-xarici-seadet-sarayi/` | `Seadet_Sarayi_Kadr_Xarici_9x16.mp4` | 97.4 s | Delivered, awaits feedback. Almost all moving real footage; warm gold turning cold and red in 1920; the 1920 riders ghosted over today's hall |
+| 10 | Hitler Bakını niyə istəyirdi? | `../kadr-xarici-hitler-baki/` | `Hitler_Baki_Kadr_Xarici_9x16.mp4` | 91 s | Delivered, awaits feedback. Colourised archive plus 4 phone-style AI clips; `scan.py` finds stray source cuts before rendering. Newest pipeline: start here |
 
 Each episode folder contains the MP4, thumbnail, SRT, `CREDITS.md` (music, SFX, licences, timeline),
 `project/` (`render.py`, `common.py`, `mix.py`, `thumb.py`, voice-over MP3) and `stems/`.

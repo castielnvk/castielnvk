@@ -1,5 +1,5 @@
 # Hitler Bakını istəyirdi (episode 10)
-Status: topic approved 2 Jan 2027 ("He"); script and 4 AI prompts sent, waiting for the voice and the clips.
+Status: delivered 2 Jan 2027, awaits feedback.
 ## Script
 [mysterious] Deyirlər ki, min doqquz yüz qırx ikinci ildə Hitlerin qarşısına bir tort qoydular. Üstündə Xəzər dənizi və bir söz vardı... Bakı. [serious] O, elə həmin dilimi özünə götürdü.
 [calm] Səbəb neft idi. Sovet neftinin təxminən dörddə üçü Bakıdan çıxırdı. Bakısız tanklar dayanar, təyyarələr qalxa bilməzdi.

@@ -264,3 +264,8 @@ _(notes pending)_
 - YouTube that worked on 2 Jan 2027: `yt-dlp --js-runtimes node --extractor-args "youtube:player_client=web_embedded" -f "95/94/b[height<=720]/18" -N 4`, two at a time, up to 6 tries each (empty files and bot checks clear up on retry). mweb gave 403.
 - Check "historic" footage for AI pictures before use (a Mədəniyyət TV film was full of them).
 - Wikimedia Commons: search API works slowly; file downloads are rate-limited, one every 8 s or more.
+
+### Kadr Xarici ep. 10, Hitler Bakını istəyirdi (2 Jan 2027)
+- Topic chosen after "Boring" on the vanishing Caspian island. What worked: a world-famous name + Baku in the first second + real footage.
+- User wants AI clips that look like a bystander's phone video; these four were the best so far.
+- Run `scan.py` (source ranges) BEFORE the render: it found 9 stray cuts in a minute. On covers keep the face between y 250 and 450, or the 3:4 grid crop cuts it off.
