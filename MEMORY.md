@@ -252,3 +252,8 @@ _(notes pending)_
 - `fps=` contact sheets are off by up to half a step: check exact frames with cv2 seek before fixing in-points.
 - Children's graves: blur face, name and dates completely; music stops, 1.5 s silence.
 - Cover: first version rejected ("Sumqayıt görünmür"): the place name was a small line over the glass. For a well-known place the name must be the largest text on the cover and readable at profile-grid size.
+
+## Kadr Xarici: Hadrut 1930 (Jan 2027)
+- User asked for a tenser, scarier film that differs from the others, with real telegram and voice, translated. Done with: everything seen through an unsteady torch mask (`torch()` in render.py), red instead of gold, black frames before blows, telegram typed in Russian with translation, the son's original interview with Azerbaijani subtitles, no music box.
+- Script lesson: the first version (short broken sentences, many names) was "not understandable". Write full, connected sentences, one hero, cause and effect; say "soviet" rather than "the state"; always deliver ElevenLabs tags with the text.
+- faster-whisper here cannot open files itself (PyAV mismatch): pass a numpy array.

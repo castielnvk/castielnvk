@@ -12,6 +12,7 @@ The episode folders sit at the repository root and are kept exactly as delivered
 | 5 | Berberovlar və şir Kinq | `../kadr-xarici-kinq/` | `Kinq_Kadr_Xarici_9x16.mp4` | 94.5 s | Delivered, awaits feedback. Newest pipeline (eerie grade, no grain, parallel render): start new episodes from its `project/`. |
 | 6 | Neft Daşları: Bu şəhərin altında nə yatır? | `../kadr-xarici-neft-daslari/` | `Neft_Daslari_Kadr_Xarici_9x16.mp4` | 95.5 s | Delivered 1 Jan 2027, awaits feedback. Newest pipeline: real satellite flight opener, original score timed to measured pauses. Start new episodes from its `project/`. |
 | 7 | Sumqayıt: Fəhlələrə niyə süd verirdilər? | `../kadr-xarici-sumqayit/` | `Sumqayit_Kadr_Xarici_9x16.mp4` | 86 s | Delivered 1 Jan 2027, awaits feedback. Archive-footage pipeline: panel layout for 360p sources, scale line on satellite picture, `GAPS` for silences. |
+| 8 | Hadrut, 1930: Qəbirləri kim açırdı? | `../kadr-xarici-hadrut/` | `Hadrut_Kadr_Xarici_9x16.mp4` | 147.4 s | Delivered, awaits feedback. Torch-light look, red accent, real telegram text and the real voice of Zilber's son |
 
 Each episode folder contains the MP4, thumbnail, SRT, `CREDITS.md` (music, SFX, licences, timeline),
 `project/` (`render.py`, `common.py`, `mix.py`, `thumb.py`, voice-over MP3) and `stems/`.

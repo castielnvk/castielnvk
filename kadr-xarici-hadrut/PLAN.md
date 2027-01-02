@@ -1,5 +1,5 @@
 # Hadrut, 1930 (episode 8, plan, Jan 2027)
-Status: script and 4 AI prompts sent to the user; waiting for the voice MP3 and the clips.
+Status: delivered 2 Jan 2027, awaits feedback.
 ## Facts
 Main source: Lev Zilber's memoir "Операция «Руда»" (Наука и жизнь, 1966, no. 12), read only through excerpts: kontinentusa.com/lev-aleksandrovich-zilber, gorskie.ru item 49984 (detaly.co.il), forpost-sz.ru 2021-11-04. The full text (panov-a-w.ru/ruda.html) did not open from here.
 - 1930 plague in Hadrut, kept secret, called "ruda" (ore) in telegrams. Telegram: "Tell Moscow. District in danger. Strengthen quarantine. I am dying. Doctor Khudyakov." Zilber, 35-36, head of the Baku microbiology institute, left at 4 a.m. by train, then on horses.
